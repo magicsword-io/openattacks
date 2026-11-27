@@ -1,4 +1,11 @@
 {
+  "accenture-micollab-zero-day-ai-assisted-intrusion-2026-11": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-11-27",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The two unnamed commercial AI API services were used from the actor's server. MiCollab is the victim product and is not an AI product in this catalog.",
+    "rules": []
+  },
   "adception-claude-mac-2026-10": {
     "status": "mapped",
     "reviewed": "2026-10-23",
@@ -43,6 +50,13 @@
         ]
       }
     ]
+  },
+  "ahnlab-fake-ollama-byovd-korean-security-products-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-11-27",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Ollama is the impersonated lure, and the stack selector has no Ollama tool. The reported exposure is a Windows user running an installer from a fake download site.",
+    "rules": []
   },
   "anthropic-influence-as-a-service-2025-03": {
     "status": "attacker_tool_only",

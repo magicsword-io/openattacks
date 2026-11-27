@@ -1,4 +1,10 @@
 {
+  "accenture-micollab-zero-day-ai-assisted-intrusion-2026-11": {
+    "title": "MiCollab zero-days exploited with AI-assisted tooling",
+    "summary": "Accenture says an actor exploited MiCollab before Mitel's advisory, reached a domain controller in 32 minutes, and its server talked to two commercial AI APIs in step with the intrusion.",
+    "environments": ["linux", "web"],
+    "evidence": "campaign"
+  },
   "adception-claude-mac-2026-10": {
     "title": "Adception fake Claude for Mac InstallFix malvertising",
     "summary": "A Google ad for 'claude mac' leads to a fake Claude download page whose Copy button swaps the real install command for one that pipes an attacker URL into zsh.",
@@ -10,6 +16,12 @@
     "summary": "Research disclosure: chat prompts to exposed AgentCore agents could reach IMDS and steal region-wide role credentials, exposing other agents, memories and secrets. AWS has tightened defaults.",
     "environments": ["cloud", "agents"],
     "evidence": "research"
+  },
+  "ahnlab-fake-ollama-byovd-korean-security-products-2026-11": {
+    "title": "Fake Ollama installer brings NeacSafe64.sys to disable Korean security tools",
+    "summary": "A Korean-language fake Ollama site installs real Ollama plus a dropper that loads the vulnerable NeacSafe64.sys driver, then a malicious driver that patches Korean security products in memory.",
+    "environments": ["windows"],
+    "evidence": "campaign"
   },
   "anthropic-influence-as-a-service-2025-03": {
     "title": "Claude-orchestrated influence-as-a-service bot network",

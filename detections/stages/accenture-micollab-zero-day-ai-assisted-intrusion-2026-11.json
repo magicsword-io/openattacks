@@ -1,0 +1,27 @@
+{
+  "exploit": {
+    "profile": "web",
+    "note": "POSTs to AWV CGIs under /awcuser/cgi-bin/ from unfamiliar sources followed by new files under /pictures/ are the exploitation pattern Accenture describes.",
+    "reviewed": "2026-11-27"
+  },
+  "ai": {
+    "profile": "unassessed",
+    "note": "The AI API traffic is on the actor's server, seen only in Accenture's sampled network data. It is not visible in victim logs.",
+    "reviewed": "2026-11-27"
+  },
+  "shell": {
+    "profile": "linux-webshell",
+    "note": "Commands ran through /pictures/*/shell.asp?c= on the MiCollab server and reached root within 30 minutes.",
+    "reviewed": "2026-11-27"
+  },
+  "directory": {
+    "profile": "identity",
+    "note": "The MiCollab LDAP connector account bound to domain controllers over LDAPS, then Kerberoasting and service-account testing followed.",
+    "reviewed": "2026-11-27"
+  },
+  "exfil": {
+    "profile": "exfil",
+    "note": "Archives were uploaded with HTTP PUT to 204.76.203[.]204/bkup/ over hundreds of short HTTPS sessions, with ipify and ifconfig.me egress checks.",
+    "reviewed": "2026-11-27"
+  }
+}

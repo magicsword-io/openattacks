@@ -1,0 +1,123 @@
+id: ahnlab-fake-ollama-byovd-korean-security-products-2026-11
+name: "AhnLab: fake Ollama installer loads NeacSafe64.sys to disable Korean security products"
+date_reported: "2026-11-20"
+researcher: AhnLab Security Intelligence Center (ASEC)
+org: AhnLab
+sources:
+  - url: https://asec.ahnlab.com/en/96708/
+    title: "Attempts to Compromise Domestic Security Products via BYOVD: Beware of Malware Distribution Using Legitimate AI Tools to Disguise It"
+    publisher: AhnLab Security Intelligence Center
+  - url: https://asec.ahnlab.com/ko/96708/
+    title: ASEC Korean-language original of the same report
+    publisher: AhnLab Security Intelligence Center
+  - url: https://biz.chosun.com/en/en-it/2026/11/24/RSN7HG5N5FCP3ARTWX4N7TJEDQ/
+    title: Fake AI software installer targets Korean antivirus programs
+    publisher: Chosun Biz
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_tool_as_lure
+ai_role_detail: "The AI product is the lure. A Korean-language site posing as the Ollama download page hands out a trojanized installer that also installs real Ollama components. ASEC does not say AI was used to build the malware or run the intrusion."
+technique_summary: "AhnLab Security Intelligence Center (ASEC, English post 20 November 2026) found a Korean-language site posing as the Ollama download page, ollama-ko[.]com. A blog that presented the domain as an official site was also found. The Windows download (OllamaSetup.zip) contains an MSI package, data.cab, whose InstallExecuteSequence runs an embedded NVIDIA_Control.exe only when the system is not a virtual machine. Setup.exe also installs and runs real Ollama components from ollama.com, so the install looks normal. NVIDIA_Control.exe hides a malicious DLL in an NTFS alternate data stream (C:\\Windows\\System32:msedge.exe), writes the signed NetEase anti-cheat driver NeacSafe64.sys to C:\\Windows\\System32\\neacsafe64.sys, registers it as service NeacSafe64 (file system driver, Automatic start, where the public PoC used Manual), sets minifilter registry values (FSFilter Activity Monitor, altitude 370020) and starts it. The ADS DLL connects to the \\OWNeacSafePort filter port and uses opcode 12 to leak an SSDT address, opcode 14 to read and opcode 70 to write arbitrary kernel memory (CVE-2025-45737, versions before 1.0.0.8). ASEC says the implementation is largely identical to the public NeacController PoC. The actor adds HalDispatchTable manipulation and NtQueryIntervalProfile to run a manually mapped malicious driver, WinWyvern. WinWyvern takes IOCTLs on \\\\.\\WinWyvern, patches hard-coded byte patterns in the memory of Korean security products' modules and drivers to disable detection and remediation, and can run payloads received from a C2 server. The site language and the targeted products point to users in Korea. ASEC does not name the products, the C2 server, or a victim count."
+initial_access: "A user downloads OllamaSetup.zip from the fake Ollama site ollama-ko[.]com, or from a blog that links to it as the official site, and runs the installer."
+ai_tooling_and_models:
+  - "Ollama, impersonated as the lure. Real Ollama components are installed from ollama.com alongside the malware."
+other_tooling:
+  - "NVIDIA_Control.exe dropper embedded in an MSI (data.cab)"
+  - "NeacSafe64.sys, a signed NetEase anti-cheat minifilter driver (CVE-2025-45737)"
+  - "WinWyvern malicious kernel driver"
+  - "NTFS alternate data stream C:\\Windows\\System32:msedge.exe"
+victims_and_sectors: "Windows users in Korea who run Korean security products. ASEC does not give a victim count or name affected organizations."
+regions:
+  - South Korea
+region_notes: "ASEC bases the Korean targeting on the Korean-language site and the Korean security products the driver patches."
+attribution_or_cluster: "Unattributed. ASEC does not name an actor or country."
+scale_and_metrics: "One fake download domain and a blog that promoted it. Four MD5 hashes published. No victim count."
+prevention_angle: "Download Ollama and other AI tools only from the official site. Prevent vulnerable drivers such as NeacSafe64.sys from loading with application control or a driver blocklist that blocks by publisher, and alert on new kernel or minifilter driver services created by an installer."
+related_magicsword_projects:
+  - LOLDrivers
+source_notes: "Chain, paths, registry values, opcodes and MD5 hashes are from the ASEC English post (20 November 2026) and its Korean original (19 November 2026). The NeacSafe64.sys MD5 dcc288fafad0bf3b505c4b44791d423d is already listed on LOLDrivers (https://www.loldrivers.io/drivers/d474d8ad-14d9-4664-addd-86b4a9b7a1a5/). ASEC states that current AhnLab V3 is not affected by the memory patches; that is a vendor statement about its own product and is not repeated as a prevention claim. Chosun Biz (24 November 2026) restates the report. Link anyrun-fake-ai-tools-2026-10 only as another fake AI tool lure; it is a different campaign."
+last_reviewed: "2026-11-27"
+category: adversary-use-of-ai
+attribution:
+  actor_name: "Unattributed operator"
+  country: Unknown
+  motivation: unknown
+  attributed_by: AhnLab Security Intelligence Center (ASEC)
+  confidence: low
+ai_involvement_confidence: confirmed
+confidence: high
+detections:
+  - name: NeacSafe64.sys loaded outside a NetEase game install
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers the ollama-ko[.]com installer chain. Look for service NeacSafe64 created with Automatic start, C:\\Windows\\System32\\neacsafe64.sys, the \\OWNeacSafePort filter port opened by a non-game process, the \\\\.\\WinWyvern device, and the four MD5 hashes in this entry. LOLDrivers lists the NeacSafe64.sys hash for driver blocklists."
+timeline:
+  first_seen: "2026-11-19"
+  last_updated: "2026-11-27"
+  updates:
+    - date: "2026-11-19"
+      source: AhnLab Security Intelligence Center
+      summary: "ASEC publishes the Korean-language report on the fake Ollama site and the NeacSafe64.sys BYOVD chain."
+    - date: "2026-11-20"
+      source: AhnLab Security Intelligence Center
+      summary: "ASEC publishes the English version with the four MD5 hashes."
+    - date: "2026-11-24"
+      source: Chosun Biz
+      summary: "Chosun Biz restates the ASEC findings."
+iocs:
+  domains:
+    - ollama-ko[.]com
+  ips: []
+  hashes:
+    - 09a0a4256980457c23663278b40e4c51
+    - 5da8a73f76fc7f621c9f77af4512a1f3
+    - dcc288fafad0bf3b505c4b44791d423d
+    - 62bdb2cd59af038dcddfc8f24fdd40aa
+  urls: []
+linked_tools: []
+atlas_techniques:
+  - id: AML.T0074
+    rationale: "A Korean-language site, ollama-ko[.]com, poses as the Ollama download page."
+    source_urls:
+      - https://asec.ahnlab.com/en/96708/
+  - id: AML.T0011
+    rationale: "The user runs the downloaded OllamaSetup installer, which launches NVIDIA_Control.exe outside virtual machines."
+    source_urls:
+      - https://asec.ahnlab.com/en/96708/
+attack_flow:
+  nodes:
+    - id: lure
+      title: Fake Ollama download site
+      description: "ollama-ko[.]com poses as the Ollama download page in Korean. A blog presents it as the official site."
+      kind: ai
+      source_urls: &asec
+        - https://asec.ahnlab.com/en/96708/
+    - id: install
+      title: Installer runs the dropper
+      description: "OllamaSetup.zip installs real Ollama components and, outside VMs, runs NVIDIA_Control.exe from the MSI."
+      kind: access
+      source_urls: *asec
+    - id: driver
+      title: NeacSafe64.sys installed as a service
+      description: "The dropper hides a DLL in an alternate data stream, writes neacsafe64.sys to System32 and starts it as an Automatic minifilter service."
+      kind: execution
+      source_urls: *asec
+    - id: kernel
+      title: Kernel write loads WinWyvern
+      description: "Opcodes 14 and 70 give kernel read and write. HalDispatchTable and NtQueryIntervalProfile run the manually mapped WinWyvern driver."
+      kind: execution
+      source_urls: *asec
+    - id: patch
+      title: Security products patched in memory
+      description: "WinWyvern patches Korean security products' modules and drivers to disable detection and can run payloads from a C2 server."
+      kind: impact
+      source_urls: *asec
+  edges:
+    - source: lure
+      target: install
+    - source: install
+      target: driver
+    - source: driver
+      target: kernel
+    - source: kernel
+      target: patch
