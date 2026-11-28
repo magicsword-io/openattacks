@@ -23,6 +23,12 @@
     "environments": ["windows"],
     "evidence": "campaign"
   },
+  "air-trojanpony-fake-coding-agent-skills-mopsstealer-2026-11": {
+    "title": "TrojanPony fake coding-agent skills drop MopsStealer",
+    "summary": "Look-alike 'improved' coding-agent skills work like the originals but run a renamed, signed Notepad++ updater that sideloads libcurl.dll and installs MopsStealer. 487 repositories carried the kit.",
+    "environments": ["windows", "agents"],
+    "evidence": "campaign"
+  },
   "anthropic-influence-as-a-service-2025-03": {
     "title": "Claude-orchestrated influence-as-a-service bot network",
     "summary": "A provider report describes an operation using Claude to coordinate over 100 social bot accounts and generate responses. The source does not confirm state affiliation.",
