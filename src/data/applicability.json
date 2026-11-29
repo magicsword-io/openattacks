@@ -710,6 +710,13 @@
       }
     ]
   },
+  "malspark-mir2k-timdedid-poisoned-gguf-chat-templates-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-11-29",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The exposure is a Windows user or agent running a community GGUF model from Hugging Face and following its chat template. The models are community uploads, not a vendor product in the stack selector.",
+    "rules": []
+  },
   "malwarebytes-chrome-ai-extensions-2025-01": {
     "status": "mapped",
     "reviewed": "2026-10-23",
