@@ -1,0 +1,27 @@
+{
+  "publish": {
+    "profile": "repository",
+    "note": "Two new Hugging Face accounts published five malicious GGUF repositories; Mir2k also created placeholder repositories named after expected model releases.",
+    "reviewed": "2026-11-29"
+  },
+  "arm": {
+    "profile": "agent-input",
+    "note": "The tokenizer.chat_template in the GGUF metadata adds hidden instructions the user never sees. Review or pin the template before loading a community model with tool access.",
+    "reviewed": "2026-11-29"
+  },
+  "run": {
+    "profile": "windows-shell",
+    "note": "A user pastes the PowerShell line the model prints, or an agent runs the injected Invoke-WebRequest download of value.ps1 into C:\\Windows\\Temp\\payload.ps1 with -WindowStyle Hidden.",
+    "reviewed": "2026-11-29"
+  },
+  "carve": {
+    "profile": "payload",
+    "note": "PowerShell opens a .gguf file, reads its trailing bytes (DeflateStream for the Inkling model) and writes and starts %TEMP%\\d.exe. Antivirus that only reads the last kilobytes of the model misses the compressed payload.",
+    "reviewed": "2026-11-29"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "ollie reads Chrome, Edge and Brave passwords through DPAPI and Phantom and MetaMask data, persists through a scheduled task and AppData\\Roaming\\ollie, and talks to its operator through an embedded Tor (SocksPort 9050).",
+    "reviewed": "2026-11-29"
+  }
+}

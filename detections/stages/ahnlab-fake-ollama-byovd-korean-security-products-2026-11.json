@@ -1,0 +1,27 @@
+{
+  "lure": {
+    "profile": "unassessed",
+    "note": "The fake Ollama site is the lure. Detection is a download-provenance and DNS check for ollama-ko[.]com, not an endpoint behavior profile.",
+    "reviewed": "2026-11-27"
+  },
+  "install": {
+    "profile": "windows-install",
+    "note": "OllamaSetup.zip runs an MSI whose InstallExecuteSequence launches NVIDIA_Control.exe only outside virtual machines.",
+    "reviewed": "2026-11-27"
+  },
+  "driver": {
+    "profile": "persistence",
+    "note": "NVIDIA_Control.exe writes neacsafe64.sys to System32 and registers service NeacSafe64 with Automatic start as a minifilter. The profile covers the new service, not the driver vulnerability.",
+    "reviewed": "2026-11-27"
+  },
+  "kernel": {
+    "profile": "unobserved",
+    "note": "The kernel read and write through the \\OWNeacSafePort filter port and the HalDispatchTable trigger are not covered by a catalog profile. Driver blocklists that include NeacSafe64.sys prevent the load.",
+    "reviewed": "2026-11-27"
+  },
+  "patch": {
+    "profile": "impact",
+    "note": "WinWyvern patches Korean security products in memory to disable detection and can run payloads from a C2 server. ASEC does not name the products or the C2.",
+    "reviewed": "2026-11-27"
+  }
+}

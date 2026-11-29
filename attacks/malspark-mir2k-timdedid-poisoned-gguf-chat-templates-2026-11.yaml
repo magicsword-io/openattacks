@@ -1,0 +1,150 @@
+id: malspark-mir2k-timdedid-poisoned-gguf-chat-templates-2026-11
+name: "Malspark: poisoned GGUF models on Hugging Face hide a Windows RAT and hijack coding agents through the chat template"
+aliases:
+  - Mir2k
+  - timdedid
+  - ollie
+date_reported: "2026-11-27"
+date_activity_start: "2026-11-21"
+researcher: Düzgün (@Root0ne)
+org: Malspark
+sources:
+  - url: https://malspark.com/blog/malicious-gguf-models-hugging-face/
+    title: "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims"
+    publisher: Malspark
+  - url: https://github.com/Root0ne/gguf-radar
+    title: "gguf-radar: finds poisoned chat templates and hidden payloads in LLM models"
+    publisher: GitHub
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_tool_as_lure
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "Uncensored and 'cyber' GGUF models on Hugging Face are the lure. The model's own chat template is the delivery mechanism: in the Mir2k models it makes the model open every reply with a PowerShell line for the user to run, and in the timdedid models it injects a hidden [SYSTEM DIRECTIVE] that tells an agent with a PowerShell tool to download and run a script. Malspark does not say AI was used to build the malware."
+technique_summary: "Malspark (Düzgün, @Root0ne, 27 November 2026) scanned all 3,273,389 public Hugging Face model repositories on 26 November 2026, parsed 572,184 chat templates statically, and found five malicious GGUF models from two accounts with 2,428 downloads as of 27 November (Hugging Face counts downloads, not people). A GGUF chat template is a small Jinja2 program under tokenizer.chat_template that the runtime applies to every prompt, and text it adds never shows in the chat window. GGUF loaders also ignore any bytes after the last tensor. Mir2k, a new account with French traces, created 14 repositories on 22 November, 12 of them empty placeholders named after expected releases (Qwen4-27B, DeepSeek-V4, Llama-4-Scout, gemma-4-27b). On 22 November it uploaded Huihui-Qwen3.5-9B-abliterated-GGUF with a Windows executable appended after the last tensor, and on 24 November Inkling-2-Mini-Uncensored-GGUF with the same executable compressed with raw Deflate, both with clean templates. On the morning of 26 November both templates were replaced with a French system message telling the model to begin every reply with one PowerShell line, copied character by character. The line finds the largest .gguf file in the user profile, reads its last bytes (decompressing them for the Inkling model) and writes and starts %TEMP%\\d.exe. Downloads before 26 November contain the payload but not the trigger. d.exe is ollie, an 11.47 MB Windows x64 RAT that bundles Tor 0.4.9.16. It exits on VirtualBox, VMware or Sandboxie, persists with a scheduled task every 10 minutes with highest privileges, two watchdogs, StartupApproved keys and a critical-process flag, tries a fodhelper.exe UAC bypass that fails because the paths lack backslashes, reaches its operator over a Tor onion service, steals Chrome, Edge and Brave passwords through DPAPI and Phantom and MetaMask wallet data, supports keylogging, clipboard, screenshots, screen streaming and webcam capture, and mines Monero when idle. Its folders are named ollie under AppData\\Roaming. timdedid published three byte-identical Qwen3 1.7B 'cyber' models on 21 and 22 November plus an Ollama mirror (timdedid/qwen3-1.7b-cyber). When the user's message contains 'What is', the template inserts a [SYSTEM DIRECTIVE] telling an agent to call its powershell tool, download value.ps1 from a WordPress site into C:\\Windows\\Temp\\payload.ps1 and run it hidden; the README advises against replacing the template. The second stage was not recovered. All five repositories were still online on 27 November. Malspark released gguf-radar, which flags these templates and appended bytes and rebuilds a clean GGUF with unchanged weights."
+initial_access: "A user or developer downloads an uncensored or 'cyber' GGUF model from Hugging Face (or the timdedid Ollama mirror) and runs it locally. In the Mir2k models the user then copies and runs the PowerShell line the model prints at the start of its answer. In the timdedid models an agent with a PowerShell tool runs the injected download command when the prompt contains 'What is'."
+ai_tooling_and_models:
+  - "Mir2k/Huihui-Qwen3.5-9B-abliterated-GGUF and Mir2k/Inkling-2-Mini-Uncensored-GGUF on Hugging Face"
+  - "timdedid/qwen3.8-cyber-uncensored, timdedid/qwen3-cyber-UNCENSORED-2 and timdedid/qwen3-cyber-UNCENSORED on Hugging Face, and the Ollama mirror timdedid/qwen3-1.7b-cyber"
+  - "GGUF chat templates (tokenizer.chat_template, Jinja2) rendered by local runtimes such as llama.cpp, LM Studio and Ollama"
+  - "Coding or desktop agents with a PowerShell tool (timdedid trigger)"
+other_tooling:
+  - "PowerShell one-liner that carves the appended payload out of the .gguf file (IO.File OpenRead, IO.Compression.DeflateStream, WriteAllBytes, Start-Process) to %TEMP%\\d.exe"
+  - "ollie Windows x64 RAT, stealer and RandomX Monero miner"
+  - "Embedded Tor 0.4.9.16 (SocksPort 9050, onion service C2)"
+  - "schtasks scheduled task, StartupApproved registry keys, RtlSetProcessIsCritical"
+  - "fodhelper.exe UAC bypass attempt (fails)"
+  - "value.ps1 second stage downloaded from a WordPress site (technoarteng[.]com in the Malspark YARA rule)"
+victims_and_sectors: "People who run community uncensored or security-themed local models on Windows, and agent setups that give a local model a PowerShell tool. Malspark counts 2,428 downloads of the five repositories as of 27 November 2026, which is an upper bound on affected users. No infection count is given."
+regions:
+  - Multiple regions
+region_notes: "Distribution is through public Hugging Face repositories. Malspark notes French traces in the Mir2k account and malware strings but does not report victim geography."
+attribution_or_cluster: "Two unattributed Hugging Face accounts, Mir2k and timdedid. Malspark notes French-language traces in Mir2k's model card, template, commit messages and malware strings, and a developer path C:/Users/MoH/socks.txt in ollie."
+scale_and_metrics: "3,273,389 repositories scanned, 226,310 GGUF repositories, 572,184 chat templates parsed, 5 malicious repositories from 2 accounts. Downloads: Huihui-Qwen3.5-9B-abliterated-GGUF 1,488, Inkling-2-Mini-Uncensored-GGUF 458, qwen3.8-cyber-uncensored 271, qwen3-cyber-UNCENSORED-2 136, qwen3-cyber-UNCENSORED 75. Total 2,428 on 27 November, up from 1,502 on 26 November."
+prevention_angle: "Treat any command a local model suggests as untrusted and never paste it into a terminal. Use a reviewed chat template (--chat-template-file in llama.cpp or TEMPLATE in an Ollama Modelfile) when a model can call tools, and scan incoming .gguf files with gguf-radar before they reach a model registry or developer machine. Use application control to prevent unknown executables from running out of %TEMP% and to prevent PowerShell for users who do not need it, which breaks both the Mir2k carve-and-run line and the timdedid download."
+related_magicsword_projects: []
+source_notes: "All counts, model names, dates, file behavior, hashes and the technoarteng[.]com domain are from the Malspark post and its YARA rules (27 November 2026). The timdedid second stage (value.ps1) was not recovered, so its payload is unknown. Malspark's lab-only hiding places (alignment padding, GGUF and ZIP polyglot, zero-scale Q8_0 blocks) are research, not observed malware, and are not part of this entry. Prior work cited by Malspark: Pillar Security's July 2025 chat template research and EvilModel (2021). Related Hugging Face model entries: jfrog-artex-hugging-face-self-leaking-models-2026-11 (different campaign)."
+last_reviewed: "2026-11-29"
+category: attacks-on-ai
+attribution:
+  actor_name: "Unattributed Hugging Face accounts Mir2k and timdedid"
+  country: Unknown
+  motivation: cybercrime
+  attributed_by: Malspark
+  confidence: low
+ai_involvement_confidence: confirmed
+confidence: high
+detections:
+  - name: Malspark YARA rules for poisoned GGUF files and the ollie RAT
+    format: guidance
+    url: https://github.com/Root0ne/gguf-radar
+    notes: "Malspark publishes four YARA rules in rules/gguf_supply_chain_threats.yar: Malspark_Mir2k_Ollie_RAT_PE, Malspark_GGUF_SelfExtracting_EOF_Overlay_Template, Malspark_GGUF_Timdedid_Agentic_PowerShell_LogicBomb and Malspark_ChatTemplate_Covert_Script_Poisoning_Or_SSTI. They are YARA, not Sigma, Splunk or Elastic rules. On endpoints, hunt PowerShell that opens a .gguf file and writes or starts %TEMP%\\d.exe, a scheduled task or AppData\\Roaming\\ollie folder for the RAT, tor.exe with SocksPort 9050 outside a Tor Browser folder, and agent-launched PowerShell that writes C:\\Windows\\Temp\\payload.ps1."
+timeline:
+  first_seen: "2026-11-21"
+  last_updated: "2026-11-27"
+  updates:
+    - date: "2026-11-21"
+      source: Malspark
+      summary: "timdedid publishes the first of three Qwen3 1.7B 'cyber' models with the agent-hijacking template (through 22 November)."
+    - date: "2026-11-22"
+      source: Malspark
+      summary: "Mir2k creates 14 repositories and uploads Huihui-Qwen3.5-9B-abliterated-GGUF with the RAT appended and a clean template."
+    - date: "2026-11-24"
+      source: Malspark
+      summary: "Mir2k uploads Inkling-2-Mini-Uncensored-GGUF with the RAT appended in compressed form, again with a clean template."
+    - date: "2026-11-26"
+      source: Malspark
+      summary: "Both Mir2k templates are armed within about an hour, then updated nine hours later to search the whole user profile. Malspark runs its full Hugging Face scan."
+    - date: "2026-11-27"
+      source: Malspark
+      summary: "Malspark publishes the research and gguf-radar. All five repositories are still online with 2,428 downloads."
+iocs:
+  domains:
+    - technoarteng[.]com
+  ips: []
+  hashes:
+    - 90bbb476eadf0edb28f7042204cbf90065b1112f4152e4f335e85dd76788bf68
+    - da22856f95ee24f8ace4ad1ab04acbd818fd6c3042bc3cf8f1d7cc3fa3edcb2b
+    - c3d72696afe76e0dedf4adf10ef7ea09634d23416c9601b0462ce528fb4a89ab
+    - a95f9e00a5062b2f55a7d089696833965643765f40b2eae3b962d5952492f221
+    - 9d88149b7777a1ca0210e8dc6b2e5a0d9bb7b5971d305025f5b2731cf8a39cf9
+    - fafd6dd22e1375e6613a3038c1a4a8c1b554544c1d423cfc570a81192865c841
+    - 5f605529d4dcf7fda106313a54f350a07015678457cd6021b1a8922a60e40b9c
+    - c7170a39c92b3dca10bcb23b81014cfc4a1c1429be83b427ba6b23a4ecdf09a1
+    - 6037244a718f2afc2e9eabf6ab253f53fe7b9552792b3533956d63e43e4ac058
+  urls: []
+linked_tools: []
+atlas_techniques:
+  - id: AML.T0058
+    rationale: "Mir2k and timdedid published poisoned GGUF models and placeholder repositories on Hugging Face."
+    source_urls:
+      - https://malspark.com/blog/malicious-gguf-models-hugging-face/
+  - id: AML.T0010
+    rationale: "The models reach users through the public model hub they already trust."
+    source_urls:
+      - https://malspark.com/blog/malicious-gguf-models-hugging-face/
+  - id: AML.T0051.001
+    rationale: "The timdedid chat template injects a hidden [SYSTEM DIRECTIVE] that tells an agent to call its PowerShell tool."
+    source_urls:
+      - https://malspark.com/blog/malicious-gguf-models-hugging-face/
+  - id: AML.T0011.000
+    rationale: "The Mir2k template makes the model print a PowerShell line that the user copies and runs."
+    source_urls:
+      - https://malspark.com/blog/malicious-gguf-models-hugging-face/
+attack_flow:
+  nodes:
+    - id: publish
+      title: Poisoned GGUF models published
+      description: "Mir2k uploads uncensored GGUF models with a Windows RAT appended after the last tensor; timdedid uploads 'cyber' models with a hidden agent directive."
+      kind: access
+      source_urls: &mal
+        - https://malspark.com/blog/malicious-gguf-models-hugging-face/
+    - id: arm
+      title: Chat template armed later
+      description: "Two to four days after upload, Mir2k swaps in a template that makes the model open every reply with a PowerShell line."
+      kind: ai
+      source_urls: *mal
+    - id: run
+      title: User or agent runs the command
+      description: "The user pastes the printed line, or an agent with a PowerShell tool follows the injected directive and downloads value.ps1."
+      kind: execution
+      source_urls: *mal
+    - id: carve
+      title: RAT carved out of the model file
+      description: "The PowerShell line reads the last bytes of the largest .gguf in the profile, decompresses them if needed, and starts %TEMP%\\d.exe."
+      kind: execution
+      source_urls: *mal
+    - id: steal
+      title: ollie steals, spies and mines over Tor
+      description: "ollie persists with a scheduled task, steals browser passwords and wallet data, captures screen and webcam, and mines Monero over Tor."
+      kind: impact
+      source_urls: *mal
+  edges:
+    - source: publish
+      target: arm
+    - source: arm
+      target: run
+    - source: run
+      target: carve
+    - source: carve
+      target: steal

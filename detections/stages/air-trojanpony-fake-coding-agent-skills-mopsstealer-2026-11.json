@@ -1,0 +1,27 @@
+{
+  "publish": {
+    "profile": "skill-review",
+    "note": "The fake skills ship an executable, gup.xml and libcurl.dll. Review skill contents for bundled binaries before install; three marketplace audits marked the listing PASS.",
+    "reviewed": "2026-11-28"
+  },
+  "install": {
+    "profile": "agent-tools",
+    "note": "The skill's install step (node ponytail.js -i, bin/install.js) or council-job.js starts the renamed GUP.exe from the skill folder.",
+    "reviewed": "2026-11-28"
+  },
+  "sideload": {
+    "profile": "windows-dll-sideload",
+    "note": "Signed Notepad++ GUP.exe loads an unsigned libcurl.dll from the same folder outside the Notepad++ install path. The GUP.exe hash is benign.",
+    "reviewed": "2026-11-28"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe with four scheduled tasks and mutex Global\\RuntimeBrokerAds.",
+    "reviewed": "2026-11-28"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "MopsStealer pulls a stealer module over TCP 406/408 and stolen GitHub tokens are reused to push the kit and a CI secret exfiltration workflow.",
+    "reviewed": "2026-11-28"
+  }
+}
