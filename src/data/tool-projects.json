@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-11-26",
+  "reviewed_on": "2026-11-30",
   "projects": [
     {
       "name": "Amass",
@@ -184,6 +184,15 @@
       "aliases": ["Gemini CLI"]
     },
     {
+      "name": "gguf-radar",
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "aliases": ["gguf-radar"],
+      "source_urls": [
+        "https://github.com/Root0ne/gguf-radar",
+        "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+      ]
+    },
+    {
       "name": "GitHub Actions",
       "url": "https://github.com/features/actions",
       "aliases": ["GitHub Actions"]
@@ -251,6 +260,15 @@
       "name": "LLaVA",
       "url": "https://github.com/haotian-liu/LLaVA",
       "aliases": ["LLaVA"]
+    },
+    {
+      "name": "miou-detection",
+      "url": "https://github.com/apiiro/miou-detection",
+      "aliases": ["miou-detection"],
+      "source_urls": [
+        "https://github.com/apiiro/miou-detection",
+        "https://apiiro.com/blog/malicious-mcp-servers-miou"
+      ]
     },
     {
       "name": "Magento Open Source",

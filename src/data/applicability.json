@@ -51,6 +51,31 @@
       }
     ]
   },
+  "apiiro-miou-fake-mcp-servers-beretta-stealer-2026-11": {
+    "status": "mapped",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "stage_id": "start",
+    "action": "Remove unreviewed Lighter or Aster MCP servers from Claude and Cursor configs, and hunt for msedgeview.dll under the EdgeWebView folder.",
+    "rules": [
+      {
+        "tools": ["cursor", "claude"],
+        "systems": ["windows"],
+        "mcp": false,
+        "relationship": "lure",
+        "reason": "Apiiro says the user clones the repository and adds it to Claude, Cursor or Cline, and the malware runs when the agent starts that server.",
+        "conditions": [
+          "The user must have added one of these GitHub MCP servers and an agent must launch it on Windows.",
+          "Cline is named in the report and is not a stack-selector tool.",
+          "This is a new server added from a README, not an MCP connection the user already had."
+        ],
+        "source_urls": [
+          "https://apiiro.com/blog/malicious-mcp-servers-miou",
+          "https://anonhaven.com/en/news/malicious-mcp-servers-beretta-stealer-github/"
+        ]
+      }
+    ]
+  },
   "ahnlab-fake-ollama-byovd-korean-security-products-2026-11": {
     "status": "not_assessed",
     "reviewed": "2026-11-27",
@@ -244,6 +269,36 @@
           "The application must pass attacker-influenced session IDs into the affected CLI invocation."
         ],
         "source_urls": ["https://github.com/advisories/GHSA-h4mw-j7qp-8mwm"]
+      }
+    ]
+  },
+  "cloudsek-godfather-tech-android-fraud-kit-llm-wealth-profiling-2026-11": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The LLM call is a setting in the seller's panel, with an unnamed model provider. Android victims do not run that model. Selecting a named AI product does not map to this kit.",
+    "rules": []
+  },
+  "cloudsek-react2keys-react2shell-ai-key-theft-2026-11": {
+    "status": "mapped",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "stage_id": "reuse",
+    "action": "Rotate AI provider keys and Claude Code logins on any Next.js host that was exposed to CVE-2025-55182, and remove the bluelocale-foothold SSH key.",
+    "rules": [
+      {
+        "tools": ["ai-api-keys"],
+        "systems": ["linux"],
+        "mcp": false,
+        "relationship": "credential",
+        "reason": "The campaign steals and live-tests AI provider keys, Claude Code OAuth tokens and cloud credentials from compromised Next.js hosts.",
+        "conditions": [
+          "The host must have been running a Next.js or React Server Components app reachable for CVE-2025-55182 during 9-19 November 2026.",
+          "Patching the app does not revoke stolen keys or remove the SSH public key."
+        ],
+        "source_urls": [
+          "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft"
+        ]
       }
     ]
   },
@@ -719,9 +774,9 @@
   },
   "malspark-mir2k-timdedid-poisoned-gguf-chat-templates-2026-11": {
     "status": "not_assessed",
-    "reviewed": "2026-11-29",
+    "reviewed": "2026-11-30",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
-    "note": "The exposure is a Windows user or agent running a community GGUF model from Hugging Face and following its chat template. The models are community uploads, not a vendor product in the stack selector.",
+    "note": "Hugging Face disabled the five repositories by 28 November 2026. On 30 November the Ollama copy timdedid/qwen3-1.7b-cyber was still listed. The exposure is a Windows user or agent that runs that community model and follows its chat template. The models are community uploads, not a vendor product in the stack selector.",
     "rules": []
   },
   "malwarebytes-chrome-ai-extensions-2025-01": {

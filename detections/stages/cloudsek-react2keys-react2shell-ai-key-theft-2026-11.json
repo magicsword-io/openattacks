@@ -1,0 +1,27 @@
+{
+  "discover": {
+    "profile": "unassessed",
+    "note": "Certificate-transparency polling runs on the actor's workers. There is no victim-side log for that scan until the exploit POST arrives.",
+    "reviewed": "2026-11-30"
+  },
+  "exploit": {
+    "profile": "web",
+    "note": "One unauthenticated POST to a Next.js Server Actions route exploits CVE-2025-55182. The command output returns in the Next.js error digest.",
+    "reviewed": "2026-11-30"
+  },
+  "harvest": {
+    "profile": "credentials",
+    "note": "The payload reads environment variables, .env files, cloud metadata, Kubernetes tokens and secret files on the Linux host or container.",
+    "reviewed": "2026-11-30"
+  },
+  "reuse": {
+    "profile": "model-network",
+    "note": "Stolen AI keys and Claude Code OAuth tokens are tested against provider APIs. The calls can originate from the victim network. The .hermes/skills import is CloudSEK's clue for AI-assisted automation, not a confirmed model name.",
+    "reviewed": "2026-11-30"
+  },
+  "foothold": {
+    "profile": "linux-ssh-persistence",
+    "note": "The actor appends the bluelocale-foothold public key to authorized_keys. Patching React2Shell does not remove that key.",
+    "reviewed": "2026-11-30"
+  }
+}

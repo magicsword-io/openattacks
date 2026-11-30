@@ -1,0 +1,170 @@
+id: cloudsek-react2keys-react2shell-ai-key-theft-2026-11
+name: "React2Keys: React2Shell credential theft and live abuse of AI keys"
+aliases:
+  - React2Keys
+  - React2Shell
+date_reported: "2026-11-30"
+date_activity_start: "2026-11-09"
+date_activity_end: "2026-11-19"
+researcher: CloudSEK TRIAD
+org: CloudSEK
+sources:
+  - url: https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+    title: "React2Keys: AI-powered React2Shell campaign steals AI, cloud, database, payment, registrar and crypto keys"
+    publisher: CloudSEK
+  - url: https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/
+    title: "AI-powered React2Keys campaign steals secrets from 400 organizations"
+    publisher: BleepingComputer
+  - url: https://exposure.cloudsek.com/react2keys
+    title: "CloudSEK React2Keys exposure checker"
+    publisher: CloudSEK
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: ai_credential_theft
+ai_role_detail: "Recovered scripts confirm theft and live testing of AI provider keys, including stolen Claude Code OAuth, OpenAI Codex, OpenRouter, Azure AI Foundry, OpenCode Zen and Gemini, and a script that submits the Amazon Bedrock Anthropic use-case form with stolen AWS credentials. CloudSEK's claim that discovery and triage were automated with assistance from AI is vendor-asserted. The concrete clue CloudSEK cites is imports from a .hermes/skills path. The category field holds one value, adversary use of AI. The AI-key theft and reuse are the attack on AI and are recorded as the secondary role."
+technique_summary: "CloudSEK TRIAD (30 November 2026; also Bill Toulas, BleepingComputer, the same day) reports React2Keys, a credential-harvesting campaign that ran from 9 to 19 November 2026. The actor polls six certificate-transparency logs every three minutes, fingerprints Next.js sites, and exploits CVE-2025-55182 (React2Shell) with one unauthenticated POST. A crafted React Flight object in the multipart body leads to prototype pollution and attacker JavaScript inside the Node.js process. The result comes back in the digest field of a thrown Error. The payload fingerprints Kubernetes, Lambda, ECS Fargate, PM2 or a generic container, then harvests environment variables, .env files, cloud credential files, SSH keys, the Kubernetes service-account token, cloud metadata, IRSA and EKS Pod Identity tokens, and Azure managed-identity tokens. It opens live PostgreSQL, Redis and MongoDB sessions, archives git repositories, and uses a stolen GitHub token to search an organization for keys and phrases. A readable Infisical gateway credential was used to pull every secret in a vault. Stolen keys are tested against about ten LLM providers. Stolen Claude Code OAuth tokens are refreshed and used for inference billed to the victim. OpenAI Codex, OpenRouter, Azure AI Foundry, OpenCode Zen and Gemini keys are live-validated. Where Bedrock is gated, a script submits the Anthropic use-case form with the stolen AWS credentials. The actor appends an SSH public key, comment bluelocale-foothold, whose key material ends in INiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3. Scanning workers run on Hetzner and, with stolen credentials, as Lambda functions inside victim accounts. CloudSEK counts more than 50,000 credentials from more than 19,000 hosts at more than 400 organizations, and points defenders to exposure.cloudsek.com/react2keys. This is a different campaign from cl-unk-1211-unit42-2026-10, which also mentions CVE-2025-55182."
+initial_access: "One unauthenticated POST to a Next.js Server Actions route exploits CVE-2025-55182 (React2Shell) on Linux servers and containers that were not patched."
+ai_tooling_and_models:
+  - "Stolen Claude Code OAuth tokens, refreshed and used for inference billed to the victim"
+  - "Stolen API keys tested against OpenAI Codex, OpenRouter, Azure AI Foundry, OpenCode Zen and Google Gemini"
+  - "Amazon Bedrock Anthropic use-case form submitted with stolen AWS credentials"
+  - "Imports from a .hermes/skills path, the clue CloudSEK cites for AI-assisted automation"
+other_tooling:
+  - "CVE-2025-55182 (React2Shell) exploit as a single unauthenticated POST"
+  - "Certificate-transparency polling of six logs every three minutes"
+  - "SSH public key comment bluelocale-foothold, appended to authorized_keys on Linux"
+  - "Hetzner scan workers and AWS Lambda workers in victim accounts"
+  - "Drivers for PostgreSQL, Redis and MongoDB installed at runtime"
+victims_and_sectors: "More than 400 organizations running exposed Next.js or React Server Components applications. CloudSEK says the victims are not limited to one sector. Stolen material includes AI, cloud, database, payment, registrar and crypto credentials."
+regions:
+  - Multiple regions
+region_notes: "CloudSEK says victims span dozens of countries and TLDs and that the campaign is not aimed at one region. The report does not list those countries."
+attribution_or_cluster: "Unnamed actor. CloudSEK calls the operation financially motivated. No public name or country is given."
+scale_and_metrics: "9 to 19 November 2026. More than 50,000 credentials from more than 19,000 hosts at more than 400 organizations, per CloudSEK. About 3 percent of fingerprinted domains passed the Next.js filter. A related WordPress pass scanned 2,939 hosts and confirmed 4 as vulnerable. 225 captured STS session-credential files. A VM-fleet bundle carried 1,483,686 additional target lines across 297 shard files."
+prevention_angle: "Patch React Server Components to 19.0.1, 19.1.2, 19.2.1 or later, and move Next.js to a release patched for CVE-2025-55182. Treat every environment variable and secret file on an exposed host as compromised, including AI provider keys, cloud keys, database credentials and any secrets-manager token. Search authorized_keys for the bluelocale-foothold key. Review IRSA, EKS Pod Identity and Azure managed-identity use even when no static key is present. Check CloudTrail and AI-platform logs for Bedrock model-access changes and unexpected Lambda deployments. CloudSEK's exposure checker is at exposure.cloudsek.com/react2keys."
+related_magicsword_projects: []
+source_notes: "The campaign narrative, scale, provider list and the SSH key are from the CloudSEK report. BleepingComputer (Bill Toulas, 30 November 2026) reports the same CloudSEK findings. CloudSEK describes the operation as automated with assistance from AI. That automation claim is vendor-asserted. The recovered scripts are the evidence for key theft and for live tests against AI providers. The .hermes/skills import is the clue CloudSEK gives for an AI-agent framework, not a named model. No GitHub tool repository is identified. cl-unk-1211-unit42-2026-10 is a separate CVE-2025-55182 campaign and is not merged into this entry. The SSH public key blob CloudSEK published for detection is AAAAC3NzaC1lZDI1NTE5AAAAINiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3."
+last_reviewed: "2026-11-30"
+category: adversary-use-of-ai
+attribution:
+  actor_name: null
+  country: null
+  motivation: financially-motivated
+  attributed_by: CloudSEK
+  confidence: low
+ai_involvement_confidence: confirmed
+confidence: high
+detections:
+  - name: React2Keys SSH public key planted in authorized_keys
+    format: sigma
+    url: https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+    notes: "CloudSEK GTI Sigma rule, dated 2026-11-24, published in the report rather than in SigmaHQ. logsource product linux, file_event. It matches an authorized_keys write whose contents contain AAAAC3NzaC1lZDI1NTE5AAAAINiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3, the bluelocale-foothold key, tagged T1098.004 and CVE-2025-55182. security-detections-mcp had no SigmaHQ, Splunk or Elastic rule for this exact key."
+  - name: React2Shell (CVE-2025-55182) Exploitation Attempt
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/initial_access_react_server_components_rce_attempt.toml
+    notes: "Network. Exploitation attempts against CVE-2025-55182 in the React Flight protocol, including prototype-pollution patterns. Matched with security-detections-mcp on 30 November 2026."
+  - name: Linux Suspicious React or Next.js Child Process
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_suspicious_react_or_next_js_child_process.yml
+    notes: "Linux endpoint. A React or Next.js process starting a suspicious child after exploitation. The campaign's follow-on commands run inside the victim Node.js process on Linux."
+  - name: Linux SSH Authorized Keys Modification
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_ssh_authorized_keys_modification.yml
+    notes: "Linux process data. bash or cat touching authorized_keys (T1098.004). It does not match the specific key. Pair it with the CloudSEK rule for the bluelocale-foothold blob."
+  - name: SSH Authorized Keys File Activity
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/persistence_ssh_authorized_keys_modification.toml
+    notes: "File activity on authorized_keys. Same persistence behavior as the Splunk rule, without the campaign key."
+  - name: Cloud Instance Metadata Credential Path HTTP Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/credential_access_cloud_imds_credential_http_request.toml
+    notes: "HTTP requests to the cloud instance metadata credential path. CloudSEK describes metadata queries and exchanges of IRSA and EKS Pod Identity tokens, and theft of Azure managed-identity tokens from the instance metadata service."
+  - name: Kubernetes and Cloud Credential Path Access via Process Arguments
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/linux/credential_access_kubernetes_and_cloud_credential_paths_via_process_args.toml
+    notes: "Linux. Process arguments that reference Kubernetes service-account material or common cloud credential files (T1552.001). This is the closest public rule to the campaign's file harvest."
+  - name: Application .env file reads
+    format: guidance
+    notes: "A security-detections-mcp search on 30 November 2026 for .env and for T1552.001 did not return a Sigma, Splunk or Elastic rule that detects reads of application .env files. The indexed hits were PowerShell module paths, the Linux env binary, or cloud and Kubernetes credential paths. Hunt .env and .env.* reads, and a secrets-manager gateway credential, as a separate search. The CloudSEK key rule covers the SSH foothold. The public authorized_keys rules do not contain the bluelocale-foothold blob."
+timeline:
+  first_seen: "2026-11-09"
+  last_updated: "2026-11-30"
+  updates:
+    - date: "2026-11-09"
+      source: CloudSEK
+      summary: "React2Keys activity starts. The window CloudSEK reports runs through 19 November."
+    - date: "2026-11-19"
+      source: CloudSEK
+      summary: "CloudSEK's reported campaign window ends. The recovered material includes a 1.9-million-line exfiltration log and per-victim result folders."
+    - date: "2026-11-24"
+      source: CloudSEK
+      summary: "CloudSEK dates its Sigma rule for the bluelocale-foothold SSH key."
+    - date: "2026-11-30"
+      source: CloudSEK
+      summary: "CloudSEK publishes the React2Keys report and the exposure checker. BleepingComputer (Bill Toulas) covers the same findings the same day."
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0049
+    rationale: "Initial access is exploitation of the public-facing Next.js Server Actions endpoint through CVE-2025-55182."
+    source_urls:
+      - https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+  - id: AML.T0055
+    rationale: "The payload reads environment variables, .env files, cloud credential files, SSH keys and a secrets-manager token from the compromised host."
+    source_urls:
+      - https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+  - id: AML.T0012
+    rationale: "Stolen cloud identities, including IRSA, EKS Pod Identity and Azure managed-identity tokens, and stolen AI keys are used as valid accounts."
+    source_urls:
+      - https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+  - id: AML.T0040
+    rationale: "Stolen AI keys and Claude Code OAuth tokens are sent to provider inference APIs to test them, and a script submits the Bedrock Anthropic use-case form."
+    source_urls:
+      - https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+  - id: AML.T0034
+    rationale: "Inference from stolen Claude Code OAuth is billed to the victim, and stolen AWS credentials deploy Lambda scan workers in the victim account."
+    source_urls:
+      - https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+      - https://www.bleepingcomputer.com/news/security/ai-powered-react2keys-campaign-steals-secrets-from-400-organizations/
+attack_flow:
+  nodes:
+    - id: discover
+      title: Poll certificate logs for Next.js
+      description: "Every three minutes the actor polls six certificate-transparency logs, deduplicates domains and fingerprints them for Next.js. About 3 percent pass."
+      kind: access
+      source_urls: &r2k
+        - https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft
+    - id: exploit
+      title: One POST exploits React2Shell
+      description: "A single unauthenticated POST carries a React Flight object that runs attacker JavaScript in the Node.js process. The output returns in the error digest. The same worker can target Odoo or WordPress flaws, which CloudSEK describes as related activity."
+      kind: execution
+      source_urls: *r2k
+    - id: harvest
+      title: Harvest secrets and cloud tokens
+      description: "The payload reads environment variables, .env files, cloud metadata, IRSA and EKS Pod Identity tokens, Azure managed-identity tokens, databases, git history and, in one case, an Infisical vault."
+      kind: execution
+      source_urls: *r2k
+    - id: reuse
+      title: Test and spend AI keys
+      description: "Scripts live-test stolen keys against about ten LLM providers, refresh stolen Claude Code OAuth, and submit the Bedrock use-case form. CloudSEK's claim of AI-assisted automation rests on .hermes/skills imports."
+      kind: ai
+      source_urls: *r2k
+    - id: foothold
+      title: Plant the SSH key and keep scanning
+      description: "The bluelocale-foothold public key is appended to authorized_keys on Linux. Stolen cloud tokens fund more scanning, including Lambda workers inside victim accounts and Hetzner VMs."
+      kind: impact
+      source_urls: *r2k
+  edges:
+    - source: discover
+      target: exploit
+    - source: exploit
+      target: harvest
+    - source: harvest
+      target: reuse
+    - source: harvest
+      target: foothold
