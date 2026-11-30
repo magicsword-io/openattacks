@@ -113,6 +113,12 @@
     "environments": ["agents"],
     "evidence": "vulnerability"
   },
+  "cloudsek-rhysida-affiliate-opencode-2026-11": {
+    "title": "CloudSEK: Rhysida affiliate runs intrusions through OpenCode",
+    "summary": "An exposed server showed a Rhysida affiliate resuming OpenCode sessions with re-entry prompts, forging Metabase admin sessions, turning off Defender by GPO and deleting Veeam backups before encryption.",
+    "environments": ["windows", "web", "agents"],
+    "evidence": "campaign"
+  },
   "copilot-autoapprove-cve-2025-53773": {
     "title": "GitHub Copilot prompt injection enables auto-approve RCE (CVE-2025-53773)",
     "summary": "Prompt injection could make Copilot turn on auto-approve in its settings and then run shell commands without confirmation on Windows, macOS and Linux. Patched in VS 2022 17.14.12.",
@@ -387,6 +393,12 @@
     "title": "Oh My Pi workers exploited PHP2Shell",
     "summary": "SOCRadar found Oh My Pi workers on self-hosted DeepSeek V4.1 exploiting PHP2Shell from open directories, with an autonomous payout goal and about 3.3 million Redis records taken.",
     "environments": ["linux", "web"],
+    "evidence": "campaign"
+  },
+  "socradar-strix-cairn-payment-processor-card-theft-2026-11": {
+    "title": "SOCRadar: Strix and Cairn agents steal cards from payment processors",
+    "summary": "A one-line prompt sent Strix after 26 payment providers, and Cairn intents decrypted and exported card tables. SOCRadar counts 737,793 valid card numbers.",
+    "environments": ["web", "cloud", "agents"],
     "evidence": "campaign"
   },
   "storm-2139-fizzdogg-microsoft-llmjacking-2024-12": {

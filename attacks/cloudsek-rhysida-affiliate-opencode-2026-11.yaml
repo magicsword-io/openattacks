@@ -1,0 +1,146 @@
+id: cloudsek-rhysida-affiliate-opencode-2026-11
+name: "CloudSEK: Rhysida affiliate runs intrusions through OpenCode re-entry prompts"
+date_reported: "2026-11-29"
+date_activity_start: "2026-10"
+date_activity_end: "2026-11"
+researcher: CloudSEK TRIAD
+org: CloudSEK
+sources:
+  - url: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+    title: "Caught in 4K: The Rhysida Files"
+    publisher: CloudSEK
+  - url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a
+    title: "#StopRansomware: Rhysida Ransomware (AA23-319A)"
+    publisher: CISA
+  - url: https://github.com/sst/opencode
+    title: OpenCode
+    publisher: SST
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "CloudSEK assesses with high confidence that the operator used OpenCode, an open-source AI coding agent, as part of the workflow. The evidence is operator-authored helper scripts that target the OpenCode desktop process and its session database, a C2 runbook that references OpenCode's temporary directory, and Russian-language REENTRY PROMPT handovers that restore a target's context in a new agent session. CloudSEK does not name the model and does not quantify how much of the work the agent did. The operator set scope and approved sensitive actions."
+technique_summary: "CloudSEK (29 November 2026) analysed an exposed open directory belonging to a Russian-speaking affiliate deploying Rhysida-branded ransomware. The directory held the operator's working environment: the custom Athena C2 listener and PowerShell implant builder, mass-exploitation tooling, Rhysida encryptor builds for Windows, Linux, ESXi, FreeBSD, macOS and PowerPC, Russian operating notes, an impact ledger and data stolen from organisations in the United States, Europe, India, Brazil and Indonesia. OpenCode runs through the operation. Each engagement has a date-time-target project folder with task.md, facts.md and progress.md, and a handover titled REENTRY PROMPT tells the reader to paste the block into a new agent session to restore the target's context, access and constraints, including an instruction not to validate stolen credentials without the operator's command. Metabase handovers assign batches of networks to an ops-agent. The most productive campaign abused Metabase CVE-2026-72898, a stacked SQL injection in the unauthenticated password-reset endpoint, to insert a superuser row into Metabase's session table, validate the forged session against the current-user endpoint and query every connected database through the dataset API, with Chisel reverse SOCKS tunnels where databases sat behind Metabase. Data pulled this way included delivery-partner identity, tax and bank records at an Asian logistics company, broadband subscriber credentials and OAuth client secrets at a Latin American internet provider, and API tokens at a European e-commerce company. Confluence CVE-2026-90436 scanning, a PHP-FPM exploit and OWA, ADFS, Entra ID and VPN password spraying all failed; every confirmed foothold came from leaked VPN credentials without MFA, a default administrator password on an internal management service, or unpatched Metabase. Inside Windows domains the operator dumped SAM, NTDS (IFM and DCSync), DPAPI keys and browser stores, pushed a GPO that disables Defender protections, adds an exclusion and plants a hidden boot-time SYSTEM scheduled task, tested payloads with Defender's command-line scanner, and at a healthcare organisation staged a script that copies the encryptor over admin shares and deletes reachable Veeam backup files before encryption. At a school network the impact ledger records encryption of backup and file servers; Wasabi cloud backups under compliance retention were untouched. Exfiltration used AzCopy into attacker-controlled Azure Blob Storage with per-victim containers and month-long signed URLs, plus an SSH forwarding loop. CloudSEK links the directory to Hunt.io's 25 November open-directory report through the proxy 194.213.18[.]54 and the Mythic host 45.83.182[.]68, and assesses this operator is the most likely route to the Rhysida breach of the Tribunal de Justiça de Minas Gerais."
+initial_access: "Leaked SSL VPN credentials without MFA, a default administrator password on an internal management service, and unauthenticated Metabase CVE-2026-72898 session forging."
+ai_tooling_and_models:
+  - "OpenCode (https://github.com/sst/opencode) desktop agent with per-engagement task.md, facts.md and progress.md files and REENTRY PROMPT handovers"
+other_tooling:
+  - "Athena custom C2 listener and XOR-obfuscated PowerShell implant (AES-128-CBC tasking under /assets/)"
+  - "Mythic Apollo, Merlin, Metasploit"
+  - "Chisel, SOCKS proxies, Tor"
+  - "Impacket, KrbRelay, krbrelayx, SpoolSample, SharpCoercer, Inveigh"
+  - "ConfuserEx, UPX, custom XOR stubs, in-memory .NET loaders"
+  - "AzCopy to attacker Azure Blob Storage"
+  - "Rhysida encryptor builds and PowerShell Veeam backup-deletion script"
+victims_and_sectors: "Education, healthcare, logistics, e-commerce, telecom and manufacturing organisations, and the Tribunal de Justiça de Minas Gerais. CloudSEK notified victims or national CERTs before publication and does not name most organisations."
+regions:
+  - United States
+  - Europe
+  - India
+  - Brazil
+  - Indonesia
+region_notes: "CloudSEK lists stolen data from the United States, Europe, India, Brazil and Indonesia. The court in Brazil is named because Rhysida listed it and the court confirmed a leak."
+attribution_or_cluster: "Russian-speaking affiliate deploying Rhysida-branded ransomware, assessed by CloudSEK. Infrastructure overlaps Hunt.io's 25 November 2026 open-directory crew."
+scale_and_metrics: "More than a hundred Metabase database connection strings and dozens of forged sessions in the handover queue. Hundreds of thousands of UK hostnames scanned for Confluence CVE-2026-90436. Victims across five regions."
+prevention_angle: "Patch Metabase past CVE-2026-72898, block internet access to the password-reset endpoint, delete superuser sessions with no matching login and rotate credentials for every connected database. Enforce MFA on every VPN and remove guest accounts. Alert on GPO changes that touch Defender policy or add hidden scheduled tasks, on Veeam backup file deletion, and on AzCopy running on servers. Prevent tools servers do not need, such as AzCopy and Chisel, and unknown executables named like Windows services (wuhost.exe, wupdsvc.exe, EdgeSyncSvc.exe) with application control. Treat AI coding agents on administrative endpoints as privileged software."
+related_magicsword_projects: []
+source_notes: "All facts, file names and indicators are from the CloudSEK report. CloudSEK does not name the model behind OpenCode. The two Rhysida DLL SHA-256 values and the phishing dropper hash are copied as published; one published DLL value has 65 hex characters and is left out of iocs. Censys observed licensering[.]com behind Cloudflare from 22 October to 29 November 2026; that is enrichment, not a CloudSEK claim, and is not used as an indicator."
+last_reviewed: "2026-11-30"
+category: adversary-use-of-ai
+attribution:
+  actor_name: "Rhysida affiliate (CloudSEK Caught in 4K)"
+  motivation: financially-motivated
+  attributed_by: CloudSEK
+  confidence: high
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Rhysida affiliate Metabase, GPO and backup activity
+    format: guidance
+    notes: "No public rule checked for this entry covers Metabase CVE-2026-72898. Hunt Metabase logs for requests to the password-reset endpoint followed by successful current-user calls from the same source, and the session table for superuser sessions with no login. On Windows, alert on GPO version jumps with Defender policy changes, scheduled tasks created over admin shares, deletion of .vbk/.vib/.vrb files, and azcopy.exe uploading to unfamiliar blob.core.windows.net accounts."
+timeline:
+  first_seen: "2026-10"
+  last_updated: "2026-11-29"
+  updates:
+    - date: "2026-10"
+      source: CloudSEK
+      summary: "The operator maps the Tribunal de Justiça de Minas Gerais through a Brazilian proxy and tests a stolen account against its F5 VPN."
+    - date: "2026-11-25"
+      source: CloudSEK
+      summary: "Hunt.io publishes its open-directory report; CloudSEK later ties its proxy and Mythic host to this operator."
+    - date: "2026-11-29"
+      source: CloudSEK
+      summary: "CloudSEK publishes Caught in 4K: The Rhysida Files after notifying victims and CERTs."
+iocs:
+  domains:
+    - licensering[.]com
+  ips:
+    - 62.106.66[.]187
+    - 5.255.101[.]162
+    - 84.200.205[.]145
+    - 64.95.13[.]164
+    - 194.61.120[.]233
+    - 194.213.18[.]54
+    - 45.83.182[.]68
+  hashes:
+    - a77215147d4584c0fb3b12be5473c31be67bdb34b21d2d00d912a4de2996b282
+    - 847a0408ae3bc0362261ff294f4506994ca77d095afe9dcdd6d2e117f7d8def1
+  urls: []
+linked_tools: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "The operator kept per-engagement project folders and re-entry prompts so OpenCode sessions could resume reconnaissance and tooling work across intrusions."
+    source_urls:
+      - https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  - id: AML.T0049
+    rationale: "Metabase CVE-2026-72898 in the unauthenticated password-reset endpoint gave a forged superuser session on internet-facing instances."
+    source_urls:
+      - https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  - id: AML.T0012
+    rationale: "Leaked SSL VPN credentials without MFA and a guest account produced confirmed footholds."
+    source_urls:
+      - https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  - id: AML.T0055
+    rationale: "Forged Metabase sessions exposed stored database connection credentials, and the operator dumped SAM, NTDS, DPAPI keys and browser stores."
+    source_urls:
+      - https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  - id: AML.T0025
+    rationale: "Files were exfiltrated with AzCopy to attacker Azure Blob Storage and over an SSH forwarding loop."
+    source_urls:
+      - https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+attack_flow:
+  nodes:
+    - id: agent
+      title: OpenCode with re-entry prompts
+      description: "Per-target task.md, facts.md and progress.md plus Russian REENTRY PROMPT blocks let each new OpenCode session resume where the last stopped. The operator set scope."
+      kind: ai
+      source_urls: &rhy
+        - https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+    - id: access
+      title: Leaked VPN logins, default passwords, Metabase
+      description: "Leaked VPN credentials without MFA, a default admin password, and Metabase CVE-2026-72898 session forging. Spraying and other exploits failed."
+      kind: access
+      source_urls: *rhy
+    - id: domain
+      title: Credential theft and Defender off by GPO
+      description: "SAM, NTDS, DPAPI and browser dumps, then a GPO that disables Defender, adds an exclusion and plants a hidden SYSTEM scheduled task."
+      kind: execution
+      source_urls: *rhy
+    - id: exfil
+      title: AzCopy to attacker blob storage
+      description: "File servers ranked and copied with AzCopy into per-victim Azure Blob containers using month-long signed URLs."
+      kind: impact
+      source_urls: *rhy
+    - id: encrypt
+      title: Veeam backups deleted, Rhysida deployed
+      description: "A script copies the encryptor over admin shares and deletes reachable Veeam backups before encryption starts."
+      kind: impact
+      source_urls: *rhy
+  edges:
+    - source: agent
+      target: access
+    - source: access
+      target: domain
+    - source: domain
+      target: exfil
+    - source: exfil
+      target: encrypt
