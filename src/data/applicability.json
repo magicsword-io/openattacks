@@ -1385,5 +1385,26 @@
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "DeepSite is an attacker-side website builder on Hugging Face. It is not a stack tool. The victim condition is a person submitting credentials to a fake login, and Aikido does not name a victim AI product.",
     "rules": []
+  },
+  "apiiro-miou-malicious-github-mcp-servers-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The victim exposure is a cloned MCP server started by a coding agent on Windows, plus a COM-hijacked clipboard clipper. No stack-selector mapping is added in this change.",
+    "rules": []
+  },
+  "cloudsek-react2keys-react2shell-credential-theft-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The victim exposure is internet-facing Next.js applications, cloud identities and AI provider keys, which are only partly covered by the stack selector.",
+    "rules": []
+  },
+  "cloudsek-godfather-tech-android-llm-fraud-kit-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "This is an Android sideload and overlay fraud kit. The stack selector does not map those mobile behaviors.",
+    "rules": []
   }
 }
