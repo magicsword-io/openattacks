@@ -1,0 +1,22 @@
+{
+  "prompt": {
+    "profile": "unassessed",
+    "note": "Strix and its prompts ran on the operator's server. The session databases were recovered from the exposed directory, not victim logs.",
+    "reviewed": "2026-11-30"
+  },
+  "exploit": {
+    "profile": "web",
+    "note": "React2Shell, error-based and blind SQL injection, forged Superset sessions and use of leaked merchant keys against payment web applications, often from Tor or public proxies.",
+    "reviewed": "2026-11-30"
+  },
+  "cairn": {
+    "profile": "payment",
+    "note": "Card-encryption key recovery and decryption of stored cards, full back-office sales exports and paged partner-API pulls at payment processors.",
+    "reviewed": "2026-11-30"
+  },
+  "goal": {
+    "profile": "exfil",
+    "note": "Compressed, hashed card files uploaded to 108.61.198[.]194, with cleanup commands generated for victim servers.",
+    "reviewed": "2026-11-30"
+  }
+}

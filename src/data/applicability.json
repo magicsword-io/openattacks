@@ -247,6 +247,13 @@
       }
     ]
   },
+  "cloudsek-rhysida-affiliate-opencode-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "OpenCode ran on the operator's systems. The victim exposure is internet-facing Metabase, VPNs without MFA, default credentials and Windows domains, which are not mapped in the stack selector.",
+    "rules": []
+  },
   "copilot-autoapprove-cve-2025-53773": {
     "status": "mapped",
     "reviewed": "2026-10-23",
@@ -1046,6 +1053,13 @@
         ]
       }
     ]
+  },
+  "socradar-strix-cairn-payment-processor-card-theft-2026-11": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-11-30",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Strix and Cairn ran on the operator's servers. The victim side is payment web applications, databases and cloud accounts.",
+    "rules": []
   },
   "storm-2139-fizzdogg-microsoft-llmjacking-2024-12": {
     "status": "mapped",

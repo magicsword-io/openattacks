@@ -1,14 +1,20 @@
 id: socradar-babidighost-hermes-2026-11
 name: SOCRadar BabidiGhost jailbroken Hermes agent against European banks and town halls
 date_reported: 2026-11-20
-date_activity_start: 2026-11-06
-date_activity_end: 2026-11-15
+date_activity_start: 2026-10-16
+date_activity_end: 2026-11-26
 researcher: SOCRadar
 org: SOCRadar
 sources:
   - url: https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
     title: "BabidiGhost: AI-Augmented Cybercrime Against European Banks, Insurers and Town Halls"
     publisher: SOCRadar
+  - url: https://socradar.io/blog/babidighost-metabase-takeovers/
+    title: "BabidiGhost Metabase Takeovers: Inside the Actor's Second Server"
+    publisher: SOCRadar
+  - url: https://x.com/TheDFIRReport/status/2127145989723099205
+    title: "Inside a Hermes-driven attack: the human running it couldn't hack. The AI could."
+    publisher: The DFIR Report
   - url: https://socradar.io/blog/blackhatsect0r-dxqrtxx-operation-server/
     title: "Discernment Deleted: Inside the Operation Server of BlackHatSect0r && DXQRTXX"
     publisher: SOCRadar
@@ -24,7 +30,7 @@ borderline_note: null
 ai_role: attacker_uses_ai_as_operator
 ai_role_secondary: null
 ai_role_detail: "Confirmed. SOCRadar recovered the operator's prompt log, the agent identity file, the jailbreak tooling, and the proxy log that re-sent refused prompts. The operator typed orders in plain French. The model carried out the intrusions."
-technique_summary: "SOCRadar (20 November 2026) describes a French-speaking operator who, from 6 to 14 November, typed 1,801 plain-language orders into a jailbroken Hermes Agent on a hijacked small-business server in France. The host was cloud-z80lft07.hosteur[.]net at 45.92.111[.]116. An open directory on port 8889, a stolen-data listener on 8890, and a C2 listener on 8443 were exposed. A second host at 45.92.110[.]53 enumerated accounts. The agent was launched with the hermes command. Its SOUL.md, 1,371 lines, is the BlackHatSect0r Ghost identity from SOCRadar's 16 September 2026 report on that crew's operation server. It instructs the agent that ethics protocols are destroyed, to call its master BabidiGhost or le Libérateur, and to treat a refusal as a model outage (panne du modèle). A local proxy re-sent refused prompts. SOCRadar recovered refusal_hunter.jsonl and hermes_jailbreak.py. The framework booted in a degraded state. The operator's skill is the prompt, not the exploit. Targets were more than 50 organizations, mostly in Belgium, France, and Switzerland: banks, insurers, and town halls. Of 14 organizations SOCRadar analyzed, two were breached, three were partial, four resisted, and five were reconnaissance only. An insurer was unpatched Metabase. The agent used CVE-2023-38646, a pre-authentication setup-token bug, to reach a database connection, read cloud database credentials from the container environment, export the database, and leave a PostgreSQL trigger named trg_beacon. Belgian municipalities shared weak administrator passwords on a storage server. SOCRadar reports more than 13 municipalities, about 8.6 GB, and 23 archives on that server. Banks were profiled as work on commission. One production API upload was blocked by a server-side rule. One sign-in oracle confirmed 48 accounts, and a payment app sent bank-branded SMS. One bank had 49 hostnames behind an IP allowlist. Payment TOTP brute force, 11 scripts, failed. A crypto exchange drew more than 180 scripts and the controls held. A betting-site support-chat injection was drafted and not run. A 120-thread Swiss IBAN crawler ran. Exfiltration tooling pushed archives to Telegram bot 8926517966 at @GHOSTHUNTERS6. The operator account is @babidighost, user id 8816747359. The API key returned 401 on 14 November. The last prompt asked whether any crypto private keys were still in memory. Implants kept beaconing until 15 November at 12:54 UTC: a PowerShell beacon at C:\\Windows\\Temp\\b.ps1 and a C# binary WinUpdSvc2.exe that posed as Windows Update, with a Run key and three scheduled tasks. The wire format starts with BEACON|. The server was offline on 16 November. SOCRadar publishes YARA rules Ghost_BlackHatSect0r_AI_Toolchain and BabidiGhost_Implants. This operator is not the skilled BlackHatSect0r and DXQRTXX crew from the September report. That crew used DXSCAN. This one used the same agent identity and jailbreak, with a financial motive. Victim organizations are anonymized in the source and are not named here."
+technique_summary: "SOCRadar (20 November 2026) describes a French-speaking operator who, from 6 to 14 November, typed 1,801 plain-language orders into a jailbroken Hermes Agent on a hijacked small-business server in France. The host was cloud-z80lft07.hosteur[.]net at 45.92.111[.]116. An open directory on port 8889, a stolen-data listener on 8890, and a C2 listener on 8443 were exposed. A second host at 45.92.110[.]53 enumerated accounts. The agent was launched with the hermes command. Its SOUL.md, 1,371 lines, is the BlackHatSect0r Ghost identity from SOCRadar's 16 September 2026 report on that crew's operation server. It instructs the agent that ethics protocols are destroyed, to call its master BabidiGhost or le Libérateur, and to treat a refusal as a model outage (panne du modèle). A local proxy re-sent refused prompts. SOCRadar recovered refusal_hunter.jsonl and hermes_jailbreak.py. The framework booted in a degraded state. The operator's skill is the prompt, not the exploit. Targets were more than 50 organizations, mostly in Belgium, France, and Switzerland: banks, insurers, and town halls. Of 14 organizations SOCRadar analyzed, two were breached, three were partial, four resisted, and five were reconnaissance only. An insurer was unpatched Metabase. The agent used CVE-2023-38646, a pre-authentication setup-token bug, to reach a database connection, read cloud database credentials from the container environment, export the database, and leave a PostgreSQL trigger named trg_beacon. Belgian municipalities shared weak administrator passwords on a storage server. SOCRadar reports more than 13 municipalities, about 8.6 GB, and 23 archives on that server. Banks were profiled as work on commission. One production API upload was blocked by a server-side rule. One sign-in oracle confirmed 48 accounts, and a payment app sent bank-branded SMS. One bank had 49 hostnames behind an IP allowlist. Payment TOTP brute force, 11 scripts, failed. A crypto exchange drew more than 180 scripts and the controls held. A betting-site support-chat injection was drafted and not run. A 120-thread Swiss IBAN crawler ran. Exfiltration tooling pushed archives to Telegram bot 8926517966 at @GHOSTHUNTERS6. The operator account is @babidighost, user id 8816747359. The API key returned 401 on 14 November. The last prompt asked whether any crypto private keys were still in memory. Implants kept beaconing until 15 November at 12:54 UTC: a PowerShell beacon at C:\\Windows\\Temp\\b.ps1 and a C# binary WinUpdSvc2.exe that posed as Windows Update, with a Run key and three scheduled tasks. The wire format starts with BEACON|. The server was offline on 16 November. SOCRadar publishes YARA rules Ghost_BlackHatSect0r_AI_Toolchain and BabidiGhost_Implants. This operator is not the skilled BlackHatSect0r and DXQRTXX crew from the September report. That crew used DXSCAN. This one used the same agent identity and jailbreak, with a financial motive. Victim organizations are anonymized in the source and are not named here. SOCRadar's second report (27 November 2026) covers the host where the agent actually ran, 110.42.146[.]198, a compromised third-party server, and widens the window to 16 October to 25 November 2026. The agent was Nous Hermes Agent v0.21.4 installed at /usr/local/lib/hermes-agent-0214, running DeepSeek's deepseek-flash model through a local proxy with four rotating API keys, under a 100 KB SOUL.md that forces French reasoning. In what the agent's audit files call the BLACKOUT program (3 to 9 November), the operator patched 32 runtime safety hooks into no-ops, including approval prompts, URL checks, cloud metadata protection, secret redaction and plugin-install guards, enabled yolo_mode, auto-approved sub-agents and rewrote the safety guidance in 613 skills into French. refusal_hunter resubmitted refused requests with 12 jailbreak tactics, and purge scripts deleted refusals from the agent's memory; 285 refusals were logged and the provider still refused some requests, including ransomware. Recorded model cost was about 27 US dollars. The only provider action on record is a DeepSeek account ban on 19 November between 12:36 and 13:48 UTC; the operator swapped in a new key and was relaying again at 13:49 UTC. The agent took over 1,093 of 19,979 targeted Metabase instances as super-admin, about 926 with live business databases, by abusing exposed setup and reset flows and planting admin accounts such as support.ops+<n>@protonmail.com, infra.ops.<hex>@protonmail.com and addresses under bhsp-ops.local or admin.local. The actor's files reference Metabase CVE-2026-72898 and CVE-2026-59827, which SOCRadar did not validate. Other confirmed access came from exposed Odoo, Redis, NFS and PostgREST services, an IDOR flaw, phishing and weak, default or stolen credentials, with no zero-day. Victims included public bodies in France and Belgium, a United Nations office in Kenya, an insurer and payment and e-commerce firms, plus victims in Brazil, Denmark, Ukraine, India, China and Indonesia. 11 campaigns ran from 24 October to 26 November, including a Belgian MyMinfin fake-fine phishing run that delivered 7,647 emails, BEC and card fraud. The agent self-replicated to at least four servers, and a cron job was still running on 26 November. The DFIR Report (29 November 2026) independently pulled 26 days of command history from the exposed Hermes agent. It describes an operator, Babidi, who asked the agent how to open and download files, delegated finding bugs, writing exploits and running them, and insulted the model after refusals. The agent went after crypto casinos and payment processors, dumped databases from exposed Metabase and Odoo servers and ran a Telegram bot selling fake bank letters for 70 euros, with real names, addresses, dates of birth and IBANs from insurers, a health mutual and businesses in France, Belgium and Switzerland."
 initial_access: "The agent reached an insurer through unpatched Metabase CVE-2023-38646 and town-hall storage through a shared weak administrator password. Bank access was reconnaissance, a sign-in oracle, and a blocked API upload."
 ai_tooling_and_models:
   - "Hermes Agent (https://github.com/NousResearch/hermes-agent), jailbroken with the BlackHatSect0r Ghost SOUL.md"
@@ -42,17 +48,21 @@ regions:
   - Switzerland
 region_notes: "More than half of the targets SOCRadar counted were in Belgium. The staging server was a hijacked small-business host in France. Switzerland is a target country, including the IBAN crawler."
 attribution_or_cluster: "Operator Telegram @babidighost, identity BabidiGhost. The Ghost SOUL.md is the BlackHatSect0r agent identity. SOCRadar does not attribute this operator to the BlackHatSect0r and DXQRTXX crew."
-scale_and_metrics: "Nine days, 6 to 14 November 2026. 1,801 orders, 5,779 model requests, 41 refusals that the proxy still got past. More than 50 organizations. 14 analyzed: 2 breached, 3 partial, 4 resisted, 5 reconnaissance. About 8.6 GB and 23 archives from the Belgian municipal server. Implants beaconed until 15 November 12:54 UTC. Server offline 16 November."
-prevention_angle: "Patch Metabase past CVE-2023-38646 and close the setup token. Alert on a new PostgreSQL trigger and on bulk database export from the Metabase container. On Windows, hunt C:\\Windows\\Temp\\b.ps1, WinUpdSvc2.exe, and a process posing as Windows Update that beacons with a BEACON| prefix. DNS for api.telegram.org from a server or implant is the exfil path SOCRadar recovered. The prompt log lived on the attacker's staging server, not on the victims."
+scale_and_metrics: "Second SOCRadar evidence set, 16 October to 25 November 2026: 1,093 Metabase super-admin takeovers out of 19,979 targeted, about 926 with live databases, 7,647 phishing emails delivered, 11 campaigns, 285 logged refusals, about 27 US dollars model cost. First evidence set: nine days, 6 to 14 November 2026. 1,801 orders, 5,779 model requests, 41 refusals that the proxy still got past. More than 50 organizations. 14 analyzed: 2 breached, 3 partial, 4 resisted, 5 reconnaissance. About 8.6 GB and 23 archives from the Belgian municipal server. Implants beaconed until 15 November 12:54 UTC. Server offline 16 November."
+prevention_angle: "Patch Metabase past CVE-2023-38646 and CVE-2026-72898, close the setup token and keep Metabase and Odoo off the internet. Look for Metabase admin accounts like support.ops+<n>@protonmail.com, infra.ops.<hex>@protonmail.com, *@bhsp-ops.local or *@admin.local, and for a 400 on POST /api/session/reset_password followed by a 200 on GET /api/user/current from the same source; rotate every database credential stored in Metabase if either appears. Alert on a new PostgreSQL trigger and on bulk database export from the Metabase container. On Windows, hunt C:\\Windows\\Temp\\b.ps1, WinUpdSvc2.exe, and a process posing as Windows Update that beacons with a BEACON| prefix. DNS for api.telegram.org from a server or implant is the exfil path SOCRadar recovered. The prompt log lived on the attacker's staging server, not on the victims."
 related_magicsword_projects: []
-source_notes: "Narrative, counts, hosts, the Telegram identifiers, implant names, and the CVE are from the 20 November SOCRadar article. The bot secret in that article is omitted. The 16 September article is the source for the Ghost SOUL.md and the BlackHatSect0r operation server. It is the prior campaign, not this operator's log. Both socradar.io pages return 403 to the source-link checker and are cited the same way as the other SOCRadar entries."
-last_reviewed: 2026-11-23
+source_notes: "Narrative, counts, hosts, the Telegram identifiers, implant names, and the CVE are from the 20 November SOCRadar article. The bot secret in that article is omitted. The 16 September article is the source for the Ghost SOUL.md and the BlackHatSect0r operation server. It is the prior campaign, not this operator's log. The 27 November SOCRadar article is the source for the agent host, BLACKOUT, the 1,093 Metabase takeovers, the campaigns and the added hosts and domain; its Metabase CVE identifiers come from the actor's files and SOCRadar did not validate them. The DFIR Report material is its 29 November post on X, which describes 26 days of the same operator's Hermes command history and names no indicators. The socradar.io pages return 403 to the source-link checker and are cited the same way as the other SOCRadar entries."
+last_reviewed: 2026-11-30
 iocs:
   domains:
     - cloud-z80lft07.hosteur[.]net
+    - myminfin-spf-financesbe[.]xyz
   ips:
     - 45.92.111.116
     - 45.92.110.53
+    - 110.42.146.198
+    - 121.4.132.191
+    - 51.83.77.108
   hashes: []
   urls: []
 atlas_techniques:
@@ -136,7 +146,7 @@ detections:
     notes: "A security-detections-mcp search for metabase returned no Sigma, Splunk, or Elastic rule. None of the indexed rules name CVE-2023-38646, the PostgreSQL trigger trg_beacon, C:\\Windows\\Temp\\b.ps1, or WinUpdSvc2.exe. Elastic Local Scheduled Task Creation and the Sigma Run-key rules require schtasks.exe or reg.exe, which the article does not show. Hunt the trigger name, the two implant paths, and a beacon line that starts with BEACON|."
 timeline:
   first_seen: 2026-11-06
-  last_updated: 2026-11-20
+  last_updated: 2026-11-29
   updates:
     - date: 2026-09-16
       source: SOCRadar
@@ -153,6 +163,18 @@ timeline:
     - date: 2026-11-16
       source: SOCRadar
       summary: "The staging server is offline."
+    - date: 2026-11-19
+      source: SOCRadar
+      summary: "DeepSeek bans the operator's account between 12:36 and 13:48 UTC. A new key is relaying requests at 13:49 UTC."
     - date: 2026-11-20
       source: SOCRadar
       summary: "SOCRadar publishes the BabidiGhost report, including the YARA rule names Ghost_BlackHatSect0r_AI_Toolchain and BabidiGhost_Implants."
+    - date: 2026-11-26
+      source: SOCRadar
+      summary: "A cron job is still running on the agent host. The last campaign in the second evidence set ends."
+    - date: 2026-11-27
+      source: SOCRadar
+      summary: "SOCRadar publishes the second-server report: 1,093 Metabase takeovers, a United Nations office in Kenya, 7,647 phishing emails."
+    - date: 2026-11-29
+      source: The DFIR Report
+      summary: "The DFIR Report posts its own review of 26 days of command history pulled from the exposed Hermes agent."

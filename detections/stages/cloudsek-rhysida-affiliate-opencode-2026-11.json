@@ -1,0 +1,27 @@
+{
+  "agent": {
+    "profile": "unassessed",
+    "note": "OpenCode ran on the operator's own systems. The re-entry prompts and session files were found on the operator's exposed server, not in victim logs.",
+    "reviewed": "2026-11-30"
+  },
+  "access": {
+    "profile": "web",
+    "note": "Metabase password-reset requests followed by a successful current-user call from the same source, and VPN logins with leaked credentials and no MFA, are the access patterns CloudSEK describes.",
+    "reviewed": "2026-11-30"
+  },
+  "domain": {
+    "profile": "windows-credential-dump",
+    "note": "SAM and registry hive dumps, NTDS through IFM and DCSync, DPAPI master keys, then a GPO that disables Defender and plants a hidden boot-time SYSTEM task.",
+    "reviewed": "2026-11-30"
+  },
+  "exfil": {
+    "profile": "exfil",
+    "note": "AzCopy uploads to attacker-controlled Azure Blob Storage with long-lived signed URLs, and an SSH loop forwarding files every few minutes.",
+    "reviewed": "2026-11-30"
+  },
+  "encrypt": {
+    "profile": "impact",
+    "note": "Scheduled tasks over admin shares delete Veeam backup files, then the Rhysida encryptor runs and drops CriticalBreachDetected.pdf.",
+    "reviewed": "2026-11-30"
+  }
+}

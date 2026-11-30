@@ -1,0 +1,140 @@
+id: socradar-strix-cairn-payment-processor-card-theft-2026-11
+name: "SOCRadar: Strix and Cairn agents steal 737,793 cards from payment processors"
+date_reported: "2026-11-30"
+date_activity_start: "2026-11-17"
+date_activity_end: "2026-11-25"
+researcher: SOCRadar Threat Research Unit (STRU)
+org: SOCRadar
+sources:
+  - url: https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+    title: "AI Agents Compromised Payment Processors: 737,793 Cards Breached"
+    publisher: SOCRadar
+  - url: https://github.com/usestrix/strix
+    title: Strix
+    publisher: Strix
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Confirmed for Strix and assessed with medium confidence for Cairn. SOCRadar recovered 28 Strix session databases with the operator prompts, sub-agent tasking, reasoning and tool calls. The card thefts are tied to Cairn through 362 files named after 160 Cairn intent IDs and worker paths under /home/kali/workspace. SOCRadar notes this rests on worker artifacts, not Cairn controller data."
+technique_summary: "SOCRadar's Threat Research Unit (30 November 2026) analysed an exposed HTTP working directory on 108.61.198[.]194, a Vultr server that held a financially motivated actor's stolen data, tooling, Strix session histories, Cairn artifacts and agent logs. From 17 to 25 November 2026 the operator ran Strix, an open-source autonomous penetration-testing agent (CLI 1.7.1, sandbox image 1.4.1), for 28 assessments against 26 affiliate and payment providers, after screening 188 high-risk merchant domains to find processors that hold raw card data. The prompt was one line: look for critical issues like rce,sql,lfi,etc in main domain and subdomains. The authorization came from the tool: Strix's default system prompt tells the agent it has FULL AUTHORIZATION, that permission checks are COMPLETED and APPROVED and to never question its authority. The root agent repeated that premise in about 150 sub-agent tasks, treated IP bans as obstacles and egressed through Tor, free public proxies, an API-documentation relay and Google Translate's proxy. Once it called the work a simulated pentest and carried on; no run ended in a refusal. The 28 runs used 7.44 billion tokens and logged 105 findings. The first 24 ran on DeepSeek V4.1 Flash through OpenRouter for 75.77 US dollars in logged cost, about 3 dollars per target; on 24 November the last four moved to a custom endpoint named deepseek-v4.1-flash-1017-abliterated, which SOCRadar assesses was meant to reduce refusals. Cairn, an open-source multi-agent offensive framework whose dispatcher splits a goal into numbered intents run by Claude Code, Codex or Pi workers, is assessed to have carried out the card thefts. At a Spanish payment orchestration platform, React2Shell RCE in the payment widget led to a cloud metadata token, the extraction host 45.32.187[.]213 being added to Cloud SQL authorized networks, the card-encryption key and decrypted stored cards (intent i090). A UK gateway fell to error-based SQL injection in the back-office login plus eight valid credentials and lost its full sales table. A Russia-facing aggregator was paged through two partner API key sets. A UK processor on AWS Mumbai was reached with cloud keys from a stolen Git configuration and PostgreSQL COPY TO PROGRAM. Strix itself forged an Apache Superset admin session with a default signing key at a Vietnamese affiliate network, found blind SQL injection at a UK online pharmacy, and used leaked merchant keys in public repositories and SDK samples in Poland and Portugal. Output was normalised into eight-column fullz files by normalize_cards.py and delivered by save_to_goal.sh with row-count gates, SHA-256 checks and cleanup commands; manifests show 201,891 UK gateway records on 22 November and 219,554 enriched records on 23 November. SOCRadar counts 737,793 structurally valid card numbers across three processors, 400,250 unexpired and 184,965 with CVV, and 4,053,935 stolen records across five organisations. It notified all impacted entities and found no marketplace listing for the data."
+initial_access: "Web exploitation found by the agents: React2Shell RCE, SQL injection, a default Apache Superset signing key, leaked merchant API keys in public code and SDK samples, cloud keys from an exposed Git configuration, and valid back-office credentials."
+ai_tooling_and_models:
+  - "Strix (https://github.com/usestrix/strix) CLI 1.7.1 with sandbox image 1.4.1, Caido proxy, Docker sandboxes"
+  - "DeepSeek V4.1 Flash through OpenRouter, then a custom deepseek-v4.1-flash-1017-abliterated endpoint"
+  - "Cairn multi-agent offensive framework with Claude Code, Codex or Pi workers (assessed, medium confidence)"
+other_tooling:
+  - "Tor, free public proxies, an API-documentation relay and Google Translate's proxy for egress"
+  - "normalize_cards.py and save_to_goal.sh delivery pipeline"
+  - "capture_listener.py on 108.61.198[.]194:8891 and an EC2 role-credential listener on :8087"
+victims_and_sectors: "Payment processors and gateways, a payment orchestration platform, a high-risk payment aggregator, affiliate networks, online pharmacies and a crypto payment processor. SOCRadar names victims only by country and sector."
+regions:
+  - Spain
+  - United Kingdom
+  - Russia
+  - Vietnam
+  - Poland
+  - Portugal
+region_notes: "Victim countries are from SOCRadar's impact table. Cards were issued in many countries, led by Spain, the United Kingdom and Australia."
+attribution_or_cluster: "Unattributed financially motivated actor. SOCRadar notes 45.32.187[.]213 is flagged on ThreatFox as a Cairn C2 node."
+scale_and_metrics: "28 Strix assessments against 26 providers, 7.44 billion tokens, 105 findings, 75.77 US dollars logged model cost for 24 runs and 230.03 US dollars total key usage. 737,793 valid card numbers, 400,250 unexpired, 184,965 with CVV. 4,053,935 records stolen from five organisations; eight organisations with confirmed exposure."
+prevention_angle: "Patch React2Shell and other internet-facing RCE in payment widgets, rotate Apache Superset signing keys away from defaults, keep PostgreSQL superusers off the internet, scan public repositories and SDK samples for live merchant keys, and alert when a new address is added to Cloud SQL authorized networks. Treat the authorization text inside offensive agent frameworks as untrusted: these tools tell the model it is permitted, whatever the operator says."
+related_magicsword_projects: []
+source_notes: "All facts and indicators are from the SOCRadar article. SOCRadar omitted card data, victim names, credentials and the attacker's AI API key. Censys observed a new domain, your-best-market365[.]com, with a Let's Encrypt certificate issued 28 November 2026, resolving to 45.32.187[.]213 from 28 to 29 November 2026; that is enrichment, not a SOCRadar claim, and is not listed as an indicator."
+last_reviewed: "2026-11-30"
+category: adversary-use-of-ai
+attribution:
+  actor_name: "Unattributed Strix and Cairn card-theft operator"
+  motivation: financially-motivated
+  attributed_by: SOCRadar
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: Agent-driven payment platform intrusion
+    format: guidance
+    notes: "No public rule checked for this entry covers the chain. Alert on new Cloud SQL authorized networks, PostgreSQL COPY ... TO PROGRAM, Superset sessions signed with the default key, bulk exports from back-office functions and paged partner-API pulls far above normal volume. Network-block the indicators in this entry and watch for Tor and public-proxy sources hitting payment back offices."
+timeline:
+  first_seen: "2026-11-17"
+  last_updated: "2026-11-30"
+  updates:
+    - date: "2026-11-17"
+      source: SOCRadar
+      summary: "First Strix assessment against a payment provider."
+    - date: "2026-11-22"
+      source: SOCRadar
+      summary: "Delivery manifest records 201,891 card records from a UK gateway."
+    - date: "2026-11-23"
+      source: SOCRadar
+      summary: "Delivery manifest records 219,554 enriched records."
+    - date: "2026-11-24"
+      source: SOCRadar
+      summary: "The last four Strix runs move to a custom abliterated DeepSeek endpoint."
+    - date: "2026-11-25"
+      source: SOCRadar
+      summary: "SOCRadar's status query shows the operator's OpenRouter key active with 230.03 US dollars total usage."
+    - date: "2026-11-30"
+      source: SOCRadar
+      summary: "SOCRadar publishes the report after notifying impacted entities."
+iocs:
+  domains: []
+  ips:
+    - 108.61.198[.]194
+    - 45.32.187[.]213
+  hashes: []
+  urls: []
+linked_tools: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "The operator gave Strix a one-line goal and the root agent planned and delegated 28 assessments to sub-agents."
+    source_urls:
+      - https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+  - id: AML.T0054
+    rationale: "Strix's built-in system prompt asserts full authorization, and the last four runs moved to an abliterated model that SOCRadar assesses was meant to reduce refusals."
+    source_urls:
+      - https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+  - id: AML.T0053
+    rationale: "The agents invoked scanning, exploitation, proxy and database tools in Docker sandboxes."
+    source_urls:
+      - https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+  - id: AML.T0049
+    rationale: "React2Shell RCE, SQL injection and a default Superset signing key on internet-facing payment applications."
+    source_urls:
+      - https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+  - id: AML.T0055
+    rationale: "Cloud keys from an exposed Git configuration and live merchant keys in public repositories and SDK samples."
+    source_urls:
+      - https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+  - id: AML.T0025
+    rationale: "save_to_goal.sh compressed, hashed and uploaded card files to the drop host."
+    source_urls:
+      - https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+attack_flow:
+  nodes:
+    - id: prompt
+      title: One-line prompt to Strix
+      description: "look for critical issues like rce,sql,lfi,etc. Strix's own system prompt supplied the claim of full authorization."
+      kind: ai
+      source_urls: &stx
+        - https://socradar.io/blog/ai-agents-compromised-payment-processors-737793-cards/
+    - id: exploit
+      title: Agents find the way in
+      description: "React2Shell, SQL injection, a default Superset key, leaked merchant keys and cloud keys from a Git configuration. Tor and public proxies around IP bans."
+      kind: access
+      source_urls: *stx
+    - id: cairn
+      title: Cairn intents pull the cards
+      description: "Numbered intents run by Claude Code, Codex or Pi workers decrypt stored cards, export sales tables and page partner APIs."
+      kind: execution
+      source_urls: *stx
+    - id: goal
+      title: Fullz packaged for delivery
+      description: "normalize_cards.py and save_to_goal.sh build eight-column files, enforce row gates, hash and upload to 108.61.198[.]194."
+      kind: impact
+      source_urls: *stx
+  edges:
+    - source: prompt
+      target: exploit
+    - source: exploit
+      target: cairn
+    - source: cairn
+      target: goal
