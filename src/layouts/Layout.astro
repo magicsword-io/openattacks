@@ -26,6 +26,33 @@ const {
   canonicalPath = Astro.url.pathname,
 } = Astro.props;
 const canonical = new URL(canonicalPath, Astro.site || Astro.url.origin);
+// Homepage only. Attack entries do not emit JSON-LD.
+// No logo: public images are MagicSword marks, the favicon, and a share card.
+// No SearchAction: catalog search is an in-page filter, not a results URL.
+const isHomepage =
+  Astro.url.pathname.replace(/\/+$/, "") === href().replace(/\/+$/, "");
+const structuredData = isHomepage
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": `${canonical.href}#organization`,
+          name: "OpenAttacks",
+          url: canonical.href,
+          sameAs: [repo],
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${canonical.href}#website`,
+          name: "OpenAttacks",
+          url: canonical.href,
+          description,
+          publisher: { "@id": `${canonical.href}#organization` },
+        },
+      ],
+    }
+  : null;
 const imageURL = new URL(
   href("openattacks-share-v2.png"),
   Astro.site || Astro.url.origin,
@@ -58,6 +85,18 @@ const imageAlt =
     <meta name="color-scheme" content="dark light" />
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
+    {
+      structuredData && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(structuredData, null, 2).replace(
+            /</g,
+            "\\u003c",
+          )}
+        />
+      )
+    }
     <link rel="icon" type="image/svg+xml" href={href("favicon.svg")} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
