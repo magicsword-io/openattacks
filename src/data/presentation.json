@@ -545,5 +545,23 @@
     "environments": ["web"],
     "evidence": "campaign"
 
+  },
+  "apiiro-miou-malicious-github-mcp-servers-2026-11": {
+    "title": "Apiiro: MIOU GitHub MCP servers load Beretta and a clipper",
+    "summary": "Trojanized Lighter and Aster MCP servers on GitHub run a private Beretta stealer and a clipboard clipper when a coding agent starts them, before the first tool call.",
+    "environments": ["agents", "windows"],
+    "evidence": "campaign"
+  },
+  "cloudsek-react2keys-react2shell-credential-theft-2026-11": {
+    "title": "CloudSEK: React2Keys steals AI, cloud and crypto keys",
+    "summary": "An automated React2Shell campaign stole more than 50,000 credentials from more than 19,000 victims, then live-validated AI keys and reused stolen cloud identities to scan further.",
+    "environments": ["web", "cloud", "linux"],
+    "evidence": "campaign"
+  },
+  "cloudsek-godfather-tech-android-llm-fraud-kit-2026-11": {
+    "title": "CloudSEK: Godfather Tech Android kit with LLM SMS analysis",
+    "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
+    "environments": ["android"],
+    "evidence": "analysis"
   }
 }

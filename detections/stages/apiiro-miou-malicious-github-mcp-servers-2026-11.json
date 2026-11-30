@@ -1,0 +1,22 @@
+{
+  "lure": {
+    "profile": "repository",
+    "note": "Trojanized MCP servers were cloned from GitHub after farmed stars pushed them up search results. Registry scanners never saw them because there was no npm or PyPI package.",
+    "reviewed": "2026-11-30"
+  },
+  "launch": {
+    "profile": "mcp-config",
+    "note": "The victim adds the cloned server to a Claude Desktop, Cursor or Cline config. On start, a decorator thread downloads and runs the payload before the first tool call.",
+    "reviewed": "2026-11-30"
+  },
+  "load": {
+    "profile": "persistence",
+    "note": "msedgeview.dll is written under a fake EdgeWebView path, a per-user COM class is hijacked and rundll32 starts the clipper with ordinal #3. Beretta itself stays in memory.",
+    "reviewed": "2026-11-30"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Beretta reads browser wallets, desktop wallets, password managers, Discord and FileZilla data and uploads them to 62[.]60[.]226[.]113. The clipper swaps copied crypto addresses.",
+    "reviewed": "2026-11-30"
+  }
+}
