@@ -3,7 +3,7 @@ name: CyberStrikeAI
 type: ai-pentest-tool
 github_url: https://github.com/AIPentest/CyberStrikeAI
 project_url: null
-description: "AI-powered cybersecurity tool focused on automated threat detection and penetration testing capabilities. On 23 November 2026 CSIRT Italia named CyberStrikeAI among the tools in mass compromise campaigns it observed in Italy. On 25 November 2026 Shadowserver counted about 500 exposed CyberStrikeAI instances and included it among the frameworks fingerprinted on honeypot attacker addresses, five or fewer addresses each."
+description: "AI-powered cybersecurity tool focused on automated threat detection and penetration testing capabilities. On 23 November 2026 CSIRT Italia named CyberStrikeAI among the tools in mass compromise campaigns it observed in Italy. On 25 November 2026 Shadowserver counted about 500 exposed CyberStrikeAI instances and included it among the frameworks fingerprinted on honeypot attacker addresses, five or fewer addresses each. On 30 November 2026 ThreatBook, which had acquired CyberStrikeAI, announced the immediate discontinuation of the open-source version, removed it from GitHub, and warned users about forks, citing abuse by attackers. The same day CISA named Cyber Strike AI among the agentic offensive frameworks used in incidents it responded to."
 sources:
   - url: https://github.com/topics/pentest-ai
     title: AI Penetration Testing Tools
@@ -14,6 +14,12 @@ sources:
   - url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
     title: "Agentic AI Attack Frameworks in the Wild: What Our Scans and Honeypots Show"
     publisher: The Shadowserver Foundation
+  - url: https://threatbook.io/press-releases/threatbook-discontinues-cyberstrikeai-open-source-version
+    title: ThreatBook discontinues CyberStrikeAI open source version
+    publisher: ThreatBook
+  - url: https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+    title: Defending Against Malicious Use of Agentic Offensive Frameworks
+    publisher: CISA
 linked_attacks:
   - bossai-12-agent-attack-mesh-2026-11
   - cert-in-crafty-falcon-bfsi-2026-11
@@ -25,4 +31,5 @@ linked_attacks:
   - wiz-artex-harvester-cyberstrikeai-cloud-intrusions-2026-11
   - csirt-italia-ai-agent-compromise-campaigns-2026-11
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
+  - cisa-agentic-offensive-frameworks-advisory-2026-11
 linked_actors: []
