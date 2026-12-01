@@ -3,7 +3,7 @@ name: CyberStrikeAI
 type: ai-pentest-tool
 github_url: https://github.com/AIPentest/CyberStrikeAI
 project_url: null
-description: "AI-powered cybersecurity tool focused on automated threat detection and penetration testing capabilities. On 23 November 2026 CSIRT Italia named CyberStrikeAI among the tools in mass compromise campaigns it observed in Italy. On 25 November 2026 Shadowserver counted about 500 exposed CyberStrikeAI instances and included it among the frameworks fingerprinted on honeypot attacker addresses, five or fewer addresses each. On 30 November 2026 ThreatBook, which had acquired CyberStrikeAI, announced the immediate discontinuation of the open-source version, removed it from GitHub, and warned users about forks, citing abuse by attackers. The same day CISA named Cyber Strike AI among the agentic offensive frameworks used in incidents it responded to."
+description: "AI-powered cybersecurity tool focused on automated threat detection and penetration testing capabilities. On 23 November 2026 CSIRT Italia named CyberStrikeAI among the tools in mass compromise campaigns it observed in Italy. On 25 November 2026 Shadowserver counted about 500 exposed CyberStrikeAI instances and included it among the frameworks fingerprinted on honeypot attacker addresses, five or fewer addresses each. On 26 November 2026 ThreatBook, which had acquired CyberStrikeAI, announced the immediate discontinuation of the open-source version, removed it from GitHub, and warned users about forks, citing abuse by attackers. On 30 November 2026 CISA named Cyber Strike AI among the agentic offensive frameworks used in incidents it responded to."
 sources:
   - url: https://github.com/topics/pentest-ai
     title: AI Penetration Testing Tools
