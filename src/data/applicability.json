@@ -1406,5 +1406,19 @@
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "This is an Android sideload and overlay fraud kit. The stack selector does not map those mobile behaviors.",
     "rules": []
+  },
+  "microsoft-cyberstrikeai-isp-linux-intrusion-2026-12": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-02",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "CyberStrikeAI and the Hounded ARTEX build ran on attacker infrastructure. The victims were custom PHP, WebLogic, Talend and Node.js applications, not AI products in this catalog.",
+    "rules": []
+  },
+  "jfrog-hugging-face-spaces-game-cheat-clickfix-stealer-2026-12": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-02",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Hugging Face Spaces only hosted lure pages. The infection is a Windows ClickFix paste or installer, which the stack selector does not map.",
+    "rules": []
   }
 }
