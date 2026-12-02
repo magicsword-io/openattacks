@@ -1,0 +1,22 @@
+{
+  "space": {
+    "profile": "phishing",
+    "note": "Hugging Face Space and GitHub repository lure pages for fake game cheats.",
+    "reviewed": "2026-12-02"
+  },
+  "clickfix": {
+    "profile": "windows-shell",
+    "note": "Pasted Win+R command runs a hidden PowerShell irm | iex cradle.",
+    "reviewed": "2026-12-02"
+  },
+  "zip": {
+    "profile": "payload",
+    "note": "Go wrapper decodes an embedded stealer and runs it in memory.",
+    "reviewed": "2026-12-02"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Browser, Steam and Roblox session theft. Server address read from an Ethereum contract.",
+    "reviewed": "2026-12-02"
+  }
+}

@@ -563,5 +563,17 @@
     "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
     "environments": ["android"],
     "evidence": "analysis"
+  },
+  "microsoft-cyberstrikeai-isp-linux-intrusion-2026-12": {
+    "title": "Microsoft: CyberStrikeAI-linked ISP intrusion",
+    "summary": "An operation linked to an attacker-controlled CyberStrikeAI console queried ISP subscriber records about seven minutes after its first command and put PHP shells on three peer servers within 13 minutes.",
+    "environments": ["linux", "web"],
+    "evidence": "campaign"
+  },
+  "jfrog-hugging-face-spaces-game-cheat-clickfix-stealer-2026-12": {
+    "title": "JFrog: Hugging Face Spaces push fake game cheats to ClickFix",
+    "summary": "3,501 Hugging Face Spaces and 1,559 GitHub repositories advertised game cheats that led to a Win+R PowerShell paste or a ZIP with an in-memory stealer.",
+    "environments": ["windows", "web"],
+    "evidence": "campaign"
   }
 }

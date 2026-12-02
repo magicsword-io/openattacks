@@ -69,4 +69,5 @@ linked_attacks:
   - workos-artex-unintended-agent-escape-2026-10
   - csirt-italia-ai-agent-compromise-campaigns-2026-11
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
+  - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
 linked_actors: []
