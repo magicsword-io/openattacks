@@ -1,0 +1,154 @@
+id: cloudsek-godfather-tech-android-llm-fraud-kit-2026-11
+name: "CloudSEK: Godfather Tech Android fraud kit with LLM SMS analysis"
+date_reported: "2026-11-26"
+date_activity_start: "2025-09"
+date_activity_end: "2026-11"
+researcher: Shobhit Mishra
+org: CloudSEK
+sources:
+  - url: https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+    title: "182 Banks, 38 Crypto Platforms, One Toolkit: The Godfather Tech Android Fraud Arsenal"
+    publisher: CloudSEK
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "The reviewed toolkit can send a victim's SMS to a configured LLM to estimate wealth and help operators prioritise richer targets. A related panel, documented in a clone project, exposed AI financial analysis settings for a model-provider key, and Mighty Eagle 2.0 menus also showed an AI analysis function. Saved development interactions include requests to coding assistants for panel repairs, notifications and documentation, and at least one assistant declined to help with the fraud toolkit. Later Telegram posts advertising AI-generated fake pages and an engine that could read a screen and operate a phone are unverified seller claims and are not treated as confirmed features."
+technique_summary: "CloudSEK (26 November 2026) analysed an exposed development folder for a Telegram seller using the name 教父科技, or Godfather Tech, a brand CloudSEK separates from the Android banking malware commonly called Godfather. The workspace, mirrored on 14.128.50[.]149 and 14.128.50[.]253, held more than 149,000 files, of which 11,856 related to the Android RAT, plus app builders, 102 fake download-page templates, maintenance notes and scripts used in an attempt to break into a rival's control panel. The same Telegram contact appeared in the software and on the download pages. The seller offered Android RATs, source code, setup services and gambling websites. The linked channel had 998 subscribers in a late-October 2026 snapshot and 1,037 in a November snapshot, and an export of 1,443 messages ran from 3 September 2025 to 9 November 2026. Much of the toolkit is built on 飞鹰 (Flying Eagle), a RAT codebase copied and resold under several names found in the workspace: 章鱼出海 (Octopus Goes Overseas), 星河 (Galaxy) V6, Fisher, PandaV7 and 雄鹰2.0 (Mighty Eagle 2.0). Earlier versions share PHP files whose names begin Eaod and Android classes named RecordPayPassword, LiveKeysStrok, Webjector and CameraCap. The builder renames, re-icons, repacks and signs each customer build, so package names differ by buyer. Capabilities include live screen streaming and input injection over a per-device reverse tunnel, black or fake system-update screens, lock-screen PIN and pattern capture, bank and wallet overlays, payment-PIN pads branded as 14 providers, keylogging, SMS and notification interception, gallery OCR for cards and ID documents, face-verification liveness capture, and an AI data-analysis function that sends SMS to a configured LLM to estimate wealth. Persistence requests vendor auto-start and background permissions for Xiaomi, Huawei, Honor, OPPO, vivo, Samsung and Transsion (Tecno, Infinix, itel), and bundled guides walk the victim through disabling battery optimisation. There are signs the kit is backdoored: maintenance notes record a hidden administrator account, and the bundled EaodEnvCheck.exe helper contains strings for collecting and uploading files. The 102 lure templates were copied from numbered subdomains of esou[.]bond and used adult, dating, streaming and gambling themes plus familiar names such as Chrome, Google Play, UnionPay and TradingView; some pages told visitors to ignore security warnings and install in airplane mode. Overlay catalogues contained entries for 182 banks across 56 countries and 38 crypto exchanges, wallets and payment apps. CloudSEK states that inclusion does not mean those organisations were breached or that their customers were successfully targeted. Payment-PIN resources used branding of 14 providers, including Chinese banking and payment services, PhonePe and Google Pay in India, and several Portuguese brands. A PandaV7 screenshot showed an Android 13 test device in Redroid running an app named SysService. CloudSEK recovered 33 APK files that fall into eight groups after deduplication, including source.apk (com.node.quick.pure) configured for wss://ts5025[.]cc/ws/session and s95[.]cn, a trojanised PicsArt build (com.acjvxogy.dfmtdk), Flutter and Pulse droppers, and com.se.lfi.p00 through p11 stubs configured for beta666888[.]cc. Dynamic analysis was done in an isolated sandbox with no access to live infrastructure and compared with runtime evidence from the seller's servers. The profile, sales posts and maintenance notes were mainly in Chinese. A linked TON wallet rose from 0.50 GRAM in late October to 3.79 GRAM (about US$4.49) in November 2026, too small to be the main cash-out wallet."
+initial_access: "Sideloaded Android apps from fake download pages. Templates impersonate adult, dating, streaming and gambling sites and familiar names such as Chrome and Google Play, and some instruct the user to ignore warnings and install in airplane mode."
+ai_tooling_and_models:
+  - "A configured model-provider LLM used to estimate a victim's wealth from SMS content"
+  - "Coding assistants used in development records to repair panel functions, with at least one refusal"
+other_tooling:
+  - "Flying Eagle-derived Android RAT and builder (apktool, smali, apksigner, dpt-shell)"
+  - "PandaV7, Galaxy V6, Fisher, Octopus Goes Overseas and Mighty Eagle 2.0 panel brands"
+  - "WebSocket C2 (/ws/session) and MQTT, plus per-device reverse tunnels"
+  - "Bank, wallet and payment-PIN overlay catalogues"
+  - "102 lure-page templates from numbered esou[.]bond subdomains"
+victims_and_sectors: "Intended targets are customers of 182 banks in 56 countries and 38 crypto and payment platforms, plus payment-PIN brands in China, India and Portugal. CloudSEK does not present those catalogue entries as confirmed breaches or successful fraud. Analysis used seller development files, a test device in the panel, and sandbox runs."
+regions:
+  - unknown
+region_notes: "The overlay catalogues cover 56 countries, but CloudSEK does not publish a confirmed victim-country list and warns that catalogue entries are not evidence of a breach. The seller's public material is mainly in Chinese."
+attribution_or_cluster: "Chinese-speaking Telegram seller using the name 教父科技 (Godfather Tech). CloudSEK distinguishes this brand from the Android banking malware commonly called Godfather. China Dragon C2 and some other hosts in the appendix are rival infrastructure and are not attributed to this seller."
+scale_and_metrics: "More than 149,000 files in the exposed workspace, 11,856 related to the Android RAT, 102 lure templates, 182 bank overlays, 38 crypto and payment overlays, 33 APK files in eight groups, and a Telegram channel of 1,443 messages from 3 September 2025 to 9 November 2026, with 1,037 subscribers in a November snapshot."
+prevention_angle: "Banks and fintechs should combine signs of remote control, screen sharing and unusual Accessibility use with transaction-risk checks, use a separate confirmation channel for high-value actions, and review face-verification against replayed video. Crypto wallets should warn that support staff will never ask for recovery words. Hunt the listed domains, package names and original Flying Eagle class names, and review apps that combine Accessibility, device administration, notification access and SMS permissions. Phone users should install from official stores, heed security warnings and grant Accessibility access only when the app clearly needs it. CloudSEK tells defenders to test any illustrative rules before deployment. Rival China Dragon C2 indicators in the appendix should not be treated as Godfather Tech infrastructure."
+related_magicsword_projects: []
+source_notes: "All facts, package names, hashes and network indicators are from the CloudSEK article. Rival China Dragon C2 indicators (a2.xlopz[.]cn, 103.43.11[.]143 and the captured panel-page hash) are omitted from iocs because CloudSEK does not attribute that infrastructure to Godfather Tech. AI-generated fake pages and a screen-operating engine advertised in later channel posts are unverified seller claims. The Godfather Tech name is not the older Godfather Android banking malware. No MagicSword CTA is included; this is an Android fraud kit."
+last_reviewed: "2026-11-30"
+category: adversary-use-of-ai
+attribution:
+  actor_name: "Godfather Tech (教父科技)"
+  motivation: financially-motivated
+  attributed_by: CloudSEK
+  confidence: high
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Godfather Tech Android RAT and overlay kit
+    format: guidance
+    notes: "No standalone public rule URL is given in the article. Hunt sideloaded packages that combine Accessibility, Device Admin, Notification Listener and SMS permissions, Flying Eagle class names (RecordPayPassword, LiveKeysStrok, Webjector, CameraCap) in unprotected stubs, WebSocket connections to ts5025[.]cc/ws/session, and the package names and SHA-256 values in this entry. Do not treat China Dragon C2 hosts as this seller's infrastructure. Test any illustrative rules before deployment."
+timeline:
+  first_seen: "2025-09"
+  last_updated: "2026-11-26"
+  updates:
+    - date: "2025-07"
+      source: CloudSEK
+      summary: "Some Flying Eagle files in the workspace are dated July 2025."
+    - date: "2025-09-03"
+      source: CloudSEK
+      summary: "The seller's Telegram channel export begins."
+    - date: "2025-12"
+      source: CloudSEK
+      summary: "Much of the Octopus Goes Overseas work is dated December 2025 to March 2026."
+    - date: "2026-08-31"
+      source: CloudSEK
+      summary: "A Galaxy V6 upload is labelled 31 August 2026."
+    - date: "2026-09-28"
+      source: CloudSEK
+      summary: "A Fisher source folder is dated 28 September 2026."
+    - date: "2026-10-18"
+      source: CloudSEK
+      summary: "A channel post offers Mighty Eagle for sale. The eagle.js interface was modified 19 October 2026."
+    - date: "2026-11-09"
+      source: CloudSEK
+      summary: "The channel export ends. A November snapshot shows 1,037 subscribers."
+    - date: "2026-11-26"
+      source: CloudSEK
+      summary: "CloudSEK publishes the Godfather Tech report."
+iocs:
+  domains:
+    - ts5025[.]cc
+    - mc.333[.]autos
+    - xfxf.liconsinc[.]top
+    - admins.xiongmaodaxia[.]top
+    - beta666888[.]cc
+    - esou[.]bond
+    - alidown3[.]com
+    - zj410wtg7.apkdown1[.]lol
+    - s95[.]cn
+    - blf[.]cc
+  ips:
+    - 14.128.50[.]149
+    - 14.128.50[.]253
+  hashes:
+    - f55c4621bf09b497b71beb55da8fa16ed1a7c8b5f60b2274f9289f4de4166ffe
+    - 749a7ad0e6135b08ec594a1b909563e850b443bf6a20c3f890b6296bbb77b7ca
+    - b5c1612bb553597105ad39c2bdb8f29daf94563c54889731cd0b6ee2aff05a13
+    - fd813ab6570c596784b460e8d4006041b0480df29aef6b331c75d47f73d6b4d2
+    - 136752b4546400eae540bb594173fe1b71938cc607f5ec5e454c510512b7617b
+    - 6395097d1684d2e738b7356c7c8f444faccf2252643dc1037525c13897c49a3c
+    - 4a41cbd3afee7bf08f3538f606f454035f04424a1f6174a26bcc47daf75416f0
+    - 93015d97897b2eb2be35c5b9c787515a0531aacaf4f2da3987272dbcdfe689b3
+    - ac07c0ad02590d74f101072fe7d2ab6625ebade71b15b8fc882978c13f1c04c2
+    - 1f77ddbbd4ebcb4903661e5b35027efa6e15bccfdf33ddaf8f1279b213c53b12
+    - d897e6d47118827018056034070c142cf6861edcf8209627ddf7d551009d10ef
+    - b5dd0095e1dd5cf2f770139d9057b037b20c0c56a53c6a0966735243682811df
+  urls:
+    - hxxps://ts5025[.]cc/ws/session
+linked_tools: []
+atlas_techniques:
+  - id: AML.T0040
+    rationale: "The kit can send victim SMS to a configured model-provider LLM to estimate wealth, and a related panel documented AI financial analysis settings."
+    source_urls:
+      - https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - id: AML.T0011
+    rationale: "Victims are induced to sideload the RAT from fake download pages, including pages that tell them to ignore security warnings."
+    source_urls:
+      - https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - id: AML.T0055
+    rationale: "Overlays, keylogging, SMS and notification access, and gallery OCR collect bank logins, OTPs, payment PINs, seed words and identity documents."
+    source_urls:
+      - https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+  - id: AML.T0025
+    rationale: "Captured credentials, SMS, files and liveness video are sent to the operator panel over WebSocket and MQTT."
+    source_urls:
+      - https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+attack_flow:
+  nodes:
+    - id: lure
+      title: Fake download pages
+      description: "102 templates from esou[.]bond subdomains impersonate familiar apps and sites. Some tell the user to ignore warnings and install in airplane mode."
+      kind: access
+      source_urls: &gf
+        - https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal
+    - id: install
+      title: Permissions and persistence
+      description: "The app requests Accessibility, SMS, notifications and Device Admin, plus vendor auto-start settings, so it can survive reboot and read the screen."
+      kind: execution
+      source_urls: *gf
+    - id: ai
+      title: SMS sent to an LLM
+      description: "A configured model-provider key is used to estimate the owner's wealth from SMS so operators can prioritise richer targets."
+      kind: ai
+      source_urls: *gf
+    - id: fraud
+      title: Overlays and remote transfers
+      description: "Fake bank and wallet pages, payment-PIN pads, OTP interception and remote control are combined, often behind a black screen, to move money."
+      kind: impact
+      source_urls: *gf
+  edges:
+    - source: lure
+      target: install
+    - source: install
+      target: ai
+    - source: install
+      target: fraud
