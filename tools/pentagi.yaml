@@ -29,6 +29,7 @@ sources:
 linked_attacks:
   - cert-in-crafty-falcon-bfsi-2026-11
   - gtig-mandiant-unc7228-other-crews-run-2026-10
+  - infrawatch-autonomy-autonomous-intrusions-2026-11
   - keyhunter-llm-key-theft-2026-11
   - csirt-italia-ai-agent-compromise-campaigns-2026-11
   - greynoise-papercut-ai-campaign-2026-09

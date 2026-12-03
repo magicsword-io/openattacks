@@ -1,0 +1,17 @@
+{
+  "initial": {
+    "profile": "unassessed",
+    "note": "The Bank of Ghana does not name an initial access vector, a vulnerability, or an artifact.",
+    "reviewed": "2026-12-03"
+  },
+  "disrupt": {
+    "profile": "impact",
+    "note": "Banking apps, online banking, account-to-wallet, interbank transfers and mobile money were disrupted. No host telemetry was published.",
+    "reviewed": "2026-12-03"
+  },
+  "respond": {
+    "profile": "unobserved",
+    "note": "The response is a regulatory limit and a task force, not an attacker behavior on a host.",
+    "reviewed": "2026-12-03"
+  }
+}
