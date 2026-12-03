@@ -12,12 +12,15 @@ sources:
   - url: https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0012
     title: Mitel Product Security Advisory MISA-2026-0012
     publisher: Mitel
+  - url: https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/
+    title: Mitel MiCollab Zero-Days Exploited in Suspected AI-Assisted Attacks
+    publisher: SecurityWeek
 magicsword_coverage: []
 borderline: false
 borderline_note: null
 ai_role: attacker_uses_ai_as_operator
 ai_role_detail: "Accenture assesses that AI-assisted tooling on the actor's server drove parts of the intrusion. The evidence is sampled network traffic from that server to two unnamed commercial AI API services and its timing against the intrusion. Accenture cannot say exactly how the services were used."
-technique_summary: "Accenture APEX Labs (November 2026) assesses with high confidence that an actor exploited the MiCollab flaws in Mitel advisory MISA-2026-0012 before Mitel published it on 16 November 2026, based on web shell activity at one victim before 23:00 UTC on 15 November. The advisory covers five unauthenticated flaws in the Audio, Web and Video Conferencing (AWV) component of MiCollab 10.3 (10.3.0.18) and earlier (MTLVULN-1861, -1862, -1863, -1864 and -1877). MTLVULN-1864 is a blind command injection rated CVSS 10.0. At the victim the actor checked the version, bypassed AWV authentication one minute later, uploaded two files at nine minutes and ran its first command through a web shell (/pictures/*/shell.asp?c=<command>; shell.jsp also tried) at 12 minutes. It had root within 30 minutes and at 32 minutes used the credentials MiCollab stores for its LDAP connector to bind to a domain controller over LDAPS. It then collected directory data, Kerberoasted service accounts, took plaintext credentials from file shares and tested service-account credentials at scale. About 20 hours in it reached a backup server and a line-of-business database server and dumped data with custom Java tooling. From the MiCollab server it ran smbclient, ldapsearch, expect, sshpass, Impacket, bash /dev/tcp port probes and nohup loop scripts. Archives were uploaded with HTTP PUT to 204.76.203[.]204/bkup/ over hundreds of short HTTPS sessions, and the actor checked its egress address with ipify and ifconfig.me and tested a Cloudflare quick tunnel. Between 7 and 17 November 2026, sampled traffic showed the actor's server talking to two commercial AI API services for a combined 155 hours. That traffic restarted in the same second as the authentication-bypass request after more than eight hours of silence, web-shell activity continued for about 2.5 hours with no sampled operator traffic, and about 10 percent of the AI traffic fell in hours with no operator traffic. Accenture lists data triage, operational support for exploitation or web-shell activity, and preparing extortion material as possible uses. A second organization's MiCollab 10.0-series server has held a persistent HTTPS channel to 204.76.203[.]204 since 9 November 2026; how it was compromised is not determined. Accenture does not link the activity to a known group and assesses it may be part of an extortion campaign."
+technique_summary: "Accenture APEX Labs (November 2026) assesses with high confidence that an actor exploited the MiCollab flaws in Mitel advisory MISA-2026-0012 before Mitel published it on 16 November 2026, based on web shell activity at one victim before 23:00 UTC on 15 November. The advisory covers five unauthenticated flaws in the Audio, Web and Video Conferencing (AWV) component of MiCollab 10.3 (10.3.0.18) and earlier (MTLVULN-1861, -1862, -1863, -1864 and -1877). MTLVULN-1864 is a blind command injection rated CVSS 10.0. SecurityWeek (Eduard Kovacs, 26 November 2026) maps the five flaws to CVE-2026-133275, CVE-2026-133303, CVE-2026-133311, CVE-2026-133323, and CVE-2026-133324, and reports that CISA added all five to the Known Exploited Vulnerabilities catalog. At the victim the actor checked the version, bypassed AWV authentication one minute later, uploaded two files at nine minutes and ran its first command through a web shell (/pictures/*/shell.asp?c=<command>; shell.jsp also tried) at 12 minutes. It had root within 30 minutes and at 32 minutes used the credentials MiCollab stores for its LDAP connector to bind to a domain controller over LDAPS. It then collected Windows Active Directory data, Kerberoasted service accounts, took plaintext credentials from file shares and tested service-account credentials at scale. About 20 hours in it reached a backup server and a line-of-business database server and dumped data with custom Java tooling. From the Linux MiCollab server it ran smbclient, ldapsearch, expect, sshpass, Impacket, bash /dev/tcp port probes and nohup loop scripts. Archives were uploaded with HTTP PUT to 204.76.203[.]204/bkup/ over hundreds of short HTTPS sessions, and the actor checked its egress address with ipify and ifconfig.me and tested a Cloudflare quick tunnel. Between 7 and 17 November 2026, sampled traffic showed the actor's server talking to two commercial AI API services for a combined 155 hours. That traffic restarted in the same second as the authentication-bypass request after more than eight hours of silence, web-shell activity continued for about 2.5 hours with no sampled operator traffic, and about 10 percent of the AI traffic fell in hours with no operator traffic. Accenture lists data triage, operational support for exploitation or web-shell activity, and preparing extortion material as possible uses. A second organization's MiCollab 10.0-series server has held a persistent HTTPS channel to 204.76.203[.]204 since 9 November 2026; how it was compromised is not determined. Accenture does not link the activity to a known group and assesses it may be part of an extortion campaign."
 initial_access: "Unauthenticated exploitation of the MiCollab AWV component (MISA-2026-0012) before the advisory, followed by a web shell under /pictures/."
 ai_tooling_and_models:
   - "Two unnamed commercial AI API services contacted from the actor's server (AWS-hosted endpoints that passive DNS associates with the services)."
@@ -33,28 +36,40 @@ victims_and_sectors: "Two unnamed organizations running internet-facing MiCollab
 regions:
   - unknown
 region_notes: "Accenture does not name victim countries. The actor servers are hosting infrastructure, not victim locations."
-attribution_or_cluster: "Unattributed. Accenture does not link the activity to a known group and assesses it may be part of an extortion campaign."
+attribution_or_cluster: "Unattributed. Accenture does not link the activity to a known group and assesses a data-theft extortion campaign."
 scale_and_metrics: "One confirmed victim and a second probable victim. First command 12 minutes after the first request, root within 30 minutes, domain controller access at 32 minutes, backup and database servers at about 20 hours. 155 hours of sampled AI API traffic between 7 and 17 November 2026."
 prevention_angle: "Update MiCollab 10.3 to 10.3.0.18 with Mitel's KB000129195 patch or a later release, and apply the older MISA-2026-0006 fixes on servers that have fallen behind. Keep MiCollab management off the internet. Treat a suspected compromise as a directory compromise: reset the LDAP connector account and Kerberoastable service accounts. Alert on round-the-clock outbound HTTPS, bursts of short uploads, and IP-echo or trycloudflare requests from MiCollab servers."
 related_magicsword_projects: []
 source_notes: "All intrusion facts, timings, file names and indicators are from the Accenture APEX Labs report. Accenture labels the TLS SHA-256 and the sslip.io name as hunt-from 8 November 2026, and says earlier activity involving these addresses relates to earlier tenants. The JARM and JA3S values are supporting only and may match unrelated nginx servers, so they are not listed as indicators. The SHA-256 under hashes is the TLS certificate fingerprint on TCP 443 of both actor servers, not a file hash. Accenture does not name the AI services. Affected versions and the fix are from Mitel MISA-2026-0012 (revision 2.0, 24 November 2026)."
-last_reviewed: "2026-11-27"
+last_reviewed: "2026-11-29"
 category: adversary-use-of-ai
 attribution:
   actor_name: "Unattributed MiCollab exploitation actor"
   country: Unknown
-  motivation: unknown
+  motivation: financially-motivated
   attributed_by: Accenture APEX Labs
   confidence: low
 ai_involvement_confidence: vendor-asserted
 confidence: medium
 detections:
-  - name: MiCollab web shell and LDAP connector abuse
+  - name: Kerberoasting Activity - Initial Query
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_kerberoasting_activity.yml
+    notes: "Selected from a security-detections-mcp search for Kerberoasting. Windows Security 4769 successes with RC4 ticket encryption (0x17), excluding krbtgt and machine accounts. Accenture reports bursts of RC4 Kerberos service-ticket requests from the MiCollab LDAP connector account. The rule is a hunting query and still needs a threshold."
+  - name: Kerberoasting spn request with RC4 encryption
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/kerberoasting_spn_request_with_rc4_encryption.yml
+    notes: "Selected from the same search. Windows Security 4769 with RC4 and Ticket_Options 0x40810000, 0x40800000, or 0x40810010. A request that uses another option value does not match."
+  - name: Suspicious Process By Web Server Process
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_webshell_susp_process_spawned_from_webserver.yml
+    notes: "Selected from a security-detections-mcp search for web shells (T1505.003). A suspicious child of w3wp.exe, Tomcat, nginx, httpd, or php. shell.asp is the planted shell. Commands run from the Linux MiCollab host, including bash and python, are outside this Windows process rule."
+  - name: MiCollab shell path and Linux host commands
     format: guidance
-    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers MISA-2026-0012 exploitation. Hunt MiCollab and gateway web logs for POSTs to AWV CGIs under /awcuser/cgi-bin/ followed by new files under /pictures/, and for /pictures/*/shell.asp?c=. Alert when the MiCollab LDAP connector account authenticates to many domain controllers or requests bursts of RC4 Kerberos service tickets. Search network logs for the defanged indicators in this entry from 8 November 2026."
+    notes: "security-detections-mcp did not return a rule for /pictures/*/shell.asp or for POSTs to AWV CGIs under /awcuser/cgi-bin/. The indexed Linux webshell rule only matches a short recon-binary list under httpd, nginx, or Tomcat, and Accenture does not name those child binaries, so it is not cited. Elastic's unusual-process Kerberos rule watches a Windows process connecting to port 88. The roasting scripts ran on the MiCollab server, so the domain-controller 4769 rules above are the fit. Also alert when the LDAP connector account authenticates to many domain controllers. Search network logs for the defanged indicators in this entry from 6 November 2026."
 timeline:
   first_seen: "2026-11-07"
-  last_updated: "2026-11-27"
+  last_updated: "2026-11-29"
   updates:
     - date: "2026-11-07"
       source: Accenture APEX Labs
@@ -74,6 +89,9 @@ timeline:
     - date: "2026-11-24"
       source: Mitel
       summary: "Mitel updates MISA-2026-0012 to revision 2.0."
+    - date: "2026-11-26"
+      source: SecurityWeek
+      summary: "Eduard Kovacs reports the Accenture findings, maps the five flaws to CVE-2026-133275, CVE-2026-133303, CVE-2026-133311, CVE-2026-133323, and CVE-2026-133324, and says CISA added all five to the Known Exploited Vulnerabilities catalog."
 iocs:
   domains:
     - 204-76-203-204.sslip[.]io
@@ -96,6 +114,11 @@ atlas_techniques:
     rationale: "Accenture says the actor's server used two commercial AI API services during the intrusion and assesses AI-assisted tooling drove parts of it."
     source_urls:
       - https://accenture.github.io/cyber-intelligence/micollab-exploitation/
+  - id: AML.T0040
+    rationale: "Sampled traffic shows the actor server reaching two commercial AI inference APIs for 155 hours, including a restart in the same second as the authentication-bypass request."
+    source_urls:
+      - https://accenture.github.io/cyber-intelligence/micollab-exploitation/
+      - https://www.securityweek.com/mitel-micollab-zero-days-exploited-in-suspected-ai-assisted-attacks/
   - id: AML.T0012
     rationale: "The actor used the LDAP connector credentials stored by MiCollab to bind to a domain controller."
     source_urls:
