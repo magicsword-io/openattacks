@@ -563,5 +563,29 @@
     "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
     "environments": ["android"],
     "evidence": "analysis"
+  },
+  "anyrun-hermes-bot-matrix-agent-hospitality-2026-11": {
+    "title": "ANY.RUN: Hermes Bot Matrix-controlled agent implant",
+    "summary": "A Russian-speaking actor turned the open-source Hermes Agent into a Matrix-controlled implant that writes MSBuild loaders when Defender quarantines payloads.",
+    "environments": ["windows", "agents"],
+    "evidence": "campaign"
+  },
+  "perplexity-cairn-bedrock-credential-hunt-2026-11": {
+    "title": "Perplexity: Cairn agent hunts for Bedrock credentials",
+    "summary": "A Cairn-driven agent sent 48,000 requests in 13 minutes at Perplexity and got footholds at two other companies while hunting for Amazon Bedrock access.",
+    "environments": ["cloud", "web"],
+    "evidence": "campaign"
+  },
+  "unit42-neural-override-openrouter-autopilot-rat-2026-12": {
+    "title": "Unit 42: Neural Override AI autopilot RAT",
+    "summary": "A Telegram-controlled Python RAT sends host state to a free OpenRouter model every five minutes and runs the attack plan it returns.",
+    "environments": ["windows"],
+    "evidence": "analysis"
+  },
+  "talos-uat-10147-open-directory-arcgis-vietnam-2026-12": {
+    "title": "Talos: UAT-10147 open directory and ArcGIS attack",
+    "summary": "An exposed UAT-10147 server held AI-assisted scripts that scanned 656,857 systems and attacked a Vietnamese government ArcGIS deployment.",
+    "environments": ["web"],
+    "evidence": "campaign"
   }
 }

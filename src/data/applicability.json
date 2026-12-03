@@ -1406,5 +1406,33 @@
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "This is an Android sideload and overlay fraud kit. The stack selector does not map those mobile behaviors.",
     "rules": []
+  },
+  "anyrun-hermes-bot-matrix-agent-hospitality-2026-11": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-03",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Hermes Agent ran as the attacker's implant on victim Windows hosts; it was not a victim AI product.",
+    "rules": []
+  },
+  "perplexity-cairn-bedrock-credential-hunt-2026-11": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-03",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Cairn ran on attacker infrastructure. The targets were cloud APIs and Bedrock credentials, which the stack selector does not map.",
+    "rules": []
+  },
+  "unit42-neural-override-openrouter-autopilot-rat-2026-12": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-03",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "OpenRouter is the attacker's planning model; no victim AI product is involved.",
+    "rules": []
+  },
+  "talos-uat-10147-open-directory-arcgis-vietnam-2026-12": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-03",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "AI was used to build attacker scripts. Victims ran web applications and ArcGIS, not AI products in this catalog.",
+    "rules": []
   }
 }
