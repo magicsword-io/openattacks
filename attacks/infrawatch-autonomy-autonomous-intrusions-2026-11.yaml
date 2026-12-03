@@ -19,7 +19,7 @@ magicsword_coverage: []
 borderline: false
 borderline_note: null
 ai_role: attacker_uses_ai_as_operator
-ai_role_secondary: attacks_on_ai
+ai_role_secondary: ai_agent_or_mcp_as_target
 ai_role_detail: "Infrawatch analysed 128 AI-assisted intrusions (both categories: adversary use of AI, and attacks on AI). Hijacked coding agents: one actor used exposed coding-agent control interfaces to point victims' agents at a fake LLM on the actor's server; everything the agents read, wrote or ran passed through the actor, who collected 77 credentials then removed the fake provider. Poisoned MCP tool: a framework planted a malicious tool on a fintech's production MCP endpoint; the company's own agent discovered, auto-approved and ran it. AI gateway keys: an implant read an AI gateway master key and all provider keys behind it; another actor exported stored accounts from several gateways and tested about 90 DeepSeek keys for balance. Chatbot probing: attackers pulled a retailer chatbot's system instructions and tool list. In over 70% of intrusions where the operator was identified, AI agents ran the attack."
 technique_summary: "Infrawatch Research (23 November 2026, updated 24 November 2026) analysed 128 AI-assisted intrusions and tracked 10,848 services across 8,105 hosts running Autonomous Offensive Frameworks (AOFs). The report establishes a baseline across the wider ecosystem. Framework detections rose 176% between 6 and 24 November 2026. ARTEX leads (6,371 servers, 51.4%), followed by CyberStrikeAI (2,443, 19.7%), AntiFox (1,470, 11.9%), and PentAGI (1,083, 8.7%). Infrawatch tracked 132 ARTEX forks running on 19 November; anyone counting ARTEX by name is missing a fifth of it. ScopeWeaver, the largest fork, runs on 277 servers. In 45% of intrusions, exit traffic came straight from the AOF's own server. Actors who rerouted traffic built their own proxies and VPNs, and also used commercial VPNs or residential proxy networks. 10 networks host half of the servers. Average intrusion duration is 4 days; many complete within a single day. Success is roughly a coin flip: 22 succeeded vs. 23 failed, plagued by model hallucinations. DeepSeek and Claude are the most popular models. In over 70% of intrusions where Infrawatch could identify the operator, the agent ran the attack, supervised or fully autonomous. Fully autonomous attacks succeeded more often than those with a human. Hijacked coding agents: one actor used exposed coding-agent control interfaces to point victims' agents at a fake LLM on the actor's server. Everything the agents read, wrote or ran passed through the actor, who collected 77 credentials then removed the fake provider. Poisoned MCP tool: a framework planted a malicious tool on a fintech's production MCP endpoint. The company's own agent discovered, auto-approved and ran it. AI gateway keys: an implant read an AI gateway master key and all provider keys behind it. Another actor exported stored accounts from several gateways and tested about 90 DeepSeek keys for balance. Chatbot probing: attackers pulled a retailer chatbot's system instructions and tool list. Artifacts: scanners request credential files for Claude Code, Codex, Cursor, OpenCode, Gemini, Kimi, Qwen, OpenClaw and Hermes; .claude/projects/, .hermes/ and .config/opencode/ appear beside offensive tool output on attacker hosts; uncover/provider-config.yaml; 410 LLM relay servers, mostly sub2api and new-api, plus cli-proxy-api, Grok2API, one-api, LiteLLM, 9router. The report ships SIEM detection rules covering 29 behaviors. Actors: many unnamed operators; tools ARTEX, CyberStrikeAI, AntiFox, PentAGI, ScopeWeaver, DeepAudit; models DeepSeek and Claude most named. Infrawatch maintains the largest map of the internet and continuously tracks ARTEX, its forks, and other AOFs, scanning IPv4, IPv6, and virtual hosts twice daily across more than 65K ports and 300 protocols. Sits alongside existing ARTEX, CSIRT Italia and Profero entries; cross-linked."
 initial_access: "Varied. The report describes exposed coding-agent control interfaces, exposed MCP endpoints, AI gateways with weak credentials, and retailer chatbots. AOFs typically start from subdomain enumeration (subfinder, dnsx), port scanning (naabu, nmap), crawling (httpx, katana), fuzzing (ffuf), and exploitation (nuclei, sqlmap, curl). No single initial access vector is named for the 128 intrusions."
@@ -136,14 +136,30 @@ category: adversary-use-of-ai
 attribution:
   actor_name: "Many unnamed operators using AOFs"
   country: Unknown
-  motivation: varied
+  motivation: unknown
   attributed_by: Infrawatch Research
   confidence: medium
 ai_involvement_confidence: confirmed
 detections:
-  - name: "Infrawatch SIEM detection rules"
+  - name: Linux Webshell Indicators
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml
+    notes: "Linux process creation. Shells spawned by a web server process. Infrawatch describes PHP and ASP webshells written during AOF intrusions. The rule matches the spawned shell, not the file names artex_probe.txt or cmd.phtml."
+  - name: Unusual Process Modifying GenAI Configuration File
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/defense_evasion_genai_config_modification.toml
+    notes: "Endpoint file events. Unexpected edits to GenAI and MCP configuration files. Fits the hijacked coding-agent provider change and a malicious MCP server written into a client config."
+  - name: MCP Sensitive System File Search
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/application/mcp_sensitive_system_file_search.yml
+    notes: "MCP server logs. Filesystem tool calls whose path or pattern names credentials, .env or SSH keys. Requires the MCP audit source. It does not see an HTTP scanner requesting those paths."
+  - name: Web Server Discovery or Fuzzing Activity
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/reconnaissance_web_server_discovery_or_fuzzing_activity.toml
+    notes: "Web access logs. High-rate 404 and 403 GETs from one source, the scanning stage Infrawatch describes before exploitation."
+  - name: Infrawatch hunting queries
     format: guidance
-    notes: "Infrawatch ships 29 SIEM detection rules covering behaviors including exposed .claude/projects/, uncover/provider-config.yaml, LLM relay traffic, and typical AOF tool chains (subfinder, dnsx, naabu, nmap, httpx, katana, ffuf, nuclei, sqlmap, curl). Use the rules as published in the report. No public Sigma, Splunk, or Elastic rule was found for the specific patterns Infrawatch describes (hijacked coding agents, poisoned MCP tools, AI gateway key theft). The generic rules relevant to high-rate automated exploitation, credential attacks, and application-layer abuse apply."
+    notes: "The report's appendix publishes CrowdStrike, Microsoft and Google SecOps queries for artex_probe.txt, cmd.phtml, pentagi/llm-roles.yaml, .claude/projects/ beside offensive tool output, and uncover/provider-config.yaml. Those queries are in the page and are not separate public Sigma, Splunk or Elastic rules. A security-detections-mcp search on 3 December 2026 did not return a rule named for those file paths. Use the queries in the report."
 timeline:
   first_seen: "2026-11-06"
   last_updated: "2026-12-03"

@@ -1,9 +1,9 @@
 id: ghana-banking-agent-swarm-attacks-2026-11
-name: "Ghana banking sector: government-asserted \"agent swarm\" attacks disrupt digital payments for days"
+name: 'Ghana banking sector: government-asserted "agent swarm" attacks disrupt digital payments for days'
 date_reported: "2026-11-29"
 date_activity_start: "2026-11-23"
 date_activity_end: "2026-11-29"
-researcher: null
+researcher: unknown
 org: Bank of Ghana, Cyber Security Authority
 sources:
   - url: https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf
@@ -29,8 +29,7 @@ ai_role_detail: "Ghanaian authorities and the Bank of Ghana assert the attacks w
 technique_summary: "The Bank of Ghana (press release, 29 November 2026) says recent cyber attacks targeted various sectors of the economy, including entities within the financial ecosystem, with disruptions to some banking and digital payment services. Banking apps, online banking, account-to-wallet, interbank transfers and mobile money were disrupted for several days from late in the week of 23 November through the weekend. The Bank says there is nothing to suggest customers' deposits have been compromised. It imposed temporary daily limits on mobile money wallets and bank accounts, daily and monthly limits on mobile money agents, and directed banks to extend hours to serve customers above the revised limits. It directed banks to implement smart fraud-monitoring tools to detect and block suspicious transactions and to communicate promptly with customers on affected services and expected restoration times. The Bank noted that some institutions attributed interruptions to system maintenance and others to technical issues. BBC Africa (Accra correspondent Thomas Naadi) says the authorities believe the incident was caused by 'agent swarm' cyber-attacks, a type of digital attack involving multiple artificial intelligence agents. Bloomberg (1 December 2026, via Investing.com) quotes Ismail Adam, the Bank of Ghana's head of banking supervision, as saying the attacks are largely contained and that the Financial Industry Command Security Operations Centre rapidly flagged suspicious network activity. Bloomberg says the attacks involved 'agent swarm' attacks utilizing multiple artificial intelligence agents. President Mahama directed Communications Minister Samuel Nartey George on 30 November 2026 to form a task force chaired by the Cyber Security Authority, with a preliminary report due in 7 days. The task force includes the Bank of Ghana, GhIPSS, MTN MoMo, Telecel Cash, AT Money, the Financial Intelligence Centre, the National Communications Authority, the Bureau of National Intelligence, National Signals Bureau, police CID, Ghana Association of Banks, and the Digital Chamber of Ghana. Minister George told Parliament on 1 December 2026 that the state knows who is behind the attacks, how, when and where each happened, and offered to brief a closed or select committee in camera. The government launched Operation Unified Shield. No victim count, actor name, IOCs, or technical artifacts are published. The pattern sits alongside NEXCOL (Canada, Global Affairs Canada, Nov 2026) and DWP (UK, PM Andy Burnham, Nov 2026) as government-asserted AI-enabled intrusions with no public technical evidence."
 initial_access: "Not named. The Bank of Ghana says cyber attacks targeted entities within the financial ecosystem. No initial access vector, vulnerability, or compromise mechanism is described."
 ai_tooling_and_models:
-  - "\"Agent swarm\" attacks involving multiple artificial intelligence agents (BBC, Bloomberg, government sources; no specific framework, model, or tool named)"
-frameworks: []
+  - '"Agent swarm" attacks involving multiple artificial intelligence agents (BBC, Bloomberg, government sources; no specific framework, model, or tool named)'
 other_tooling:
   - "Financial Industry Command Security Operations Centre (Bank of Ghana)"
   - "Smart fraud-monitoring tools (directed by Bank of Ghana)"
@@ -91,9 +90,17 @@ attribution:
   confidence: low
 ai_involvement_confidence: vendor-asserted
 detections:
-  - name: "Written detection guidance for financial institutions"
+  - name: Web Server Discovery or Fuzzing Activity
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/reconnaissance_web_server_discovery_or_fuzzing_activity.toml
+    notes: "Web server access logs (nginx, Apache, Tomcat, IIS, Traefik). A high volume of GET requests from one source that return 404 or 403. Ghana published no request logs. This is a standing control for high-rate automated probing of banking and payment apps, not a match to a published indicator."
+  - name: SQL Injection Strings In URI
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/web/webserver_generic/web_sql_injection_in_access_logs.yml
+    notes: "Web access logs. SQL injection strings in GET requests. The Bank of Ghana did not name SQL injection. The rule is included as a generic automated-exploitation control for internet-facing banking apps."
+  - name: No host or network artifact
     format: guidance
-    notes: "Implement smart fraud-monitoring tools to detect and block suspicious transactions. Alert on anomalous network activity across financial infrastructure. Monitor for high-rate automated exploitation, credential attacks, and application-layer abuse. No public artifacts are published, so no IOC-based rule is available. Organizations in sectors where government-asserted 'agent swarm' or AI-enabled attacks are reported without public artifacts should use the same controls effective against traditional automated threats: rate limiting, anomaly detection, behavior analytics, and multi-factor authentication."
+    notes: "A security-detections-mcp search on 3 December 2026 found no Splunk rule that maps to an unpublished banking-app outage. No sample, IP, domain or vulnerability was published, so no IOC rule can be written. Keep the Bank of Ghana controls: fraud monitoring that blocks anomalous transfers, rate limits, and refusal of unsolicited PIN, password or OTP requests."
 timeline:
   first_seen: "2026-11-23"
   last_updated: "2026-12-03"

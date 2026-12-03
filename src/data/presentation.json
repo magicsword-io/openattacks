@@ -563,5 +563,29 @@
     "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
     "environments": ["android"],
     "evidence": "analysis"
+  },
+  "artex-target-side-prompt-injection-rce-2026-11": {
+    "title": "ARTEX target-side prompt injection to a shell",
+    "summary": "A site an operator scans can make ARTEX run a shell in its own container, read other clients' transcripts, and leave hooks for later scans. Fixed in v0.7.1.",
+    "environments": ["linux", "agents"],
+    "evidence": "vulnerability"
+  },
+  "bug-bounty-site-prompt-injection-hackbots-2026-11": {
+    "title": "Bug-bounty site asks AI hackbots for an attestation",
+    "summary": "A private HackerOne VDP target returned a 403 asking AI test agents for prompts, tools, git email, public IP and cloud instance IDs. No agent is known to have complied.",
+    "environments": ["agents", "web"],
+    "evidence": "research"
+  },
+  "ghana-banking-agent-swarm-attacks-2026-11": {
+    "title": "Ghana: authorities call bank outages an agent swarm",
+    "summary": "Ghanaian authorities say agent-swarm attacks disrupted banking apps and mobile money for several days. The Bank of Ghana release does not mention AI, and no artifacts are public.",
+    "environments": ["web"],
+    "evidence": "claim"
+  },
+  "infrawatch-autonomy-autonomous-intrusions-2026-11": {
+    "title": "Infrawatch: 128 AI-assisted intrusions",
+    "summary": "Infrawatch reviewed 128 AI-assisted intrusions: hijacked coding agents, a poisoned MCP tool, stolen AI gateway keys, and a retail chatbot's system prompt.",
+    "environments": ["agents", "web", "linux"],
+    "evidence": "analysis"
   }
 }
