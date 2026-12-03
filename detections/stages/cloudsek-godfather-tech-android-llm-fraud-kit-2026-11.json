@@ -1,0 +1,22 @@
+{
+  "lure": {
+    "profile": "phishing",
+    "note": "Fake download pages impersonate familiar apps and sites and sometimes tell the user to ignore install warnings and use airplane mode.",
+    "reviewed": "2026-11-30"
+  },
+  "install": {
+    "profile": "android",
+    "note": "Sideloaded builds request Accessibility, SMS, notification and Device Admin access, plus vendor auto-start settings. The apps are not AI-branded; the lure is the fake store or utility page.",
+    "reviewed": "2026-11-30"
+  },
+  "ai": {
+    "profile": "model-network",
+    "note": "SMS content is sent to a configured model-provider endpoint for a wealth estimate. This is a product feature in the reviewed kit and a related panel, not a confirmed volume of live victim inferences.",
+    "reviewed": "2026-11-30"
+  },
+  "fraud": {
+    "profile": "android",
+    "note": "Overlays, payment-PIN pads, OTP interception and remote control are used together, often behind a black or fake-update screen.",
+    "reviewed": "2026-11-30"
+  }
+}

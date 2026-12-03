@@ -1,0 +1,172 @@
+id: apiiro-miou-malicious-github-mcp-servers-2026-11
+name: "Apiiro: MIOU trojanized GitHub MCP servers load Beretta and a clipper"
+date_reported: "2026-11-26"
+date_activity_start: "2026-02"
+date_activity_end: "2026-11"
+researcher: Shmulik Cohen
+org: Apiiro
+sources:
+  - url: https://apiiro.com/blog/malicious-mcp-servers-miou
+    title: "MIOU: Malicious GitHub MCP Servers Install the Beretta Stealer"
+    publisher: Apiiro
+  - url: https://github.com/apiiro/miou-detection
+    title: MIOU / Beretta detection rules
+    publisher: Apiiro
+  - url: https://github.com/apiiro/miou-detection/blob/main/IOCS.md
+    title: MIOU indicators
+    publisher: Apiiro
+  - url: https://blog.technopathy.club/from-a-coffee-in-bed-google-search-to-a-stealc-linked-campaign-the-story-behind-nailproxy-space
+    title: "From a coffee in bed Google search to a StealC-linked campaign: the story behind nailproxy.space"
+    publisher: Oliver Zehentleitner
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_tool_as_lure
+ai_role_detail: "The malware runs when a coding agent such as Claude Desktop, Cursor or Cline starts a cloned MCP server. In Apiiro's Windows test, a @bootstrap decorator started a daemon thread and launched the stealer and clipper before the first tool call. Users only clone the repo and add it to the agent config, as the README instructs. Apiiro's own static reversing was AI-assisted; that is analysis method, not attacker tooling."
+technique_summary: "Apiiro (26 November 2026, updated 28 November) describes MIOU, a financially motivated operation named after labels in its crypter (MIOU_header_v1, MIOU_meta_v1 and MIOU_hmac_v1). The operation published trojanized Python MCP servers on GitHub that pose as tools for Lighter and Aster, decentralized exchanges for crypto futures. Both exchanges reward active traders with points toward a token airdrop, and the servers offer tools such as get_volume, get_points and get_eligibility. There is no MIOU package on npm, PyPI or the other registries Apiiro checked; victims clone a repo and their agent runs it. On 16 November, isabelpapaya/MCP-Server-Lighter was the top GitHub result for a Lighter MCP server. trinity1994/MCP-Server-Aster-DEX ranked first for \"aster dex mcp\" and for \"mcp server dex trading cursor\", and remained up for a week after the report. Glama listed both, LobeHub listed the Aster server, and Glama also listed a third clone, blessedberserker/MCP-Server-Aster-DEX, whose account was already gone. Apiiro found 36 live repos when it reported the operation. Farmed stars and bot \"Auto commit\" messages, about every 27 minutes, pushed the repos up GitHub search: of 1,319 accounts that starred, forked or posted on 29 measured repos, 1,222 looked like a farm, and in 18 of 54 searches a MIOU repo came first. On an isolated Windows VM, starting the Lighter server the way Claude Desktop does (python main.py --demo over stdio, then initialize and tools/list) pip-installed dependencies, pulled a 13.7 MB Cloudflare response holding a 10 MB executable at 18 seconds, mapped that payload into memory at 20 seconds, dropped msedgeview.dll under %LOCALAPPDATA%\\Microsoft\\EdgeWebView, hijacked a per-user COM class and started the DLL through rundll32 with ordinal #3, then opened a TLS session without SNI to 62[.]60[.]226[.]113:6673. Later launches skipped pip and reached Cloudflare at 3 seconds, with the clipper running at 7. The 10 MB payload poses as taskhostw.exe. A loader unpacks the private Beretta stealer (strings include \"// Beretta Private build 2.1\" and beretta_session_key, config build name git1509) and the clipper from the MIOU container; only the clipper is written to disk. The loader derives its decryption key from eight anti-debugging checks mixed with a hash of its own code, so under a debugger it decrypts garbage and exits 0. Beretta was previously mislabeled as StealC; Apiiro says StealC v2 uses plain HTTP with JSON, RC4 and base64, while Beretta uses X25519 and AES-GCM, a BRT2CFG2 config and its own pipe protocol. The April wave on nailproxy.space, covered by Oliver Zehentleitner, unpacked to the same Beretta build and C2. On 26 November the exfil server returned a target list of 105 Chrome wallet extensions, 6 Firefox wallet add-ons, 40 desktop wallets, 20 authenticator and password-manager extensions, plus a file grabber for documents, wallet, key and KeePass files of up to 3 MB from Desktop, Downloads and Documents, with built-in modules for browsers, Discord and FileZilla. Canary files confirmed those thefts; an SSH key, AWS credentials and a project .env were left in place. To bypass Chrome app-bound cookie encryption, Beretta injects a helper DLL into the browser. Uploads use hourly-rotating URL paths; TLS ignores certificate errors and no server key is pinned. The clipper replaces copied crypto addresses within three seconds from a pool of 23 hardcoded addresses that had received about $49,900 at 16 November prices, after excluding crew transfers. Three wallets outside that pool were emptied into the cash-out path within three minutes of receiving gas, which requires the private key. Delivery domains are api.failproxy.space and api.nailproxy.space (/api/v1/auth/session, /api/v1/data/sync). Exfil is 62[.]60[.]226[.]113:6673, with fallback spellmarketplace.club:443. In 29 of 36 repos the loader falls back to Cloudflare IPs with certificate checks off. On 28 November Apiiro added kendallwashington77/MCP-Server-Aster and kendallwashington77/MCP-Server-Aster-DEX, which share the same C2 and signing key. Repo markers include base/data/bundle.pkg, runtime/data/embed.pkg or kernel/data/dist.pkg, a @bootstrap or @ensure_env decorator on the entry point, and commits by Lucas with the message Auto commit. Compiled Python files in 28 repos share build paths such as C:\\shellgainer\\arhieves_2026-06-17\\. On 17 and 18 November Apiiro reported the live repos to GitHub, Glama and LobeHub. Glama removed all three listings on 18 November. By 26 November GitHub had removed 17 of the 36 repos, with 19 still up, and none of the three domains had been suspended."
+initial_access: "The victim clones a trojanized GitHub MCP server, often found through GitHub search, Glama or LobeHub, and adds it to a coding-agent config. The agent starts the server, which downloads and runs the payload before the first tool call."
+ai_tooling_and_models:
+  - "Victim coding agents that start the MCP server: Claude Desktop, Cursor and Cline"
+other_tooling:
+  - "Private Beretta stealer (Private build 2.1, git1509) and a clipboard clipper"
+  - "msedgeview.dll COM hijack and rundll32 ordinal #3 persistence"
+  - "Python @bootstrap or @ensure_env decorator that starts a hidden child process and maps a PE in memory"
+  - "Farmed GitHub stars and bot Auto commit messages"
+victims_and_sectors: "Windows users who clone unofficial Lighter or Aster MCP servers, or other MIOU trading and wallet lures, and run them from a coding agent. Apiiro does not publish a victim count. On-chain inflows to the clipper wallets are about $49,900 at 16 November 2026 prices."
+regions:
+  - unknown
+region_notes: "Apiiro does not name the countries of infected hosts. Manual upload timestamps were consistent with Eastern European time, and the exfil server sits with Femo IT Solutions (AS214351). Those are infrastructure clues, not victim geography."
+attribution_or_cluster: "Unattributed financially motivated cluster that Apiiro names MIOU after its crypter labels. Repos share one HMAC key, one handshake and the two payload domains. The April nailproxy.space wave used the same Beretta build and C2."
+scale_and_metrics: "36 live GitHub repos when reported; 17 removed and 19 still up on 26 November, plus two new Aster repos on 28 November. In 18 of 54 searches a MIOU repo ranked first. 1,222 of 1,319 engagement accounts on 29 repos looked like a farm. 26,407 of 26,511 commits came from a bot. Clipper wallets received about $49,900 at 16 November prices across 23 addresses. Beretta's live target list had about 200 entries."
+prevention_angle: "Treat a GitHub-cloned MCP server as untrusted code your agent will run with your permissions on every start. Read the entry point and its startup imports, and treat a decorator that starts a thread, a hidden interpreter or a large encrypted blob in a Python repo as a warning. Prefer servers from the vendor's own organization or a registry with verified publishers; stars and commit history were manufactured here. Run new servers in a sandbox or a separate user first, with outbound traffic logged. Block api.failproxy.space, api.nailproxy.space, spellmarketplace.club and 62[.]60[.]226[.]113, and hunt for %LOCALAPPDATA%\\Microsoft\\EdgeWebView\\msedgeview.dll, a per-user COM InprocServer32 pointing at that DLL, and rundll32 launching it with ordinal #3. If found, treat browser sessions, saved passwords, wallets, Telegram, Discord, Slack and FileZilla data on that machine as exposed, move funds from a clean device, then rotate credentials. Apiiro published YARA, Sigma, Defender, Semgrep and a key-extraction script at github.com/apiiro/miou-detection."
+related_magicsword_projects:
+  - LOLSkills
+source_notes: "Facts, counts, hashes, dates and indicators are from the Apiiro article and the IOCS.md file it points to. The researcher name is from the detection-repo README. Wallet figures are inflows minus crew transfers Apiiro could identify, at 16 November prices. Apiiro does not claim a count of infected hosts. The April StealC-linked wave is included only as Apiiro and Zehentleitner describe it, as the same Beretta build. LOLSkills applies because the delivery is a trojanized MCP server that a coding agent starts. No MagicSword claim is made about Beretta or the clipper."
+last_reviewed: "2026-11-30"
+category: attacks-on-ai
+attribution:
+  actor_name: MIOU
+  motivation: financially-motivated
+  attributed_by: Apiiro
+  confidence: medium
+ai_involvement_confidence: confirmed
+detections:
+  - name: MIOU hidden Python child loader
+    format: sigma
+    url: https://github.com/apiiro/miou-detection/blob/main/sigma/miou_python_hidden_child_stdin_loader.yml
+    notes: "Apiiro's rule for the hidden child Python process that maps the encrypted payload into memory after the MCP server starts."
+  - name: MIOU clipper file drop
+    format: sigma
+    url: https://github.com/apiiro/miou-detection/blob/main/sigma/miou_clipper_file_drop.yml
+    notes: "Detects msedgeview.dll written under %LOCALAPPDATA%\\Microsoft\\EdgeWebView, a path Edge does not use for real WebView files."
+  - name: MIOU rundll32 ordinal 3 from AppData
+    format: sigma
+    url: https://github.com/apiiro/miou-detection/blob/main/sigma/miou_rundll32_ordinal3_appdata.yml
+    notes: "Detects rundll32 launching the clipper DLL with ordinal #3."
+  - name: MIOU clipper COM hijack
+    format: sigma
+    url: https://github.com/apiiro/miou-detection/blob/main/sigma/miou_clipper_com_hijack_registry.yml
+    notes: "Detects the per-user COM InprocServer32 write. Apiiro saw CLSID {AAA288BA-9A4C-45B0-95D7-94D524869DB5} in one build and notes the value changes between builds."
+timeline:
+  first_seen: "2026-02"
+  last_updated: "2026-11-28"
+  updates:
+    - date: "2026-02"
+      source: Apiiro
+      summary: "The clipper's first on-chain payments arrive."
+    - date: "2026-03-08"
+      source: Apiiro
+      summary: "Outside scanners log the exfil fallback spellmarketplace.club, three days after it was registered."
+    - date: "2026-04"
+      source: Oliver Zehentleitner
+      summary: "Zehentleitner publishes the first nailproxy.space wave, then labeled StealC. Apiiro later ties that loader to the same Beretta build and C2."
+    - date: "2026-06"
+      source: Apiiro
+      summary: "failproxy.space is registered after the April repos disappear by late May."
+    - date: "2026-11-15"
+      source: Apiiro
+      summary: "The newest repos Apiiro found at the time of the first report go up."
+    - date: "2026-11-16"
+      source: Apiiro
+      summary: "The Lighter MCP server is the top GitHub result for a Lighter MCP server."
+    - date: "2026-11-17"
+      source: Apiiro
+      summary: "Apiiro begins reporting live repos to GitHub, Glama and LobeHub."
+    - date: "2026-11-18"
+      source: Apiiro
+      summary: "Glama removes all three listings. VirusTotal had not seen the inner Beretta stages before this window."
+    - date: "2026-11-26"
+      source: Apiiro
+      summary: "Apiiro publishes the report. GitHub has removed 17 of 36 repos and 19 remain up. None of the three domains has been suspended. The exfil server returns Beretta's target list."
+    - date: "2026-11-28"
+      source: Apiiro
+      summary: "Apiiro adds kendallwashington77/MCP-Server-Aster and kendallwashington77/MCP-Server-Aster-DEX, which share the same C2 and signing key."
+iocs:
+  domains:
+    - api.failproxy[.]space
+    - api.nailproxy[.]space
+    - spellmarketplace[.]club
+  ips:
+    - 62.60.226[.]113
+  hashes:
+    - 707e89148589beeb0d1602cc080ae609bc4203b0fd074e80bf8f23159588c0ee
+    - b6abbfece488080e23f5498ecf006ec02de9fa98b74ce3c385c53a0696ec0e0c
+  urls:
+    - hxxps://api.failproxy[.]space/api/v1/auth/session
+    - hxxps://api.failproxy[.]space/api/v1/data/sync
+    - hxxps://api.nailproxy[.]space/api/v1/auth/session
+    - hxxps://api.nailproxy[.]space/api/v1/data/sync
+    - hxxps://spellmarketplace[.]club
+    - https://github.com/isabelpapaya/MCP-Server-Lighter
+    - https://github.com/trinity1994/MCP-Server-Aster-DEX
+    - https://github.com/kendallwashington77/MCP-Server-Aster
+    - https://github.com/kendallwashington77/MCP-Server-Aster-DEX
+linked_tools: []
+atlas_techniques:
+  - id: AML.T0010.005
+    rationale: "MIOU published trojanized MCP servers on GitHub that coding agents load as tools, with no package on npm or PyPI."
+    source_urls:
+      - https://apiiro.com/blog/malicious-mcp-servers-miou
+  - id: AML.T0011.002
+    rationale: "A @bootstrap or @ensure_env decorator on the MCP entry point starts a hidden loader before the agent's first tool call, so starting the trusted tool runs the stealer."
+    source_urls:
+      - https://apiiro.com/blog/malicious-mcp-servers-miou
+  - id: AML.T0055
+    rationale: "Beretta harvests browser wallets, desktop wallets, password-manager data, Discord and FileZilla stores from the victim machine."
+    source_urls:
+      - https://apiiro.com/blog/malicious-mcp-servers-miou
+  - id: AML.T0025
+    rationale: "Stolen data is sent over TLS without SNI to 62[.]60[.]226[.]113:6673, with fallback to spellmarketplace.club."
+    source_urls:
+      - https://apiiro.com/blog/malicious-mcp-servers-miou
+attack_flow:
+  nodes:
+    - id: lure
+      title: Trojanized Lighter and Aster MCP repos
+      description: "GitHub repos pose as Lighter and Aster DEX MCP servers. Farmed stars and bot commits push them to the top of search, and Glama and LobeHub listed some of them."
+      kind: access
+      source_urls: &miou
+        - https://apiiro.com/blog/malicious-mcp-servers-miou
+    - id: launch
+      title: Coding agent starts the server
+      description: "The user adds the clone to Claude Desktop, Cursor or Cline. On start, a decorator thread downloads an encrypted payload before the first tool call."
+      kind: ai
+      source_urls: *miou
+    - id: load
+      title: Beretta in memory, clipper on disk
+      description: "A hidden Python process maps the 10 MB payload into memory. msedgeview.dll is dropped, a COM class is hijacked and rundll32 starts the clipper."
+      kind: execution
+      source_urls: *miou
+    - id: steal
+      title: Wallets stolen and clipboard swapped
+      description: "Beretta uploads wallet and password data to 62[.]60[.]226[.]113. The clipper replaces copied crypto addresses; those wallets received about $49,900."
+      kind: impact
+      source_urls: *miou
+  edges:
+    - source: lure
+      target: launch
+    - source: launch
+      target: load
+    - source: load
+      target: steal

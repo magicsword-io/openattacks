@@ -113,6 +113,12 @@
     "environments": ["agents"],
     "evidence": "vulnerability"
   },
+  "cloudsek-rhysida-affiliate-opencode-2026-11": {
+    "title": "CloudSEK: Rhysida affiliate runs intrusions through OpenCode",
+    "summary": "An exposed server showed a Rhysida affiliate resuming OpenCode sessions with re-entry prompts, forging Metabase admin sessions, turning off Defender by GPO and deleting Veeam backups before encryption.",
+    "environments": ["windows", "web", "agents"],
+    "evidence": "campaign"
+  },
   "copilot-autoapprove-cve-2025-53773": {
     "title": "GitHub Copilot prompt injection enables auto-approve RCE (CVE-2025-53773)",
     "summary": "Prompt injection could make Copilot turn on auto-approve in its settings and then run shell commands without confirmation on Windows, macOS and Linux. Patched in VS 2022 17.14.12.",
@@ -389,6 +395,12 @@
     "environments": ["linux", "web"],
     "evidence": "campaign"
   },
+  "socradar-strix-cairn-payment-processor-card-theft-2026-11": {
+    "title": "SOCRadar: Strix and Cairn agents steal cards from payment processors",
+    "summary": "A one-line prompt sent Strix after 26 payment providers, and Cairn intents decrypted and exported card tables. SOCRadar counts 737,793 valid card numbers.",
+    "environments": ["web", "cloud", "agents"],
+    "evidence": "campaign"
+  },
   "storm-2139-fizzdogg-microsoft-llmjacking-2024-12": {
     "title": "Storm-2139 / FizzDogg Azure OpenAI LLMjacking (Microsoft DCU)",
     "summary": "A Microsoft civil action alleges the group stole Azure OpenAI credentials and bypassed safety controls to generate harmful images at victims' expense.",
@@ -532,5 +544,23 @@
     "summary": "Aikido found 42 phishing pages on Hugging Face Spaces impersonating 28 brands. DeepSite built 29 of them, and 24 commit histories are the attacker's prompts.",
     "environments": ["web"],
     "evidence": "campaign"
+  },
+  "apiiro-miou-malicious-github-mcp-servers-2026-11": {
+    "title": "Apiiro: MIOU GitHub MCP servers load Beretta and a clipper",
+    "summary": "Trojanized Lighter and Aster MCP servers on GitHub run a private Beretta stealer and a clipboard clipper when a coding agent starts them, before the first tool call.",
+    "environments": ["agents", "windows"],
+    "evidence": "campaign"
+  },
+  "cloudsek-react2keys-react2shell-credential-theft-2026-11": {
+    "title": "CloudSEK: React2Keys steals AI, cloud and crypto keys",
+    "summary": "An automated React2Shell campaign stole more than 50,000 credentials from more than 19,000 victims, then live-validated AI keys and reused stolen cloud identities to scan further.",
+    "environments": ["web", "cloud", "linux"],
+    "evidence": "campaign"
+  },
+  "cloudsek-godfather-tech-android-llm-fraud-kit-2026-11": {
+    "title": "CloudSEK: Godfather Tech Android kit with LLM SMS analysis",
+    "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
+    "environments": ["android"],
+    "evidence": "analysis"
   }
 }
