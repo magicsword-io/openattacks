@@ -262,15 +262,6 @@
       "aliases": ["LLaVA"]
     },
     {
-      "name": "miou-detection",
-      "url": "https://github.com/apiiro/miou-detection",
-      "aliases": ["miou-detection"],
-      "source_urls": [
-        "https://github.com/apiiro/miou-detection",
-        "https://apiiro.com/blog/malicious-mcp-servers-miou"
-      ]
-    },
-    {
       "name": "Magento Open Source",
       "url": "https://github.com/magento/magento2",
       "aliases": ["Magento Open Source"],

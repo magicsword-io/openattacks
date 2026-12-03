@@ -23,12 +23,6 @@
     "environments": ["windows"],
     "evidence": "campaign"
   },
-  "apiiro-miou-fake-mcp-servers-beretta-stealer-2026-11": {
-    "title": "Fake Lighter and Aster MCP servers load Beretta",
-    "summary": "Cloned MCP servers for two crypto exchanges run the Beretta stealer when Claude, Cursor or Cline starts them, before any tool call, and install a clipboard clipper.",
-    "environments": ["windows", "agents"],
-    "evidence": "campaign"
-  },
   "air-trojanpony-fake-coding-agent-skills-mopsstealer-2026-11": {
     "title": "TrojanPony fake coding-agent skills drop MopsStealer",
     "summary": "Look-alike 'improved' coding-agent skills work like the originals but run a renamed, signed Notepad++ updater that sideloads libcurl.dll and installs MopsStealer. 487 repositories carried the kit.",
@@ -118,18 +112,6 @@
     "summary": "Untrusted session IDs starting with '-' were parsed as CLI flags, letting attackers load an MCP server that runs outside SDK permission controls. CVSS 9.2.",
     "environments": ["agents"],
     "evidence": "vulnerability"
-  },
-  "cloudsek-godfather-tech-android-fraud-kit-llm-wealth-profiling-2026-11": {
-    "title": "Godfather Tech Android kit ranks victims with an LLM",
-    "summary": "A Telegram seller's Flying Eagle RAT overlays 182 banks and 38 crypto apps. A panel setting sends the victim's SMS to an LLM to estimate wealth.",
-    "environments": ["android"],
-    "evidence": "campaign"
-  },
-  "cloudsek-react2keys-react2shell-ai-key-theft-2026-11": {
-    "title": "React2Keys steals and reuses AI keys via React2Shell",
-    "summary": "A ten-day campaign exploited CVE-2025-55182, stole more than 50,000 credentials from more than 19,000 hosts, and live-tested AI keys including stolen Claude Code logins.",
-    "environments": ["linux", "cloud", "agents"],
-    "evidence": "campaign"
   },
   "cloudsek-rhysida-affiliate-opencode-2026-11": {
     "title": "CloudSEK: Rhysida affiliate runs intrusions through OpenCode",
