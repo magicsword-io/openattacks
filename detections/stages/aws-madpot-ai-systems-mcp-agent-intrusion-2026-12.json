@@ -1,0 +1,14 @@
+{
+  "discover": {
+    "profile": "unassessed",
+    "note": "The agent reached a MadPot decoy MCP server. AWS gives no client address, user agent or other network artifact to map."
+  },
+  "learn": {
+    "profile": "agent-tools",
+    "note": "The agent called an undocumented decoy credential tool. Logging MCP tool calls and credential-returning tools is the mapped control."
+  },
+  "actions": {
+    "profile": "cloud",
+    "note": "Decoy credentials were used to map S3, IAM and CloudFront and to request a Bedrock API key. These were decoy keys on a honeypot."
+  }
+}
