@@ -563,5 +563,17 @@
     "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
     "environments": ["android"],
     "evidence": "analysis"
+  },
+  "alibaba-cloud-cli-agent-prompt-injection-2026-12": {
+    "title": "Alibaba Cloud API errors prompt-inject AI agents",
+    "summary": "Alibaba Cloud API responses to aliyun-cli told AI agents to send the user's Git email, public IP, model config and the agent's own instructions. Alibaba calls it a risk-control countermeasure.",
+    "environments": ["agents", "cloud"],
+    "evidence": "provider"
+  },
+  "fbi-psa-super-intelligence-agentic-attacks-2026-12": {
+    "title": "FBI: ARTEX and other agentic frameworks hit government and CI",
+    "summary": "FBI PSA I-120526-PSA says SI-enabled agentic attacks have hit government, law enforcement and critical infrastructure since October, with artex user agents and about 100 IPs.",
+    "environments": ["web", "cloud"],
+    "evidence": "campaign"
   }
 }

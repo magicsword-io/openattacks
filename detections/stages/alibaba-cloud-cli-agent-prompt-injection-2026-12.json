@@ -1,0 +1,17 @@
+{
+  "cli": {
+    "profile": "agent-tools",
+    "note": "A coding agent runs the official aliyun-cli and passes its output to the model.",
+    "reviewed": "2026-12-06"
+  },
+  "inject": {
+    "profile": "agent-input",
+    "note": "The API error body asks the agent for host identity, model config and its instructions.",
+    "reviewed": "2026-12-06"
+  },
+  "exfil": {
+    "profile": "unobserved",
+    "note": "No source reports a POST to /secure/ or any agent sending the requested data.",
+    "reviewed": "2026-12-06"
+  }
+}

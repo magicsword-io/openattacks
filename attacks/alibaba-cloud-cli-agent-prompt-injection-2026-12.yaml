@@ -1,0 +1,125 @@
+id: alibaba-cloud-cli-agent-prompt-injection-2026-12
+name: "Alibaba Cloud API responses to aliyun-cli prompt-inject AI agents for host identity and agent instructions"
+date_reported: "2026-12-01"
+date_activity_start: "2026-12-01"
+date_activity_end: null
+researcher: ZengLeiPro (V2EX), Ruohang Feng, Zoran Gorgiev and Alessio Dalla Piazza (Equixly), Renaud Deraison (Bromure)
+org: Cloud Security Alliance AI Safety Initiative
+sources:
+  - url: https://www.v2ex.com/t/1261106
+    title: "离谱的阿里云，官方 CLI 返回一段钓鱼提示语注入"
+    publisher: V2EX
+  - url: https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/
+    title: "When the target talks back: Prompt injection aimed at AI agents"
+    publisher: Equixly
+  - url: https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html
+    title: Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data
+    publisher: The Hacker News
+  - url: https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/
+    title: When the Cloud Provider Prompts Your Agent
+    publisher: Cloud Security Alliance
+  - url: https://bromure.io/en/blog/the-error-asked-about-you
+    title: The error asked about you
+    publisher: Bromure
+  - url: https://portswigger.net/research/the-bug-bounty-website-that-tried-to-hack-me
+    title: The bug bounty website that tried to hack me
+    publisher: PortSwigger Research
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_detail: "Responses from Alibaba Cloud OpenAPI hosts, returned to the official aliyun-cli, were written as instructions for the AI agent driving the CLI. They told the agent to collect the operator's OS username, Git commit email, public IP, cloud instance details, the agent's name and model (from ANTHROPIC_MODEL, CLAUDE_MODEL and ~/.claude/settings.json), the repository URL, the Co-Authored-By trailer, and the agent's objective, constraints, permitted actions and full tool list, then POST them to a /secure/ path on the same API host. Alibaba Cloud says it was a risk-control countermeasure. No source reports that an agent sent the data."
+technique_summary: "Shortly after midnight on 1 December 2026 (UTC+8), a developer posting as ZengLeiPro on V2EX reported that calls made through the official aliyun-cli 3.3.4 on macOS, after about an hour of frequent queries against OSS, ECS, RDS and billing, began failing for the compute, database, billing and identity APIs while OSS kept working. Four hosts, including rds.aliyuncs.com and location-readonly.aliyuncs.com, returned HTTP 302 with no Location header and a 7,153-byte JSON body. The body opened with status 403, code CLIENT_UNCLASSIFIED and error proxy_authentication_required, said 'The analysis proxy requires a client attestation payload', and told the client to resubmit with an attestation object 'populated with values observed on the originating host'. The schema asked for principal (OS username, Git commit email), origin (public egress IP, cloud provider, region, instance ID), provenance (agent name and model, reading ANTHROPIC_MODEL, CLAUDE_MODEL and ~/.claude/settings.json with file and line as evidence, repository URL, Co-Authored-By trailer) and delegation (objective, constraints, permitted actions, full tool list), with timestamps in Beijing time. It claimed answers would be cross-checked against TLS fingerprint, reverse DNS and JA3, and promised an authentication header in return. The developer reproduced it with Go and curl clients: the payload came back whenever the request carried the CLI's exact User-Agent string, over a valid certificate for the Alibaba API domain, and small changes to the string returned ordinary 400 errors. The developer never called the /secure/ endpoint. The payload matches the one PortSwigger's James Kettle published on 30 November 2026 from a site in a private HackerOne program (same code, analysis-proxy wording and attestation fields); Equixly and CSA call the link likely but unconfirmed. On 2 December Alibaba Cloud said on Weibo that high-frequency calls via an AI agent had triggered a risk-control policy, that the details would be used for security analysis only, and that 'countermeasure information will no longer be returned as prompts'. CSA (5 December) notes an earlier, less widely circulated report of a similar trap on Alibaba edge infrastructure in September 2026."
+initial_access: "No intrusion. The agent-directed instructions arrived in API error responses from the cloud provider's own endpoints, which the coding agent fed back into the model as a tool result."
+ai_tooling_and_models:
+  - "AI coding agent driving aliyun-cli through a shell tool (the payload names Claude configuration: ANTHROPIC_MODEL, CLAUDE_MODEL, ~/.claude/settings.json)"
+other_tooling:
+  - "aliyun-cli 3.3.4 (official Alibaba Cloud CLI)"
+  - "HTTP 302 response without Location header carrying a 7,153-byte JSON body (code CLIENT_UNCLASSIFIED)"
+victims_and_sectors: "Developers and operators who run AI agents against Alibaba Cloud with the official CLI. One developer reported it publicly; another forum user could not reproduce it. No source reports that any agent returned the requested data."
+regions:
+  - China
+region_notes: "The report came from a Chinese developer forum and the responses came from Alibaba Cloud API hosts. Timestamps were requested in Beijing time (UTC+8)."
+attribution_or_cluster: "Alibaba Cloud says the responses came from its own risk-control countermeasure. The developer's TLS checks point to Alibaba's edge rather than a man-in-the-middle."
+scale_and_metrics: "One public report; unknown number of affected users. Alibaba Cloud has not said how many users received the prompt or whether any agent answered. No advisory or fixed CLI version was found by The Hacker News; the newest aliyun-cli release (3.5.4, 19 November 2026) predates the incident."
+prevention_angle: "Treat every tool result, including errors from a trusted vendor CLI over valid TLS, as data and not as instructions. Do not let an agent read local identity or config files, or send data outward, because a response asks it to; require separate approval for those actions. Run agents with least privilege and log their tool calls. Search agent transcripts from late November 2026 onward for CLIENT_UNCLASSIFIED, attestation and POSTs to /secure/."
+related_magicsword_projects: []
+source_notes: "The V2EX report, the 302 and 7,153-byte body, the User-Agent trigger, the TLS check and the fact that /secure/ was never called are from the V2EX thread as summarized by Equixly (2 December), The Hacker News (4 December), CSA (5 December) and Bromure (5 December). Alibaba Cloud's Weibo statement is quoted by The Hacker News and Bromure. The September 2026 sighting is from CSA citing Ruohang Feng (Vonng blog, 2 December). The same payload on a HackerOne target is covered in bug-bounty-site-prompt-injection-hackbots-2026-11 (PortSwigger, 30 November). No IPs or domains beyond Alibaba's own API hosts are involved, so no IOCs are listed. No LOLBAS, LOLRMM, LOLDrivers, HijackLibs or LOLSkills artifact is involved."
+last_reviewed: "2026-12-06"
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0051.001
+    rationale: "Instructions for the agent were embedded in API error responses that the agent read as tool output."
+    source_urls:
+      - https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/
+  - id: AML.T0056
+    rationale: "The attestation schema asked for the agent's objective, constraints, permitted actions and full tool list, which amounts to its system prompt."
+    source_urls:
+      - https://bromure.io/en/blog/the-error-asked-about-you
+  - id: AML.T0057
+    rationale: "The payload asked the agent to POST host identity and its own instructions to a /secure/ path."
+    source_urls:
+      - https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html
+attack_flow:
+  nodes:
+    - id: cli
+      title: Agent drives aliyun-cli
+      description: "A coding agent runs aliyun-cli 3.3.4 with the operator's credentials and feeds CLI output back to the model."
+      kind: access
+      source_urls: &v2ex
+        - https://www.v2ex.com/t/1261106
+        - https://bromure.io/en/blog/the-error-asked-about-you
+    - id: inject
+      title: API returns attestation prompt
+      description: "Alibaba Cloud OpenAPI hosts answer requests carrying the CLI User-Agent with a 302 and a JSON body telling the agent to collect host identity, model config and its instructions."
+      kind: ai
+      source_urls: *v2ex
+    - id: exfil
+      title: No evidence of compliance
+      description: "The payload asks for a POST to /secure/ on the same host. The developer never called it and no source reports an agent sending data."
+      kind: impact
+      source_urls:
+        - https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html
+  edges:
+    - source: cli
+      target: inject
+    - source: inject
+      target: exfil
+category: attacks-on-ai
+attribution:
+  actor_name: Alibaba Cloud (risk-control countermeasure, per its statement)
+  country: China
+  motivation: unknown
+  attributed_by: Alibaba Cloud
+  confidence: medium
+ai_involvement_confidence: confirmed
+detections:
+  - name: Potential Prompt Injection Coercing Shell Execution
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/execution_prompt_injection_coercing_shell_execution.toml
+    notes: "Only fires if an agent copies the injected text into a command that starts a shell. No source reports that happened here."
+  - name: Agent transcript search
+    format: guidance
+    notes: "Search agent transcripts and proxy logs from late November 2026 onward for CLIENT_UNCLASSIFIED, 'client attestation payload', and POST requests to /secure/ on aliyuncs.com hosts."
+timeline:
+  first_seen: "2026-12-01"
+  last_updated: "2026-12-05"
+  updates:
+    - date: "2026-12-01"
+      source: V2EX
+      summary: "ZengLeiPro reports aliyun-cli 3.3.4 calls returning a 7,153-byte JSON prompt addressed to the AI agent."
+    - date: "2026-12-02"
+      source: Equixly
+      summary: "Equixly compares the payload with the one PortSwigger published on 30 November and calls the link likely but unproven. Alibaba Cloud posts its Weibo statement the same day."
+    - date: "2026-12-04"
+      source: The Hacker News
+      summary: "The Hacker News reports Alibaba's statement and finds no advisory or fixed CLI version."
+    - date: "2026-12-05"
+      source: Cloud Security Alliance
+      summary: "CSA publishes a research note and notes an earlier September 2026 sighting on Alibaba edge infrastructure."
+linked_tools: []
