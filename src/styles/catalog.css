@@ -28,8 +28,8 @@
   font-size: 11px;
 }
 .header-credit .magicsword-logo img {
-  width: 160px;
-  height: 56px;
+  width: 190px;
+  height: 76px;
   object-fit: contain;
 }
 .site-header .header-inner nav {
@@ -103,7 +103,7 @@
   margin-bottom: 28px;
 }
 .home-timeline .dot-chart {
-  max-height: 240px;
+  max-height: 300px;
 }
 .catalog-controls {
   border-top: 1px solid var(--line);
