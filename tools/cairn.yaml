@@ -34,5 +34,6 @@ linked_attacks:
   - socradar-strix-cairn-payment-processor-card-theft-2026-11
   - unit42-cairn-cl-sta-1238-2026-11
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
+  - cisa-agentic-offensive-frameworks-advisory-2026-11
 linked_actors:
   - norforge-aia0001

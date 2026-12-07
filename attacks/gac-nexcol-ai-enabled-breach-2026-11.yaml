@@ -1,0 +1,98 @@
+id: gac-nexcol-ai-enabled-breach-2026-11
+name: "Government of Canada: NEXCOL export permit system breached by actors using AI-enabled tools"
+date_reported: "2026-11-30"
+date_activity_start: "2026-11"
+date_activity_end: null
+researcher: Global Affairs Canada and the Office of the Chief Information Officer of the Government of Canada
+org: Government of Canada
+sources:
+  - url: https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html
+    title: Statement by Minister of Foreign Affairs on cyber security breach
+    publisher: Global Affairs Canada
+  - url: https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html
+    title: Statement from the Office of the Chief Information Officer of the Government of Canada on cyber threat activity
+    publisher: Treasury Board of Canada Secretariat
+  - url: https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html
+    title: Hackers Breach Canada's Military Export Permit System in Suspected AI-Assisted Attack
+    publisher: The Hacker News
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Both Government of Canada statements say the unauthorized activity appears to be the result of malicious cyber threat actors using AI-enabled tools. Neither names the tool, the model, or the evidence for that assessment."
+technique_summary: "On 30 November 2026 Minister of Foreign Affairs Anita Anand said Global Affairs Canada (GAC) became aware on 25 November of a cyber security breach involving the New Export Controls Online (NEXCOL) web-based system, which handles export permits, arms import permits, and related certificates. The breach was uncovered after the detection of unauthorized activity within Government of Canada networks that appears to be the result of malicious cyber threat actors using AI-enabled tools. NEXCOL was taken offline while protective measures were implemented and testing was completed, and all services were restored on 28 November. The same day the Office of the Chief Information Officer said the government had detected unauthorized activity in its networks over the past several weeks that appears to be the result of actors using AI-enabled tools, that similar incidents had been detected by other organizations in Canada and around the world, and that some public-facing web pages and services may be taken offline as a precaution while security patches are applied. The statements do not name the attackers, the vulnerabilities, the tools, or whether data was taken."
+initial_access: "Unknown. The CIO statement mentions security patches being applied to public-facing web pages and services, but neither statement names a vulnerability or a vector."
+ai_tooling_and_models:
+  - "AI-enabled tools, not named by the Government of Canada."
+other_tooling: []
+victims_and_sectors: "Global Affairs Canada's NEXCOL export controls system and other Government of Canada networks. GAC is contacting impacted NEXCOL users. The statements do not say what information was accessed."
+regions:
+  - Canada
+region_notes: "The victim is the Government of Canada."
+attribution_or_cluster: "Unknown. Neither statement names an actor or a country."
+scale_and_metrics: "Unauthorized activity over several weeks before 30 November 2026. NEXCOL offline until 28 November. No count of affected users or systems."
+prevention_angle: "The Cyber Centre guidance quoted by the CIO is that many of the underlying techniques and vulnerabilities are well known and AI lets actors use them faster, so patch internet-facing systems quickly and take exposed services offline when a patch cannot be applied in time."
+related_magicsword_projects: []
+source_notes: "Dates and wording are from the two 30 November 2026 Government of Canada statements. The Hacker News (1 December 2026) adds context, including that the government has not said whether data was accessed. The government does not say how it determined AI-enabled tools were used. Related entries: cisa-agentic-offensive-frameworks-advisory-2026-11, uk-dwp-ai-enabled-cyberattack-2026-11, college-board-ai-tools-account-access-2026-11, and ncsc-switzerland-first-ai-agent-attacks-2026-11."
+last_reviewed: "2026-12-01"
+confidence: medium
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "The Government of Canada says the activity appears to be the result of threat actors using AI-enabled tools. It does not name the tool."
+    source_urls:
+      - https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html
+attack_flow:
+  nodes:
+    - id: activity
+      title: Weeks of unauthorized activity
+      description: "The Government of Canada detected unauthorized activity in its networks over several weeks that appears to come from actors using AI-enabled tools."
+      kind: ai
+      source_urls:
+        - https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html
+    - id: nexcol
+      title: NEXCOL breach found on 25 November
+      description: "GAC became aware of a breach involving the NEXCOL export controls system on 25 November 2026."
+      kind: access
+      source_urls: &gac
+        - https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html
+    - id: offline
+      title: NEXCOL offline, restored 28 November
+      description: "NEXCOL was taken offline for containment and testing and all services were restored on 28 November. GAC is contacting impacted users."
+      kind: impact
+      source_urls: *gac
+  edges:
+    - source: activity
+      target: nexcol
+    - source: nexcol
+      target: offline
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unknown
+  country: Unknown
+  motivation: unknown
+  attributed_by: Government of Canada
+  confidence: low
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: No public indicators
+    format: guidance
+    notes: "The Government of Canada published no indicators, vulnerabilities, or tools. Prioritize patching of public-facing web applications and watch for machine-speed bursts of requests and retries from one source."
+timeline:
+  first_seen: "2026-11"
+  last_updated: "2026-12-01"
+  updates:
+    - date: "2026-11-25"
+      source: Global Affairs Canada
+      summary: "GAC becomes aware of the NEXCOL breach."
+    - date: "2026-11-28"
+      source: Global Affairs Canada
+      summary: "All NEXCOL services are restored."
+    - date: "2026-11-30"
+      source: Government of Canada
+      summary: "Minister Anand and the Office of the CIO publish statements attributing the activity to actors that appear to be using AI-enabled tools."
+linked_tools: []

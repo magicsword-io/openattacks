@@ -27,16 +27,16 @@ const groups = years.map((year) => ({
     .sort((a, b) => a.ai_role.localeCompare(b.ai_role)),
 }));
 const chartID = large ? "timeline-overview" : "home-overview";
-const chartWidth = 1000;
+const chartWidth = 1400;
 const plotInset = 13;
 const plotWidth = chartWidth - plotInset * 2;
 const yearWidth = plotWidth / years.length;
-const columnGap = 14;
+const columnGap = 17;
 const columns = Math.max(
   4,
-  Math.min(14, Math.floor((yearWidth - 30) / columnGap)),
+  Math.min(22, Math.floor((yearWidth - 30) / columnGap)),
 );
-const rowHeight = 16;
+const rowHeight = 17;
 const baseline = Math.max(
   205,
   Math.ceil(
@@ -149,7 +149,7 @@ const chartHeight = baseline + 49;
                   class="attack-dot"
                   cx={dotStart + (j % columns) * columnGap}
                   cy={baseline - 12 - Math.floor(j / columns) * rowHeight}
-                  r="5"
+                  r="5.5"
                   fill={roles[entry.ai_role].color}
                 >
                   <title>{entry.name} · {roles[entry.ai_role].label}{frameworkLabel(entry) ? ` · ${frameworkLabel(entry)}` : ""}</title>
@@ -159,7 +159,7 @@ const chartHeight = baseline + 49;
                     class="framework-ring"
                     cx={dotStart + (j % columns) * columnGap}
                     cy={baseline - 12 - Math.floor(j / columns) * rowHeight}
-                    r="7.1"
+                    r="7.7"
                   />
                 ) : null}
               </g>
