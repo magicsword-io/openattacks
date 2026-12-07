@@ -12,15 +12,18 @@ sources:
   - url: https://infosec.exchange/@TheDFIRReport/117677263296711588
     title: "Inside a threat actor's open directory: automated, full-chain attacks on fintech"
     publisher: The DFIR Report
+  - url: https://x.com/TheDFIRReport/status/2126291646870683991
+    title: "Primary: gpt-5-mini / Secondary: DeepSeek-V4-Flash"
+    publisher: The DFIR Report
 magicsword_coverage: []
 borderline: false
 borderline_note: null
 ai_role: attacker_uses_ai_as_operator
 ai_role_detail: "The DFIR Report recovered the operator's engagement logs and says ARTEX produced them while running a templated full-chain playbook. The human operator is unidentified. The logs are the evidence that an agent wrote the findings."
-technique_summary: "The DFIR Report (25 November 2026) says that while reviewing an exposed open directory it recovered the operator's own engagement logs, produced by ARTEX running a templated full-chain playbook across dozens of fintech, crypto-payment, and iGaming targets. The logs hold 46 documented findings, each with reproduction steps and in many cases exfiltrated secrets: 11 Critical, 13 High, 16 Medium, and 6 Low. Recurring tradecraft is cloud credentials, including API keys and database passwords, harvested from publicly exposed database dumps and backup files; path traversal escalated to production database credentials and root SSH private keys, which the report treats as full host and lateral compromise; Redis reached via Gopher SSRF and then abused for remote code execution; secrets lifted from front-end JavaScript bundles (Vite, Angular, and Ember), including access passwords, 2FA seeds, and live payment keys; IDOR and broken object-level authorization exposing customer PII at scale; and exposed Spring Boot Actuator, Prometheus /metrics, and public Swagger. Victims are unnamed. The post publishes no indicators. The evidence is the recovered operator artifacts in the open directory. Related entries: microsoft-artex-github-secrets-keyvault-2026-11 and wiz-artex-harvester-cyberstrikeai-cloud-intrusions-2026-11."
+technique_summary: "The DFIR Report (25 November 2026) says that while reviewing an exposed open directory it recovered the operator's own engagement logs, produced by ARTEX running a templated full-chain playbook across dozens of fintech, crypto-payment, and iGaming targets. The logs hold 46 documented findings, each with reproduction steps and in many cases exfiltrated secrets: 11 Critical, 13 High, 16 Medium, and 6 Low. Recurring tradecraft is cloud credentials, including API keys and database passwords, harvested from publicly exposed database dumps and backup files; path traversal escalated to production database credentials and root SSH private keys, which the report treats as full host and lateral compromise; Redis reached via Gopher SSRF and then abused for remote code execution; secrets lifted from front-end JavaScript bundles (Vite, Angular, and Ember), including access passwords, 2FA seeds, and live payment keys; IDOR and broken object-level authorization exposing customer PII at scale; and exposed Spring Boot Actuator, Prometheus /metrics, and public Swagger. Victims are unnamed. The 25 November post publishes no indicators. On 27 November The DFIR Report replied that the models in the recovered logs are primary gpt-5-mini and secondary DeepSeek-V4-Flash. The attached screenshot shows those model strings in LLM profile records named proxy-gpt5mini (priority 11) and proxy-deepseek (priority 10). The evidence is the recovered operator artifacts in the open directory. Related entries: microsoft-artex-github-secrets-keyvault-2026-11 and wiz-artex-harvester-cyberstrikeai-cloud-intrusions-2026-11."
 initial_access: "The recovered logs document several paths, not one vector for every target: publicly exposed database dumps and backup files, path traversal, Gopher SSRF to Redis, secrets in front-end bundles, IDOR, and exposed Actuator, metrics, and Swagger."
 ai_tooling_and_models:
-  - "ARTEX. The DFIR Report says the engagement logs were produced by ARTEX. It does not name the model."
+  - "ARTEX. The DFIR Report says the engagement logs were produced by ARTEX. On 27 November it named the models in those logs: primary gpt-5-mini and secondary DeepSeek-V4-Flash."
 frameworks:
   - artex
 other_tooling: []
@@ -32,8 +35,8 @@ attribution_or_cluster: "Unknown operator. The DFIR Report attributes the logs t
 scale_and_metrics: "Dozens of fintech, crypto-payment, and iGaming targets. 46 documented findings with reproduction steps: 11 Critical, 13 High, 16 Medium, and 6 Low. Many findings include exfiltrated secrets. No victim names and no intrusion dates in the post."
 prevention_angle: "Remove public database dumps and backups. Keep secrets out of front-end bundles, and rotate any that were shipped, including 2FA seeds and payment keys. Fix path traversal and object-level authorization. Restrict Spring Boot Actuator, Prometheus /metrics, and public Swagger. Protect Redis and block Gopher and other SSRF to internal services."
 related_magicsword_projects: []
-source_notes: "The finding counts, sectors, and tradecraft are from The DFIR Report's 25 November 2026 posts on X and Mastodon. Both URLs returned HTTP 200 when checked. The post does not name victims, dates of the intrusions, a model, or indicators. The evidence class for this entry is recovered operator artifacts: the engagement logs in the open directory. Link microsoft-artex-github-secrets-keyvault-2026-11 and wiz-artex-harvester-cyberstrikeai-cloud-intrusions-2026-11. This is a separate operator and a separate set of targets from those entries."
-last_reviewed: "2026-11-26"
+source_notes: "The finding counts, sectors, and tradecraft are from The DFIR Report's 25 November 2026 posts on X and Mastodon. Both URLs returned HTTP 200 when checked. The model names are from the 27 November 2026 reply, whose screenshot shows gpt-5-mini and DeepSeek-V4-Flash in the operator's LLM profile configuration. The posts do not name victims, dates of the intrusions, or indicators. The evidence class for this entry is recovered operator artifacts: the engagement logs in the open directory. Link microsoft-artex-github-secrets-keyvault-2026-11 and wiz-artex-harvester-cyberstrikeai-cloud-intrusions-2026-11. This is a separate operator and a separate set of targets from those entries."
+last_reviewed: "2026-11-29"
 confidence: high
 iocs:
   domains: []
@@ -46,6 +49,7 @@ atlas_techniques:
     source_urls:
       - https://x.com/TheDFIRReport/status/2125579155857121643
       - https://infosec.exchange/@TheDFIRReport/117677263296711588
+      - https://x.com/TheDFIRReport/status/2126291646870683991
   - id: AML.T0053
     rationale: "The logs document findings with reproduction steps. The report presents them as the output of the ARTEX playbook, not as a hand-written report."
     source_urls:
@@ -65,6 +69,7 @@ attack_flow:
       source_urls: &dfir
         - https://x.com/TheDFIRReport/status/2125579155857121643
         - https://infosec.exchange/@TheDFIRReport/117677263296711588
+        - https://x.com/TheDFIRReport/status/2126291646870683991
     - id: dumps
       title: Secrets in public dumps and backups
       description: "Cloud credentials, including API keys and database passwords, were harvested from publicly exposed database dumps and backup files."
@@ -115,17 +120,20 @@ attribution:
   motivation: unknown
   attributed_by: The DFIR Report
   confidence: low
-ai_involvement_confidence: vendor-asserted
+ai_involvement_confidence: confirmed
 detections:
   - name: Public dumps, Gopher SSRF, and bundle secrets
     format: guidance
-    notes: "The DFIR Report publishes no indicators. No public Sigma, Splunk, or Elastic rule checked for this entry is specific to these fintech findings. Hunt exposed database dumps and backups, path traversal that returns credential files or private keys, Gopher SSRF to Redis, secrets in Vite, Angular, or Ember bundles, IDOR on customer objects, and unauthenticated Spring Boot Actuator, Prometheus /metrics, and Swagger."
+    notes: "The DFIR Report publishes no indicators for these fintech findings. A security-detections-mcp search on 29 November 2026 for path traversal, gopher, actuator, and Spring Boot returned generic web path-traversal queries and Windows command-line traversal rules, and no rule for Gopher SSRF to Redis or an unauthenticated Spring Boot Actuator. Those generic rules are not cited because the post publishes no request strings. Hunt exposed database dumps and backups, path traversal that returns credential files or private keys, Gopher SSRF to Redis, secrets in Vite, Angular, or Ember bundles, IDOR on customer objects, and unauthenticated Spring Boot Actuator, Prometheus /metrics, and Swagger."
 timeline:
   first_seen: null
-  last_updated: "2026-11-26"
+  last_updated: "2026-11-27"
   updates:
     - date: "2026-11-25"
       source: The DFIR Report
       summary: "The DFIR Report posts the open-directory write-up on X and Mastodon: 46 ARTEX findings across dozens of fintech, crypto-payment, and iGaming targets. Intrusion dates are not given."
+    - date: "2026-11-27"
+      source: The DFIR Report
+      summary: "The DFIR Report names the models in the recovered logs as primary gpt-5-mini and secondary DeepSeek-V4-Flash. The attached screenshot shows those strings in LLM profile records."
 linked_tools:
   - artex

@@ -1,0 +1,91 @@
+id: college-board-ai-tools-account-access-2026-11
+name: "College Board: sophisticated AI tools used to access account creation and CSS Profile systems"
+date_reported: "2026-11-29"
+date_activity_start: null
+date_activity_end: null
+researcher: College Board
+org: College Board
+sources:
+  - url: https://newsroom.collegeboard.org/securityupdate
+    title: Security update
+    publisher: College Board
+  - url: https://www.infosecurity-magazine.com/news/ai-attack-college-board-financial/
+    title: AI-Linked Attack on College Board Disrupts Financial Aid Applications
+    publisher: Infosecurity Magazine
+  - url: https://www.malwarebytes.com/blog/news/2026/11/hackers-trigger-password-resets-in-college-board-breach
+    title: Hackers trigger password resets in College Board breach
+    publisher: Malwarebytes
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "College Board says its preliminary assessment is that the activity involved sophisticated AI tools that have recently been leveraged to gain access to the systems of other major institutions worldwide. It does not name the tools."
+technique_summary: "College Board, the US non-profit behind the SAT and AP exams, says it identified unauthorized activity affecting certain user accounts and products. Its preliminary assessment is that the activity involved sophisticated AI tools that have recently been leveraged to gain access to the systems of other major institutions worldwide. The activity involved access to the systems students and professionals use to create new College Board accounts and to submit CSS Profile applications for financial aid. That access let the actors read basic account information for a subset of users and initiate password resets in some cases. College Board disabled new account creation, took CSS Profile offline, disabled accounts where it detected the unauthorized activity, notified federal law enforcement, and says it has no evidence of improper access to its repository of test scores and content. James Coker (Infosecurity Magazine) reported the statement on 30 November 2026."
+initial_access: "Unknown. College Board names the affected systems, account creation and CSS Profile, but not the vector."
+ai_tooling_and_models:
+  - "Sophisticated AI tools, not named by College Board."
+other_tooling: []
+victims_and_sectors: "College Board, an education non-profit, and a subset of its users, mostly students and professionals."
+regions:
+  - United States
+region_notes: "College Board is a US organization."
+attribution_or_cluster: "Unknown."
+scale_and_metrics: "A subset of users had basic account information accessed, and some had password resets triggered. No count given."
+prevention_angle: "Watch account creation and password reset flows for machine-speed abuse, rate limit them, and require a second factor. College Board added one-time codes by email or text for all accounts."
+related_magicsword_projects: []
+source_notes: "The AI assessment is College Board's own preliminary assessment on its security update page. Infosecurity Magazine dates the statement to 29 November 2026. Malwarebytes covers the password reset activity. Related entries: cisa-agentic-offensive-frameworks-advisory-2026-11, gac-nexcol-ai-enabled-breach-2026-11, and uk-dwp-ai-enabled-cyberattack-2026-11."
+last_reviewed: "2026-12-01"
+confidence: medium
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "College Board says the activity involved sophisticated AI tools. It does not name them."
+    source_urls:
+      - https://newsroom.collegeboard.org/securityupdate
+attack_flow:
+  nodes:
+    - id: tools
+      title: Sophisticated AI tools
+      description: "College Board's preliminary assessment is that the activity involved AI tools also used against other major institutions."
+      kind: ai
+      source_urls: &cb
+        - https://newsroom.collegeboard.org/securityupdate
+    - id: access
+      title: Account creation and CSS Profile systems
+      description: "The actors accessed the systems used to create accounts and submit CSS Profile financial aid applications."
+      kind: access
+      source_urls: *cb
+    - id: resets
+      title: Account data read and resets triggered
+      description: "Basic account information for a subset of users was accessed and password resets were initiated in some cases. Account creation and CSS Profile were taken offline."
+      kind: impact
+      source_urls: *cb
+  edges:
+    - source: tools
+      target: access
+    - source: access
+      target: resets
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unknown
+  country: Unknown
+  motivation: unknown
+  attributed_by: College Board
+  confidence: low
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Account workflow abuse
+    format: guidance
+    notes: "No indicators were published. Monitor account creation and password reset endpoints for bursts of requests from few sources."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-01"
+  updates:
+    - date: "2026-11-29"
+      source: College Board
+      summary: "College Board posts its security update naming sophisticated AI tools."
+linked_tools: []

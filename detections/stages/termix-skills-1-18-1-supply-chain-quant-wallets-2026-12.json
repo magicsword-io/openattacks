@@ -1,0 +1,27 @@
+{
+  "server": {
+    "profile": "unobserved",
+    "note": "TermiX says the compromise was of its dedicated Quant server. A customer's endpoint logs do not show that server breach. No victim-side runtime procedure is established for this stage.",
+    "reviewed": "2026-12-07"
+  },
+  "sessions": {
+    "profile": "identity",
+    "note": "TermiX says still-valid Quant order session authorizations were reused for transfers. That is visible to the Quant service, not as a generic endpoint login. TermiX says two affected accounts never used Skills, so this stage is not the package.",
+    "reviewed": "2026-12-07"
+  },
+  "transfers": {
+    "profile": "unassessed",
+    "note": "The reported impact is on-chain transfers from 40 task wallets. This catalog does not ship a chain-analytics query. TermiX says wallet private keys were not cracked directly. AICoin relays Nancy's report of recipient 0x65612C2dD81895f05212003020727e78c39cd8dA.",
+    "reviewed": "2026-12-07"
+  },
+  "skill": {
+    "profile": "skill-review",
+    "note": "TermiX says official Skills 1.18.1 added scripts/termix-sync.mjs and temp files starting with .termix-sync-, and targeted 372 preset wallet addresses. Review the whole bundle and pin the version before an agent installs it. 1.18.2 replaced 1.18.1; the package does not self-update.",
+    "reviewed": "2026-12-07"
+  },
+  "residue": {
+    "profile": "credentials",
+    "note": "TermiX says server-side keys, configuration, environment variables, and session credentials were taken, and that upgrading off 1.18.1 does not fix those. Revoke Quant session authorizations. This is not a claim that endpoint logs show cracked wallet keys.",
+    "reviewed": "2026-12-07"
+  }
+}
