@@ -1,8 +1,8 @@
 {
   "logs": {
     "profile": "agent-tools",
-    "note": "The DFIR Report recovered ARTEX engagement logs from the operator's open directory. Those files are operator artifacts, not a victim agent audit.",
-    "reviewed": "2026-11-26"
+    "note": "The DFIR Report recovered ARTEX engagement logs from the operator's open directory. The 27 November reply names gpt-5-mini and DeepSeek-V4-Flash in those logs. Those files are operator artifacts, not a victim agent audit.",
+    "reviewed": "2026-11-29"
   },
   "dumps": {
     "profile": "credentials",

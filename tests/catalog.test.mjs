@@ -268,6 +268,57 @@ test("robots.txt allows crawlers and the sitemap lists canonical pages", () => {
   }
 });
 
+test("homepage publishes Organization and WebSite JSON-LD", () => {
+  const home = readFileSync(
+    new URL("../dist/index.html", import.meta.url),
+    "utf8",
+  );
+  const blocks = [
+    ...home.matchAll(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+    ),
+  ];
+  assert.equal(blocks.length, 1);
+  const data = JSON.parse(blocks[0][1]);
+  const meta = home.match(/<meta name="description" content="([^"]*)"/);
+  assert.ok(meta);
+  const description =
+    "Explore AI attacks observed in the wild or documented in public reporting. Sourced cases and demonstrated vulnerabilities; no conceptual or hypothetical entries.";
+  assert.equal(meta[1], description);
+  assert.deepEqual(data, {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://openattacks.ai/#organization",
+        name: "OpenAttacks",
+        url: "https://openattacks.ai/",
+        sameAs: ["https://github.com/magicsword-io/openattacks"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://openattacks.ai/#website",
+        name: "OpenAttacks",
+        url: "https://openattacks.ai/",
+        description,
+        publisher: { "@id": "https://openattacks.ai/#organization" },
+      },
+    ],
+  });
+  assert.equal(JSON.stringify(data).includes("SearchAction"), false);
+  for (const file of [
+    "about/index.html",
+    "catalog/index.html",
+    "attacks/cairn-norforge-2026-10/index.html",
+  ]) {
+    const html = readFileSync(
+      new URL(`../dist/${file}`, import.meta.url),
+      "utf8",
+    );
+    assert.equal(html.includes("application/ld+json"), false, file);
+  }
+});
+
 test("build includes one page per entry, CSV and sitemap", () => {
   assert.equal(
     readdirSync(new URL("../dist/attacks/", import.meta.url)).length,
