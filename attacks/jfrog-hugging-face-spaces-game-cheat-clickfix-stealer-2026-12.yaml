@@ -1,0 +1,159 @@
+id: jfrog-hugging-face-spaces-game-cheat-clickfix-stealer-2026-12
+name: "JFrog: 3,501 Hugging Face Spaces push fake game cheats to ClickFix and a stealer"
+date_reported: "2026-12-01"
+date_activity_start: "2026-11-25"
+date_activity_end: "2026-11-30"
+researcher: Guy Korolevski, Andrii Polkovnychenko, Ofri Ouzan
+org: JFrog Security Research
+sources:
+  - url: https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+    title: "Game Cheats, Real Theft: Malware Lures Across 3,500+ Hugging Face Spaces"
+    publisher: JFrog Security Research
+  - url: https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html
+    title: Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures
+    publisher: The Hacker News
+magicsword_coverage: []
+borderline: true
+borderline_note: "Hugging Face Spaces, an AI app-hosting platform, is the distribution surface. JFrog does not describe the attacker using an AI model or attacking one. The entry is kept because AI platform pages, and 201 model repositories on the same accounts, carried the lures."
+ai_role: other
+ai_role_detail: "Hugging Face Spaces served static doorway pages for fake game cheats. Some of the 175 Hugging Face accounts appear hijacked, and 201 model repositories on the same accounts held the same lure pages or nothing. No AI model is part of the infection chain."
+technique_summary: "JFrog Security Research (Guy Korolevski, Andrii Polkovnychenko and Ofri Ouzan, 1 December 2026) found 3,501 Hugging Face Spaces linked to 1,559 GitHub repositories, all advertising game cheats, bots and auto-farm tools. On Hugging Face, 175 older accounts, most registered in 2025, carried about twenty Spaces each, all created the same day, and some accounts appear hijacked because they link to real X, GitHub and LinkedIn profiles. 201 model repositories sit on the same accounts. On GitHub, the 1,559 repositories sit on 1,557 accounts registered about two weeks earlier, and the accounts traded around 340,000 stars, about 200 per repository. The current wave ran from 20:50 UTC on 29 November to just before 08:00 UTC on 30 November 2026, one repository roughly every half minute. An earlier wave of about 500 repositories around 28 November was already removed by GitHub with its accounts, and a third wave survives only as a repository named on a Hugging Face page from 25 November. JFrog followed Peroxide Script GUI, a supposed Roblox tool: Space v3nn7/peroxide-script-gui to GitHub vulture-spruce/peroxide-script-gui, whose docs/DOWNLOAD.md links to rateclue[.]com/installer.php?ver=peroxide-script-gui. That page showed a 'Verified Windows x64 Release', a SHA-256 that matched the file and a 'Clean (0/72)' badge with no scan behind it. It used ClickFix: copy the install command, press Win+R, paste and press Enter, which runs a hidden PowerShell irm | iex cradle. The page checked navigator.webdriver and collected a WebGL GPU identifier before serving the command. A PowerShell-style request to simpol[.]info/get/peroxide-script-gui returned a loader that prints 'Official Setup' messages, profiles GPU, device IDs, CPU, RAM, disk, user, OS and process names, posts the hashed profile to /api/v2/init/peroxide-script-gui and evaluates the reply. The second path is a ZIP with PIN 5852 holding PeroxideScriptGUI-Setup.exe, Microsoft-signed vcruntime140.dll and vcruntime140_1.dll, and Launch-PeroxideScriptGUI-Setup.cmd. The EXE is a Go wrapper that decodes an embedded PE with six byte transforms and runs it in memory. The stealer, not matched to a known family, targets Chromium Login Data and Network\\Cookies, Firefox logins.json and key4.db, history, autofill and extension storage, Roblox RobloxCookies.dat, Steam config.vdf, local.vdf and ConnectCache, clipboard text and screenshots. It talks to buggergame[.]onl and reads its current server from Ethereum contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF (selector 0xc2fb26a6, domain()) through rpc.mevblocker.io. The contract has 14 updates. On 27 November it changed from voltolse[.]com to tefhvibe[.]com, and earlier values included devpse[.]wiki. JFrog reported the network to Hugging Face and GitHub. Hugging Face disabled the affected Spaces. No victim count is known. Related Hugging Face reporting: aikido-hugging-face-deepsite-phishing-pages-2026-11 and malspark-mir2k-timdedid-poisoned-gguf-chat-templates-2026-11."
+initial_access: "A user searching for a game cheat lands on a Hugging Face Space, follows it to a GitHub download document and a fake release page, then pastes a PowerShell command into Win+R (ClickFix) or runs the installer from a password-protected ZIP."
+ai_tooling_and_models:
+  - "Hugging Face Spaces (static pages) used as doorway pages, 3,501 Spaces on 175 accounts"
+  - "201 Hugging Face model repositories on the same accounts, some holding the same lure pages"
+other_tooling:
+  - "PowerShell irm | iex cradle pasted into the Win+R Run dialog (ClickFix)"
+  - "Go wrapper that decodes and maps an embedded native stealer in memory"
+  - "EtherHiding: Ethereum smart contract read through rpc.mevblocker.io for the current C2 domain"
+  - "1,559 GitHub repositories on 1,557 accounts with about 340,000 traded stars"
+victims_and_sectors: "Gamers looking for Roblox and other game cheats. No victim count or organization is named."
+regions:
+  - unknown
+region_notes: "JFrog names no victim country."
+attribution_or_cluster: "Unknown operator. JFrog does not attribute the network."
+scale_and_metrics: "3,501 Spaces on 175 Hugging Face accounts, 201 model repositories, 1,559 GitHub repositories on 1,557 accounts, about 340,000 stars, three waves from 25 to 30 November 2026, 14 contract updates. Lure pages, not infections."
+prevention_angle: "Turn off the Run dialog for users who do not need it and prevent PowerShell from running for standard users. Do not run commands pasted from a download page. If a command or installer ran, isolate the machine and revoke browser, Steam and Roblox sessions and passwords from a clean device."
+related_magicsword_projects: []
+source_notes: "Counts, dates, paths, decoding steps and indicators are from the JFrog post and its IOC section. The Hacker News restates it. Censys (2 December 2026): buggergame[.]onl, tefhvibe[.]com and simpol[.]info resolve to Cloudflare. buggergame[.]onl was first seen on 22 November 2026 and tefhvibe[.]com got A records on 27 November 2026, the day of the contract change. rateclue[.]com resolves to 103.86.177[.]4, a shared web-hosting IP with about 4,900 other names, so it is not listed as an attacker IP. voltolse[.]com had no DNS records in Censys. The PowerShell command text is an image in the JFrog post and is described, not copied. LOLBAS does not list PowerShell."
+last_reviewed: "2026-12-02"
+confidence: high
+iocs:
+  domains:
+    - buggergame[.]onl
+    - rateclue[.]com
+    - simpol[.]info
+    - tefhvibe[.]com
+    - voltolse[.]com
+    - devpse[.]wiki
+  ips: []
+  hashes:
+    - 88101c260b855ddfe5b2502d477d8fdc7f6da4f2d2840b97152505d0c4ea005c
+    - 14d3ae0736e28aed5e14316677f38fadbf35f69cdfa13dc44743d0cad59c481f
+    - a7da9863573f91c816a716417495fee418a9c3c701efd84a95191d98aa4072d5
+  urls:
+    - hxxps://rateclue[.]com/installer.php?ver=peroxide-script-gui
+    - hxxps://simpol[.]info/get/peroxide-script-gui
+    - hxxps://simpol[.]info/api/v2/init/peroxide-script-gui
+    - hxxps://simpol[.]info/api/v2/cli-snippet/peroxide-script-gui
+    - hxxps://simpol[.]info/dl/peroxide-script-gui-v1.0.7-x64.zip
+    - https://huggingface.co/spaces/v3nn7/peroxide-script-gui
+    - https://github.com/vulture-spruce/peroxide-script-gui
+atlas_techniques:
+  - id: AML.T0052
+    rationale: "Hugging Face Spaces and GitHub repositories advertise fake game cheats that lead to a ClickFix page and a malicious installer."
+    source_urls:
+      - https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+  - id: AML.T0079
+    rationale: "The operator staged 3,501 Spaces on 175 Hugging Face accounts, some apparently hijacked, plus 201 model repositories on the same accounts."
+    source_urls:
+      - https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+  - id: AML.T0011
+    rationale: "The victim runs the pasted PowerShell command or the installer from the ZIP."
+    source_urls:
+      - https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+attack_flow:
+  nodes:
+    - id: space
+      title: Hugging Face Space to GitHub
+      description: "A Space for a fake cheat links to a GitHub repository with farmed stars, whose download document sends visitors to an outside release page."
+      kind: access
+      source_urls: &jfrog
+        - https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/
+    - id: clickfix
+      title: Win+R, paste, Enter
+      description: "The fake release page tells visitors to paste an install command into the Run dialog. It runs a hidden PowerShell irm | iex cradle that profiles the host and evaluates the server reply."
+      kind: execution
+      source_urls: *jfrog
+    - id: zip
+      title: PIN 5852 ZIP with a Go wrapper
+      description: "The alternative ZIP holds a Go EXE that decodes an embedded stealer and runs it in memory."
+      kind: execution
+      source_urls: *jfrog
+    - id: steal
+      title: Browser, Steam and Roblox theft
+      description: "The stealer takes browser passwords, cookies and extension storage, Roblox and Steam sessions, clipboard and screenshots, and gets its server from an Ethereum contract."
+      kind: impact
+      source_urls: *jfrog
+  edges:
+    - source: space
+      target: clickfix
+    - source: space
+      target: zip
+    - source: clickfix
+      target: steal
+    - source: zip
+      target: steal
+category: attacks-on-ai
+attribution:
+  actor_name: "Unknown game-cheat lure operator"
+  country: Unknown
+  motivation: financially-motivated
+  attributed_by: JFrog Security Research
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: Suspicious ClickFix/FileFix Execution Pattern
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_clickfix_filefix_execution.yml"
+    notes: "Windows process creation. Commands launched from explorer.exe after a paste into the Run dialog."
+  - name: Potentially Suspicious Command Executed Via Run Dialog Box - Registry
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_runmru_susp_command_execution.yml"
+    notes: "Windows registry. RunMRU entries containing PowerShell download commands."
+  - name: PowerShell Download and Execution Cradles
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_download_iex.yml"
+    notes: "Windows process creation. irm or iwr piped to iex, as in the pasted command."
+  - name: Windows RunMRU Command Execution
+    format: splunk
+    url: "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_runmru_command_execution.yml"
+    notes: "Windows registry telemetry. Commands typed or pasted into the Run dialog."
+  - name: Windows Content Copied from Browser was Executed
+    format: splunk
+    url: "https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_content_copied_from_browser_was_executed.yml"
+    notes: "Windows process telemetry. Execution of content copied from a browser, the ClickFix pattern."
+  - name: Potential ClickFix Command via Windows Run Dialog
+    format: elastic
+    url: "https://github.com/elastic/detection-rules/blob/main/rules/windows/execution_windows_clickfix_runmru.toml"
+    notes: "Windows registry events. RunMRU values with download-and-execute commands."
+timeline:
+  first_seen: "2026-11-25"
+  last_updated: "2026-12-01"
+  updates:
+    - date: "2026-11-25"
+      source: JFrog Security Research
+      summary: "The oldest wave survives only as a repository named on a Hugging Face page."
+    - date: "2026-11-27"
+      source: JFrog Security Research
+      summary: "The Ethereum contract changes the C2 domain from voltolse[.]com to tefhvibe[.]com."
+    - date: "2026-11-28"
+      source: JFrog Security Research
+      summary: "A wave of about 500 repositories goes live and is later removed by GitHub with its accounts."
+    - date: "2026-11-29"
+      source: JFrog Security Research
+      summary: "From 20:50 UTC the current wave publishes 1,559 repositories in about 11 hours."
+    - date: "2026-12-01"
+      source: JFrog Security Research
+      summary: "JFrog publishes the research. Hugging Face disables the affected Spaces."
+linked_tools: []

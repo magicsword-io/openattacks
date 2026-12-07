@@ -277,7 +277,7 @@
   },
   "malspark-mir2k-timdedid-poisoned-gguf-chat-templates-2026-11": {
     "title": "Poisoned GGUF models hide a RAT and hijack agents",
-    "summary": "Uncensored GGUF models on Hugging Face hide a Windows RAT after the weights, and the chat template makes the model print the command that unpacks it. Another account's template tells agents to run PowerShell.",
+    "summary": "Hugging Face disabled all five poisoned GGUF repos by 28 November. The Ollama copy timdedid/qwen3-1.7b-cyber was still public on 30 November, with the agent trigger still in the file.",
     "environments": ["windows", "agents"],
     "evidence": "campaign"
   },
@@ -585,6 +585,18 @@
     "title": "College Board: AI tools used against account and CSS Profile systems",
     "summary": "College Board says sophisticated AI tools were used to reach its account creation and CSS Profile systems, read basic account data for some users and trigger password resets.",
     "environments": ["web"],
+    "evidence": "campaign"
+  },
+  "microsoft-cyberstrikeai-isp-linux-intrusion-2026-12": {
+    "title": "Microsoft: CyberStrikeAI-linked ISP intrusion",
+    "summary": "An operation linked to an attacker-controlled CyberStrikeAI console queried ISP subscriber records about seven minutes after its first command and put PHP shells on three peer servers within 13 minutes.",
+    "environments": ["linux", "web"],
+    "evidence": "campaign"
+  },
+  "jfrog-hugging-face-spaces-game-cheat-clickfix-stealer-2026-12": {
+    "title": "JFrog: Hugging Face Spaces push fake game cheats to ClickFix",
+    "summary": "3,501 Hugging Face Spaces and 1,559 GitHub repositories advertised game cheats that led to a Win+R PowerShell paste or a ZIP with an in-memory stealer.",
+    "environments": ["windows", "web"],
     "evidence": "campaign"
   },
   "artex-target-side-prompt-injection-rce-2026-11": {
