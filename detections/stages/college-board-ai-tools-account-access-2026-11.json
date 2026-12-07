@@ -1,0 +1,17 @@
+{
+  "tools": {
+    "profile": "unassessed",
+    "note": "College Board does not name the AI tools.",
+    "reviewed": "2026-12-01"
+  },
+  "access": {
+    "profile": "web",
+    "note": "Account creation and CSS Profile web systems.",
+    "reviewed": "2026-12-01"
+  },
+  "resets": {
+    "profile": "impact",
+    "note": "Basic account data accessed and some password resets triggered.",
+    "reviewed": "2026-12-01"
+  }
+}

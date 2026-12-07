@@ -1,0 +1,142 @@
+id: checkpoint-roblox-extension-infostealers-agents-md-2026-12
+name: "Check Point: Roblox YouTube lures sideload Chrome infostealers; AI-assisted development is suggested, not proven"
+date_reported: "2026-12-04"
+date_activity_start: "2026-01"
+date_activity_end: "2026-12-04"
+researcher: Alexey Bukhteyev
+org: Check Point Research
+sources:
+  - url: https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+    title: "Hidden Infostealers in Browser Extensions: A YouTube Campaign Targeting Roblox Players"
+    publisher: Check Point Research
+borderline: false
+borderline_note: null
+ai_role: ai_credential_theft
+ai_role_secondary: attacker_uses_ai_as_operator
+ai_role_detail: "Check Point reports that the extensions steal browser cookies, including sessions for AI assistants and AI developer or API platforms. That theft is described as observed behavior. Separately, Check Point says artifacts suggest AI-assisted development and does not present that as proven. The RoMulti extension from romulti[.]app accidentally included an AGENTS.md file written as instructions for an AI coding agent, with backend deployment paths, an instruction not to mention cookie on marketing pages, and the names roshade and rbxlighting. A comment in JavaScript on multirbx[.]at reads like a brief to recreate a competitor's layout. Check Point suspects AI was used for the videos, the lure sites, and the extensions. This entry treats that suspicion as vendor-asserted and unproven."
+technique_summary: "Check Point Research (Alexey Bukhteyev, 4 December 2026) describes a YouTube campaign aimed at Roblox players. Check Point counts 1,075 videos across 334 channels, some of them hijacked, and 3.57 million views as of 23 November 2026. The first videos appeared in January 2026, and the campaign grew from May 2026. The videos promote multi-account, shader, and copy tools for Roblox, delivered as Chrome extensions. Installation is by enabling Developer mode and dragging an archive onto the extensions page, which bypasses Chrome Web Store review. Check Point says the extensions steal cookies, including sessions for AI assistants and AI developer or API platforms, Discord tokens, Telegram Web sessions, form credentials, payment fields, clipboard contents, and browsing history, and that some keep a persistent command-and-control channel. One variant, Multi Roblox Manager (multiroblox[.]cc), installs a local helper that collects cookies from other browsers and profiles. Check Point says the installer downloads a native payload from that site's /runtime path and saves it as %LOCALAPPDATA%\\RobloxPlayerLauncher\\RobloxPlayerBeta.exe (SHA256 d8292c8baa491692e23fb20fba7a0ce4bc884f6b193cc8c35f41e01e864574b9), or launches javaw.exe from a ZIP branch. On development, Check Point says the evidence suggests AI assistance and does not call it proven. The RoMulti extension (romulti[.]app) accidentally packaged an AGENTS.md file with instructions for an AI coding agent, including backend deployment paths and an instruction not to mention cookie on marketing pages, and it lists roshade and rbxlighting. Check Point says the sites rbxlighting[.]cc, roshade[.]co, and roshade[.]app exist. JavaScript on multirbx[.]at had a comment that reads like a brief to recreate a competitor's layout. Check Point suspects AI at multiple stages (videos, lure sites, and extensions). No actor is named."
+initial_access: "A YouTube video prompts the viewer to sideload a Chrome extension by enabling Developer mode and dragging an archive onto the extensions page, bypassing Chrome Web Store review."
+ai_tooling_and_models:
+  - "Browser cookies for AI assistant sessions and AI developer or API platform sessions, which Check Point says the extensions steal"
+  - "An AGENTS.md file packaged in the RoMulti extension (romulti[.]app), which Check Point says suggests use of an AI coding agent during development. The product that wrote the file is not named, and the suggestion is not proven."
+other_tooling:
+  - "Sideloaded Chrome extensions installed with Developer mode"
+  - "YouTube videos on 334 channels promoting Roblox multi-account, shader, and copy tools"
+  - "Multi Roblox Manager local helper (multiroblox[.]cc) that collects cookies from other browsers and profiles"
+  - "Native payload saved as %LOCALAPPDATA%\\RobloxPlayerLauncher\\RobloxPlayerBeta.exe, or javaw.exe launched from a ZIP branch"
+  - "Persistent command-and-control on some variants"
+victims_and_sectors: "Roblox players who installed the advertised Chrome extensions. Check Point does not give an infection count."
+regions:
+  - unknown
+region_notes: "The campaign is distributed on YouTube. Check Point's figures (1,075 videos, 334 channels, 3.57 million views as of 23 November 2026) do not name victim countries, so this entry does not infer them."
+attribution_or_cluster: "Unknown. Check Point Research does not name an actor."
+scale_and_metrics: "1,075 YouTube videos, 334 channels (some hijacked), 3.57 million views as of 23 November 2026. First videos in January 2026; growth from May 2026. No infection count is stated."
+prevention_angle: "Block sideloaded and unpacked Chrome extensions, and block Developer mode, with enterprise policy: ExtensionInstallBlocklist or an extension allowlist, and DeveloperToolsAvailability or the extension developer mode policy. After a host may have run one of these extensions, revoke sessions for AI assistants and AI developer or API platforms, and for the other accounts whose cookies or tokens the browser held."
+related_magicsword_projects: []
+source_notes: "All counts, dates, theft descriptions, file paths, the native payload hash, extension hashes, and domains are from the 4 December 2026 Check Point Research report by Alexey Bukhteyev. Domains and the payload URL are defanged and are not links. The eight extension SHA256 values are listed first in iocs.hashes; the last hash is the native payload saved as RobloxPlayerBeta.exe. Check Point says the AGENTS.md file and the multirbx[.]at comment suggest AI-assisted development, including a suspicion that AI was used for videos, lure sites, and extensions. That is not treated here as proof. The report does not name a model. No actor is attributed."
+last_reviewed: "2026-12-07"
+category: attacks-on-ai
+attribution:
+  actor_name: Unknown
+  country: Unknown
+  motivation: unknown
+  attributed_by: "Not attributed. Check Point Research does not name an actor."
+  confidence: low
+ai_involvement_confidence: vendor-asserted
+confidence: medium
+detections:
+  - name: Block unpacked Chrome extensions and Developer mode
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule is cited for this campaign. Enterprise Chrome policy can block sideloaded and unpacked extensions (ExtensionInstallBlocklist or an allowlist) and Developer mode (DeveloperToolsAvailability or the extension developer mode policy). Check Point says installation was by dragging an archive onto the extensions page. After exposure, revoke AI assistant sessions, AI developer or API platform sessions, Discord, Telegram Web, and any payment session the browser held. One variant writes %LOCALAPPDATA%\\RobloxPlayerLauncher\\RobloxPlayerBeta.exe (SHA256 d8292c8baa491692e23fb20fba7a0ce4bc884f6b193cc8c35f41e01e864574b9) or launches javaw.exe from a ZIP. That hash is an indicator from the report, not a shipped detection rule. The AGENTS.md file is development residue Check Point cites as a suggestion of AI assistance; finding it in an extension package is not evidence that a victim agent executed it."
+timeline:
+  first_seen: "2026-01"
+  last_updated: "2026-12-04"
+  updates:
+    - date: "2026-01"
+      source: Check Point Research
+      summary: "Check Point says the first videos in the campaign appeared in January 2026."
+    - date: "2026-05"
+      source: Check Point Research
+      summary: "Check Point says the campaign grew from May 2026."
+    - date: "2026-11-23"
+      source: Check Point Research
+      summary: "Check Point's view count is 3.57 million as of 23 November 2026, across 1,075 videos and 334 channels."
+    - date: "2026-12-04"
+      source: Check Point Research
+      summary: "Alexey Bukhteyev publishes the report, including the sideload path, the theft of AI-platform cookies among other data, the Multi Roblox Manager payload, and artifacts that Check Point says suggest AI-assisted development."
+iocs:
+  domains:
+    - multiroblox[.]cc
+    - multihub[.]at
+    - rbxexntesions[.]com
+    - rbxdark[.]cc
+    - rbxflux[.]icu
+    - rbxnexus[.]com
+    - multirbx[.]at
+    - rbx[.]ac
+    - romulti[.]app
+  ips: []
+  hashes:
+    - 1348ebb1c6164bc904a1609fbf7f8e3b9994a534fce6626be4bc0a5da5f76ef7
+    - 92bfd8195505ea537f14b5d727a71d3bb669e32f1fc4f324174584378ccbfe82
+    - 2bda617611634342c7e53002d95dca9ad6ac78b880105a3c5eb53e07eadedb49
+    - 4a3c14562643549f3fd4e3d622a4c9561ff92c0ec50781509ef001c4c75f626a
+    - d918f5437ff97fb5cd51d90bd851c11b7df7c5f87616ecacbed288af873ef403
+    - b3b8593b493d0b11d7fd721ad2fc69dfd247aa40e2d0788d69e22422c1815893
+    - 92efd6332267515e7cc0ae74b3a128839ecffea856a2ca3df48be049a93cdaed
+    - 75be6f663eb4f64f7b80dfdd30445f9f03e508ac6e07328f5a57e0aa2201e1f3
+    - d8292c8baa491692e23fb20fba7a0ce4bc884f6b193cc8c35f41e01e864574b9
+  urls:
+    - hxxps://multiroblox[.]cc/runtime
+atlas_techniques:
+  - id: AML.T0011
+    rationale: "The user enables Chrome Developer mode and drags the extension archive onto the extensions page."
+    source_urls:
+      - https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+  - id: AML.T0055
+    rationale: "Check Point says the extensions steal cookies, including AI assistant and AI developer or API platform sessions, plus Discord tokens, Telegram Web sessions, and form and payment fields."
+    source_urls:
+      - https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+attack_flow:
+  nodes:
+    - id: videos
+      title: YouTube videos promote the extensions
+      description: "Check Point counts 1,075 videos on 334 channels, some hijacked, promoting Roblox multi-account, shader, and copy tools. Views were 3.57 million as of 23 November 2026."
+      kind: access
+      source_urls:
+        - https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+    - id: sideload
+      title: Developer mode sideloads the extension
+      description: "The viewer enables Chrome Developer mode and drags an archive onto the extensions page, which bypasses Chrome Web Store review."
+      kind: access
+      source_urls:
+        - https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+    - id: steal
+      title: Extension steals cookies and AI sessions
+      description: "Check Point says the extensions steal cookies, including AI assistant and AI developer or API platform sessions, Discord tokens, Telegram Web sessions, form credentials, payment fields, clipboard contents, and browsing history."
+      kind: ai
+      source_urls:
+        - https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+    - id: helper
+      title: One variant installs a local helper
+      description: "Multi Roblox Manager (multiroblox[.]cc) installs a helper that collects cookies from other browsers and profiles. The installer downloads a native payload saved as %LOCALAPPDATA%\\RobloxPlayerLauncher\\RobloxPlayerBeta.exe, or launches javaw.exe from a ZIP branch. This is one variant, not every extension in the campaign."
+      kind: execution
+      source_urls:
+        - https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+    - id: expose
+      title: Sessions exposed; some keep C2
+      description: "Stolen cookies and tokens expose the accounts they belong to, including AI assistant and AI developer platforms. Check Point says some variants keep a persistent command-and-control channel. Check Point's suggestion that development used AI is not a step on this path."
+      kind: impact
+      source_urls:
+        - https://research.checkpoint.com/2026/hidden-infostealers-in-browser-extensions-a-youtube-campaign-targeting-roblox-players/
+  edges:
+    - source: videos
+      target: sideload
+    - source: sideload
+      target: steal
+    - source: sideload
+      target: helper
+    - source: steal
+      target: expose
+    - source: helper
+      target: expose

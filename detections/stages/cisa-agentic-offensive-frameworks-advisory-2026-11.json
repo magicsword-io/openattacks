@@ -1,0 +1,22 @@
+{
+  "aof": {
+    "profile": "agent-tools",
+    "note": "CISA names example frameworks and does not tie one to a specific incident.",
+    "reviewed": "2026-12-01"
+  },
+  "exposure": {
+    "profile": "web",
+    "note": "CISA points at internet exposure and known vulnerabilities. It names none.",
+    "reviewed": "2026-12-01"
+  },
+  "scale": {
+    "profile": "unassessed",
+    "note": "High-volume bursts and disabled security tools are CISA's monitoring cues. No telemetry is published.",
+    "reviewed": "2026-12-01"
+  },
+  "incidents": {
+    "profile": "impact",
+    "note": "Numerous incidents, no count, no named victims.",
+    "reviewed": "2026-12-01"
+  }
+}

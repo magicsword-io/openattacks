@@ -1,0 +1,17 @@
+{
+  "attack": {
+    "profile": "unassessed",
+    "note": "The AI-enabled claim is the government's. No tool is named.",
+    "reviewed": "2026-12-01"
+  },
+  "offline": {
+    "profile": "impact",
+    "note": "Online services offline. Payments continued.",
+    "reviewed": "2026-12-01"
+  },
+  "review": {
+    "profile": "unassessed",
+    "note": "Government response, not attacker activity.",
+    "reviewed": "2026-12-01"
+  }
+}

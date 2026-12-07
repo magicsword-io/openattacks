@@ -141,7 +141,7 @@
     {
       "name": "DeepSeek projects",
       "url": "https://github.com/deepseek-ai",
-      "aliases": ["DeepSeek"]
+      "aliases": ["DeepSeek", "DeepSeek-V4-Flash"]
     },
     {
       "name": "DeepSeek Harness",
@@ -219,6 +219,12 @@
       "url": "https://github.com/openai/gpt-oss",
       "aliases": ["gpt-oss:20b"]
     },
+    {
+      "name": "gpt-5-mini",
+      "url": "https://platform.openai.com/docs/models/gpt-5-mini",
+      "aliases": ["gpt-5-mini"],
+      "note": "OpenAI model page. No public model repository is published for gpt-5-mini."
+    },
     { "name": "Grok", "url": "https://x.ai/grok", "aliases": ["Grok"] },
     {
       "name": "GSocket",
@@ -231,6 +237,11 @@
       "aliases": ["Hermes Agent"],
       "note": "Bare Hermes is not an alias. Older entries use that word for a different product.",
       "source_urls": ["https://github.com/NousResearch/hermes-agent"]
+    },
+    {
+      "name": "Impacket",
+      "url": "https://github.com/fortra/impacket",
+      "aliases": ["Impacket"]
     },
     {
       "name": "Hugging Face",
@@ -292,6 +303,12 @@
       "name": "Nmap",
       "url": "https://github.com/nmap/nmap",
       "aliases": ["Nmap"]
+    },
+    {
+      "name": "NeacController",
+      "url": "https://github.com/za233/NeacController",
+      "aliases": ["NeacController"],
+      "note": "Public proof of concept for CVE-2025-45737. AhnLab ASEC says the fake Ollama loader largely copies it. It is not attacker infrastructure."
     },
     {
       "name": "NVIDIA SkillSpector",
