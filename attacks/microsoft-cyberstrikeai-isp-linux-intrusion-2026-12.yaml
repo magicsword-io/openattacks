@@ -1,0 +1,169 @@
+id: microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
+name: "Microsoft: CyberStrikeAI-linked ISP intrusion reaches subscriber records in seven minutes"
+date_reported: "2026-12-01"
+date_activity_start: null
+date_activity_end: null
+researcher: Sumith Maniath, Jeremiah Jasmin
+org: Microsoft Threat Intelligence
+sources:
+  - url: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+    title: Threat actors use AI-assisted framework to target Linux systems
+    publisher: Microsoft Security Blog
+  - url: https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html
+    title: Microsoft Details AI-Assisted ISP Attack That Compromised Three Peer Servers in 13 Minutes
+    publisher: The Hacker News
+  - url: https://github.com/cskwork/scopeweaver
+    title: ScopeWeaver
+    publisher: cskwork
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Microsoft links the operation to an attacker-controlled CyberStrikeAI console: the compromised hosts talked to 2.26.80[.]51, and the web interface there and at internet-money[.]xyz was a CyberStrikeAI console. Microsoft assesses that AI-assisted orchestration drove parts of the operation, but says the telemetry does not show complete autonomy, a continuous end-to-end C2 session, or how work was split between the operator and the AI."
+technique_summary: "Microsoft Threat Intelligence (Sumith Maniath, Jeremiah Jasmin and Microsoft Security Research, 1 December 2026) describes an intrusion at an unnamed internet service provider. Through a custom PHP application on a Linux server, the operation established host context, account, kernel, PHP restrictions and application files, then read the application's security configuration, credential-decoding routines and database connection settings. It called the application's own database helper with the recovered credentials and ran SQL against a database on another host. About seven minutes after the first recovered command it queried subscriber records with telephone numbers, account identifiers, names, addresses, connection locations and subscriber-equipment network identifiers, then joined subscriber, service and device records. In parallel it read the initial server's application configuration, sent test requests to connected web endpoints, found an upload handler and used it to place PHP shells on three peer servers within 13 minutes. It deployed native executables. When two peers could not reach an external destination, it configured a third peer with working connectivity as an internal relay within minutes and pointed native payloads at local listeners. Microsoft describes repeated changes of account, service name, parser, packet setting, port, upload target or route after each result, for example an Oracle listener probe revised from a 26- to a 28-byte offset and from a 6- to an 8-second timeout. Microsoft also saw duplicated host checks, overlapping relays and continued probing after working paths existed. Within the past month the operator replaced the CyberStrikeAI console on the same infrastructure with a modified ARTEX rebranded Hounded. Microsoft says this does not by itself link the operation to other ARTEX activity. Microsoft describes seven more intrusions with the same task-ID naming and shell command patterns, not linked to a known console and not claimed as one campaign: a government organization (WebLogic-origin execution, remote administration, NTLM relay toward AD CS and a network logon with a domain-controller machine account), a retailer (two Talend servers, gift-card data queries and output to webhook or notification services), a telecommunications and payments provider (Node.js execution, a repeatedly corrected database client, scheduled-task changes and a reverse shell), a national rail transport provider, a business school, a university and a shared hosting provider. Its hunting queries include application runtimes spawning shells with labelled echo batches (===, ###, ---), 20 or more distinct commands per minute from PHP, Java or Node.js, credential-file reads (.env, wp-config.php, SerializedSystemIni.dat, authorized_keys, id_rsa) and curl uploads to ntfy[.]sh with --data-binary @. ThreatBook said on 26 November 2026 it was discontinuing CyberStrikeAI after abuse."
+initial_access: "Command execution through a custom PHP application on an internet-facing Linux server. Microsoft does not name the flaw or how the first command ran. The seven comparison cases started from PHP, WebLogic, Talend, Node.js and Next.js application paths."
+ai_tooling_and_models:
+  - "CyberStrikeAI (ThreatBook open-source project, repository taken down after 26 November 2026), an attacker-controlled console at 2.26.80[.]51 and internet-money[.]xyz"
+  - "Hounded, a modified ARTEX that replaced the CyberStrikeAI console on the same infrastructure. Censys fingerprints the hounded.internet-money[.]xyz page as ScopeWeaver (https://github.com/cskwork/scopeweaver), an ARTEX derivative."
+frameworks:
+  - cyberstrikeai
+  - artex
+other_tooling:
+  - "PHP web shells on peer servers (SHA-256 9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1)"
+  - "Native executables and internal relays to local listeners"
+  - "Custom database probe and network-management client revised during the intrusion"
+  - "ntlmrelayx, printerbug and certipy-style AD CS relay tooling (comparison cases)"
+  - "curl uploads to ntfy.sh and other webhook or notification services (comparison cases)"
+victims_and_sectors: "An unnamed internet service provider (subscriber records). Comparison cases: a government organization, a retail organization, a telecommunications and payments provider, a national rail transport provider, a business school, a university and a shared hosting provider. No names or countries are given."
+regions:
+  - unknown
+region_notes: "Microsoft names no victim country. 2.26.80[.]51 geolocates to Frankfurt (AS215439, PLAY2GO International) and 78.47.123[.]137 is Hetzner in Germany. Those are infrastructure locations, not victims."
+attribution_or_cluster: "Unnamed operator of a CyberStrikeAI instance. Microsoft gives no country or motivation, and does not attribute the seven comparison intrusions to the same operator."
+scale_and_metrics: "One anchor intrusion. Subscriber records queried about seven minutes after the first recovered command. PHP shells on three peer servers within 13 minutes. A few hours from first console contact to containment. Seven more intrusions with the same patterns."
+prevention_angle: "Patch and reduce exposure of internet-facing applications, restrict admin interfaces, and disable PHP functions that run shell commands where the application allows it. Keep database passwords out of configuration files the application account can read. Allow database listeners to accept only the application hosts. Restrict server egress and alert when a server starts forwarding traffic for peers. After a compromise, rotate database, service and SSH credentials and revoke tokens; removing a shell does not invalidate exposed secrets."
+related_magicsword_projects: []
+source_notes: "Timings, behaviors, the comparison cases, hunting logic and the IOCs are from the Microsoft post. The Hacker News restates it. The ThreatBook discontinuation date is from tools/cyberstrikeai. Censys (checked 2 December 2026): internet-money[.]xyz resolved to 2.26.80[.]51 from 17 October to 1 December 2026, and that host showed only SSH on 1 December. hounded.internet-money[.]xyz resolved to 212.34.149[.]159 (AS216071, VDSINA, Netherlands) from 24 November and served 'Hounded — Autonomous Penetration Testing Console' with HTTP 200 on 2 December 2026; Censys tags the software as ScopeWeaver. aml.internet-money[.]xyz resolved to 89.124.106[.]47 on the same ASN and returned HTTP 401. Certificates for hounded.internet-money[.]xyz were issued from 17 October 2026. Microsoft does not name the Censys hosts; they are listed here as related infrastructure from DNS, not as Microsoft indicators. 78.47.123[.]137 also carried unrelated third-party sites, so it may be a compromised server. Linked to elastic-cyberstrikeai-aws-cloudtrail-2026-11 and microsoft-artex-nation-state-criminal-adoption-2026-11 only as related reporting."
+last_reviewed: "2026-12-02"
+confidence: high
+iocs:
+  domains:
+    - internet-money[.]xyz
+    - hounded.internet-money[.]xyz
+    - aml.internet-money[.]xyz
+  ips:
+    - 2.26.80[.]51
+    - 78.47.123[.]137
+    - 212.34.149[.]159
+    - 89.124.106[.]47
+  hashes:
+    - 9c70b61a4c0da2dd6d8c998a52c7b60c9d4005e2e36e658e94af9f18fb4f13f1
+  urls: []
+atlas_techniques:
+  - id: AML.T0016.001
+    rationale: "The compromised hosts talked to an attacker-controlled CyberStrikeAI console, later replaced with a modified ARTEX branded Hounded."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+  - id: AML.T0049
+    rationale: "Initial command execution came through a custom PHP application on an internet-facing Linux server."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+  - id: AML.T0055
+    rationale: "Database credentials were recovered from application configuration and used through the application's own database helper."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+attack_flow:
+  nodes:
+    - id: app
+      title: Shell through a PHP application
+      description: "Commands run through a custom PHP application on a Linux server and first read host context, PHP restrictions and the database configuration."
+      kind: access
+      source_urls: &msft
+        - https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+    - id: data
+      title: Subscriber records in about seven minutes
+      description: "Recovered credentials go through the application's own database helper, and subscriber, service and device records are queried and joined."
+      kind: impact
+      source_urls: *msft
+    - id: peers
+      title: PHP shells on three peers in 13 minutes
+      description: "An upload handler found on a connected web endpoint is reused to place PHP shells on three peer servers while collection continues."
+      kind: execution
+      source_urls: *msft
+    - id: relay
+      title: Internal relay after blocked egress
+      description: "When direct outbound connections fail, a peer with working connectivity becomes a relay and native payloads point at local listeners."
+      kind: ai
+      source_urls: *msft
+  edges:
+    - source: app
+      target: data
+    - source: app
+      target: peers
+    - source: peers
+      target: relay
+category: adversary-use-of-ai
+attribution:
+  actor_name: "Unnamed CyberStrikeAI operator"
+  country: Unknown
+  motivation: unknown
+  attributed_by: Microsoft Threat Intelligence
+  confidence: medium
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Linux Webshell Indicators
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml"
+    notes: "Linux process creation. Shells and recon commands spawned by web server or PHP processes, as in the PHP application and peer shells."
+  - name: Web or Application Server Spawning a Shell
+    format: splunk
+    url: "https://github.com/splunk/security_content/blob/develop/detections/endpoint/web_or_application_server_spawning_a_shell.yml"
+    notes: "EDR process telemetry. Matches PHP-FPM, Java (WebLogic, Talend) and Node.js parents spawning shells, the application-origin execution Microsoft describes."
+  - name: Suspicious Command Execution via Web Server
+    format: elastic
+    url: "https://github.com/elastic/detection-rules/blob/main/rules/linux/persistence_webserver_suspicious_command_execution.toml"
+    notes: "Linux process events. Web server processes running discovery and download commands."
+  - name: Unusual File Creation via Web Server
+    format: elastic
+    url: "https://github.com/elastic/detection-rules/blob/main/rules/linux/persistence_webserver_unusual_file_creation.toml"
+    notes: "Linux file events. Web server processes writing new files, as with PHP shells uploaded to peers."
+  - name: Suspicious Curl File Upload - Linux
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_curl_fileupload.yml"
+    notes: "Linux process creation. curl with file-upload flags, matching the --data-binary @ posts to ntfy.sh in the comparison cases."
+  - name: SSH Authorized Keys File Activity
+    format: elastic
+    url: "https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/persistence_ssh_authorized_keys_modification.toml"
+    notes: "File events. authorized_keys changes on integration and application servers in the comparison cases."
+  - name: Linux SSH Authorized Keys Modification
+    format: splunk
+    url: "https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_ssh_authorized_keys_modification.yml"
+    notes: "EDR process telemetry. Same behavior as the Elastic rule."
+  - name: HackTool - Impacket Tools Execution
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_impacket_tools.yml"
+    notes: "Windows process creation. Covers ntlmrelayx when run on Windows. Microsoft saw it on Linux relay hosts, where its own KQL query on command lines is the better fit."
+  - name: Microsoft hunting queries
+    format: guidance
+    notes: "Microsoft publishes KQL for labelled shell batches from application runtimes (five or more in 15 minutes), 20 or more distinct commands per minute from PHP, Java or Node.js, credential-file reads from an application context, curl to ntfy.sh with --data-binary @, and NTLM relay or AD CS tooling on Linux. Use them as written in the post."
+timeline:
+  first_seen: "2026-10-17"
+  last_updated: "2026-12-02"
+  updates:
+    - date: "2026-10-17"
+      source: Censys
+      summary: "internet-money[.]xyz begins resolving to 2.26.80[.]51, and certificates for internet-money[.]xyz and hounded.internet-money[.]xyz are issued."
+    - date: "2026-11-24"
+      source: Censys
+      summary: "hounded.internet-money[.]xyz begins resolving to 212.34.149[.]159."
+    - date: "2026-11-26"
+      source: ThreatBook
+      summary: "ThreatBook says it is discontinuing CyberStrikeAI after abuse."
+    - date: "2026-12-01"
+      source: Microsoft Threat Intelligence
+      summary: "Microsoft publishes the ISP intrusion, the CyberStrikeAI console link, the Hounded replacement and seven comparison intrusions."
+    - date: "2026-12-02"
+      source: Censys
+      summary: "The Hounded console still answers with HTTP 200 at hounded.internet-money[.]xyz. 2.26.80[.]51 shows only SSH."
+linked_tools:
+  - cyberstrikeai
+  - artex
