@@ -719,9 +719,9 @@
   },
   "malspark-mir2k-timdedid-poisoned-gguf-chat-templates-2026-11": {
     "status": "not_assessed",
-    "reviewed": "2026-11-29",
+    "reviewed": "2026-11-30",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
-    "note": "The exposure is a Windows user or agent running a community GGUF model from Hugging Face and following its chat template. The models are community uploads, not a vendor product in the stack selector.",
+    "note": "Hugging Face disabled the five repositories by 28 November 2026. On 30 November the Ollama copy timdedid/qwen3-1.7b-cyber was still listed. The exposure is a Windows user or agent that runs that community model and follows its chat template. The models are community uploads, not a vendor product in the stack selector.",
     "rules": []
   },
   "malwarebytes-chrome-ai-extensions-2025-01": {
@@ -1431,6 +1431,20 @@
     "reviewed": "2026-12-01",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "Victim systems are College Board web account workflows, not a stack-tool selection.",
+    "rules": []
+  },
+  "microsoft-cyberstrikeai-isp-linux-intrusion-2026-12": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-02",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "CyberStrikeAI and the Hounded ARTEX build ran on attacker infrastructure. The victims were custom PHP, WebLogic, Talend and Node.js applications, not AI products in this catalog.",
+    "rules": []
+  },
+  "jfrog-hugging-face-spaces-game-cheat-clickfix-stealer-2026-12": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-02",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Hugging Face Spaces only hosted lure pages. The infection is a Windows ClickFix paste or installer, which the stack selector does not map.",
     "rules": []
   },
   "safedep-fake-mit-ai-api-blender-mcp-stealc-2026-12": {

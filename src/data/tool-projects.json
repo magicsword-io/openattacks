@@ -189,6 +189,15 @@
       "aliases": ["Gemini CLI"]
     },
     {
+      "name": "gguf-radar",
+      "url": "https://github.com/Root0ne/gguf-radar",
+      "aliases": ["gguf-radar"],
+      "source_urls": [
+        "https://github.com/Root0ne/gguf-radar",
+        "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
+      ]
+    },
+    {
       "name": "GitHub Actions",
       "url": "https://github.com/features/actions",
       "aliases": ["GitHub Actions"]

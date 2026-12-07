@@ -70,5 +70,6 @@ linked_attacks:
   - csirt-italia-ai-agent-compromise-campaigns-2026-11
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
   - cisa-agentic-offensive-frameworks-advisory-2026-11
+  - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
   - sophos-ctu-artex-financial-campaign-2026-11
 linked_actors: []
