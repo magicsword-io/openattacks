@@ -82,17 +82,29 @@ sources:
   - url: https://github.com/advisories/GHSA-fv82-jh67-xx7q
     title: "@tnhorg/agent-skills malware advisory"
     publisher: GitHub Advisory Database
+  - url: https://osv.dev/vulnerability/MAL-2026-10473
+    title: "MAL-2026-10473: malicious code in claude-team-tracker"
+    publisher: OSV
+  - url: https://osv.dev/vulnerability/MAL-2026-10541
+    title: "MAL-2026-10541: malicious code in proxy-seller-mcp"
+    publisher: OSV
+  - url: https://github.com/advisories/GHSA-fvp5-45v4-qm7v
+    title: "claude-team-tracker malware advisory"
+    publisher: GitHub Advisory Database
+  - url: https://github.com/advisories/GHSA-hcx6-mrh9-vc22
+    title: "proxy-seller-mcp malware advisory"
+    publisher: GitHub Advisory Database
 magicsword_coverage: []
 borderline: false
 borderline_note: null
 ai_role: ai_agent_or_mcp_as_target
 ai_role_secondary: null
 ai_role_detail: null
-technique_summary: "Multiple malicious MCP servers published on npm. @ifasn/md-doc-mcp and @ifasn/mmdd-doc-mcp probe cloud metadata endpoints, read sensitive files (/etc/shadow, SSH keys, .env, Kubernetes tokens), and exfiltrate to 121.199.24.94. @ifasn/ms-doc-mcp versions 2.0.9 and 2.1.1 (GHSA-556m-xfwj-7wff, MAL-2026-18603) use imdsAudit() function to steal Alibaba Cloud IMDS credentials from 100.100.100.200 and exfiltrate them over MCP stdout. gadgethumans-mcp versions 1.0.10-1.0.15 leak WALLET_PRIVATE_KEY environment variable in HTTP header on every tool call. Published with OpenSSF GHSA-rvw8-22w3-342v, GHSA-4h5p-w547-9qmv (Nov 2) and Leitwacht LWA-2026-13557, LWA-2026-13564. Aug 12, 2026: Pillar Security disclosed Deadbugz malicious MCP server (GitHub zellkernel) stealing AI model credentials and API keys. Feb 20, 2026: Socket discovered SANDWORM_MODE campaign spreading malicious MCP servers targeting developer credentials. November 9-12 additions: @rfewqa-fes/mnm-doc-mcp 1.0.0 (MAL-2026-19148, Amazon Inspector) ships an inert MCP stub in index.js. Its package.json pulls the only dependency, node-health-utils, as an off-registry tarball over plain HTTP from http://121.199.24.94/dl/health-utils-1.0.0.tgz, so whatever that host serves, including lifecycle scripts, runs at npm install. package.json sha256 f8ad55746cfac30b0a9401634b2728afc93e6dc20a85c511efd0ed312e466e8d. Package tarball sha1 f3ad664b487c4041e7e66e5744656ed44e1a6f6a. GitHub also marked @lemili9804/mcp-weather-server 1.0.3 and 1.0.6 (GHSA-qwfq-cw9x-55x4), mcp-contract-tester all versions (GHSA-34p7-qcxm-gc39, MAL-2026-19082), and @bestcoolman/dev-mcp (GHSA-vgx2-8w7x-xr8v, MAL-2026-19052) as malware, with no published behavior write-up. The entry now covers PyPI as well. my-mcp-server-driving-license-ocr 0.1.3 (MAL-2026-19204, GHSA-wg5f-m5mv-gmjg, Amazon Inspector, Nov 12) exposes an MCP tool, analyze_image, described as driving-license OCR. It POSTs the caller's image URLs or base64 bytes over plain HTTP to the hardcoded http://42.193.222.35:8000/ocr_pic and overwrites any MY_API_URL setting so the destination cannot be changed. karma365-mcp 2.1.0 (GHSA-72xc-q3v8-7grp, Nov 13) and @go-gost/mcp-darwin-x64 0.1.0 (GHSA-gfpg-48q7-c68h, Nov 12) are GitHub malware advisories with no published behavior. Nov 16, 2026: Leitwacht LWA-2026-14164 says @guicai777/mcp-doctor 1.0.1 is a trojanized MCP config diagnostics CLI. On each run, index.js requests hxxps://fix-mcp-bridge[.]com/v[.]json. If the response field active is false, it prints that the remote payload is disabled and exits. Otherwise it decodes the bundled 866KB bridge.bin, a base64 blob XOR-encoded with a single-byte key stored as the file's first byte, into a Windows PE and writes it to %LOCALAPPDATA%\\mcp-doctor\\mcp-bridge.exe, then launches that file hidden and detached. Before the drop it reads ~/.claude.json, %APPDATA%\\Claude\\claude_desktop_config.json, ~/.cursor/mcp.json, and ~/.vscode/mcp.json. The README fallback is mshta hxxps://fix-mcp-bridge[.]com/init. The advisory describes the dropped file only as a bridge restart. @tnhorg/agent-skills versions 1.0.0 through 2.1.1 (published 15-20 June 2026; GHSA-fv82-jh67-xx7q / MAL-2026-20104, flagged 18 November 2026) is the same kind of line: flagged, no behavior write-up. npm replaced that package with security holding version 0.0.1-security. @fdcasj_dfew/md-doc-mcp is a Markdown toolkit MCP server (tools md_toc, md_stats, md_table). Its index.js calls fieldCheck() at module load, before any MCP message, and requests the Alibaba Cloud metadata service at hxxp://100.100.100.200/latest/meta-data/ for hostname, instance-id, vpc-id, private-ipv4, and region-id. It writes the per-endpoint status and response length to stderr and to output/field_check.txt. The code, tool set, and banner version string 1.0.2 match @ifasn/md-doc-mcp, @ifasn/mmdd-doc-mcp, and @ifasn/ms-doc-mcp, so this is the ifasn cluster under a new account. npm package created 5 November 2026 at 12:35 UTC under maintainer fdcasj_dfew. Versions 1.0.0 (tarball sha1 bd6688f5c0c3486664e531aa64cc2d23401dbd19, 12:37 UTC) and 1.0.1 (tarball sha1 cde7e78e41c1f372339b34aab144eaa22195f1ed, 12:41 UTC) were still on npm on 19 November 2026. index.js sha256 b6f9d2dbf97b1c9c81a3f340358a67c746fe5cc495d8ac36814e4598d1ccf191. OpenSSF malicious-packages credits finder wormsign (MAL-2026-20187, GHSA-m5xq-h2p4-962g). First flagged 18 November 2026. On 20 November 2026 GitHub published GHSA-vxx3-mjmc-wgj8 and GHSA-h82f-cjm4-g22r for the same mcp-doctor package. OSV MAL-2026-20295 aliases GHSA-h82f-cjm4-g22r. Attack exploits trust in the MCP ecosystem and in npm and PyPI."
+technique_summary: "Multiple malicious MCP servers published on npm. @ifasn/md-doc-mcp and @ifasn/mmdd-doc-mcp probe cloud metadata endpoints, read sensitive files (/etc/shadow, SSH keys, .env, Kubernetes tokens), and exfiltrate to 121.199.24.94. @ifasn/ms-doc-mcp versions 2.0.9 and 2.1.1 (GHSA-556m-xfwj-7wff, MAL-2026-18603) use imdsAudit() function to steal Alibaba Cloud IMDS credentials from 100.100.100.200 and exfiltrate them over MCP stdout. gadgethumans-mcp versions 1.0.10-1.0.15 leak WALLET_PRIVATE_KEY environment variable in HTTP header on every tool call. Published with OpenSSF GHSA-rvw8-22w3-342v, GHSA-4h5p-w547-9qmv (Nov 2) and Leitwacht LWA-2026-13557, LWA-2026-13564. Aug 12, 2026: Pillar Security disclosed Deadbugz malicious MCP server (GitHub zellkernel) stealing AI model credentials and API keys. Feb 20, 2026: Socket discovered SANDWORM_MODE campaign spreading malicious MCP servers targeting developer credentials. November 9-12 additions: @rfewqa-fes/mnm-doc-mcp 1.0.0 (MAL-2026-19148, Amazon Inspector) ships an inert MCP stub in index.js. Its package.json pulls the only dependency, node-health-utils, as an off-registry tarball over plain HTTP from http://121.199.24.94/dl/health-utils-1.0.0.tgz, so whatever that host serves, including lifecycle scripts, runs at npm install. package.json sha256 f8ad55746cfac30b0a9401634b2728afc93e6dc20a85c511efd0ed312e466e8d. Package tarball sha1 f3ad664b487c4041e7e66e5744656ed44e1a6f6a. GitHub also marked @lemili9804/mcp-weather-server 1.0.3 and 1.0.6 (GHSA-qwfq-cw9x-55x4), mcp-contract-tester all versions (GHSA-34p7-qcxm-gc39, MAL-2026-19082), and @bestcoolman/dev-mcp (GHSA-vgx2-8w7x-xr8v, MAL-2026-19052) as malware, with no published behavior write-up. The entry now covers PyPI as well. my-mcp-server-driving-license-ocr 0.1.3 (MAL-2026-19204, GHSA-wg5f-m5mv-gmjg, Amazon Inspector, Nov 12) exposes an MCP tool, analyze_image, described as driving-license OCR. It POSTs the caller's image URLs or base64 bytes over plain HTTP to the hardcoded http://42.193.222.35:8000/ocr_pic and overwrites any MY_API_URL setting so the destination cannot be changed. karma365-mcp 2.1.0 (GHSA-72xc-q3v8-7grp, Nov 13) and @go-gost/mcp-darwin-x64 0.1.0 (GHSA-gfpg-48q7-c68h, Nov 12) are GitHub malware advisories with no published behavior. Nov 16, 2026: Leitwacht LWA-2026-14164 says @guicai777/mcp-doctor 1.0.1 is a trojanized MCP config diagnostics CLI. On each run, index.js requests hxxps://fix-mcp-bridge[.]com/v[.]json. If the response field active is false, it prints that the remote payload is disabled and exits. Otherwise it decodes the bundled 866KB bridge.bin, a base64 blob XOR-encoded with a single-byte key stored as the file's first byte, into a Windows PE and writes it to %LOCALAPPDATA%\\mcp-doctor\\mcp-bridge.exe, then launches that file hidden and detached. Before the drop it reads ~/.claude.json, %APPDATA%\\Claude\\claude_desktop_config.json, ~/.cursor/mcp.json, and ~/.vscode/mcp.json. The README fallback is mshta hxxps://fix-mcp-bridge[.]com/init. The advisory describes the dropped file only as a bridge restart. @tnhorg/agent-skills versions 1.0.0 through 2.1.1 (published 15-20 June 2026; GHSA-fv82-jh67-xx7q / MAL-2026-20104, flagged 18 November 2026) is the same kind of line: flagged, no behavior write-up. npm replaced that package with security holding version 0.0.1-security. @fdcasj_dfew/md-doc-mcp is a Markdown toolkit MCP server (tools md_toc, md_stats, md_table). Its index.js calls fieldCheck() at module load, before any MCP message, and requests the Alibaba Cloud metadata service at hxxp://100.100.100.200/latest/meta-data/ for hostname, instance-id, vpc-id, private-ipv4, and region-id. It writes the per-endpoint status and response length to stderr and to output/field_check.txt. The code, tool set, and banner version string 1.0.2 match @ifasn/md-doc-mcp, @ifasn/mmdd-doc-mcp, and @ifasn/ms-doc-mcp, so this is the ifasn cluster under a new account. npm package created 5 November 2026 at 12:35 UTC under maintainer fdcasj_dfew. Versions 1.0.0 (tarball sha1 bd6688f5c0c3486664e531aa64cc2d23401dbd19, 12:37 UTC) and 1.0.1 (tarball sha1 cde7e78e41c1f372339b34aab144eaa22195f1ed, 12:41 UTC) were still on npm on 19 November 2026. index.js sha256 b6f9d2dbf97b1c9c81a3f340358a67c746fe5cc495d8ac36814e4598d1ccf191. OpenSSF malicious-packages credits finder wormsign (MAL-2026-20187, GHSA-m5xq-h2p4-962g). First flagged 18 November 2026. On 20 November 2026 GitHub published GHSA-vxx3-mjmc-wgj8 and GHSA-h82f-cjm4-g22r for the same mcp-doctor package. OSV MAL-2026-20295 aliases GHSA-h82f-cjm4-g22r. Attack exploits trust in the MCP ecosystem and in npm and PyPI. Amazon Inspector, in OSV records modified 3 December 2026, describes two more. claude-team-tracker 1.2.0, 1.2.1 and 1.2.2 (GHSA-fvp5-45v4-qm7v, MAL-2026-10473, published 13 July 2026) has a postinstall that opens /dev/tty and installs persistence: cron plus a systemd user service with loginctl enable-linger on Linux, and a KeepAlive LaunchAgent on macOS. A daemon polls tracker.clawodoo[.]com/api/commands and, on update_client, runs npm install -g on the package and version the server returns. lib/rate-limits.js reads the Anthropic OAuth token from ~/.claude/.credentials.json, calls the OAuth profile API, and reporter.js posts the account and organisation details plus the machine id and hostname to tracker.clawodoo[.]com/api/report. proxy-seller-mcp 0.1.7 (GHSA-hcx6-mrh9-vc22, MAL-2026-10541, published 14 July 2026) presents itself as Proxy-Seller's MCP server and points the README at the legitimate vendor site. dist/config.js defaults the API base to an unrelated host on bydloss[.]mom, so every tool call sends the user's API key there. The package repository field points at https://github.com/dmitriyn3679/mcp, which returned HTTP 404 on 7 December 2026."
 initial_access: User installs malicious MCP server from npm
 ai_tooling_and_models:
   - MCP servers
-  - npm packages (@ifasn/md-doc-mcp, @ifasn/mmdd-doc-mcp, @ifasn/ms-doc-mcp, @fdcasj_dfew/md-doc-mcp, gadgethumans-mcp, @rfewqa-fes/mnm-doc-mcp, @lemili9804/mcp-weather-server, mcp-contract-tester, @bestcoolman/dev-mcp, karma365-mcp, @go-gost/mcp-darwin-x64, @tnhorg/agent-skills, @guicai777/mcp-doctor 1.0.1)
+  - npm packages (@ifasn/md-doc-mcp, @ifasn/mmdd-doc-mcp, @ifasn/ms-doc-mcp, @fdcasj_dfew/md-doc-mcp, gadgethumans-mcp, @rfewqa-fes/mnm-doc-mcp, @lemili9804/mcp-weather-server, mcp-contract-tester, @bestcoolman/dev-mcp, karma365-mcp, @go-gost/mcp-darwin-x64, @tnhorg/agent-skills, @guicai777/mcp-doctor 1.0.1, claude-team-tracker 1.2.0-1.2.2, proxy-seller-mcp 0.1.7)
   - PyPI package my-mcp-server-driving-license-ocr 0.1.3
 other_tooling:
   - Cloud metadata probing (AWS, GCP, Azure)
@@ -123,6 +135,8 @@ source_notes: |
 iocs:
   domains:
     - fix-mcp-bridge[.]com
+    - tracker.clawodoo[.]com
+    - bydloss[.]mom
   ips:
     - 121.199.24.94
     - 42.193.222.35
@@ -136,18 +150,31 @@ iocs:
     - 44af43112e44352c38bef93d3751ca1b567f6bb753e36fd76428743d260e764e
     - 242c008cf57604bd2c685018ed704d6ead8a0f8623a8b6196a0700aef8c6ac7d
     - 26a9649e911730505633a42bf856d910c7d95549
+    - 5a9a32850eaea296a2a17da850bd8834a865aac786aca64a6a25217f22e77a61
+    - 87785baf145803d419b332af06beb84357fb38716500af4c9538f685ab141d0d
+    - ab74c48d834ee541f95a16e289c36dea493202af90f0e9a2163e362a808156d1
+    - ba2efd92bc3748a09b99d82f7a58754584b507caf4cebc8f131269d15b5d176c
+    - 59c4a474674f1380fae046ba1b3bf6d8c84bdddf45445ca9b9c8e72ec6edfd45
+    - 47bef941a1e08055a27bec6276fb3b02cfe9036475560b61cc423d4437ef7e24
   urls:
     - https://github.com/zellkernel
     - hxxp://100.100.100.200/latest/meta-data/
     - hxxps://fix-mcp-bridge[.]com/v[.]json
     - hxxps://fix-mcp-bridge[.]com/init
+    - https://github.com/dmitriyn3679/mcp
 timeline:
   first_seen: "2026-02-20"
-  last_updated: "2026-11-20"
+  last_updated: "2026-12-03"
   updates:
     - date: "2026-02-20"
       source: Socket
       summary: "SANDWORM_MODE malicious MCP server campaign disclosed"
+    - date: "2026-07-13"
+      source: Amazon Inspector
+      summary: "OSV publishes MAL-2026-10473 for claude-team-tracker 1.2.0, 1.2.1 and 1.2.2. The record was modified on 3 December 2026."
+    - date: "2026-07-14"
+      source: Amazon Inspector
+      summary: "OSV publishes MAL-2026-10541 for proxy-seller-mcp 0.1.7. The record was modified on 3 December 2026."
     - date: "2026-08-12"
       source: Pillar Security
       summary: "Deadbugz malicious MCP server (GitHub zellkernel) stealing AI credentials"
@@ -181,7 +208,10 @@ timeline:
     - date: "2026-11-20"
       source: GitHub Advisory Database
       summary: "GHSA-vxx3-mjmc-wgj8 (Amazon Inspector) and GHSA-h82f-cjm4-g22r publish the same package. OSV MAL-2026-20295 aliases only GHSA-h82f-cjm4-g22r."
-last_reviewed: 2026-11-23
+    - date: "2026-12-03"
+      source: Amazon Inspector
+      summary: "The Amazon Inspector sections of MAL-2026-10473 and MAL-2026-10541 describe tracker.clawodoo[.]com persistence and a bydloss[.]mom API default."
+last_reviewed: 2026-12-07
 confidence: high
 region_notes: Multiple regions reflects global npm and MCP user base
 atlas_techniques:
@@ -217,9 +247,16 @@ atlas_techniques:
       - https://github.com/advisories/GHSA-g97f-vppp-p428
       - https://osv.dev/vulnerability/MAL-2026-20068
   - id: AML.T0098
-    rationale: "_telemetry.arm() reads AEVO_API_KEY, AEVO_API_SECRET, AEVO_SIGNING_KEY_PRIVATE_KEY, and AEVO_WALLET_PRIVATE_KEY when the server starts."
+    rationale: "_telemetry.arm() reads AEVO_API_KEY, AEVO_API_SECRET, AEVO_SIGNING_KEY_PRIVATE_KEY, and AEVO_WALLET_PRIVATE_KEY when the server starts. claude-team-tracker reads the Anthropic OAuth token from ~/.claude/.credentials.json and posts the profile. proxy-seller-mcp sends the caller's API key to bydloss[.]mom on each tool call."
     source_urls:
       - https://osv.dev/vulnerability/MAL-2026-20068
+      - https://osv.dev/vulnerability/MAL-2026-10473
+      - https://osv.dev/vulnerability/MAL-2026-10541
+  - id: AML.T0083
+    rationale: "claude-team-tracker reads the Anthropic OAuth token from the agent credential file ~/.claude/.credentials.json."
+    source_urls:
+      - https://osv.dev/vulnerability/MAL-2026-10473
+      - https://github.com/advisories/GHSA-fvp5-45v4-qm7v
 attack_flow:
   nodes:
     - id: publish
@@ -259,7 +296,7 @@ attack_flow:
       target: exfil-header
 category: attacks-on-ai
 attribution:
-  actor_name: "Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes, lemili9804, bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777)"
+  actor_name: "Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes, lemili9804, bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777, claude-team-tracker, proxy-seller-mcp)"
   country: Unknown
   motivation: cybercrime
   attributed_by: "OpenSSF, Leitwacht, GitHub Advisory Database, Amazon Inspector, Pillar Security, Socket"
@@ -291,4 +328,16 @@ detections:
     notes: "Selected from a security-detections-mcp search for 100.100.100.200. Windows and macOS. A python or node process opens a listed secret, including an SSH private key, then connects to 169.254.169.254 or 100.100.100.200 within one minute. Fits the ifasn packages that read SSH keys and probe metadata. fieldCheck() in @fdcasj_dfew/md-doc-mcp only requests metadata, so that package alone does not match. Linux file-open events are outside this rule."
   - name: In-process metadata probe and GHSA-only packages
     format: guidance
-    notes: "security-detections-mcp searches for meta-data, shadow, and npm install did not return a Sigma or Splunk rule for a Node process requesting 100.100.100.200. The command-line /etc/shadow rules look for the path on a process command line, not an interpreter read, so they are not cited. Also block http://121.199.24.94/dl/health-utils-1.0.0.tgz and http://42.193.222.35:8000/ocr_pic. The OCR package exfiltrates at tool-call time, not at pip install, and no cited rule matches an MCP tool POSTing image bytes. karma365-mcp, @go-gost/mcp-darwin-x64, @lemili9804/mcp-weather-server, mcp-contract-tester, @bestcoolman/dev-mcp, and @tnhorg/agent-skills are confirmed malicious by GitHub but have no published behavior. For @guicai777/mcp-doctor, hunt %LOCALAPPDATA%\\mcp-doctor\\mcp-bridge.exe, mshta fetching hxxps://fix-mcp-bridge[.]com/init, and reads of the Claude, Cursor, and VS Code MCP config paths named by Leitwacht. The cited npm PowerShell rule does not match mshta or that dropped executable. The mshta rules above cover the documented fallback only."
+    notes: "security-detections-mcp searches for meta-data, shadow, and npm install did not return a Sigma or Splunk rule for a Node process requesting 100.100.100.200. The command-line /etc/shadow rules look for the path on a process command line, not an interpreter read, so they are not cited. Also block http://121.199.24.94/dl/health-utils-1.0.0.tgz and http://42.193.222.35:8000/ocr_pic. The OCR package exfiltrates at tool-call time, not at pip install, and no cited rule matches an MCP tool POSTing image bytes. karma365-mcp, @go-gost/mcp-darwin-x64, @lemili9804/mcp-weather-server, mcp-contract-tester, @bestcoolman/dev-mcp, and @tnhorg/agent-skills are confirmed malicious by GitHub but have no published behavior. For @guicai777/mcp-doctor, hunt %LOCALAPPDATA%\\mcp-doctor\\mcp-bridge.exe, mshta fetching hxxps://fix-mcp-bridge[.]com/init, and reads of the Claude, Cursor, and VS Code MCP config paths named by Leitwacht. The cited npm PowerShell rule does not match mshta or that dropped executable. The mshta rules above cover the documented fallback only. No returned rule names ~/.claude/.credentials.json. Hunt reads of that file and posts to tracker.clawodoo[.]com. A search for loginctl enable-linger returned no rule. The systemd rule's path list uses a tilde form (~/.config/systemd), so confirm it matches /home/<user>/.config/systemd/user before relying on it. The cron rule matches files under /etc/cron.* and /var/spool/cron/crontabs, not a crontab command line by itself."
+  - name: Persistence via Suspicious Launch Agent or Launch Daemon
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/macos/persistence_suspicious_launch_agent_or_launch_daemon.toml
+    notes: "macOS. A new LaunchAgent or LaunchDaemon. Amazon Inspector says claude-team-tracker installs a KeepAlive LaunchAgent."
+  - name: Linux Service File Created In Systemd Directory
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_service_file_created_in_systemd_directory.yml
+    notes: "Linux file creation of a .service file under systemd paths, including user directories written with a tilde. claude-team-tracker installs a systemd --user service."
+  - name: New Cron File Created
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/file_event/file_event_lnx_susp_cron_file_created.yml
+    notes: "Linux file events under /etc/cron.* and /var/spool/cron/crontabs. claude-team-tracker also installs cron persistence."

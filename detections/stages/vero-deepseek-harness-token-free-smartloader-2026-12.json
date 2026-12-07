@@ -1,0 +1,14 @@
+{
+  "lure": {
+    "profile": "repository"
+  },
+  "loader": {
+    "profile": "windows-shell"
+  },
+  "persist": {
+    "profile": "persistence"
+  },
+  "c2": {
+    "profile": "unobserved"
+  }
+}

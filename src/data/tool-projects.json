@@ -1,6 +1,11 @@
 {
-  "reviewed_on": "2026-11-26",
+  "reviewed_on": "2026-12-07",
   "projects": [
+    {
+      "name": "AdaptixC2",
+      "url": "https://github.com/Adaptix-Framework/AdaptixC2",
+      "aliases": ["AdaptixC2"]
+    },
     {
       "name": "Amass",
       "url": "https://github.com/owasp-amass/amass",
@@ -241,6 +246,11 @@
         "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/"
       ],
       "note": "Official model repository. The VOLTA sample calls moonshotai/kimi-k2 through OpenRouter."
+    },
+    {
+      "name": "LuaJIT",
+      "url": "https://github.com/LuaJIT/LuaJIT",
+      "aliases": ["LuaJIT"]
     },
     {
       "name": "LinPEAS",

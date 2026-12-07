@@ -1,0 +1,146 @@
+id: vero-deepseek-harness-token-free-smartloader-2026-12
+name: "Vero Security: token-free DeepSeek Harness app is a SmartLoader"
+date_reported: "2026-12-03"
+date_activity_start: "2026-08-28"
+date_activity_end: "2026-12-07"
+researcher: Dor Benjamin
+org: Vero Security
+sources:
+  - url: https://www.vero.security/blog/token-free-deepseek-harness-malware-loader
+    title: The "token-free" DeepSeek Harness app is a malware loader
+    publisher: Vero Security
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_tool_as_lure
+ai_role_secondary: null
+ai_role_detail: "DeepSeek Harness is the lure. The real project hyqibot/DeepSeek-Harness-Token-Free is legitimate. The fake copies run SmartLoader, which Vero ties to TroyDen. Vero does not say the malware uses a model. The AI product is the reason a person runs the ZIP."
+technique_summary: "Vero Security (Dor Benjamin, 3 December 2026) describes fake 'token-free DeepSeek Harness' repositories that copy the real project https://github.com/hyqibot/DeepSeek-Harness-Token-Free. That real project is a legitimate desktop client. The fakes are Djokovical5294/DeepSeek-Harness-Token-Free, which no longer exists, and https://github.com/unswept-matchstick7542/DeepSeek-Harness-Token-Free, which was still live on 7 December 2026. Free-Token-Harness-Deep-Seek-v2.2.zip (SHA-256 9015f861647df3c48c1418aba94c3a4c47539e373b1d3bbc0d4b15979f980c76) runs Application.cmd, which starts a renamed LuaJIT (util.exe or zen.exe) on obfuscated Lua (cert.txt or key.txt). That kit is SmartLoader. It adds a Windows Defender exclusion for C:\\ and creates a daily scheduled task named like OfficeClickToRunTask, AdobeGCInvoker, OneDriveStandaloneUpdater or CCleanerSkipUAC. It polls 217.119.129[.]83 or 217.119.129[.]122 and, if those fail, reads the current address from Polygon contract 0x1823A9a0Ec8e0C25dD957D0841e3D41a4474bAdc (getData(), selector 0x3bc5de30). Vero attributes the kit to TroyDen from loader overlap with earlier SmartLoader reporting, including fake Claude tools, OpenClaw deployers and fake agent skills. Related catalog entries: fakegit-agentbaiting-island-2026-10, malicious-openclaw-skills-2026, installfix-fake-claude-pages-2026-03 and cline-cli-openclaw-compromise-2026-02."
+initial_access: "A person downloads the fake DeepSeek Harness ZIP from a copy of the real repository and runs Application.cmd."
+ai_tooling_and_models:
+  - "DeepSeek Harness, used only as the lure. The real client is https://github.com/hyqibot/DeepSeek-Harness-Token-Free and is legitimate."
+other_tooling:
+  - "SmartLoader: renamed LuaJIT (util.exe SHA-256 e227d47facf0e2f5b9e5c54a23a86b31272696b64bbbb9932a31fe06973677bd, zen.exe SHA-256 c434ce8620057d9dd9073b4af8382bf27e85729d152164909f1052775e7ddc70) on obfuscated Lua (cert.txt, key.txt)"
+  - "PowerShell Add-MpPreference exclusion for C:\\"
+  - "schtasks daily tasks named OfficeClickToRunTask, AdobeGCInvoker, OneDriveStandaloneUpdater or CCleanerSkipUAC"
+  - "Polygon contract 0x1823A9a0Ec8e0C25dD957D0841e3D41a4474bAdc for the current C2 address"
+victims_and_sectors: "People looking for a token-free DeepSeek Harness client. Vero does not give an infection count."
+regions:
+  - unknown
+region_notes: "Vero does not name victim countries. The C2 addresses are infrastructure."
+attribution_or_cluster: "TroyDen, the SmartLoader operator. Vero ties this sample by the loader, the known /24 and the Polygon contract already documented for that operator."
+scale_and_metrics: "Two fake repositories. One was gone by 3 December 2026. unswept-matchstick7542/DeepSeek-Harness-Token-Free was still live on 7 December 2026. A registry bot tried to list the Djokovical5294 repository on 31 August, 28 September and 12 October 2026. No infection count."
+prevention_angle: "Install DeepSeek Harness only from https://github.com/hyqibot/DeepSeek-Harness-Token-Free. A ZIP whose launcher starts util.exe or zen.exe against a .txt file is SmartLoader, not the client. Alert on a Defender exclusion for C:\\ and on those scheduled-task names. If it ran, remove the exclusion and the task from a clean process, then revoke credentials stored on that host."
+related_magicsword_projects: []
+source_notes: "Behavior, hashes, task names, IPs and the contract address are from Dor Benjamin's 3 December 2026 post. Vero says the contract and the /24 were already documented by Hexastrike and Netskope, and that 217.119.129[.]122 was already known to Netskope and ThreatFox. 217.119.129[.]83 was new in this report. GitHub API on 7 December 2026: hyqibot/DeepSeek-Harness-Token-Free and unswept-matchstick7542/DeepSeek-Harness-Token-Free returned HTTP 200; Djokovical5294/DeepSeek-Harness-Token-Free returned HTTP 404. The real project is legitimate. Cross-links are catalog entries for SmartLoader, fake Claude lures and OpenClaw, not a claim that those reports analyzed this ZIP. A security-detections-mcp search for luajit returned no rule."
+last_reviewed: "2026-12-07"
+confidence: high
+iocs:
+  domains: []
+  ips:
+    - 217.119.129[.]83
+    - 217.119.129[.]122
+  hashes:
+    - 9015f861647df3c48c1418aba94c3a4c47539e373b1d3bbc0d4b15979f980c76
+    - 7c4f3e09c6428d0a0d7d85615695f5fedb35bb4e7180d31e1f8a1bacf22e5639
+    - e227d47facf0e2f5b9e5c54a23a86b31272696b64bbbb9932a31fe06973677bd
+    - c434ce8620057d9dd9073b4af8382bf27e85729d152164909f1052775e7ddc70
+    - a75561a3224d9f836058a6d0204ed2e6c1f638275a59495935cd2a5e46fd28ca
+    - b56bbedccf2ba6b38ca96eeb5f12541fdded9a148579194f748fc3d5c86b33d4
+    - f4b650190b3f58c234df08e505bd956565105f647101c3c7c84f80563840187b
+    - 48c106c335f0271b21f93c82da075b109e3b4287dba57559c5c80c32bbe385c3
+  urls:
+    - https://github.com/hyqibot/DeepSeek-Harness-Token-Free
+    - https://github.com/unswept-matchstick7542/DeepSeek-Harness-Token-Free
+    - https://github.com/Djokovical5294/DeepSeek-Harness-Token-Free
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "Fake GitHub copies of a DeepSeek Harness client are the delivery. The upstream project is legitimate."
+    source_urls:
+      - https://www.vero.security/blog/token-free-deepseek-harness-malware-loader
+  - id: AML.T0011
+    rationale: "The user runs Application.cmd from the ZIP, which starts the renamed LuaJIT loader."
+    source_urls:
+      - https://www.vero.security/blog/token-free-deepseek-harness-malware-loader
+attack_flow:
+  nodes:
+    - id: lure
+      title: Fake token-free client
+      description: "A copy of the real DeepSeek Harness repository offers a ZIP. hyqibot/DeepSeek-Harness-Token-Free is the legitimate project. unswept-matchstick7542/DeepSeek-Harness-Token-Free was still live on 7 December 2026. Djokovical5294/DeepSeek-Harness-Token-Free was gone."
+      kind: access
+      source_urls: &vero
+        - https://www.vero.security/blog/token-free-deepseek-harness-malware-loader
+    - id: loader
+      title: Application.cmd starts SmartLoader
+      description: "Application.cmd launches renamed LuaJIT (util.exe or zen.exe) on obfuscated Lua (cert.txt or key.txt)."
+      kind: execution
+      source_urls: *vero
+    - id: persist
+      title: Defender exclusion and a scheduled task
+      description: "The loader excludes C:\\ from Defender and creates a daily task with a name such as OfficeClickToRunTask."
+      kind: execution
+      source_urls: *vero
+    - id: c2
+      title: C2 via IP or Polygon
+      description: "The loader polls 217.119.129[.]83 or 217.119.129[.]122, and reads a replacement address from Polygon contract 0x1823A9a0Ec8e0C25dD957D0841e3D41a4474bAdc."
+      kind: impact
+      source_urls: *vero
+  edges:
+    - source: lure
+      target: loader
+    - source: loader
+      target: persist
+    - source: persist
+      target: c2
+category: attacks-on-ai
+attribution:
+  actor_name: TroyDen
+  country: Unknown
+  motivation: financially-motivated
+  attributed_by: "Vero Security, from SmartLoader overlap"
+  confidence: medium
+ai_involvement_confidence: confirmed
+detections:
+  - name: Powershell Defender Exclusion
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_defender_exclusion.yml
+    notes: "Windows process creation. Add-MpPreference exclusion commands. Vero saw an exclusion for C:\\."
+  - name: Powershell Windows Defender Exclusion Commands
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/powershell_windows_defender_exclusion_commands.yml
+    notes: "Windows PowerShell. Defender exclusion cmdlets."
+  - name: Disabling Windows Defender Security Settings via PowerShell
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/defense_evasion_disabling_windows_defender_powershell.toml
+    notes: "Windows PowerShell. Defender preference changes, including exclusions."
+  - name: Scheduled Task Creation Via Schtasks.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_creation.yml
+    notes: "Windows process creation. schtasks.exe creating a task. The names Vero lists are OfficeClickToRunTask, AdobeGCInvoker, OneDriveStandaloneUpdater and CCleanerSkipUAC."
+  - name: Local Scheduled Task Creation
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/persistence_local_scheduled_task_creation.toml
+    notes: "Windows scheduled-task creation on the endpoint."
+  - name: Renamed LuaJIT from a user directory
+    format: guidance
+    notes: "security-detections-mcp search for luajit returned no Sigma, Splunk or Elastic rule. Hunt util.exe or zen.exe started with a .txt argument from the folder the ZIP unpacked, especially under a user profile. Those names are a renamed LuaJIT, not LuaJIT.exe."
+timeline:
+  first_seen: "2026-08-28"
+  last_updated: "2026-12-07"
+  updates:
+    - date: "2026-08-22"
+      source: GitHub
+      summary: "The legitimate repository hyqibot/DeepSeek-Harness-Token-Free is created. It is not the malware."
+    - date: "2026-08-28"
+      source: GitHub
+      summary: "unswept-matchstick7542/DeepSeek-Harness-Token-Free is created."
+    - date: "2026-08-31"
+      source: Vero Security
+      summary: "A registry bot opens a GitHub issue to list Djokovical5294/DeepSeek-Harness-Token-Free. It tries again on 28 September and 12 October."
+    - date: "2026-12-03"
+      source: Vero Security
+      summary: "Dor Benjamin publishes the SmartLoader analysis. The Djokovical5294 account is already gone. The unswept-matchstick7542 repository is still live."
+    - date: "2026-12-07"
+      source: OpenAttacks review
+      summary: "GitHub API still returns the unswept-matchstick7542 repository and the legitimate hyqibot repository. Djokovical5294 returns 404."
+linked_tools: []
