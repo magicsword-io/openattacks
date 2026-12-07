@@ -13,6 +13,9 @@ sources:
   - url: https://biz.chosun.com/en/en-it/2026/11/24/RSN7HG5N5FCP3ARTWX4N7TJEDQ/
     title: Fake AI software installer targets Korean antivirus programs
     publisher: Chosun Biz
+  - url: https://platform.censys.io/search?q=cert.names%3A%22ollama-ko.com%22
+    title: Censys certificate search for ollama-ko.com
+    publisher: Censys
 magicsword_coverage: []
 borderline: false
 borderline_note: null
@@ -25,6 +28,7 @@ ai_tooling_and_models:
 other_tooling:
   - "NVIDIA_Control.exe dropper embedded in an MSI (data.cab)"
   - "NeacSafe64.sys, a signed NetEase anti-cheat minifilter driver (CVE-2025-45737)"
+  - "NeacController, the public proof of concept ASEC says the loader largely copies"
   - "WinWyvern malicious kernel driver"
   - "NTFS alternate data stream C:\\Windows\\System32:msedge.exe"
 victims_and_sectors: "Windows users in Korea who run Korean security products. ASEC does not give a victim count or name affected organizations."
@@ -36,8 +40,8 @@ scale_and_metrics: "One fake download domain and a blog that promoted it. Four M
 prevention_angle: "Download Ollama and other AI tools only from the official site. Prevent vulnerable drivers such as NeacSafe64.sys from loading with application control or a driver blocklist that blocks by publisher, and alert on new kernel or minifilter driver services created by an installer."
 related_magicsword_projects:
   - LOLDrivers
-source_notes: "Chain, paths, registry values, opcodes and MD5 hashes are from the ASEC English post (20 November 2026) and its Korean original (19 November 2026). The NeacSafe64.sys MD5 dcc288fafad0bf3b505c4b44791d423d is already listed on LOLDrivers (https://www.loldrivers.io/drivers/d474d8ad-14d9-4664-addd-86b4a9b7a1a5/). ASEC states that current AhnLab V3 is not affected by the memory patches; that is a vendor statement about its own product and is not repeated as a prevention claim. Chosun Biz (24 November 2026) restates the report. Link anyrun-fake-ai-tools-2026-10 only as another fake AI tool lure; it is a different campaign."
-last_reviewed: "2026-11-27"
+source_notes: "Chain, paths, registry values, opcodes and MD5 hashes are from the ASEC English post (20 November 2026) and its Korean original (19 November 2026). The NeacSafe64.sys MD5 dcc288fafad0bf3b505c4b44791d423d is already listed on LOLDrivers (https://www.loldrivers.io/drivers/d474d8ad-14d9-4664-addd-86b4a9b7a1a5/). A Censys certificate search on 29 November 2026 shows a Google Trust Services certificate for ollama-ko[.]com and *.ollama-ko[.]com with not_before 14 November 2026, and Let's Encrypt certificates for mail.ollama-ko[.]com with not_before 21 November 2026 and 23 November 2026. Those certificate dates are not in the ASEC post. ASEC states that current AhnLab V3 is not affected by the memory patches; that is a vendor statement about its own product and is not repeated as a prevention claim. Chosun Biz (24 November 2026) restates the report. Link anyrun-fake-ai-tools-2026-10 only as another fake AI tool lure; it is a different campaign."
+last_reviewed: "2026-11-29"
 category: adversary-use-of-ai
 attribution:
   actor_name: "Unattributed operator"
@@ -48,12 +52,16 @@ attribution:
 ai_involvement_confidence: confirmed
 confidence: high
 detections:
-  - name: NeacSafe64.sys loaded outside a NetEase game install
+  - name: Windows Vulnerable Driver Loaded
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_vulnerable_driver_loaded.yml
+    notes: "Selected from a security-detections-mcp search for vulnerable driver. Sysmon Event 6 joined to a LOLDrivers name lookup. NeacSafe64.sys is on LOLDrivers. A lookup that does not include that file name will not match. WinWyvern is manually mapped, so a driver-load event does not see it."
+  - name: Signed NeacSafe64.sys is absent from the public hash lists
     format: guidance
-    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers the ollama-ko[.]com installer chain. Look for service NeacSafe64 created with Automatic start, C:\\Windows\\System32\\neacsafe64.sys, the \\OWNeacSafePort filter port opened by a non-game process, the \\\\.\\WinWyvern device, and the four MD5 hashes in this entry. LOLDrivers lists the NeacSafe64.sys hash for driver blocklists."
+    notes: "A security-detections-mcp search for NeacSafe returned no rule. The indexed Sigma vulnerable-driver name and hash lists do not contain neacsafe64.sys or MD5 dcc288fafad0bf3b505c4b44791d423d. Elastic Untrusted Driver Loaded requires a missing or untrusted signature, and Splunk's non-standard-path driver rule excludes System32. NeacSafe64.sys is a signed NetEase driver written to C:\\Windows\\System32\\neacsafe64.sys, so those rules do not match. Hunt service NeacSafe64 created with Automatic start, that path, the \\OWNeacSafePort filter port opened by a non-game process, the \\\\.\\WinWyvern device, and the four MD5 hashes in this entry."
 timeline:
   first_seen: "2026-11-19"
-  last_updated: "2026-11-27"
+  last_updated: "2026-11-29"
   updates:
     - date: "2026-11-19"
       source: AhnLab Security Intelligence Center
@@ -61,6 +69,12 @@ timeline:
     - date: "2026-11-20"
       source: AhnLab Security Intelligence Center
       summary: "ASEC publishes the English version with the four MD5 hashes."
+    - date: "2026-11-14"
+      source: Censys
+      summary: "A Google Trust Services certificate for ollama-ko[.]com and *.ollama-ko[.]com is valid from this date. ASEC does not discuss certificates."
+    - date: "2026-11-21"
+      source: Censys
+      summary: "A Let's Encrypt certificate for mail.ollama-ko[.]com is valid from this date. Another Let's Encrypt certificate for the same name is valid from 23 November 2026."
     - date: "2026-11-24"
       source: Chosun Biz
       summary: "Chosun Biz restates the ASEC findings."

@@ -1,7 +1,7 @@
 {
   "accenture-micollab-zero-day-ai-assisted-intrusion-2026-11": {
     "status": "attacker_tool_only",
-    "reviewed": "2026-11-27",
+    "reviewed": "2026-11-29",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "The two unnamed commercial AI API services were used from the actor's server. MiCollab is the victim product and is not an AI product in this catalog.",
     "rules": []
@@ -53,14 +53,14 @@
   },
   "ahnlab-fake-ollama-byovd-korean-security-products-2026-11": {
     "status": "not_assessed",
-    "reviewed": "2026-11-27",
+    "reviewed": "2026-11-29",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "Ollama is the impersonated lure, and the stack selector has no Ollama tool. The reported exposure is a Windows user running an installer from a fake download site.",
     "rules": []
   },
   "air-trojanpony-fake-coding-agent-skills-mopsstealer-2026-11": {
     "status": "not_assessed",
-    "reviewed": "2026-11-28",
+    "reviewed": "2026-11-29",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "The exposure is a Windows developer installing a fake coding-agent skill or plugin. The skills are look-alikes of community skills, not a vendor product in the stack selector.",
     "rules": []
@@ -1352,9 +1352,7 @@
         "conditions": [
           "An agent reads raw GitHub issue, pull request, comment, or README text, including HTML comments and other markup the rendered page hides."
         ],
-        "source_urls": [
-          "https://arxiv.org/abs/2611.28763"
-        ]
+        "source_urls": ["https://arxiv.org/abs/2611.28763"]
       }
     ]
   },
@@ -1367,9 +1365,9 @@
   },
   "dfir-report-artex-fintech-open-directory-2026-11": {
     "status": "attacker_tool_only",
-    "reviewed": "2026-11-26",
+    "reviewed": "2026-11-29",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
-    "note": "ARTEX produced the recovered logs. The DFIR Report does not name a victim AI product. The conditions are exposed fintech applications, dumps, and Redis, which are not a stack-tool selection.",
+    "note": "ARTEX produced the recovered logs, with gpt-5-mini primary and DeepSeek-V4-Flash secondary. The DFIR Report does not name a victim AI product. The conditions are exposed fintech applications, dumps, and Redis, which are not a stack-tool selection.",
     "rules": []
   },
   "ncsc-switzerland-first-ai-agent-attacks-2026-11": {
@@ -1405,6 +1403,34 @@
     "reviewed": "2026-11-30",
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "This is an Android sideload and overlay fraud kit. The stack selector does not map those mobile behaviors.",
+    "rules": []
+  },
+  "cisa-agentic-offensive-frameworks-advisory-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "CISA describes attacker-side frameworks against unnamed US networks. No stack-tool selection applies.",
+    "rules": []
+  },
+  "gac-nexcol-ai-enabled-breach-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The victim is a Government of Canada web system. No tool or vector is named, so no stack mapping applies.",
+    "rules": []
+  },
+  "uk-dwp-ai-enabled-cyberattack-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "No tool, vector, or system type is published beyond DWP online services.",
+    "rules": []
+  },
+  "college-board-ai-tools-account-access-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Victim systems are College Board web account workflows, not a stack-tool selection.",
     "rules": []
   },
   "microsoft-cyberstrikeai-isp-linux-intrusion-2026-12": {

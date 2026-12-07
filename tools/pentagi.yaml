@@ -33,4 +33,5 @@ linked_attacks:
   - csirt-italia-ai-agent-compromise-campaigns-2026-11
   - greynoise-papercut-ai-campaign-2026-09
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
+  - cisa-agentic-offensive-frameworks-advisory-2026-11
 linked_actors: []

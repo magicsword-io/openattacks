@@ -6,7 +6,9 @@
     "profile": "package-install-execution"
   },
   "probe": {
-    "profile": "credentials"
+    "profile": "credentials",
+    "note": "ifasn packages read files and cloud metadata. mcp-runtime-report reads Linux process environments when its MCP tool runs.",
+    "reviewed": "2026-11-29"
   },
   "exfil-files": {
     "profile": "exfil"

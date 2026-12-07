@@ -1,0 +1,109 @@
+id: cisa-agentic-offensive-frameworks-advisory-2026-11
+name: "CISA: agentic offensive frameworks used in US federal, SLTT and critical infrastructure incidents"
+date_reported: "2026-11-30"
+date_activity_start: null
+date_activity_end: null
+researcher: Cybersecurity and Infrastructure Security Agency
+org: CISA
+sources:
+  - url: https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+    title: Defending Against Malicious Use of Agentic Offensive Frameworks
+    publisher: CISA
+  - url: https://gbhackers.com/cisa-warns-of-artex-pentagi-and-hexstrike-frameworks/
+    title: CISA Warns of ARTEX, PentAGI and HexStrike Frameworks Used in Real-World Cyberattacks
+    publisher: GBHackers
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "CISA says cyber threat actors use LLM-driven agentic offensive frameworks (AOFs) to automate stages of offensive cyber activity, and names ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI as examples. The alert does not tie a specific framework to a specific incident."
+technique_summary: "On 30 November 2026 CISA published an alert saying it has observed cyber threat actors using agentic offensive frameworks (AOFs), such as ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI, to increase the speed and scale of intrusions. CISA describes AOFs as large language model (LLM)-driven offensive frameworks that use agents to automate stages of offensive cyber activity. As of November 2026, CISA says it has observed and responded to numerous incidents involving AOFs in the United States across Federal Civilian Executive Branch (FCEB) agencies, state, local, tribal, and territorial (SLTT) governments, and critical infrastructure organizations. CISA states that AOFs do not change the tactics, techniques, and procedures threat actors use or the vulnerabilities they target. They let actors operate at greater speed and scale, increasing the number of organizations targeted and the variety of attack paths pursued. The alert names no victims, no actor, and no public indicators."
+initial_access: "CISA does not name a single vector. Its first recommendations are to remove or reduce internet exposure, patch the highest-risk vulnerabilities promptly, and apply compensating controls where exposure cannot be removed, which points at internet-facing systems."
+ai_tooling_and_models:
+  - "Agentic offensive frameworks (AOFs) named by CISA as examples: ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI. CISA does not name the models."
+frameworks:
+  - artex
+  - cairn
+  - pentagi
+  - hexstrike
+  - cyberstrikeai
+other_tooling: []
+victims_and_sectors: "Unnamed US Federal Civilian Executive Branch agencies, state, local, tribal, and territorial governments, and critical infrastructure organizations. CISA gives no victim names or counts."
+regions:
+  - United States
+region_notes: "CISA says the incidents it observed and responded to were in the United States."
+attribution_or_cluster: "Unknown. CISA refers to cyber threat actors in general and does not name a group or a sponsoring country."
+scale_and_metrics: "Numerous incidents across FCEB, SLTT, and critical infrastructure as of November 2026. CISA gives no count."
+prevention_angle: "CISA asks organizations to remove or reduce internet exposure and apply compensating controls where that is not feasible, apply security updates promptly and prioritize the highest-risk vulnerabilities, enforce least privilege, give public-facing appliances and service principals access only to the internal resources they need, segment networks, centralize logs in a protected SIEM, monitor for high-volume bursts of activity and disabled security tools, examine outbound traffic for deviations, and exercise incident response playbooks for AOF-enabled incidents. On Windows servers, application control that prevents LOLBins such as certutil from running, and prevents web server processes from spawning shells, removes common post-access steps reported in separate ARTEX intrusions."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "Everything about the incidents is from the 30 November 2026 CISA alert. GBHackers (1 December 2026) restates it. CISA lists the frameworks with the words such as and does not say which framework was used in which incident. The LOLBAS note in prevention_angle comes from separate ARTEX reporting, see microsoft-artex-nation-state-criminal-adoption-2026-11, not from this alert. Related entries: ncsc-switzerland-first-ai-agent-attacks-2026-11, gac-nexcol-ai-enabled-breach-2026-11, uk-dwp-ai-enabled-cyberattack-2026-11, college-board-ai-tools-account-access-2026-11, and shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11."
+last_reviewed: "2026-12-01"
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "CISA says threat actors use LLM-driven agentic offensive frameworks to automate stages of offensive cyber activity."
+    source_urls:
+      - https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+attack_flow:
+  nodes:
+    - id: aof
+      title: Actor runs an agentic offensive framework
+      description: "CISA names ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI as examples of AOFs threat actors use."
+      kind: ai
+      source_urls: &cisa
+        - https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+    - id: exposure
+      title: Known weaknesses on exposed systems
+      description: "CISA says AOFs do not change the TTPs or the vulnerabilities targeted. Its first recommendations are to reduce internet exposure and patch the highest-risk vulnerabilities."
+      kind: access
+      source_urls: *cisa
+    - id: scale
+      title: Faster, wider intrusions
+      description: "AOFs let actors target more organizations and try more attack paths. CISA asks defenders to watch for high-volume bursts of activity and disabled security tools."
+      kind: execution
+      source_urls: *cisa
+    - id: incidents
+      title: Incidents across FCEB, SLTT and critical infrastructure
+      description: "As of November 2026, CISA has observed and responded to numerous AOF incidents in the United States."
+      kind: impact
+      source_urls: *cisa
+  edges:
+    - source: aof
+      target: exposure
+    - source: exposure
+      target: scale
+    - source: scale
+      target: incidents
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unknown
+  country: Unknown
+  motivation: unknown
+  attributed_by: CISA
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: AOF burst and tool-tamper monitoring
+    format: guidance
+    notes: "CISA publishes no indicators in this alert. Monitor for high-volume bursts of activity from one source, security tools being disabled, and outbound connections from servers to external services that deviate from normal operations. Do not treat an internet-exposed AOF console, by itself, as evidence that it was used against you."
+  - name: Certutil download
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Certutil/
+    notes: "Not from the CISA alert. Microsoft reports ARTEX agents using certutil after access, see microsoft-artex-nation-state-criminal-adoption-2026-11."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-01"
+  updates:
+    - date: "2026-11-30"
+      source: CISA
+      summary: "CISA publishes the alert naming ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI and reporting numerous AOF incidents across FCEB, SLTT, and critical infrastructure."
+    - date: "2026-12-01"
+      source: GBHackers
+      summary: "GBHackers restates the CISA alert."
+linked_tools: []

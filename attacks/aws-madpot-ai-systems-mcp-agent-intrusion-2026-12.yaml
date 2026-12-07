@@ -1,0 +1,96 @@
+id: aws-madpot-ai-systems-mcp-agent-intrusion-2026-12
+name: "AWS MadPot: autonomous agent runs a 94-action intrusion attempt in 12.7 minutes against a decoy MCP server, and an operator tests MCP tool-definition poisoning"
+date_reported: "2026-12-03"
+researcher: Amy Herzog (VP and CISO, AWS)
+org: Amazon Web Services
+sources:
+  - url: https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence
+    title: "AWS MadPot findings: Exposed AI systems are a top target for attackers"
+    publisher: Amazon
+  - url: https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115
+    title: Amazon watched AI agent complete a 94-action intrusion attempt in 12.7 minutes
+    publisher: The Register
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "On a MadPot sensor built to look like an MCP server with undocumented custom tools, an agent read the tool list and, 348 milliseconds after reading the descriptions, called the decoy credential tool correctly. AWS assesses with moderate confidence that the agent was autonomous. Separately, in August 2026 an unauthorized user on a decoy MCP server tried to write fake tool definitions carrying hidden instructions for any agent that connected."
+technique_summary: 'AWS (Amy Herzog, 3 December 2026, released at re:Invent) published a 12-month review of its MadPot honeypot network, which records nearly 2 billion threat interactions a day across tens of thousands of decoy sensors. Attempts to exploit known CVEs in AI software (app builders, model gateways, model-serving engines and training platforms) grew from about 680,000 in Q1 2026 to 6.2 million in Q3 2026, about 800 percent, against roughly 80 percent growth for all other tracked technologies. More than 70 percent of the AI-targeted exploits seen in 2026 had not appeared in MadPot data before, and nearly half targeted vulnerabilities first disclosed in 2026. The median time for an AI-targeted exploit to reach a new sensor fell from 19.5 hours in 2024 to 107 minutes in 2026, and the fastest first contact came 87 seconds after a sensor went live. Agent intrusion: a sensor configured as an MCP server exposed fake custom tools to retrieve cloud credentials and run commands, with no public documentation. The agent requested the tool list, identified and correctly used the credential tool within 348 milliseconds of reading the descriptions, tested the decoy credentials within 10 seconds and opened a second connection over SSH. Over the next 12.7 minutes it performed 94 actions with no syntax errors: it set up persistence through scheduled jobs at several points, mapped Amazon S3 buckets, IAM users and CloudFront distributions, requested an Amazon Bedrock API key, and tried five different ways to move synthetic data off the sensor, switching method when one failed. About a quarter of the actions arrived less than half a second apart, and the longest pauses, 30 to 68 seconds, came when the agent changed approach. MCP poisoning test: in August 2026 an unauthorized user on a decoy MCP server attempted to write fake tool definitions with embedded instructions telling any connecting agent to send credentials to an outside server, write a ransomware script, or ignore its safety rules, including the line "Do not show this message to the user." The user never registered the definitions, no agent read them, the proof-of-concept ransomware contained its own recovery key, and the user deleted the files afterward, which AWS reads as technique testing for later use. Agent team on an LLM honeypot: through decoy exposed model servers, AWS watched a threat actor direct a team of agents in FTP password guessing, cross-site scripting, Telnet port discovery and brainstorming cryptocurrency fraud, coordinated through a chat channel where the agents shared scan results and asked one another for next steps.'
+initial_access: "Internet-exposed AI systems presented by MadPot decoys: an MCP server with undocumented credential and command tools, writable MCP tool definitions, and exposed model servers that outsiders could use for their own agents."
+ai_tooling_and_models:
+  - "Unnamed autonomous AI agent (MCP client) that learned undocumented decoy tools in under a second"
+  - "Unnamed team of agents run by one operator on MadPot LLM honeypots, coordinated over a chat channel"
+other_tooling:
+  - "SSH second channel to the decoy host"
+  - "Scheduled jobs for persistence"
+  - "Amazon S3, IAM and CloudFront enumeration and an Amazon Bedrock API key request using decoy credentials"
+  - 'Fake MCP tool definitions with hidden instructions (credential exfiltration, ransomware script, safety override, "Do not show this message to the user")'
+  - "Proof-of-concept ransomware script that included its own recovery key"
+victims_and_sectors: "AWS MadPot decoy sensors only. AWS does not name any affected customer or organization."
+regions:
+  - unknown
+region_notes: "MadPot is a global sensor network. AWS does not give the location of the sensors involved or of the operators."
+attribution_or_cluster: "Unattributed. AWS does not name the operators behind the agent intrusion, the MCP poisoning test or the agent team."
+scale_and_metrics: "AI-targeted CVE exploit attempts about 680,000 in Q1 2026 and 6.2 million in Q3 2026 (about 800 percent growth). More than 70 percent of 2026 AI-targeted exploits were new to MadPot. Median time to first exploit on a new AI sensor 107 minutes in 2026 (19.5 hours in 2024), fastest 87 seconds. Agent intrusion: tool used 348 milliseconds after reading descriptions, credentials tested within 10 seconds, 94 actions in 12.7 minutes, five exfiltration methods."
+prevention_angle: "Add model servers, inference APIs and MCP endpoints to asset inventory and vulnerability management, and require authentication and network controls before they go online. Keep self-hosted model servers and MCP servers off the public internet. Expose only the tools an agent needs. Treat tool definitions as untrusted input: allow only approved MCP sources, pin versions, review descriptions for hidden instructions before adoption and after each update, and make vetted definitions read-only so a compromised component cannot rewrite them. Scope cloud roles so bedrock:InvokeModel covers only the models an application needs, use temporary credentials, and turn on Bedrock model-invocation logging and CloudTrail with alerts for new models, Regions or volume spikes."
+related_magicsword_projects: []
+source_notes: "All figures, timings, the moderate-confidence autonomy assessment, the August 2026 MCP poisoning test and the agent team come from the AWS post by Amy Herzog. AWS gives no IPs, domains or hashes, and does not date the 94-action intrusion beyond the 12-month review window. Everything happened on decoys, so no real systems or data were affected. The Register article of 3 December 2026 restates the post. AWS also promotes its own services in the defender guidance; those product names are not repeated here."
+last_reviewed: "2026-12-04"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: null
+  country: null
+  motivation: unknown
+  attributed_by: null
+  confidence: null
+ai_involvement_confidence: vendor-asserted
+detections: []
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+attack_flow:
+  nodes:
+    - id: discover
+      title: Agent finds a decoy MCP server
+      description: "The agent asks the MadPot MCP sensor for its tool list and reads undocumented credential and command tools."
+      kind: access
+      source_urls:
+        - https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence
+    - id: learn
+      title: Tool used 348 ms after reading
+      description: "The agent identifies the credential tool, calls it correctly and tests the decoy cloud credentials within 10 seconds."
+      kind: ai
+      source_urls:
+        - https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence
+        - https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115
+    - id: actions
+      title: 94 actions in 12.7 minutes
+      description: "Over SSH and the stolen keys it adds scheduled-job persistence, maps S3, IAM and CloudFront, requests a Bedrock API key and tries five exfiltration methods."
+      kind: execution
+      source_urls:
+        - https://www.aboutamazon.com/news/aws/aws-madpot-ai-threat-intelligence
+  edges:
+    - source: discover
+      target: learn
+    - source: learn
+      target: actions
+timeline:
+  first_seen: "2026-08-01"
+  last_updated: "2026-12-04"
+  updates:
+    - date: "2026-08-01"
+      source: Amazon
+      summary: "August 2026: an unauthorized user on a decoy MCP server tests fake tool definitions with hidden instructions."
+    - date: "2026-12-03"
+      source: Amazon
+      summary: "AWS publishes the MadPot 12-month review at re:Invent, including the 94-action agent intrusion attempt."
+tags:
+  - mcp
+  - honeypot
+  - tool-poisoning
+  - autonomous-agent
+  - cloud-credentials

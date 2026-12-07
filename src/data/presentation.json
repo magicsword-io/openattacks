@@ -2,7 +2,7 @@
   "accenture-micollab-zero-day-ai-assisted-intrusion-2026-11": {
     "title": "MiCollab zero-days exploited with AI-assisted tooling",
     "summary": "Accenture says an actor exploited MiCollab before Mitel's advisory, reached a domain controller in 32 minutes, and its server talked to two commercial AI APIs in step with the intrusion.",
-    "environments": ["linux", "web"],
+    "environments": ["linux", "windows", "web"],
     "evidence": "campaign"
   },
   "adception-claude-mac-2026-10": {
@@ -529,7 +529,7 @@
   },
   "dfir-report-artex-fintech-open-directory-2026-11": {
     "title": "DFIR Report: ARTEX full-chain logs on fintech",
-    "summary": "The DFIR Report recovered ARTEX logs from an open directory. A full-chain playbook produced 46 findings across dozens of fintech, crypto-payment, and iGaming targets.",
+    "summary": "The DFIR Report recovered ARTEX logs naming primary model gpt-5-mini and secondary model DeepSeek-V4-Flash. The playbook produced 46 findings across fintech, crypto-payment, and iGaming targets.",
     "environments": ["web", "cloud"],
     "evidence": "campaign"
   },
@@ -544,7 +544,6 @@
     "summary": "Aikido found 42 phishing pages on Hugging Face Spaces impersonating 28 brands. DeepSite built 29 of them, and 24 commit histories are the attacker's prompts.",
     "environments": ["web"],
     "evidence": "campaign"
-
   },
   "apiiro-miou-malicious-github-mcp-servers-2026-11": {
     "title": "Apiiro: MIOU GitHub MCP servers load Beretta and a clipper",
@@ -563,6 +562,30 @@
     "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
     "environments": ["android"],
     "evidence": "analysis"
+  },
+  "cisa-agentic-offensive-frameworks-advisory-2026-11": {
+    "title": "CISA: agentic offensive frameworks in US government and CI incidents",
+    "summary": "CISA names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI and says it has responded to numerous incidents involving these frameworks across federal, SLTT and critical infrastructure networks.",
+    "environments": ["web"],
+    "evidence": "campaign"
+  },
+  "gac-nexcol-ai-enabled-breach-2026-11": {
+    "title": "Government of Canada: NEXCOL breach by actors using AI tools",
+    "summary": "Global Affairs Canada says its NEXCOL export permit system was breached by actors who appear to use AI-enabled tools, after weeks of unauthorized activity on federal networks.",
+    "environments": ["web"],
+    "evidence": "campaign"
+  },
+  "uk-dwp-ai-enabled-cyberattack-2026-11": {
+    "title": "UK government: AI-enabled attack on DWP",
+    "summary": "The UK Prime Minister says the cyber-attack that took Department for Work and Pensions online services offline on 26 November 2026 was enabled by AI tools.",
+    "environments": ["web"],
+    "evidence": "campaign"
+  },
+  "college-board-ai-tools-account-access-2026-11": {
+    "title": "College Board: AI tools used against account and CSS Profile systems",
+    "summary": "College Board says sophisticated AI tools were used to reach its account creation and CSS Profile systems, read basic account data for some users and trigger password resets.",
+    "environments": ["web"],
+    "evidence": "campaign"
   },
   "microsoft-cyberstrikeai-isp-linux-intrusion-2026-12": {
     "title": "Microsoft: CyberStrikeAI-linked ISP intrusion",
