@@ -19,12 +19,16 @@ Contributors and agents should not hand-maintain derived files. `npm run fix` re
 
 | Workflow | Trigger | What it does |
 | --- | --- | --- |
-| `autofix` job in `ci.yml` | `pull_request` from a branch in this repository | Runs `npm run fix`. If anything changed, it commits `chore: npm run fix …` to the PR branch as `github-actions[bot]`, dispatches `ci.yml` for that commit, and skips `validate` on the stale commit. Fork PRs are never pushed to. Pull before you push again. |
-| `sync-prs.yml` | push to `main`, or run it manually | For each open, non-draft PR from this repository: if it is behind `main` and merges cleanly, it merges `main` into the branch with GitHub's update-branch API and dispatches `ci.yml`, so checks run against the current catalog. If it conflicts, it adds the `merge-conflict` label and posts one comment. The label is removed once the branch merges cleanly. |
+| `autofix` job in `ci.yml` | `pull_request` from a branch in this repository | Checks out the triggering commit without credentials, runs `npm ci --ignore-scripts` and `npm run fix`. If files change and `AUTOFIX_TOKEN` is set, it commits `chore: npm run fix …` to the PR branch, pushing only if the branch has not moved since that commit, and skips `validate` on the stale commit. Without the secret, the job fails and asks you to run `npm run fix`. Fork PRs are never pushed to. Pull before you push again. |
+| `sync-prs.yml` | push to `main`, or run it manually | For each open, non-draft PR from this repository: if it conflicts, it adds the `merge-conflict` label and posts one comment, and removes the label once the branch merges cleanly. If `AUTOFIX_TOKEN` is set and the PR is behind `main`, it merges `main` into the branch with GitHub's update-branch API. A failure on one PR is reported as a warning and does not stop the others. |
 
-Both workflows push with `GITHUB_TOKEN`, and pushes made with that token do not start workflows. That is why each one dispatches `ci.yml` for the commit it pushed. On a dispatched run, `source-links` checks entries changed since the branch's merge base with `main`.
+### `AUTOFIX_TOKEN`
 
-Per-attack annotation files (`src/data/presentation/<id>.json`, `src/data/applicability/<id>.json`), tool pages derived from `frameworks`, and the sorted project registry mean that two batch PRs now conflict only when they edit the same attack.
+Pushes made with the default `GITHUB_TOKEN` do not start workflows, so a bot commit made with it would never get its required checks. Both workflows therefore push only with the `AUTOFIX_TOKEN` repository secret. Use a GitHub App installation token, or a fine-grained personal access token scoped to this repository, with **Contents: read and write** and **Pull requests: read and write**. Commits and branch updates made with it trigger the PR's normal `synchronize` event, so every workflow and required check runs on the new commit. PR code never runs with this token available: it is used only by the final `git push` and update-branch calls.
+
+### What still conflicts
+
+Per-attack annotation files (`src/data/presentation/<id>.json`, `src/data/applicability/<id>.json`), tool pages derived from `frameworks`, and the sorted project registry remove the edit points every batch PR used to share. Two PRs still conflict when they edit the same attack, or when they insert different entries at the same sorted position in `tool-projects.json` or a generated catalog. When the conflict is only in a generated catalog, take either side and rerun `npm run fix`.
 
 ## Protect `main`
 

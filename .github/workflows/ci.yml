@@ -5,8 +5,6 @@ on:
     types: [checks_requested]
   push:
     branches: [main]
-  # The autofix job and sync-prs.yml push with GITHUB_TOKEN, which does not start
-  # workflows, so they dispatch this workflow for the commit they pushed.
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,46 +14,57 @@ concurrency:
 jobs:
   # Regenerate derived and mechanical files on same-repo PRs and commit them, so
   # contributors and agents never hand-edit formatting, sort order or catalogs.
+  # Pushing needs the AUTOFIX_TOKEN secret (GitHub App installation token or
+  # fine-grained PAT with contents:write). Commits pushed with it trigger every
+  # workflow normally, so required checks run on the fixed commit. Without the
+  # secret this job only reports what `npm run fix` would change.
   autofix:
     if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
-      actions: write
+      contents: read
     outputs:
       pushed: ${{ steps.commit.outputs.pushed }}
     steps:
+      # Check out the exact commit that triggered this run, without credentials:
+      # PR code (npm ci, npm run fix) never runs with a token in reach.
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22.23.4"
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run fix
       - id: commit
         name: Commit derived-file fixes
         env:
-          GH_TOKEN: ${{ github.token }}
+          AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          if git diff --quiet; then
-            echo "pushed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          echo "pushed=false" >> "$GITHUB_OUTPUT"
+          if git diff --quiet; then exit 0; fi
           git diff --stat
+          if [ -z "$AUTOFIX_TOKEN" ]; then
+            echo "::error::Run 'npm run fix' and commit the result (set the AUTOFIX_TOKEN secret to let CI do this)."
+            exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "chore: npm run fix (format, sort tool registry, regenerate catalogs)"
-          git push origin "HEAD:$BRANCH"
-          gh workflow run ci.yml --ref "$BRANCH"
+          git commit -qam "chore: npm run fix (format, sort tool registry, regenerate catalogs)"
+          # The lease refuses the push if the branch moved since the triggering commit.
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$AUTOFIX_TOKEN" | base64 -w0)" \
+            push --force-with-lease="refs/heads/$BRANCH:$HEAD_SHA" \
+            "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
-          echo "::notice::Committed npm run fix output; CI was dispatched for the new commit."
+          echo "::notice::Committed npm run fix output. CI runs again on the new commit."
   validate:
     needs: autofix
-    # Skip when autofix pushed a new commit: the dispatched run validates that one.
+    # Skip when autofix pushed a new commit: that push starts a fresh run.
     if: ${{ !cancelled() && needs.autofix.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
