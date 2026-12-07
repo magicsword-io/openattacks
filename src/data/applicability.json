@@ -1447,6 +1447,20 @@
     "note": "Hugging Face Spaces only hosted lure pages. The infection is a Windows ClickFix paste or installer, which the stack selector does not map.",
     "rules": []
   },
+  "alibaba-cloud-cli-agent-prompt-injection-2026-12": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-06",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Any AI agent that runs aliyun-cli and reads its output could receive the prompt. No agent is reported to have complied.",
+    "rules": []
+  },
+  "fbi-psa-super-intelligence-agentic-attacks-2026-12": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-06",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The PSA describes internet-facing and cloud identity targets, not a product in the stack selector.",
+    "rules": []
+  },
   "anyrun-hermes-bot-matrix-agent-hospitality-2026-11": {
     "status": "attacker_tool_only",
     "reviewed": "2026-12-03",
