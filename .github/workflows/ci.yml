@@ -5,13 +5,58 @@ on:
     types: [checks_requested]
   push:
     branches: [main]
+  # The autofix job and sync-prs.yml push with GITHUB_TOKEN, which does not start
+  # workflows, so they dispatch this workflow for the commit they pushed.
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: catalog-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # Regenerate derived and mechanical files on same-repo PRs and commit them, so
+  # contributors and agents never hand-edit formatting, sort order or catalogs.
+  autofix:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      pushed: ${{ steps.commit.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+      - run: npm ci
+      - run: npm run fix
+      - id: commit
+        name: Commit derived-file fixes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if git diff --quiet; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: npm run fix (format, sort tool registry, regenerate catalogs)"
+          git push origin "HEAD:$BRANCH"
+          gh workflow run ci.yml --ref "$BRANCH"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "::notice::Committed npm run fix output; CI was dispatched for the new commit."
   validate:
+    needs: autofix
+    # Skip when autofix pushed a new commit: the dispatched run validates that one.
+    if: ${{ !cancelled() && needs.autofix.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -62,6 +107,10 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF_NAME" != "main" ]; then
+            git fetch --quiet origin main
+            BASE_SHA=$(git merge-base origin/main HEAD)
+          fi
           if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
             npm run check:links -- --base "$BASE_SHA"
           else

@@ -13,6 +13,19 @@ Source URLs must be public HTTP(S) links with no credentials or whitespace. The 
 
 `attack-detections` runs on `pull_request` and `merge_group` with read-only repository access and no secrets or persisted checkout credentials. It does not use `pull_request_target` or push to contributor branches. The job runs required catalog validation, then reports changed-entry completeness, detection URL reachability, and platform fit as an advisory editorial check. Guidance-only changed entries are matched with security-detections-mcp, and a seven-day suggestion artifact is uploaded for manual review. The rule index is cached for the ISO week and rebuilt when that cache is missing. Details and local commands are in [Detection rules on pull requests](../CONTRIBUTING.md#detection-rules-on-pull-requests).
 
+## Automatic fixes and PR sync
+
+Contributors and agents should not hand-maintain derived files. `npm run fix` regenerates everything mechanical: it sorts `src/data/tool-projects.json` by project name, runs Prettier on attack YAML and the JSON annotation folders, and rebuilds `detections/catalog.json` and `simulations/catalog.json`. Run it locally before pushing, or let CI do it.
+
+| Workflow | Trigger | What it does |
+| --- | --- | --- |
+| `autofix` job in `ci.yml` | `pull_request` from a branch in this repository | Runs `npm run fix`. If anything changed, it commits `chore: npm run fix …` to the PR branch as `github-actions[bot]`, dispatches `ci.yml` for that commit, and skips `validate` on the stale commit. Fork PRs are never pushed to. Pull before you push again. |
+| `sync-prs.yml` | push to `main`, or run it manually | For each open, non-draft PR from this repository: if it is behind `main` and merges cleanly, it merges `main` into the branch with GitHub's update-branch API and dispatches `ci.yml`, so checks run against the current catalog. If it conflicts, it adds the `merge-conflict` label and posts one comment. The label is removed once the branch merges cleanly. |
+
+Both workflows push with `GITHUB_TOKEN`, and pushes made with that token do not start workflows. That is why each one dispatches `ci.yml` for the commit it pushed. On a dispatched run, `source-links` checks entries changed since the branch's merge base with `main`.
+
+Per-attack annotation files (`src/data/presentation/<id>.json`, `src/data/applicability/<id>.json`), tool pages derived from `frameworks`, and the sorted project registry mean that two batch PRs now conflict only when they edit the same attack.
+
 ## Protect `main`
 
 After this workflow has run once, configure the repository's branch ruleset or protection rule for `main`:
@@ -31,6 +44,7 @@ The default PR checkout tests GitHub's proposed merge commit. A conflicting PR m
 
 ```sh
 npm ci
+npm run fix
 npm run validate
 npm run test:validation
 npm run check

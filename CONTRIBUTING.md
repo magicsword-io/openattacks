@@ -4,7 +4,7 @@ The catalog is maintained as one YAML file per entry in `attacks/`. To contribut
 
 1. Copy the template below into `attacks/<id>.yaml`. Use a unique lowercase, hyphenated ID that matches the filename.
 2. Read the original research. Attribute the researcher and organization, link the source of every claim, and explain what role AI played.
-3. Run `npm ci` once, then `npm run format:data` (Prettier) and `npm run validate`. Preview with `npm run dev`.
+3. Run `npm ci` once, then `npm run fix` (formatting, sorted registry, generated catalogs) and `npm run validate`. Preview with `npm run dev`. CI runs `npm run fix` on PRs from this repository and commits any changes.
 4. Open a pull request against `main`. CI checks YAML formatting, validates the YAML, checks types, builds the static site, and compares the API to the YAML.
 
 CI also checks the published source and coverage URLs in added or modified entries. Run `npm run check:links -- --all` locally to audit the catalog, or `npm run check:links -- --base origin/main` to check entries changed in commits since `origin/main`. URL syntax checks run offline with `npm run validate`; live checks require network access.
@@ -47,7 +47,7 @@ Leave the field off when a report only mentions a framework in passing, describe
 
 Keep reported tool names and versions as plain strings in the YAML. Attack pages and Markdown downloads link recognized names using the reviewed registry in `src/data/tool-projects.json`. Add a project there to link it everywhere it is reported, including both AI artifacts and other tooling.
 
-Verify the project identity and destination against its maintainer's repository or website. Prefer an official GitHub repository; use the official project or model page when no suitable repository is available. Record aliases as literal product names, keep `projects` sorted by name, set the project's optional `reviewed` date (`YYYY-MM-DD`) when researching its link, and add `source_urls` for identity checks or unusual destinations. Label community forks and upstream-only references with a visible `note`. Do not substitute an unrelated project with the same name, guess repositories for unidentified artifacts, or link attacker infrastructure and indicators.
+Verify the project identity and destination against its maintainer's repository or website. Prefer an official GitHub repository; use the official project or model page when no suitable repository is available. Record aliases as literal product names, keep `projects` sorted by name (`npm run fix` sorts it for you), set the project's optional `reviewed` date (`YYYY-MM-DD`) when researching its link, and add `source_urls` for identity checks or unusual destinations. Label community forks and upstream-only references with a visible `note`. Do not substitute an unrelated project with the same name, guess repositories for unidentified artifacts, or link attacker infrastructure and indicators.
 
 ## Sourcing rules
 

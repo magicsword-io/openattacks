@@ -1,0 +1,74 @@
+name: Sync open PRs with main
+# After main moves, bring open PR branches up to date so their CI runs against the
+# current catalog (duplicate ids, stale annotations, framework ids). Branches that
+# merge cleanly are updated server-side; real conflicts get a label and one comment.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+concurrency:
+  group: sync-prs
+  cancel-in-progress: true
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      LABEL: merge-conflict
+    steps:
+      - name: Update or flag each open PR
+        run: |
+          set -euo pipefail
+          gh label create "$LABEL" --color B60205 \
+            --description "Conflicts with main; resolve by hand" 2>/dev/null || true
+
+          gh pr list --state open --base main --limit 100 \
+            --json number,headRefName,isDraft,isCrossRepository,labels \
+            --jq '.[] | select(.isDraft | not) | select(.isCrossRepository | not)
+                  | [.number, .headRefName, ([.labels[].name] | index(env.LABEL) != null)] | @tsv' |
+          while IFS=$'\t' read -r number branch labelled; do
+            # GitHub computes mergeability lazily; poll until it is known.
+            mergeable=null
+            for _ in 1 2 3 4 5 6; do
+              mergeable=$(gh api "repos/$GH_REPO/pulls/$number" --jq '.mergeable | tostring')
+              [ "$mergeable" != "null" ] && break
+              sleep 5
+            done
+
+            if [ "$mergeable" = "false" ]; then
+              if [ "$labelled" != "true" ]; then
+                gh pr edit "$number" --add-label "$LABEL"
+                gh pr comment "$number" --body "This branch now conflicts with \`main\`. Merge \`main\` into it and resolve the conflicts by hand; per-attack annotation files mean these should only happen when two PRs edit the same attack. The \`$LABEL\` label is removed automatically once it merges cleanly."
+              fi
+              echo "#$number: conflicts with main (labelled)"
+              continue
+            fi
+            [ "$labelled" = "true" ] && gh pr edit "$number" --remove-label "$LABEL"
+            [ "$mergeable" = "null" ] && { echo "#$number: mergeability unknown, skipped"; continue; }
+
+            behind=$(gh api "repos/$GH_REPO/compare/main...$branch" --jq '.behind_by')
+            if [ "$behind" = "0" ]; then
+              echo "#$number: up to date"
+              continue
+            fi
+
+            before=$(gh api "repos/$GH_REPO/pulls/$number" --jq '.head.sha')
+            if ! gh api -X PUT "repos/$GH_REPO/pulls/$number/update-branch" \
+                 -f expected_head_sha="$before" >/dev/null; then
+              echo "::warning::#$number: update-branch failed; it will be retried on the next push to main"
+              continue
+            fi
+            # The merge commit is created asynchronously; wait for the new head before dispatching CI.
+            for _ in $(seq 1 12); do
+              [ "$(gh api "repos/$GH_REPO/pulls/$number" --jq '.head.sha')" != "$before" ] && break
+              sleep 5
+            done
+            gh workflow run ci.yml --ref "$branch"
+            echo "#$number: merged main ($behind commits behind) and dispatched CI"
+          done

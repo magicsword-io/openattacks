@@ -212,7 +212,11 @@
       "url": "https://github.com/zai-org",
       "aliases": ["GLM-5.3"]
     },
-    { "name": "Go", "url": "https://github.com/golang/go", "aliases": ["Go"] },
+    {
+      "name": "Go",
+      "url": "https://github.com/golang/go",
+      "aliases": ["Go"]
+    },
     {
       "name": "gpt-5-mini",
       "url": "https://platform.openai.com/docs/models/gpt-5-mini",
@@ -224,7 +228,11 @@
       "url": "https://github.com/openai/gpt-oss",
       "aliases": ["gpt-oss:20b"]
     },
-    { "name": "Grok", "url": "https://x.ai/grok", "aliases": ["Grok"] },
+    {
+      "name": "Grok",
+      "url": "https://x.ai/grok",
+      "aliases": ["Grok"]
+    },
     {
       "name": "GSocket",
       "url": "https://github.com/hackerschoice/gsocket",
