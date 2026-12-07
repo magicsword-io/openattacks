@@ -1,0 +1,17 @@
+{
+  "activity": {
+    "profile": "unassessed",
+    "note": "The government says AI-enabled tools appear to be involved and gives no evidence.",
+    "reviewed": "2026-12-01"
+  },
+  "nexcol": {
+    "profile": "web",
+    "note": "NEXCOL is a web-based permit system. The vector is not published.",
+    "reviewed": "2026-12-01"
+  },
+  "offline": {
+    "profile": "impact",
+    "note": "NEXCOL was offline until 28 November 2026.",
+    "reviewed": "2026-12-01"
+  }
+}

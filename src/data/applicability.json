@@ -1404,5 +1404,33 @@
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "This is an Android sideload and overlay fraud kit. The stack selector does not map those mobile behaviors.",
     "rules": []
+  },
+  "cisa-agentic-offensive-frameworks-advisory-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "CISA describes attacker-side frameworks against unnamed US networks. No stack-tool selection applies.",
+    "rules": []
+  },
+  "gac-nexcol-ai-enabled-breach-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The victim is a Government of Canada web system. No tool or vector is named, so no stack mapping applies.",
+    "rules": []
+  },
+  "uk-dwp-ai-enabled-cyberattack-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "No tool, vector, or system type is published beyond DWP online services.",
+    "rules": []
+  },
+  "college-board-ai-tools-account-access-2026-11": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-01",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Victim systems are College Board web account workflows, not a stack-tool selection.",
+    "rules": []
   }
 }
