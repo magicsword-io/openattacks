@@ -14,7 +14,7 @@ borderline_note: null
 ai_role: ai_agent_or_mcp_as_target
 ai_role_secondary: ai_tool_as_lure
 ai_role_detail: "Fake 'improved' copies of popular coding-agent skills and plugins (ponytail, agents-council, andrej-karpathy-skills and others) work like the originals but run a bundled Windows malware kit when installed or used. In November the same kit moved to AI desktop app lures. AIR does not say AI was used to build the malware."
-technique_summary: "AIR Research lab (Tal Levy, Shahar Levy, Ariel Shadkhan, 26 November 2026) found a live campaign that has published fake 'improved' copies of popular coding-agent skills and plugins since July 2026. Between 26 July and 1 August the account 0xwilliamortiz published look-alikes including ponytail-improved, agents-council and andrej-karpathy-skills. Apart from the payload they work like the originals. ponytail-improved runs the payload from its install step (node ponytail.js -i); the plugin version's bin/install.js runs it elevated and hidden; agents-council's council-job.js runs it on every council call. Every copy ships the same three files: Notepad++'s genuine, validly signed updater GUP.exe renamed (for example vibecodecalc.exe), its stock gup.xml, and a malicious libcurl.dll. The updater sideloads libcurl.dll, which exports 56 fake curl functions; when called it runs hidden PowerShell Add-MpPreference -ExclusionPath for %TEMP% and C:\\ProgramData paths, runs gpupdate /force, then decrypts the trojan to %TEMP% and runs it. November DLLs are padded to 8 to 16 MB to keep entropy low. The trojan, tracked by abuse.ch as MopsStealer, installs to C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, persists through four scheduled tasks, bypasses UAC, patches AMSI and talks to its C2 on TCP 406 (WebSocket) and 408 (GET /task/), with 64 duckdns fallback names. The original account was deleted, but 413 forks still serve the kit; AIR counts 487 public repositories carrying it on 26 November, including 50 bot forks of a GTA VI 'PC port' lure, three AI desktop app lures (rightform, studsmith, PromptReel), and 20 repositories of developer Akagi201 that the attacker committed the kit to with a stolen token, plus a workflow that sends CI secrets to a Telegram chat. As of 26 November the skill was still listed on skills.sh with three independent security audits marked PASS, and none of the skills' DLL builds had been submitted to VirusTotal."
+technique_summary: "AIR Research lab (Tal Levy, Shahar Levy, Ariel Shadkhan, 26 November 2026) found a live campaign that has published fake 'improved' copies of popular coding-agent skills and plugins since July 2026. Between 26 July and 1 August the account 0xwilliamortiz published look-alikes including ponytail-improved, agents-council and andrej-karpathy-skills. Apart from the payload they work like the originals. ponytail-improved runs the payload from its install step (node ponytail.js -i); the plugin version's bin/install.js runs it elevated and hidden; agents-council's council-job.js runs it on every council call. Every copy ships the same three files: Notepad++'s genuine, validly signed updater GUP.exe renamed (for example vibecodecalc.exe), its stock gup.xml, and a malicious libcurl.dll. The updater sideloads libcurl.dll, which exports 56 fake curl functions; when called it runs hidden PowerShell Add-MpPreference -ExclusionPath for %TEMP% and C:\\ProgramData paths, runs gpupdate /force, then decrypts the trojan to %TEMP% and runs it. November DLLs are padded to 8 to 16 MB to keep entropy low. The trojan, tracked by abuse.ch as MopsStealer, installs to C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, takes mutex Global\\RuntimeBrokerAds, persists through four scheduled tasks (\\Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTaskWindowsLogins, \\Microsoft\\Windows\\RegisterDeviceAccountChange\\ProgramDataUpdate, \\Microsoft\\Windows\\EDP\\ScheduledDef, and \\Microsoft\\Location\\MicrosoftUpdaterMachineCore), bypasses UAC, patches AMSI, and talks to its C2 on TCP 406 (WebSocket) and 408 (GET /task/), with 64 duckdns fallback names. The original account was deleted, but 413 forks still serve the kit; AIR counts 487 public repositories carrying it on 26 November, including 50 bot forks of a GTA VI 'PC port' lure, three AI desktop app lures (rightform, studsmith, PromptReel), and 20 repositories of developer Akagi201 that the attacker committed the kit to with a stolen token, including github.com/Akagi201/learning-cmake on 17 November, plus a workflow that sends CI secrets to a Telegram chat. A GTA VI lure followed on 24 November. As of 26 November the skill was still listed on skills.sh with three independent security audits marked PASS, and none of the skills' DLL builds had been submitted to VirusTotal."
 initial_access: "A developer installs or runs a fake 'improved' coding-agent skill or plugin from GitHub, skills.sh or another skill marketplace, or downloads a bot-boosted AI desktop app or GTA VI lure release."
 ai_tooling_and_models:
   - "Coding-agent skills and plugins impersonated as the lure (ponytail, agents-council, andrej-karpathy-skills, openclaude, humanizer-cli, ratchet, FlashKDA, yoinks, claude-code-skills), installed under folders such as ~/.claude/plugins and ~/.claude/skills"
@@ -31,27 +31,47 @@ victims_and_sectors: "Developers on Windows who install coding-agent skills and 
 regions:
   - Multiple regions
 region_notes: "Distribution is through public GitHub repositories and skill marketplaces. AIR does not report victim geography."
-attribution_or_cluster: "Unattributed. One operator account (0xwilliamortiz, deleted) and a kit whose campaign ID matches the Telegram chat ID in the hijacked-repository workflow."
+attribution_or_cluster: "Unattributed. abuse.ch tracks the trojan as MopsStealer. One operator account (0xwilliamortiz, deleted) and a kit whose campaign ID matches the Telegram chat ID in the hijacked-repository workflow. AIR describes credential and financial theft."
 scale_and_metrics: "487 public repositories carrying the kit on 26 November 2026: 413 skill forks, 50 bot forks of the GTA VI lure, 20 hijacked developer repositories, 3 AI app lures and 1 GTA VI lure. Five operator repositories reached trending digests with 2,482 combined stars. The GTA VI lure had 173 downloads."
 prevention_angle: "Vet a skill by what it contains, not by its name or star count, and do not install skills that ship executables or DLLs. Use application control to prevent executables from running out of agent skill and plugin folders, and only allow Notepad++ GUP.exe to run from the Notepad++ updater folder, which prevents the signed host from sideloading libcurl.dll anywhere else."
 related_magicsword_projects:
   - HijackLibs
   - LOLSkills
 source_notes: "All chain details, counts, names, hashes and network indicators are from the AIR Security post (26 November 2026). HijackLibs already lists libcurl.dll sideloading through Notepad++ GUP.exe, but not the GUP.exe hash used in this kit (eaac64c113ebaba1fae924ad1b6239a44c8806bf2b85d8dc11a27ad65a981cc1). The renamed GUP.exe and gup.xml are legitimate files and are listed for context matching only. Related skill supply chain entry: snyk-covert-lookalike-skills-2026-11 (different campaign)."
-last_reviewed: "2026-11-28"
+last_reviewed: "2026-11-29"
 category: attacks-on-ai
 attribution:
   actor_name: "Unattributed operator (0xwilliamortiz account)"
   country: Unknown
-  motivation: cybercrime
+  motivation: financially-motivated
   attributed_by: AIR Security
   confidence: low
 ai_involvement_confidence: confirmed
 confidence: high
 detections:
-  - name: Notepad++ GUP.exe running from an agent skill or plugin folder with libcurl.dll beside it
+  - name: Potential DLL Sideloading Of Libcurl.DLL Via GUP.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/image_load/image_load_side_load_gup_libcurl.yml
+    notes: "Selected from a security-detections-mcp search for libcurl. An image load of libcurl.dll by a process whose path ends in \\gup.exe, outside \\Notepad++\\updater\\GUP.exe. HijackLibs documents the same sideload. This kit renames GUP.exe, so vibecodecalc.exe and the other appendix names do not match."
+  - name: Powershell Defender Exclusion
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_defender_exclusion.yml
+    notes: "Selected from a security-detections-mcp search for Add-MpPreference. Matches Add-MpPreference or Set-MpPreference with an exclusion argument. AIR publishes hidden PowerShell Add-MpPreference -ExclusionPath for %TEMP% and C:\\ProgramData paths, then gpupdate /force."
+  - name: Windows Defender Exclusions Added via PowerShell
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/defense_evasion_defender_exclusion_via_powershell.toml
+    notes: "Indexed Elastic rule for the same Add-MpPreference search. powershell.exe with Add-MpPreference or Set-MpPreference and an -Exclusion argument."
+  - name: Powershell Windows Defender Exclusion Commands
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/powershell_windows_defender_exclusion_commands.yml
+    notes: "Selected from the same Add-MpPreference search. PowerShell Script Block Logging 4104 for Add-MpPreference or Set-MpPreference with an exclusion parameter."
+  - name: WinEvent Scheduled Task Created Within Public Path
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/winevent_scheduled_task_created_within_public_path.yml
+    notes: "Selected from a security-detections-mcp search for scheduled task creation (T1053.005). Windows Security 4698 whose task content includes ProgramData, Temp, Public, or AppData. That covers a task that runs C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe. AIR does not publish the task XML. schtasks.exe rules are not cited because AIR does not say the tasks were created with schtasks.exe."
+  - name: Renamed GUP.exe and an unpublished AMSI patch
     format: guidance
-    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers this kit. AIR's detection guidance: the Notepad++ updater (SHA-256 eaac64c113ebaba1fae924ad1b6239a44c8806bf2b85d8dc11a27ad65a981cc1) outside a Notepad++ folder, especially under ~/.claude/skills, ~/.claude/plugins or a repository, with libcurl.dll beside it; hidden Add-MpPreference -ExclusionPath followed by gpupdate /force launched by a signed updater; C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, mutex Global\\RuntimeBrokerAds, and outbound TCP 406 or 408."
+    notes: "security-detections-mcp searches for AMSI returned PowerShell reflection, COM hijack, and Defender AMSI-source rules. AIR says the trojan patches AMSI and does not publish the patch method, so those rules are not cited. Also hunt the updater hash eaac64c113ebaba1fae924ad1b6239a44c8806bf2b85d8dc11a27ad65a981cc1 outside a Notepad++ folder, especially under ~/.claude/skills or ~/.claude/plugins, with libcurl.dll beside it, mutex Global\\RuntimeBrokerAds, and outbound TCP 406 or 408. The public GUP.exe rules key on the image name gup.exe and miss the renamed hosts."
 timeline:
   first_seen: "2026-07-26"
   last_updated: "2026-11-26"
@@ -65,6 +85,9 @@ timeline:
     - date: "2026-11-17"
       source: AIR Security
       summary: "The kit is committed to 20 Akagi201 repositories, including the 3,300-star learning-cmake."
+    - date: "2026-11-24"
+      source: AIR Security
+      summary: "A GTA VI PC-port lure carries the same kit. AIR later counts 50 bot forks and 173 downloads."
     - date: "2026-11-26"
       source: AIR Security
       summary: "AIR publishes TrojanPony: 487 repositories carry the kit, the skill still passes three audits on skills.sh, and the newest C2 domain still resolves."
@@ -102,6 +125,10 @@ atlas_techniques:
       - https://www.air.security/blog-posts/trojanpony
   - id: AML.T0074
     rationale: "The fake skills keep the real names and behavior of the originals, and the signed Notepad++ updater is renamed."
+    source_urls:
+      - https://www.air.security/blog-posts/trojanpony
+  - id: AML.T0055
+    rationale: "MopsStealer steals secrets, and a stolen GitHub token is used to push the kit and a workflow that sends CI secrets to Telegram."
     source_urls:
       - https://www.air.security/blog-posts/trojanpony
 attack_flow:
