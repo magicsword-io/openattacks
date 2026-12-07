@@ -1,0 +1,22 @@
+{
+  "app": {
+    "profile": "linux-webshell",
+    "note": "Commands run through a custom PHP application. Microsoft does not name the flaw.",
+    "reviewed": "2026-12-02"
+  },
+  "data": {
+    "profile": "credentials",
+    "note": "Credentials come from application configuration and are used through the application's own database helper.",
+    "reviewed": "2026-12-02"
+  },
+  "peers": {
+    "profile": "linux-webshell",
+    "note": "PHP shells uploaded to three peer servers through a discovered upload handler.",
+    "reviewed": "2026-12-02"
+  },
+  "relay": {
+    "profile": "unassessed",
+    "note": "Internal relay to local listeners after blocked egress. No public rule maps this pattern; Microsoft's KQL is the closest.",
+    "reviewed": "2026-12-02"
+  }
+}
