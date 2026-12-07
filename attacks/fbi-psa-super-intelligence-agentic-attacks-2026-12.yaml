@@ -1,0 +1,198 @@
+id: fbi-psa-super-intelligence-agentic-attacks-2026-12
+name: "FBI PSA: ARTEX and other 'Super Intelligence' agentic frameworks used against government, law enforcement and critical infrastructure"
+date_reported: "2026-12-05"
+date_activity_start: "2026-10"
+date_activity_end: null
+researcher: Federal Bureau of Investigation
+org: FBI
+sources:
+  - url: https://www.ic3.gov/PSA/2026/PSA261205
+    title: Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector
+    publisher: FBI IC3
+  - url: https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html
+    title: FBI Warns Hackers Are Using Autonomous AI to Attack Government and Critical Infrastructure
+    publisher: The Hacker News
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "The FBI says threat actors use ARTEX and other 'Super Intelligence' (SI) agentic frameworks to automate intrusion phases from reconnaissance through data exfiltration, with humans still directing them."
+technique_summary: "On 5 December 2026 the FBI published PSA I-120526-PSA, updating its 13 November ARTEX threat overview. It says that since at least October 2026 malicious actors have run SI-enabled campaigns against organizations globally across critical infrastructure sectors, including government and law enforcement. Traits of agentic SI activity include faster decisions, rapid modification of failed requests and use of newly discovered credentials. ARTEX-specific signs include bursts of network traffic, automated reconnaissance, querying many APIs in rapid succession, the string artex in user agents (example: artex-auth-pentest), file names and account names, sequential numbered naming patterns, and accounts created within seconds. Operators may change user agents after initial enumeration, producing strings that paste in the victim's domain with words such as 'authorized' or 'security-scan'. Actor infrastructure held ADFS probing scripts, API endpoint discovery tooling, Certificate Transparency subdomain enumeration, Oracle HCM API schema collection, Playwright scripts for login workflows, Azure AD and Azure AD B2C authentication testing, CSRF-token login automation, password spraying through proxies, and Exchange/EWS authentication tests. The PSA lists about 100 IP addresses as historically observed infrastructure and asks reporters for evidence of LLM gateway or reseller software (CLIProxyAPI, New API), web shells, BLOODALCHEMY, WISP, vshell and AdaptixC2. It names no victims and gives no incident count."
+initial_access: "Internet-exposed applications, self-service portals, cloud identity endpoints (ADFS, Azure AD, Azure AD B2C, Exchange/EWS) and partner or supplier systems, through automated reconnaissance, credential validation and password spraying."
+ai_tooling_and_models:
+  - "ARTEX agentic penetration testing framework"
+  - "Other SI-enabled agentic frameworks (not named in the PSA)"
+  - "LLM gateway or reseller software requested as evidence: CLIProxyAPI, New API"
+frameworks:
+  - artex
+other_tooling:
+  - "Playwright"
+  - "BLOODALCHEMY"
+  - "WISP"
+  - "vshell"
+  - "AdaptixC2"
+victims_and_sectors: "Government, law enforcement and other critical infrastructure organizations globally. No victims named."
+regions:
+  - Multiple regions
+region_notes: "The FBI says the campaigns target organizations globally."
+attribution_or_cluster: "Unnamed malicious cyber actors. The PSA does not attribute the activity."
+scale_and_metrics: "About 100 IP addresses listed. No victim or incident count."
+prevention_angle: "Inventory and reduce internet exposure, restrict admin interfaces, enforce phishing-resistant MFA and least privilege for accounts and application permissions, review service principal sign-ins, patch the highest-risk flaws first, segment networks, rate-limit and alert on high-impact APIs, keep tamper-resistant SIEM logs, replace long-lived machine credentials with short-lived tokens, and alert on 'artex' in user agents or account names and on accounts created seconds apart. Vet listed IPs against current telemetry before blocking, since cloud addresses get reassigned."
+related_magicsword_projects: []
+source_notes: "All technical detail is from the FBI PSA of 5 December 2026. The Hacker News (5 December) summarizes it alongside CISA's 30 November alert (cisa-agentic-offensive-frameworks-advisory-2026-11). IP addresses are copied from the PSA as historically observed infrastructure; the FBI warns they may have been reassigned."
+last_reviewed: "2026-12-06"
+confidence: high
+iocs:
+  domains: []
+  ips:
+    - 23.227.197[.]229
+    - 23.227.198[.]206
+    - 31.31.226[.]238
+    - 34.156.218[.]56
+    - 45.5.45[.]97
+    - 45.71.45[.]246
+    - 45.161.237[.]184
+    - 45.172.90[.]130
+    - 46.23.55[.]118
+    - 46.23.55[.]171
+    - 46.33.102[.]18
+    - 46.167.234[.]222
+    - 46.175.172[.]34
+    - 49.238.57[.]250
+    - 59.126.49[.]238
+    - 60.249.180[.]219
+    - 66.165.246[.]73
+    - 80.78.226[.]43
+    - 80.250.56[.]25
+    - 80.253.237[.]154
+    - 81.177.186[.]247
+    - 84.245.108[.]83
+    - 87.229.96[.]242
+    - 87.255.201[.]8
+    - 89.28.166[.]14
+    - 89.40.206[.]70
+    - 89.203.148[.]103
+    - 91.92.103[.]116
+    - 91.103.248[.]111
+    - 91.205.93[.]210
+    - 91.234.162[.]115
+    - 93.183.128[.]31
+    - 103.158.45[.]246
+    - 109.120.37[.]30
+    - 109.237.233[.]52
+    - 112.120.34[.]17
+    - 121.143.99[.]191
+    - 122.45.170[.]63
+    - 122.117.135[.]202
+    - 128.0.182[.]166
+    - 146.70.100[.]98
+    - 146.70.143[.]155
+    - 149.255.35[.]138
+    - 151.237.57[.]129
+    - 167.250.91[.]129
+    - 172.82.66[.]119
+    - 176.62.228[.]82
+    - 176.62.229[.]206
+    - 176.121.7[.]75
+    - 176.226.140[.]53
+    - 177.52.118[.]155
+    - 177.129.204[.]54
+    - 178.72.246[.]229
+    - 178.77.217[.]52
+    - 181.188.202[.]22
+    - 185.19.2[.]152
+    - 185.25.249[.]207
+    - 185.52.173[.]122
+    - 185.67.78[.]178
+    - 185.74.60[.]80
+    - 185.90.164[.]4
+    - 185.90.164[.]218
+    - 185.93.93[.]158
+    - 185.152.181[.]15
+    - 185.160.21[.]61
+    - 187.15.92[.]155
+    - 187.15.95[.]47
+    - 187.103.56[.]47
+    - 188.75.131[.]212
+    - 188.75.152[.]58
+    - 188.120.212[.]214
+    - 188.130.130[.]111
+    - 189.1.185[.]123
+    - 190.47.106[.]10
+    - 191.187.225[.]252
+    - 193.86.97[.]83
+    - 193.86.97[.]86
+    - 193.86.97[.]89
+    - 193.86.97[.]133
+    - 193.228.206[.]214
+    - 194.1.227[.]97
+    - 197.248.143[.]246
+    - 202.126.93[.]163
+    - 211.21.221[.]71
+    - 211.73.189[.]137
+    - 211.73.189[.]140
+    - 211.75.35[.]49
+    - 212.49.22[.]46
+    - 212.81.208[.]106
+    - 212.158.152[.]61
+    - 212.158.152[.]157
+    - 213.81.174[.]19
+    - 213.184.245[.]27
+    - 213.191.117[.]153
+    - 216.183.125[.]200
+    - 216.183.125[.]201
+    - 220.83.251[.]183
+    - 220.117.140[.]186
+    - 220.132.193[.]35
+    - 220.133.207[.]128
+    - 220.134.98[.]202
+    - 220.174.100[.]46
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "The FBI says actors use ARTEX and other agentic frameworks to automate intrusion phases."
+    source_urls:
+      - https://www.ic3.gov/PSA/2026/PSA261205
+attack_flow:
+  nodes:
+    - id: recon
+      title: Automated reconnaissance
+      description: "Bursts of traffic, Certificate Transparency subdomain enumeration, API discovery and ADFS probing."
+      kind: ai
+      source_urls: &psa
+        - https://www.ic3.gov/PSA/2026/PSA261205
+    - id: creds
+      title: Credential validation and spraying
+      description: "Playwright and CSRF-token login automation, Azure AD and Exchange/EWS authentication tests, password spraying through proxies."
+      kind: access
+      source_urls: *psa
+    - id: persist
+      title: Accounts and implants
+      description: "Accounts created within seconds with sequential names, OAuth credential changes, web shells and open-source RATs (WISP, vshell, AdaptixC2)."
+      kind: execution
+      source_urls: *psa
+  edges:
+    - source: recon
+      target: creds
+    - source: creds
+      target: persist
+category: adversary-use-of-ai
+attribution:
+  actor_name: null
+  country: null
+  motivation: unknown
+  attributed_by: FBI
+  confidence: low
+ai_involvement_confidence: vendor-asserted
+timeline:
+  first_seen: "2026-10"
+  last_updated: "2026-12-05"
+  updates:
+    - date: "2026-11-13"
+      source: FBI
+      summary: "FBI publishes its ARTEX threat overview."
+    - date: "2026-12-05"
+      source: FBI IC3
+      summary: "PSA I-120526-PSA broadens the warning to SI-enabled frameworks, adds law enforcement and about 100 IPs."
+linked_tools: []

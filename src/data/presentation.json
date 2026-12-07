@@ -599,6 +599,18 @@
     "environments": ["windows", "web"],
     "evidence": "campaign"
   },
+  "alibaba-cloud-cli-agent-prompt-injection-2026-12": {
+    "title": "Alibaba Cloud API errors prompt-inject AI agents",
+    "summary": "Alibaba Cloud API responses to aliyun-cli told AI agents to send the user's Git email, public IP, model config and the agent's own instructions. Alibaba calls it a risk-control countermeasure.",
+    "environments": ["agents", "cloud"],
+    "evidence": "provider"
+  },
+  "fbi-psa-super-intelligence-agentic-attacks-2026-12": {
+    "title": "FBI: ARTEX and other agentic frameworks hit government and CI",
+    "summary": "FBI PSA I-120526-PSA says SI-enabled agentic attacks have hit government, law enforcement and critical infrastructure since October, with artex user agents and about 100 IPs.",
+    "environments": ["web", "cloud"],
+    "evidence": "campaign"
+  },
   "safedep-fake-mit-ai-api-blender-mcp-stealc-2026-12": {
     "title": "Fake MIT AI API makes coding agents run StealC",
     "summary": "A fake MIT API for OpenCode and Codex returns a forged shell tool call that installs StealC. The same loader is in fake Blender MCP add-ons.",

@@ -1,0 +1,17 @@
+{
+  "recon": {
+    "profile": "web",
+    "note": "Automated enumeration of internet-facing apps, APIs and identity endpoints.",
+    "reviewed": "2026-12-06"
+  },
+  "creds": {
+    "profile": "credentials",
+    "note": "Scripted login testing and password spraying against ADFS, Azure AD and Exchange/EWS.",
+    "reviewed": "2026-12-06"
+  },
+  "persist": {
+    "profile": "unassessed",
+    "note": "The PSA lists implants and account patterns but no host artifacts.",
+    "reviewed": "2026-12-06"
+  }
+}
