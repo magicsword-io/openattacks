@@ -45,16 +45,17 @@ jobs:
               [ "$mergeable" != "null" ] && break
               sleep 5
             done
-            if [ "$mergeable" = "null" ]; then
-              echo "#$number: mergeability still unknown, left unchanged"
-              return 0
-            fi
             if [ "$mergeable" = "false" ]; then
               if [ "$labelled" != "true" ]; then
                 gh pr edit "$number" --add-label "$LABEL" || return 1
                 gh pr comment "$number" --body "This branch now conflicts with \`main\`. Merge \`main\` into it and resolve the conflicts by hand. The \`$LABEL\` label is removed automatically once it merges cleanly." || return 1
               fi
               echo "#$number: conflicts with main (labelled)"
+              return 0
+            fi
+            # Anything but a confirmed true (null, parse failure) leaves the PR untouched.
+            if [ "$mergeable" != "true" ]; then
+              echo "#$number: mergeability unknown ($mergeable), left unchanged"
               return 0
             fi
             if [ "$labelled" = "true" ]; then
@@ -75,14 +76,20 @@ jobs:
             fi
           }
 
+          # List first so a failed request fails the job instead of looking like "no PRs".
+          prs=$(gh pr list --state open --base main --limit 100 \
+            --json number,isDraft,isCrossRepository,labels \
+            --jq '.[] | select(.isDraft | not) | select(.isCrossRepository | not)
+                  | [.number, ([.labels[].name] | index(env.LABEL) != null)] | @tsv') || {
+            echo "::error::Could not list open PRs"
+            exit 1
+          }
           failures=0
           while IFS=$'\t' read -r number labelled; do
+            [ -n "$number" ] || continue
             sync_pr "$number" "$labelled" || {
               echo "::warning::#$number: sync failed; it is retried on the next push to main"
               failures=$((failures + 1))
             }
-          done < <(gh pr list --state open --base main --limit 100 \
-            --json number,isDraft,isCrossRepository,labels \
-            --jq '.[] | select(.isDraft | not) | select(.isCrossRepository | not)
-                  | [.number, ([.labels[].name] | index(env.LABEL) != null)] | @tsv')
+          done <<<"$prs"
           echo "Done with $failures failure(s)."

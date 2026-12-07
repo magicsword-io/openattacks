@@ -14,21 +14,20 @@ concurrency:
 jobs:
   # Regenerate derived and mechanical files on same-repo PRs and commit them, so
   # contributors and agents never hand-edit formatting, sort order or catalogs.
-  # Pushing needs the AUTOFIX_TOKEN secret (GitHub App installation token or
-  # fine-grained PAT with contents:write). Commits pushed with it trigger every
-  # workflow normally, so required checks run on the fixed commit. Without the
-  # secret this job only reports what `npm run fix` would change.
+  # Two jobs keep the PR trust boundary: `autofix` runs PR code with no secrets and
+  # hands over only a patch; `autofix-push` holds AUTOFIX_TOKEN and runs no PR code.
   autofix:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
     outputs:
-      pushed: ${{ steps.commit.outputs.pushed }}
+      changed: ${{ steps.diff.outputs.changed }}
     steps:
-      # Check out the exact commit that triggered this run, without credentials:
-      # PR code (npm ci, npm run fix) never runs with a token in reach.
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
@@ -39,33 +38,81 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run fix
-      - id: commit
-        name: Commit derived-file fixes
+      - id: diff
+        name: Collect the patch
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --stat
+          # A bot commit that still needs fixing means npm run fix is not idempotent; stop instead of looping.
+          if [ "$(git log -1 --format=%an)" = "github-actions[bot]" ]; then
+            echo "::error::npm run fix changed files again right after its own commit. Make the fix idempotent."
+            exit 1
+          fi
+          git diff --binary > autofix.patch
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: autofix-patch
+          path: autofix.patch
+          retention-days: 1
+  autofix-push:
+    needs: autofix
+    if: needs.autofix.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: autofix-patch
+          path: ${{ runner.temp }}
+      - id: push
+        name: Apply the patch and push it
         env:
           AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PATCH: ${{ runner.temp }}/autofix.patch
         run: |
           echo "pushed=false" >> "$GITHUB_OUTPUT"
-          if git diff --quiet; then exit 0; fi
-          git diff --stat
+          # The patch came from PR code: accept only the files npm run fix may write.
+          bad=$(git apply --numstat "$PATCH" | cut -f3 | grep -Ev '^(attacks/[^/]+\.yaml|schema\.yaml|src/data/(presentation|applicability)/[^/]+\.json|src/data/tool-projects\.json|detections/catalog\.json|simulations/catalog\.json)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Refusing autofix patch that touches: $bad"
+            exit 1
+          fi
           if [ -z "$AUTOFIX_TOKEN" ]; then
+            git apply --stat "$PATCH"
             echo "::error::Run 'npm run fix' and commit the result (set the AUTOFIX_TOKEN secret to let CI do this)."
             exit 1
           fi
+          git apply --index "$PATCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qam "chore: npm run fix (format, sort tool registry, regenerate catalogs)"
+          git commit -qm "chore: npm run fix (format, sort tool registry, regenerate catalogs)"
+          # The helper reads the token from the environment, keeping it out of argv.
           # The lease refuses the push if the branch moved since the triggering commit.
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$AUTOFIX_TOKEN" | base64 -w0)" \
+          git -c credential.helper= \
+            -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$AUTOFIX_TOKEN"; }; f' \
             push --force-with-lease="refs/heads/$BRANCH:$HEAD_SHA" \
             "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
           echo "::notice::Committed npm run fix output. CI runs again on the new commit."
   validate:
-    needs: autofix
+    needs: [autofix, autofix-push]
     # Skip when autofix pushed a new commit: that push starts a fresh run.
-    if: ${{ !cancelled() && needs.autofix.outputs.pushed != 'true' }}
+    if: ${{ !cancelled() && needs.autofix-push.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
