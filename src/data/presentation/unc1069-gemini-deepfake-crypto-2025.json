@@ -1,0 +1,6 @@
+{
+  "title": "UNC1069 (MASAN) Gemini misuse and deepfake Zoom lures",
+  "summary": "DPRK-linked UNC1069 used Gemini for crypto research and lures, and used deepfakes of crypto figures to push a fake 'Zoom SDK' that delivers the BIGMACHO backdoor.",
+  "environments": ["unspecified"],
+  "evidence": "campaign"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-11-30",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "OpenCode ran on the operator's systems. The victim exposure is internet-facing Metabase, VPNs without MFA, default credentials and Windows domains, which are not mapped in the stack selector.",
+  "rules": []
+}

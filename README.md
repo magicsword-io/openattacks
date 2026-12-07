@@ -93,8 +93,8 @@ When changing generated detections, simulations, or LLM exports, edit their sour
 | ---------------------------------- | --------------------------------------------------------------------- |
 | `attacks/*.yaml`                   | Source of truth for catalog entries                                   |
 | `schema.yaml`                      | Strict entry schema validated during CI and builds                    |
-| `src/data/presentation.json`       | Reviewed browse titles, summaries, environments, and evidence classes |
-| `src/data/applicability.json`      | Reviewed stack relevance, conditions, and first actions               |
+| `src/data/presentation/<id>.json`  | Reviewed browse titles, summaries, environments, and evidence classes |
+| `src/data/applicability/<id>.json` | Reviewed stack relevance, conditions, and first actions               |
 | `detections/`                      | Reusable detection definitions and stage mappings                     |
 | `simulations/`                     | Inert lab definitions, runtime, and reviewed fixtures                 |
 | `src/pages/` and `src/components/` | Astro pages and interactive UI                                        |

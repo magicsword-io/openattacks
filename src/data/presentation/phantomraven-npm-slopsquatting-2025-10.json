@@ -1,0 +1,6 @@
+{
+  "title": "PhantomRaven npm campaign using slopsquatted package names",
+  "summary": "Malicious npm packages with AI-hallucination-style names hid dependencies from scanners and stole npm, Git and CI tokens.",
+  "environments": ["development"],
+  "evidence": "campaign"
+}

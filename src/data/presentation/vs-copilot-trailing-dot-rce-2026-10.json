@@ -1,0 +1,6 @@
+{
+  "title": "Visual Studio / SSMS Copilot trailing-dot RCE (CVE-2026-103572)",
+  "summary": "Writing '.mcp.json.' slipped past Copilot's edit guard, and Windows strips the trailing dot, so attackers could rewrite the MCP config for code execution. Affects VS 2022/2026 and SSMS; patched.",
+  "environments": ["agents", "windows"],
+  "evidence": "vulnerability"
+}

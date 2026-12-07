@@ -1,0 +1,6 @@
+{
+  "title": "Rilide and Vidar stealers spread via fake Sora, Gemini and Midjourney",
+  "summary": "Fake AI ads and a malicious extension delivered the Rilide stealer for Facebook credentials, and a fake Midjourney installer delivered Vidar to steal browser data, wallets and keystrokes.",
+  "environments": ["browser"],
+  "evidence": "campaign"
+}

@@ -1,4 +1,3 @@
-import annotations from "../data/applicability.json";
 import { href, type Attack } from "./catalog";
 import { present, evidenceTypes } from "./presentation";
 import { attackFlow } from "./attack-flow";
@@ -19,9 +18,21 @@ export interface Applicability {
   action?: string;
   rules: RelevanceRule[];
 }
+// One file per attack (src/data/applicability/<attack-id>.json) so batches never edit the same file.
+const annotations = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<Applicability>("../data/applicability/*.json", {
+      eager: true,
+      import: "default",
+    }),
+  ).map(([path, value]) => [
+    path.slice(path.lastIndexOf("/") + 1, -".json".length),
+    value,
+  ]),
+);
 export function applicabilityFor(attack: Attack): Applicability {
   return (
-    (annotations as Record<string, Applicability>)[attack.id] || {
+    annotations[attack.id] || {
       status: "not_assessed",
       reviewed: null,
       review_basis:

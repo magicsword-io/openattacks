@@ -1,0 +1,37 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Inspect complete tool descriptions, review changes after approval and isolate each server’s permissions.",
+  "rules": [
+    {
+      "tools": ["cursor"],
+      "systems": [],
+      "mcp": true,
+      "relationship": "target",
+      "reason": "The research demonstrates tool poisoning against Cursor and other MCP clients.",
+      "conditions": [
+        "An agent must consume malicious or changed MCP tool descriptions and be able to access the relevant files or tools.",
+        "This entry describes research demonstrations, not a confirmed campaign against every MCP user."
+      ],
+      "source_urls": [
+        "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks"
+      ]
+    },
+    {
+      "tools": [],
+      "systems": [],
+      "mcp": true,
+      "relationship": "workflow",
+      "reason": "MCP tool descriptions are an untrusted input to the agent in this research.",
+      "conditions": [
+        "Review server provenance, tool-description changes and access to files, secrets or email tools.",
+        "The research demonstrates a failure mode; it does not identify every connected MCP server as malicious."
+      ],
+      "source_urls": [
+        "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks"
+      ]
+    }
+  ]
+}

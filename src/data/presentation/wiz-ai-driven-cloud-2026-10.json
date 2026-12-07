@@ -1,0 +1,6 @@
+{
+  "title": "Wiz CIRT: AI-driven multi-cloud intrusions",
+  "summary": "An AI agent ran a noisy, full multi-cloud intrusion from initial access to data theft. The same source IP scanned 600+ other Wiz customer environments.",
+  "environments": ["cloud"],
+  "evidence": "campaign"
+}

@@ -1,5 +1,4 @@
 {
-  "reviewed_on": "2026-11-30",
   "projects": [
     {
       "name": "Amass",
@@ -73,16 +72,6 @@
       ]
     },
     {
-      "name": "Pi coding agent",
-      "url": "https://github.com/earendil-works/pi",
-      "aliases": ["Pi coding agent"],
-      "note": "Open-source coding-agent harness. Wiz read the operator config label pi_glm53 as this harness on a GLM-family model.",
-      "source_urls": [
-        "https://github.com/earendil-works/pi",
-        "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
-      ]
-    },
-    {
       "name": "ChatGPT",
       "url": "https://chatgpt.com/",
       "aliases": ["ChatGPT", "ChatGPT-4"]
@@ -118,6 +107,12 @@
       "aliases": ["Cobalt Strike"]
     },
     {
+      "name": "Codex",
+      "url": "https://github.com/openai/codex",
+      "aliases": ["Codex", "OpenAI Codex"],
+      "source_urls": ["https://github.com/openai/codex"]
+    },
+    {
       "name": "Cursor",
       "url": "https://cursor.com/",
       "aliases": ["Cursor", "Cursor IDE"]
@@ -134,11 +129,6 @@
       ]
     },
     {
-      "name": "DeepSeek projects",
-      "url": "https://github.com/deepseek-ai",
-      "aliases": ["DeepSeek", "DeepSeek-V4-Flash"]
-    },
-    {
       "name": "DeepSeek Harness",
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "aliases": ["DeepSeek Harness"],
@@ -147,6 +137,11 @@
         "https://github.com/deepseek-ai/deepseek-harness",
         "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
       ]
+    },
+    {
+      "name": "DeepSeek projects",
+      "url": "https://github.com/deepseek-ai",
+      "aliases": ["DeepSeek", "DeepSeek-V4-Flash"]
     },
     {
       "name": "dnsrecon",
@@ -219,15 +214,15 @@
     },
     { "name": "Go", "url": "https://github.com/golang/go", "aliases": ["Go"] },
     {
-      "name": "gpt-oss",
-      "url": "https://github.com/openai/gpt-oss",
-      "aliases": ["gpt-oss:20b"]
-    },
-    {
       "name": "gpt-5-mini",
       "url": "https://platform.openai.com/docs/models/gpt-5-mini",
       "aliases": ["gpt-5-mini"],
       "note": "OpenAI model page. No public model repository is published for gpt-5-mini."
+    },
+    {
+      "name": "gpt-oss",
+      "url": "https://github.com/openai/gpt-oss",
+      "aliases": ["gpt-oss:20b"]
     },
     { "name": "Grok", "url": "https://x.ai/grok", "aliases": ["Grok"] },
     {
@@ -243,14 +238,20 @@
       "source_urls": ["https://github.com/NousResearch/hermes-agent"]
     },
     {
-      "name": "Impacket",
-      "url": "https://github.com/fortra/impacket",
-      "aliases": ["Impacket"]
+      "name": "Homebrew",
+      "url": "https://github.com/Homebrew/brew",
+      "aliases": ["Homebrew"],
+      "source_urls": ["https://github.com/Homebrew/brew"]
     },
     {
       "name": "Hugging Face",
       "url": "https://huggingface.co/",
       "aliases": ["Hugging Face", "Hugging Face API"]
+    },
+    {
+      "name": "Impacket",
+      "url": "https://github.com/fortra/impacket",
+      "aliases": ["Impacket"]
     },
     {
       "name": "Kimi K2",
@@ -266,6 +267,15 @@
       "name": "LinPEAS",
       "url": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
       "aliases": ["LinPEAS"]
+    },
+    {
+      "name": "LiteLLM",
+      "url": "https://github.com/BerriAI/litellm",
+      "aliases": ["LiteLLM"],
+      "source_urls": [
+        "https://github.com/BerriAI/litellm",
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"
+      ]
     },
     {
       "name": "LLaVA",
@@ -284,6 +294,12 @@
       "aliases": ["mcp-remote"]
     },
     {
+      "name": "Metabase",
+      "url": "https://github.com/metabase/metabase",
+      "aliases": ["Metabase"],
+      "source_urls": ["https://github.com/metabase/metabase"]
+    },
+    {
       "name": "Meterpreter (Metasploit Framework)",
       "url": "https://github.com/rapid7/metasploit-framework",
       "aliases": ["Meterpreter"]
@@ -294,9 +310,10 @@
       "aliases": ["Microsoft Copilot Studio"]
     },
     {
-      "name": "Node.js",
-      "url": "https://github.com/nodejs/node",
-      "aliases": ["node", "Node.js"]
+      "name": "NeacController",
+      "url": "https://github.com/za233/NeacController",
+      "aliases": ["NeacController"],
+      "note": "Public proof of concept for CVE-2025-45737. AhnLab ASEC says the fake Ollama loader largely copies it. It is not attacker infrastructure."
     },
     {
       "name": "Nmap",
@@ -304,10 +321,9 @@
       "aliases": ["Nmap"]
     },
     {
-      "name": "NeacController",
-      "url": "https://github.com/za233/NeacController",
-      "aliases": ["NeacController"],
-      "note": "Public proof of concept for CVE-2025-45737. AhnLab ASEC says the fake Ollama loader largely copies it. It is not attacker infrastructure."
+      "name": "Node.js",
+      "url": "https://github.com/nodejs/node",
+      "aliases": ["node", "Node.js"]
     },
     {
       "name": "NVIDIA SkillSpector",
@@ -374,6 +390,16 @@
       "aliases": ["PHPGGC"]
     },
     {
+      "name": "Pi coding agent",
+      "url": "https://github.com/earendil-works/pi",
+      "aliases": ["Pi coding agent"],
+      "note": "Open-source coding-agent harness. Wiz read the operator config label pi_glm53 as this harness on a GLM-family model.",
+      "source_urls": [
+        "https://github.com/earendil-works/pi",
+        "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
+      ]
+    },
+    {
       "name": "Playwright",
       "url": "https://github.com/microsoft/playwright",
       "aliases": ["Playwright"]
@@ -436,33 +462,6 @@
       "aliases": ["VulnHunter"],
       "note": "Profero reports a panel titled Ultra - VulnHunter and has not confirmed this build.",
       "source_urls": ["https://github.com/Clouditera/VulnHunter"]
-    },
-    {
-      "name": "Codex",
-      "url": "https://github.com/openai/codex",
-      "aliases": ["Codex", "OpenAI Codex"],
-      "source_urls": ["https://github.com/openai/codex"]
-    },
-    {
-      "name": "Homebrew",
-      "url": "https://github.com/Homebrew/brew",
-      "aliases": ["Homebrew"],
-      "source_urls": ["https://github.com/Homebrew/brew"]
-    },
-    {
-      "name": "LiteLLM",
-      "url": "https://github.com/BerriAI/litellm",
-      "aliases": ["LiteLLM"],
-      "source_urls": [
-        "https://github.com/BerriAI/litellm",
-        "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"
-      ]
-    },
-    {
-      "name": "Metabase",
-      "url": "https://github.com/metabase/metabase",
-      "aliases": ["Metabase"],
-      "source_urls": ["https://github.com/metabase/metabase"]
     },
     {
       "name": "webhook.site",

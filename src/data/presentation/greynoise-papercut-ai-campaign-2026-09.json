@@ -1,0 +1,6 @@
+{
+  "title": "GreyNoise PaperCut campaign, with the attacker's AGENTS.md",
+  "summary": "A likely Russian-speaking actor used Codex and DeepSeek against PaperCut NG/MF. Hunt.io recovered the agent instructions, a second XML-RPC path, and a PentAGI certificate on the orchestration host.",
+  "environments": ["windows", "linux", "web"],
+  "evidence": "campaign"
+}

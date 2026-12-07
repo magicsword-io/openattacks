@@ -1,0 +1,6 @@
+{
+  "title": "Prime Intellect served abliterated DeepSeek-V4.1-Flash weights",
+  "summary": "For about 53 hours an unauthorised party swapped one Prime Inference deployment for abliterated weights. Capability scores held and refusals collapsed.",
+  "environments": ["provider"],
+  "evidence": "provider"
+}

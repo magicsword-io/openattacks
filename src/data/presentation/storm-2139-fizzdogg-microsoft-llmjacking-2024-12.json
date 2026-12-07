@@ -1,0 +1,6 @@
+{
+  "title": "Storm-2139 / FizzDogg Azure OpenAI LLMjacking (Microsoft DCU)",
+  "summary": "A Microsoft civil action alleges the group stole Azure OpenAI credentials and bypassed safety controls to generate harmful images at victims' expense.",
+  "environments": ["cloud"],
+  "evidence": "campaign"
+}

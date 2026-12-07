@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
-import { entryErrors, frameworkLinkErrors } from "../src/lib/schema.mjs";
+import { entryErrors, toolErrors } from "../src/lib/schema.mjs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { readStageMappings } from "../scripts/build-detections.mjs";
+import { readAnnotations } from "../src/lib/annotations.mjs";
 
 const files = readdirSync(new URL("../attacks/", import.meta.url)).filter(
   (name) => name.endsWith(".yaml"),
@@ -28,7 +29,7 @@ test("all catalog entries validate and IDs are unique", () => {
   );
   assert.equal(new Set(seeds.map((entry) => entry.id)).size, seeds.length);
 });
-test("framework ids must match a tool page and agree with linked_attacks", () => {
+test("framework ids must match a tool page; tool pages derive their attacks", () => {
   assert.match(
     entryErrors(
       { ...sample, frameworks: ["not-a-real-tool"] },
@@ -38,15 +39,17 @@ test("framework ids must match a tool page and agree with linked_attacks", () =>
   );
   const tools = readdirSync(new URL("../tools/", import.meta.url))
     .filter((name) => name.endsWith(".yaml"))
-    .map((name) =>
+    .map((name) => [
+      name,
       parse(readFileSync(new URL(`../tools/${name}`, import.meta.url), "utf8")),
-    );
-  assert.deepEqual(frameworkLinkErrors(seeds, tools), []);
-  assert.ok(
-    frameworkLinkErrors(
-      [{ id: "example", frameworks: ["artex"] }],
-      tools,
-    ).some((error) => error.includes("missing example")),
+    ]);
+  for (const [name, tool] of tools)
+    assert.deepEqual(toolErrors(tool, name), []);
+  // A hand-maintained reverse list conflicted on every batch PR; it must not come back.
+  const [name, tool] = tools[0];
+  assert.match(
+    toolErrors({ ...tool, linked_attacks: [seeds[0].id] }, name).join("\n"),
+    /linked_attacks: remove this field/,
   );
 });
 test("unknown fields and invalid enums fail with field-level errors", () => {
@@ -114,12 +117,7 @@ test("built JSON exactly matches public YAML content and excludes internal track
 });
 
 test("browse annotations preserve raw evidence and use valid, consistent categories", () => {
-  const annotations = JSON.parse(
-    readFileSync(
-      new URL("../src/data/presentation.json", import.meta.url),
-      "utf8",
-    ),
-  );
+  const annotations = readAnnotations("presentation");
   const index = JSON.parse(
     readFileSync(new URL("../dist/api/catalog.json", import.meta.url), "utf8"),
   );
@@ -600,7 +598,9 @@ test("RSS feed lists every entry with a permalink and is well-formed", () => {
   assert.ok(feed.includes('rel="self" type="application/rss+xml"'));
   // The channel link follows SITE_URL / BASE_PATH, so permalinks are checked
   // against it rather than a hard-coded production domain.
-  const home = feed.match(/<channel>\s*<title>[^<]*<\/title>\s*<link>([^<]+)<\/link>/)[1];
+  const home = feed.match(
+    /<channel>\s*<title>[^<]*<\/title>\s*<link>([^<]+)<\/link>/,
+  )[1];
   const items = feed.match(/<item>[\s\S]*?<\/item>/g) || [];
   assert.equal(items.length, seeds.length);
   for (const entry of seeds)

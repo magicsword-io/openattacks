@@ -115,42 +115,6 @@ export function toolIds() {
   );
 }
 
-/**
- * frameworks on an attack and linked_attacks on that tool page are the same edge.
- * Pass the parsed public records. Unknown framework ids are reported by entryErrors.
- */
-export function frameworkLinkErrors(attacks, tools) {
-  const errors = [];
-  const linked = new Map(
-    tools
-      .filter((tool) => tool && typeof tool.id === "string")
-      .map((tool) => [tool.id, new Set(tool.linked_attacks || [])]),
-  );
-  const used = new Map();
-  for (const attack of attacks) {
-    if (!attack || typeof attack.id !== "string") continue;
-    for (const id of attack.frameworks || []) {
-      if (!used.has(id)) used.set(id, new Set());
-      used.get(id).add(attack.id);
-      const listed = linked.get(id);
-      if (listed && !listed.has(attack.id))
-        errors.push(
-          `tools/${id}.yaml/linked_attacks: missing ${attack.id} (frameworks lists ${id})`,
-        );
-    }
-  }
-  for (const tool of tools) {
-    if (!tool || typeof tool.id !== "string") continue;
-    const fromAttacks = used.get(tool.id) || new Set();
-    for (const attackId of tool.linked_attacks || [])
-      if (!fromAttacks.has(attackId))
-        errors.push(
-          `tools/${tool.id}.yaml/linked_attacks: ${attackId} does not list ${tool.id} in frameworks`,
-        );
-  }
-  return errors.sort();
-}
-
 export function actorErrors(data, filename) {
   const errors = [];
   if (!validateActor(data)) {
@@ -169,6 +133,10 @@ export function actorErrors(data, filename) {
 
 export function toolErrors(data, filename) {
   const errors = [];
+  if (data && typeof data === "object" && "linked_attacks" in data)
+    return [
+      `${filename}/linked_attacks: remove this field. Tool pages list every attack whose frameworks include ${data.id ?? "this tool"}.`,
+    ];
   if (!validateTool(data)) {
     errors.push(
       ...validateTool.errors.map(

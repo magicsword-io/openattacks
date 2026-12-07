@@ -1,0 +1,6 @@
+{
+  "title": "GitHub MCP prompt injection leaks private repositories",
+  "summary": "Research showed a malicious public GitHub issue can coerce an agent using GitHub MCP to leak private repo contents publicly. The root cause is an architectural trust issue, not a code bug.",
+  "environments": ["agents", "development"],
+  "evidence": "research"
+}

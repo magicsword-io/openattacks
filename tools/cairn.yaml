@@ -23,13 +23,5 @@ sources:
   - url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
     title: "Agentic AI Attack Frameworks in the Wild: What Our Scans and Honeypots Show"
     publisher: The Shadowserver Foundation
-linked_attacks:
-  - amazon-cairn-monai-label-zero-day-universities-2026-11
-  - cairn-norforge-2026-10
-  - cert-in-crafty-falcon-bfsi-2026-11
-  - microsoft-agent-framework-pypi-pth-stealer-2026-11
-  - unit42-cairn-cl-sta-1238-2026-11
-  - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
-  - cisa-agentic-offensive-frameworks-advisory-2026-11
 linked_actors:
   - norforge-aia0001

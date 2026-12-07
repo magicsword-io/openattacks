@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review extension IDs, publisher and conversation / browsing permissions, and remove confirmed malicious extensions.",
+  "rules": [
+    {
+      "tools": ["chatgpt", "deepseek", "ai-extensions"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The reported Chrome extension cluster steals ChatGPT / DeepSeek conversations and browsing data.",
+      "conditions": [
+        "Confirm an affected extension is installed and can access those conversations; use of the chat service alone is insufficient."
+      ],
+      "source_urls": [
+        "https://www.ox.security/blog/malicious-chrome-extensions-steal-chatgpt-deepseek-conversations/"
+      ]
+    }
+  ]
+}

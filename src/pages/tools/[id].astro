@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { tool } = Astro.props;
-// frameworks on each attack is the source of truth. linked_attacks is checked to match it.
+// frameworks on each attack is the only source of these links; tool YAML does not repeat them.
 const attacks = (await getAttacks()).filter((attack) =>
   attack.frameworks?.includes(tool.id),
 );

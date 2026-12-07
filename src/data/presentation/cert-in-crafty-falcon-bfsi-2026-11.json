@@ -1,0 +1,6 @@
+{
+  "title": "CRAFTY FALCON campaign against Indian finance",
+  "summary": "CERT-In CIAD-2026-0058 and CIAD-2026-0062 describe CRAFTY FALCON and later unauthorized payments against Indian finance, government-linked payment providers, and payout platforms.",
+  "environments": ["cloud", "web"],
+  "evidence": "campaign"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review suspicious npm installs, token use and AI CLI process trees; rotate confirmed exposed secrets.",
+  "rules": [
+    {
+      "tools": ["npm-pypi"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The stealer reaches developer hosts through trojanized npm packages and can abuse installed AI CLIs.",
+      "conditions": [
+        "Confirm a trojanized package ran; the catalog does not identify a specific affected AI CLI product."
+      ],
+      "source_urls": [
+        "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools/",
+        "https://research.splunk.com/stories/quietvault/"
+      ]
+    }
+  ]
+}

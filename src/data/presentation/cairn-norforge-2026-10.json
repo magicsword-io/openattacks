@@ -1,0 +1,6 @@
+{
+  "title": "Cairn: coding agents automate web exploitation",
+  "summary": "Exposed operator panels revealed coding agents repeatedly attempting known web exploits against commerce and payment sites. Success was reported for roughly 10% of tasks.",
+  "environments": ["web"],
+  "evidence": "campaign"
+}

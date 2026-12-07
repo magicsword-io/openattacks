@@ -52,11 +52,6 @@ properties:
           type: string
         publisher:
           type: string
-  linked_attacks:
-    type: array
-    items:
-      type: string
-      pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
   linked_actors:
     type: array
     items:

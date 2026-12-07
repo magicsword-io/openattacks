@@ -10,11 +10,12 @@ import {
   stackSystems,
   relationships,
 } from "../src/lib/stack-matching.mjs";
+import { readAnnotations } from "../src/lib/annotations.mjs";
 const read = (path) =>
   JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const index = read("../dist/api/relevance.json");
 const attacks = read("../dist/api/attacks.json");
-const annotations = read("../src/data/applicability.json");
+const annotations = readAnnotations("applicability");
 const find = (selection) => matchStack(index.entries, selection);
 const ids = (selection) => find(selection).map((match) => match.entry.id);
 

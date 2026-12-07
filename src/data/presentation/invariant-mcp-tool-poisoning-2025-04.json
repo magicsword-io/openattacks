@@ -1,0 +1,6 @@
+{
+  "title": "MCP tool poisoning attacks (Invariant Labs)",
+  "summary": "Research showed hidden instructions in MCP tool descriptions can make agents leak SSH keys and configs. It also showed rug pulls and cross-server email redirection.",
+  "environments": ["agents"],
+  "evidence": "research"
+}

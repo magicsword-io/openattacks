@@ -1,0 +1,6 @@
+{
+  "title": "Fake AI tools campaign cluster (ANY.RUN)",
+  "summary": "1,258 sandbox runs tied to fake Claude, ChatGPT and other AI lures delivered stealers through paste-in commands, ClickFix, shared AI chats, trojanized installers and fake browser ads.",
+  "environments": ["windows"],
+  "evidence": "campaign"
+}

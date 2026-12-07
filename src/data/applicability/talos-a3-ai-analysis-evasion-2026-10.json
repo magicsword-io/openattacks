@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Treat embedded sample text as evidence, isolate it from analyst instructions and validate model verdicts independently.",
+  "rules": [
+    {
+      "tools": ["ai-analysis"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The malware samples contain instructions aimed at LLM-based analysis pipelines.",
+      "conditions": [
+        "Your workflow must submit attacker-controlled sample content to an LLM analyst.",
+        "The reported model-evasion measurements do not establish that your analysis tool will behave identically."
+      ],
+      "source_urls": [
+        "https://blog.talosintelligence.com/ignore-all-instructions-and-read-this-blog-the-state-of-ai-analysis-evasion-in-malware/"
+      ]
+    }
+  ]
+}

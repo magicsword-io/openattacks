@@ -41,34 +41,4 @@ sources:
   - url: https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn
     title: "Inside Agentic Offensive Frameworks: Intent IDs"
     publisher: Wiz Research
-linked_attacks:
-  - amazon-artex-madpot-campaigns-2026-11
-  - barracuda-artex-cloud-key-intrusion-2026-11
-  - cert-in-crafty-falcon-bfsi-2026-11
-  - chainstack-intruder-reached-production-user-password-2026-11
-  - checkpoint-artex-operator-consoles-2026-11
-  - crowdstrike-artex-sk-finance-2026-10
-  - crowdstrike-china-nexus-vapor-panda-ran-2026-10
-  - datadog-artex-aws-cognito-2026-11
-  - dfir-report-artex-fintech-open-directory-2026-11
-  - dragos-ai-inference-canaries-provider-breaches-2026-11
-  - gtig-mandiant-unc7228-other-crews-run-2026-10
-  - jfrog-artex-hugging-face-self-leaking-models-2026-11
-  - kimjen-krrk-artex-korean-universities-2026-11
-  - microsoft-artex-github-secrets-keyvault-2026-11
-  - microsoft-artex-nation-state-criminal-adoption-2026-11
-  - microsoft-rates-eight-north-korean-actors-2026-10
-  - profero-ultra-operator-artex-2026-10
-  - seoul-police-self-taught-hacker-used-2026-10
-  - srm-artex-ir-host-artifacts-2026-11
-  - storm-0940-used-artex-agentic-ai-2026-10
-  - storm-3358-artex-bank-intrusions-2026-11
-  - unit42-artex-api-recon-2026-10
-  - wiz-artex-harvester-cyberstrikeai-cloud-intrusions-2026-11
-  - wiz-storm-0940-overlapping-operator-runs-2026-10
-  - workos-artex-unintended-agent-escape-2026-10
-  - csirt-italia-ai-agent-compromise-campaigns-2026-11
-  - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
-  - cisa-agentic-offensive-frameworks-advisory-2026-11
-  - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
 linked_actors: []

@@ -1,0 +1,6 @@
+{
+  "title": "C2Agent LLM-driven Windows implant",
+  "summary": "Analysis of a Go Windows implant run by a C2-side LLM that turns operator goals into tool calls. It supports MCP, skills, handoff to AI coding CLIs on the host, and Cobalt Strike BOFs.",
+  "environments": ["windows"],
+  "evidence": "analysis"
+}

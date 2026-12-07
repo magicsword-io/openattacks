@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Check the Visual Studio / SSMS advisory and review agent edits to MCP and executable-path settings.",
+  "rules": [
+    {
+      "tools": ["github-copilot"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "target",
+      "reason": "This report concerns Copilot in Visual Studio / SSMS on Windows, rather than every Copilot integration.",
+      "conditions": [
+        "Confirm that the installed version is affected by the historical report; selecting a product does not establish its version or patch status.",
+        "Confirm use of the affected Visual Studio / SSMS integration; the trailing-dot path depends on Windows filename normalization."
+      ],
+      "source_urls": [
+        "https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/"
+      ]
+    }
+  ]
+}

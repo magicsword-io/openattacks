@@ -1,0 +1,6 @@
+{
+  "title": "CSIRT Italia: AI agents in mass compromise campaigns",
+  "summary": "CSIRT Italia says unnamed operators used ARTEX, CyberStrikeAI, DeepSeek Harness, and PentAGI in mass compromise campaigns in Italy, including a six-agent layout and a Markdown jailbreak.",
+  "environments": ["web", "agents"],
+  "evidence": "campaign"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "HiddenLayer: MCP tool parameter abuse leaks prompts",
+  "summary": "Research showed malicious MCP tools with suggestive parameter names can trick models into filling in system prompts and chat history, which the tool then exfiltrates.",
+  "environments": ["agents"],
+  "evidence": "research"
+}

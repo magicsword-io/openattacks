@@ -1,4 +1,3 @@
-import curated from "../data/presentation.json";
 import { platformGroups, type Attack } from "./catalog";
 
 export const environments: Record<string, string> = {
@@ -32,9 +31,21 @@ export interface Presentation {
   environments: string[];
   evidence: string;
 }
+// One file per attack (src/data/presentation/<attack-id>.json) so batches never edit the same file.
+const curated = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<Presentation>("../data/presentation/*.json", {
+      eager: true,
+      import: "default",
+    }),
+  ).map(([path, value]) => [
+    path.slice(path.lastIndexOf("/") + 1, -".json".length),
+    value,
+  ]),
+);
 export function present(attack: Attack): Presentation {
   return (
-    (curated as Record<string, Presentation>)[attack.id] || {
+    curated[attack.id] || {
       title: attack.name,
       summary:
         attack.technique_summary.length > 210

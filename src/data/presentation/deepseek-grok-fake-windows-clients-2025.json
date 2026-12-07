@@ -1,0 +1,6 @@
+{
+  "title": "Fake DeepSeek and Grok Windows clients deliver stealers and backdoors",
+  "summary": "Fake DeepSeek and Grok desktop installers delivered stealers, SSH backdoors, Vidar, the BrowserVenom traffic proxy and Gh0stRAT variants.",
+  "environments": ["windows"],
+  "evidence": "campaign"
+}
