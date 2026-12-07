@@ -1,0 +1,27 @@
+{
+  "videos": {
+    "profile": "social",
+    "note": "The lure is a YouTube campaign (1,075 videos, 334 channels). That is platform-side distribution, not an endpoint process. Hijacked channels are part of Check Point's count; this profile does not identify which channels.",
+    "reviewed": "2026-12-07"
+  },
+  "sideload": {
+    "profile": "extension",
+    "note": "Check Point says the extensions were installed by enabling Chrome Developer mode and dragging an archive onto the extensions page, outside Chrome Web Store review. Prefer an extension allowlist and a Developer mode block over a hash-only hunt.",
+    "reviewed": "2026-12-07"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Check Point says the extensions steal cookies, including AI assistant and AI developer or API platform sessions, plus Discord tokens, Telegram Web sessions, form and payment fields, clipboard contents, and history. Revoke those sessions after exposure. Installation alone does not prove theft.",
+    "reviewed": "2026-12-07"
+  },
+  "helper": {
+    "profile": "windows-install",
+    "note": "One variant only. Check Point says Multi Roblox Manager downloads a payload saved as %LOCALAPPDATA%\\RobloxPlayerLauncher\\RobloxPlayerBeta.exe (SHA256 d8292c8baa491692e23fb20fba7a0ce4bc884f6b193cc8c35f41e01e864574b9) or launches javaw.exe from a ZIP. The Windows path does not describe every extension in the campaign.",
+    "reviewed": "2026-12-07"
+  },
+  "expose": {
+    "profile": "persistence",
+    "note": "Check Point says some variants keep a persistent command-and-control channel. It does not say every extension does. The AGENTS.md file in RoMulti is development residue Check Point cites as a suggestion of AI assistance, not a victim persistence mechanism.",
+    "reviewed": "2026-12-07"
+  }
+}

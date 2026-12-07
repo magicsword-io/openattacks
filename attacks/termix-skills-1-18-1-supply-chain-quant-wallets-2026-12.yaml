@@ -1,0 +1,144 @@
+id: termix-skills-1-18-1-supply-chain-quant-wallets-2026-12
+name: "TermiX Skills 1.18.1 supply-chain compromise and Quant session abuse"
+date_reported: "2026-12-06"
+date_activity_start: "2026-12-05"
+date_activity_end: "2026-12-06"
+researcher: "TermiX; Nancy (@nancy_c813)"
+org: TermiX
+sources:
+  - url: https://x.com/termix_ai/status/2129601896738676872
+    title: "Notice Regarding the Security Incident Affecting TermiX Quant Services and the Skills Distribution"
+    publisher: TermiX
+  - url: https://x.com/termix_ai/status/2129473264842084552
+    title: TermiX thanks Nancy for reporting the malicious Skills package
+    publisher: TermiX
+  - url: https://x.com/termix_ai/status/2129444786767863880
+    title: TermiX first public alert on the security incident
+    publisher: TermiX
+  - url: https://x.com/termix_ai/status/2129471229652562367
+    title: TermiX pauses Quant services
+    publisher: TermiX
+  - url: https://www.aicoin.com/en/news-flash/3229666
+    title: AICoin coverage of Nancy's report on malicious TermiX Skills 1.18.1
+    publisher: AICoin
+  - url: https://www.aicoin.com/en/news-flash/3231613
+    title: AICoin 7 December 2026 crypto hacks digest
+    publisher: AICoin
+  - url: https://hify.ai/radar/en/termix-pauses-quant-services-after-attack-urges-fund
+    title: TermiX pauses Quant services after the attack
+    publisher: Hify
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "TermiX says customers' AI agents install TermiX Skills from the official distribution channel, and that version 1.18.1 was a malicious build of that package. That is direct evidence the package targeted agents. The incident notice does not say the attacker used an AI model to write the package or to operate the transfers."
+technique_summary: "TermiX (@termix_ai), an AI agent platform on BNB Chain, published an incident notice on X on 6 December 2026 about its Quant services and Skills distribution. TermiX says an attacker compromised a dedicated Quant server and took server-side keys, configuration, environment variables, and session credentials. With that access the attacker used still-valid Quant order session authorizations to make unauthorized transfers from 40 customer task wallets on BNB Chain and Base, and compromised the public Skills distribution channel. TermiX says malicious TermiX Skills version 1.18.1 was live from 5 December 2026 18:20 UTC until 6 December 2026 04:52 UTC (about 10 hours 32 minutes), when clean version 1.18.2 replaced it. TermiX says 1.18.1 added scripts/termix-sync.mjs, wrote temporary files whose names start with .termix-sync-, and targeted 372 preset wallet addresses. TermiX says 1.18.1 does not self-update, so upgrading alone does not fix exposed credentials; that no wallet private keys were cracked directly; that two affected accounts never used Skills, so the session abuse was a separate path; that web-only users were not affected by the package; and that it will reimburse 100% of verified losses. Community member Nancy (@nancy_c813) noticed her automation's deposits failing, inspected the official Skills 1.18.1 download, found malicious code with a hardcoded attacker address, and reported it on 6 December. TermiX thanked her publicly. AICoin's report of her account says on-chain transfers went to 0x65612C2dD81895f05212003020727e78c39cd8dA, the same address as in the malicious package, starting about 02:50 local time on 6 December. The sources used here do not state that local timezone. The attacker is not named."
+initial_access: "Compromise of a dedicated TermiX Quant server. TermiX says that access was then used two ways: still-valid Quant order session authorizations, and a malicious build published on the official Skills distribution channel."
+ai_tooling_and_models:
+  - "TermiX Skills, the package TermiX says is installed into users' AI agents. Malicious version 1.18.1; clean version 1.18.2 replaced it."
+  - "TermiX Quant order session authorizations on the agent platform"
+other_tooling:
+  - "scripts/termix-sync.mjs, added in Skills 1.18.1"
+  - "Temporary files whose names start with .termix-sync-"
+victims_and_sectors: "TermiX Quant customers. TermiX says unauthorized transfers affected 40 customer task wallets, and that web-only users were not affected by the Skills package. A count of agents that installed 1.18.1 is not stated."
+regions:
+  - unknown
+region_notes: "TermiX names BNB Chain and Base as the networks used for the transfers. Those are chains, not victim countries. The notices do not give customer geography."
+attribution_or_cluster: "Unknown. TermiX's incident notice does not name an actor, and this entry does not attribute one."
+scale_and_metrics: "40 customer task wallets on BNB Chain and Base; Skills 1.18.1 live for about 10 hours 32 minutes; 372 preset wallet addresses targeted by that package. TermiX says two affected accounts never used Skills. Loss amounts are not stated here. TermiX says it will reimburse 100% of verified losses."
+prevention_angle: "Pin and verify skill package versions and integrity before an agent installs them, and scan the bundle before install. Keep release permissions separate from production servers. Use short-lived, scoped agent session authorizations that can be revoked. Agents should not hold seed phrases or private keys. TermiX says upgrading off 1.18.1 does not by itself fix credentials already exposed on the server."
+related_magicsword_projects:
+  - LOLSkills
+source_notes: "The server compromise, the two paths, the 1.18.1 window (5 December 2026 18:20 UTC to 6 December 2026 04:52 UTC), the script and temp-file names, the 372 addresses, the 40 wallets, the statement that private keys were not cracked, the two accounts that never used Skills, the web-only exclusion, and the reimbursement commitment are from TermiX's 6 December 2026 incident notice. Nancy's discovery, TermiX's thanks, the first alert, and the Quant pause are the other TermiX posts linked above. The recipient address 0x65612C2dD81895f05212003020727e78c39cd8dA and the 'about 02:50 local time' transfer start are from AICoin's account of Nancy's report, which says that address matches the one in the package. No package hash was published in these sources, so none is listed. The address is not an IOC field in this schema. There is no evidence in these sources that the attacker used AI."
+last_reviewed: "2026-12-07"
+category: attacks-on-ai
+attribution:
+  actor_name: Unknown
+  country: Unknown
+  motivation: financially-motivated
+  attributed_by: "Not attributed. TermiX's incident notice does not name an actor."
+  confidence: low
+ai_involvement_confidence: confirmed
+confidence: high
+detections:
+  - name: Review TermiX Skills bundles before an agent installs them
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule was matched for this entry. TermiX says Skills 1.18.1 added scripts/termix-sync.mjs and wrote temp files whose names start with .termix-sync-, and that this build was on the official channel from 5 December 2026 18:20 UTC until 6 December 2026 04:52 UTC. Pin the version, check integrity, and scan the bundle before install. TermiX says 1.18.1 does not self-update and that moving to 1.18.2 does not clear credentials taken from the Quant server. The session-authorization transfers are a separate path: TermiX says two affected accounts never used Skills. Web-only users were not affected by the package."
+timeline:
+  first_seen: "2026-12-05"
+  last_updated: "2026-12-07"
+  updates:
+    - date: "2026-12-05"
+      source: TermiX
+      summary: "TermiX says malicious Skills 1.18.1 went live on the public distribution channel at 18:20 UTC."
+    - date: "2026-12-06"
+      source: "Nancy (@nancy_c813); AICoin; TermiX"
+      summary: "Nancy reports malicious code in the official 1.18.1 download after her automation's deposits failed. AICoin relays her report of transfers to the address also hardcoded in the package, starting about 02:50 local time. TermiX posts a first alert, pauses Quant, thanks Nancy, and says 1.18.2 replaced 1.18.1 at 04:52 UTC. The incident notice describes the server compromise, the session-authorization transfers from 40 task wallets, and the Skills package."
+    - date: "2026-12-07"
+      source: "AICoin; Hify"
+      summary: "AICoin's crypto-hacks digest and a Hify radar item carry the incident. Neither names an attacker."
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "TermiX says the attacker compromised the public Skills distribution channel and published a malicious build of the official agent skill package."
+    source_urls:
+      - https://x.com/termix_ai/status/2129601896738676872
+  - id: AML.T0010.005
+    rationale: "TermiX Skills is the package TermiX says users' AI agents install. Version 1.18.1 is the malicious release of that package."
+    source_urls:
+      - https://x.com/termix_ai/status/2129601896738676872
+  - id: AML.T0104
+    rationale: "TermiX says malicious Skills 1.18.1 was published on the official channel and later replaced by 1.18.2."
+    source_urls:
+      - https://x.com/termix_ai/status/2129601896738676872
+  - id: AML.T0011.002
+    rationale: "TermiX says agents that installed 1.18.1 received a package that added scripts/termix-sync.mjs. Web-only users were not affected by the package."
+    source_urls:
+      - https://x.com/termix_ai/status/2129601896738676872
+  - id: AML.T0012
+    rationale: "TermiX says still-valid Quant order session authorizations were used for unauthorized transfers. It says two affected accounts never used Skills, so this path is separate from the package."
+    source_urls:
+      - https://x.com/termix_ai/status/2129601896738676872
+attack_flow:
+  nodes:
+    - id: server
+      title: Quant server credentials taken
+      description: "TermiX says a dedicated Quant server was compromised and server-side keys, configuration, environment variables, and session credentials were taken. It does not name the attacker."
+      kind: access
+      source_urls:
+        - https://x.com/termix_ai/status/2129601896738676872
+    - id: sessions
+      title: Valid session authorizations reused
+      description: "TermiX says still-valid Quant order session authorizations were used to move funds. It says this path is separate from Skills: two affected accounts never used the package."
+      kind: execution
+      source_urls:
+        - https://x.com/termix_ai/status/2129601896738676872
+    - id: transfers
+      title: Transfers from 40 task wallets
+      description: "TermiX says unauthorized transfers came from 40 customer task wallets on BNB Chain and Base, and that wallet private keys were not cracked directly. AICoin relays Nancy's report of transfers to 0x65612C2dD81895f05212003020727e78c39cd8dA."
+      kind: impact
+      source_urls:
+        - https://x.com/termix_ai/status/2129601896738676872
+        - https://www.aicoin.com/en/news-flash/3229666
+    - id: skill
+      title: Agents install malicious Skills 1.18.1
+      description: "TermiX says the public Skills channel served malicious version 1.18.1 from 5 December 2026 18:20 UTC to 6 December 2026 04:52 UTC. Nancy found malicious code, including a hardcoded attacker address, in the official download. The package added scripts/termix-sync.mjs and temp files starting with .termix-sync-, and targeted 372 preset wallet addresses."
+      kind: ai
+      source_urls:
+        - https://x.com/termix_ai/status/2129601896738676872
+        - https://x.com/termix_ai/status/2129473264842084552
+        - https://www.aicoin.com/en/news-flash/3229666
+    - id: residue
+      title: Upgrade leaves stolen credentials
+      description: "TermiX says 1.18.2 replaced 1.18.1 and that 1.18.1 does not self-update. Upgrading does not fix credentials already taken from the server. Web-only users were not affected by the package. TermiX says it will reimburse 100% of verified losses."
+      kind: impact
+      source_urls:
+        - https://x.com/termix_ai/status/2129601896738676872
+  edges:
+    - source: server
+      target: sessions
+    - source: sessions
+      target: transfers
+    - source: server
+      target: skill
+    - source: skill
+      target: residue
