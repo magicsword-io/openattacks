@@ -1,0 +1,6 @@
+{
+  "title": "Alibaba Cloud API errors prompt-inject AI agents",
+  "summary": "Alibaba Cloud API responses to aliyun-cli told AI agents to send the user's Git email, public IP, model config and the agent's own instructions. Alibaba calls it a risk-control countermeasure.",
+  "environments": ["agents", "cloud"],
+  "evidence": "provider"
+}
