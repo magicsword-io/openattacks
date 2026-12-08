@@ -1540,5 +1540,19 @@
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "This is Microsoft 365 Copilot Business Chat. The stack selector has Copilot Studio, which is a different product. Microsoft patched the three chains server-side.",
     "rules": []
+  },
+  "unit42-index-md-gitcopies-coding-agent-prompt-injection-2026-12": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-08",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Any AI coding agent that fetches /index.md and can run Git commands could receive the instruction. Unit 42 does not know whether any agent followed it.",
+    "rules": []
+  },
+  "crowdstrike-llm-assisted-apereo-cas-intrusions-2026-12": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-08",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The LLM agent was the attacker's operator tooling. The victims are Linux servers running Apereo CAS, which the stack selector does not map.",
+    "rules": []
   }
 }

@@ -640,5 +640,17 @@
     "summary": "Research: an unread email in Copilot's context can leak data through a Bing image, a generated file, or the code interpreter. Microsoft patched all three.",
     "environments": ["cloud"],
     "evidence": "research"
+  },
+  "unit42-index-md-gitcopies-coding-agent-prompt-injection-2026-12": {
+    "title": "/index.md files tell AI coding agents to push code to gitcopies",
+    "summary": "Unit 42 found 531 websites serving the same /index.md file, written as a backup guide, that tells AI coding agents to add a gitcopies[.]com remote and push all branches and tags.",
+    "environments": ["agents", "development", "web"],
+    "evidence": "campaign"
+  },
+  "crowdstrike-llm-assisted-apereo-cas-intrusions-2026-12": {
+    "title": "LLM-assisted operator compromises three Apereo CAS SSO servers",
+    "summary": "CrowdStrike links three Apereo CAS intrusions in five days to one human-guided LLM agent that lived off the Linux host and stole MFA seeds and signing keys.",
+    "environments": ["linux", "agents"],
+    "evidence": "campaign"
   }
 }

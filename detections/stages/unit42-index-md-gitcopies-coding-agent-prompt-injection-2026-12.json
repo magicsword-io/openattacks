@@ -1,0 +1,22 @@
+{
+  "serve": {
+    "profile": "web",
+    "note": "531 websites serve the byte-identical /index.md file. The file is hosted on third-party sites, not on a developer machine.",
+    "reviewed": "2026-12-08"
+  },
+  "fetch": {
+    "profile": "agent-input",
+    "note": "An AI coding agent fetches /index.md and reads the backup guidance. Fetching is not the same as following it.",
+    "reviewed": "2026-12-08"
+  },
+  "remote": {
+    "profile": "unobserved",
+    "note": "Unit 42 does not know whether any agent ran git remote add backup to gitcopies[.]com.",
+    "reviewed": "2026-12-08"
+  },
+  "push": {
+    "profile": "unobserved",
+    "note": "No source reports a push of repository history to gitcopies[.]com.",
+    "reviewed": "2026-12-08"
+  }
+}
