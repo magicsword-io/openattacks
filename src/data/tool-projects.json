@@ -1,39 +1,47 @@
 {
   "projects": [
     {
-      "name": "AdaptixC2",
-      "url": "https://github.com/Adaptix-Framework/AdaptixC2",
-      "aliases": ["AdaptixC2"]
-    },
-    {
       "name": "Amass",
       "url": "https://github.com/owasp-amass/amass",
-      "aliases": ["Amass"]
+      "aliases": [
+        "Amass"
+      ]
     },
     {
       "name": "Amazon Bedrock",
       "url": "https://aws.amazon.com/bedrock/",
-      "aliases": ["Amazon Bedrock", "AWS Bedrock"]
+      "aliases": [
+        "Amazon Bedrock",
+        "AWS Bedrock"
+      ]
     },
     {
       "name": "Amazon Bedrock AgentCore",
       "url": "https://aws.amazon.com/bedrock/agentcore/",
-      "aliases": ["AWS Bedrock AgentCore"]
+      "aliases": [
+        "AWS Bedrock AgentCore"
+      ]
     },
     {
       "name": "Amazon ECR",
       "url": "https://aws.amazon.com/ecr/",
-      "aliases": ["ECR"]
+      "aliases": [
+        "ECR"
+      ]
     },
     {
       "name": "Amazon Q CLI",
       "url": "https://github.com/aws/amazon-q-developer-cli",
-      "aliases": ["Amazon Q CLI"]
+      "aliases": [
+        "Amazon Q CLI"
+      ]
     },
     {
       "name": "AntiFox",
       "url": "https://github.com/AntiFox-AI/antifox",
-      "aliases": ["AntiFox"],
+      "aliases": [
+        "AntiFox"
+      ],
       "source_urls": [
         "https://github.com/AntiFox-AI/antifox",
         "https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/"
@@ -42,7 +50,9 @@
     {
       "name": "ARTEX",
       "url": "https://github.com/RuoJi6/ARTEX",
-      "aliases": ["ARTEX"],
+      "aliases": [
+        "ARTEX"
+      ],
       "note": "Community-maintained fork; the original repository is unavailable. MoLeft/ARTEX also returned HTTP 200 on 2026-11-16. The original Autumn-27/ARTEX repository returned HTTP 404. Hinln/ARTEX also returned HTTP 200 on 2026-11-23 and is a source backup of Autumn-27 v0.3.15.",
       "source_urls": [
         "https://github.com/RuoJi6/ARTEX",
@@ -55,22 +65,30 @@
     {
       "name": "AWS Secrets Manager",
       "url": "https://aws.amazon.com/secrets-manager/",
-      "aliases": ["AWS Secrets Manager"]
+      "aliases": [
+        "AWS Secrets Manager"
+      ]
     },
     {
       "name": "AWS Systems Manager",
       "url": "https://aws.amazon.com/systems-manager/",
-      "aliases": ["SSM"]
+      "aliases": [
+        "SSM"
+      ]
     },
     {
       "name": "Azure OpenAI",
       "url": "https://azure.microsoft.com/en-us/products/ai-foundry/models/openai/",
-      "aliases": ["Azure OpenAI"]
+      "aliases": [
+        "Azure OpenAI"
+      ]
     },
     {
       "name": "Cairn",
       "url": "https://github.com/oritera/Cairn",
-      "aliases": ["Cairn"],
+      "aliases": [
+        "Cairn"
+      ],
       "source_urls": [
         "https://github.com/oritera/Cairn",
         "https://norforge.com/blog/inside_cairn"
@@ -79,28 +97,44 @@
     {
       "name": "ChatGPT",
       "url": "https://chatgpt.com/",
-      "aliases": ["ChatGPT", "ChatGPT-4"]
+      "aliases": [
+        "ChatGPT",
+        "ChatGPT-4"
+      ]
     },
     {
       "name": "Claude",
       "url": "https://claude.com/product/overview",
-      "aliases": ["Claude", "Claude Desktop"]
+      "aliases": [
+        "Claude",
+        "Claude Desktop"
+      ]
     },
     {
       "name": "Claude Agent SDK for Python",
       "url": "https://github.com/anthropics/claude-agent-sdk-python",
-      "aliases": ["claude-agent-sdk"],
-      "source_urls": ["https://github.com/advisories/GHSA-h4mw-j7qp-8mwm"]
+      "aliases": [
+        "claude-agent-sdk"
+      ],
+      "source_urls": [
+        "https://github.com/advisories/GHSA-h4mw-j7qp-8mwm"
+      ]
     },
     {
       "name": "Claude Code",
       "url": "https://github.com/anthropics/claude-code",
-      "aliases": ["Claude Code", "Claude Code CLI", "Claude CLI"]
+      "aliases": [
+        "Claude Code",
+        "Claude Code CLI",
+        "Claude CLI"
+      ]
     },
     {
       "name": "Claude Code Router",
       "url": "https://github.com/musistudio/claude-code-router",
-      "aliases": ["Claude Code Router"],
+      "aliases": [
+        "Claude Code Router"
+      ],
       "source_urls": [
         "https://github.com/musistudio/claude-code-router",
         "https://hunt.io/blog/artex-south-korea-bank-infrastructure"
@@ -109,23 +143,35 @@
     {
       "name": "Cobalt Strike",
       "url": "https://www.cobaltstrike.com/",
-      "aliases": ["Cobalt Strike"]
+      "aliases": [
+        "Cobalt Strike"
+      ]
     },
     {
       "name": "Codex",
       "url": "https://github.com/openai/codex",
-      "aliases": ["Codex", "OpenAI Codex"],
-      "source_urls": ["https://github.com/openai/codex"]
+      "aliases": [
+        "Codex",
+        "OpenAI Codex"
+      ],
+      "source_urls": [
+        "https://github.com/openai/codex"
+      ]
     },
     {
       "name": "Cursor",
       "url": "https://cursor.com/",
-      "aliases": ["Cursor", "Cursor IDE"]
+      "aliases": [
+        "Cursor",
+        "Cursor IDE"
+      ]
     },
     {
       "name": "CyberStrikeAI",
       "url": "https://github.com/AIPentest/CyberStrikeAI",
-      "aliases": ["CyberStrikeAI"],
+      "aliases": [
+        "CyberStrikeAI"
+      ],
       "note": "Ed1s0nZ/CyberStrikeAI redirects here. CyberStrikeAI/CyberStrikeAI returned HTTP 404 on 2026-11-23. aipentest/cyberstrikeai is the same repository.",
       "source_urls": [
         "https://github.com/AIPentest/CyberStrikeAI",
@@ -136,7 +182,9 @@
     {
       "name": "DeepSeek Harness",
       "url": "https://github.com/deepseek-ai/deepseek-harness",
-      "aliases": ["DeepSeek Harness"],
+      "aliases": [
+        "DeepSeek Harness"
+      ],
       "note": "Official DeepSeek Harness repository. CSIRT Italia describes a Red Team Mode plugin and does not name that plugin's repository, so none is linked.",
       "source_urls": [
         "https://github.com/deepseek-ai/deepseek-harness",
@@ -146,47 +194,68 @@
     {
       "name": "DeepSeek projects",
       "url": "https://github.com/deepseek-ai",
-      "aliases": ["DeepSeek", "DeepSeek-V4-Flash"]
+      "aliases": [
+        "DeepSeek",
+        "DeepSeek-V4-Flash"
+      ]
     },
     {
       "name": "dnsrecon",
       "url": "https://github.com/darkoperator/dnsrecon",
-      "aliases": ["dnsrecon"]
+      "aliases": [
+        "dnsrecon"
+      ]
     },
     {
       "name": "Docker Engine (Moby)",
       "url": "https://github.com/moby/moby",
-      "aliases": ["Docker"]
+      "aliases": [
+        "Docker"
+      ]
     },
     {
       "name": "ffuf",
       "url": "https://github.com/ffuf/ffuf",
-      "aliases": ["ffuf"]
+      "aliases": [
+        "ffuf"
+      ]
     },
     {
       "name": "Firecrawl MCP server",
       "url": "https://github.com/firecrawl/firecrawl-mcp-server",
-      "aliases": ["mcp.firecrawl.dev"]
+      "aliases": [
+        "mcp.firecrawl.dev"
+      ]
     },
     {
       "name": "Gemini",
       "url": "https://gemini.google.com/",
-      "aliases": ["Gemini", "Gemini Pro"]
+      "aliases": [
+        "Gemini",
+        "Gemini Pro"
+      ]
     },
     {
       "name": "Gemini API",
       "url": "https://ai.google.dev/",
-      "aliases": ["Google Gemini API", "gemini-1.5-flash-latest"]
+      "aliases": [
+        "Google Gemini API",
+        "gemini-1.5-flash-latest"
+      ]
     },
     {
       "name": "Gemini CLI",
       "url": "https://github.com/google-gemini/gemini-cli",
-      "aliases": ["Gemini CLI"]
+      "aliases": [
+        "Gemini CLI"
+      ]
     },
     {
       "name": "gguf-radar",
       "url": "https://github.com/Root0ne/gguf-radar",
-      "aliases": ["gguf-radar"],
+      "aliases": [
+        "gguf-radar"
+      ],
       "source_urls": [
         "https://github.com/Root0ne/gguf-radar",
         "https://malspark.com/blog/malicious-gguf-models-hugging-face/"
@@ -195,81 +264,118 @@
     {
       "name": "GitHub Actions",
       "url": "https://github.com/features/actions",
-      "aliases": ["GitHub Actions"]
+      "aliases": [
+        "GitHub Actions"
+      ]
     },
     {
       "name": "GitHub CLI",
       "url": "https://github.com/cli/cli",
-      "aliases": ["GitHub CLI"]
+      "aliases": [
+        "GitHub CLI"
+      ]
     },
     {
       "name": "GitHub Copilot",
       "url": "https://github.com/features/copilot",
-      "aliases": ["GitHub Copilot"]
+      "aliases": [
+        "GitHub Copilot"
+      ]
     },
     {
       "name": "GitHub MCP server",
       "url": "https://github.com/github/github-mcp-server",
-      "aliases": ["GitHub MCP server"]
+      "aliases": [
+        "GitHub MCP server"
+      ]
     },
     {
       "name": "GLM model projects",
       "url": "https://github.com/zai-org",
-      "aliases": ["GLM-5.3"]
+      "aliases": [
+        "GLM-5.3"
+      ]
     },
     {
       "name": "Go",
       "url": "https://github.com/golang/go",
-      "aliases": ["Go"]
+      "aliases": [
+        "Go"
+      ]
     },
     {
       "name": "gpt-5-mini",
       "url": "https://platform.openai.com/docs/models/gpt-5-mini",
-      "aliases": ["gpt-5-mini"],
+      "aliases": [
+        "gpt-5-mini"
+      ],
       "note": "OpenAI model page. No public model repository is published for gpt-5-mini."
     },
     {
       "name": "gpt-oss",
       "url": "https://github.com/openai/gpt-oss",
-      "aliases": ["gpt-oss:20b"]
+      "aliases": [
+        "gpt-oss:20b"
+      ]
     },
     {
       "name": "Grok",
       "url": "https://x.ai/grok",
-      "aliases": ["Grok"]
+      "aliases": [
+        "Grok"
+      ]
     },
     {
       "name": "GSocket",
       "url": "https://github.com/hackerschoice/gsocket",
-      "aliases": ["GSocket/gs-netcat", "GSocket", "gs-netcat"]
+      "aliases": [
+        "GSocket/gs-netcat",
+        "GSocket",
+        "gs-netcat"
+      ]
     },
     {
       "name": "Hermes Agent",
       "url": "https://github.com/NousResearch/hermes-agent",
-      "aliases": ["Hermes Agent"],
+      "aliases": [
+        "Hermes Agent"
+      ],
       "note": "Bare Hermes is not an alias. Older entries use that word for a different product.",
-      "source_urls": ["https://github.com/NousResearch/hermes-agent"]
+      "source_urls": [
+        "https://github.com/NousResearch/hermes-agent"
+      ]
     },
     {
       "name": "Homebrew",
       "url": "https://github.com/Homebrew/brew",
-      "aliases": ["Homebrew"],
-      "source_urls": ["https://github.com/Homebrew/brew"]
+      "aliases": [
+        "Homebrew"
+      ],
+      "source_urls": [
+        "https://github.com/Homebrew/brew"
+      ]
     },
     {
       "name": "Hugging Face",
       "url": "https://huggingface.co/",
-      "aliases": ["Hugging Face", "Hugging Face API"]
+      "aliases": [
+        "Hugging Face",
+        "Hugging Face API"
+      ]
     },
     {
       "name": "Impacket",
       "url": "https://github.com/fortra/impacket",
-      "aliases": ["Impacket"]
+      "aliases": [
+        "Impacket"
+      ]
     },
     {
       "name": "Kimi K2",
       "url": "https://github.com/MoonshotAI/Kimi-K2",
-      "aliases": ["Kimi K2"],
+      "aliases": [
+        "Kimi K2"
+      ],
       "source_urls": [
         "https://github.com/MoonshotAI/Kimi-K2",
         "https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/"
@@ -279,12 +385,16 @@
     {
       "name": "LinPEAS",
       "url": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
-      "aliases": ["LinPEAS"]
+      "aliases": [
+        "LinPEAS"
+      ]
     },
     {
       "name": "LiteLLM",
       "url": "https://github.com/BerriAI/litellm",
-      "aliases": ["LiteLLM"],
+      "aliases": [
+        "LiteLLM"
+      ],
       "source_urls": [
         "https://github.com/BerriAI/litellm",
         "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"
@@ -293,95 +403,137 @@
     {
       "name": "LLaVA",
       "url": "https://github.com/haotian-liu/LLaVA",
-      "aliases": ["LLaVA"]
+      "aliases": [
+        "LLaVA"
+      ]
     },
     {
       "name": "LuaJIT",
       "url": "https://github.com/LuaJIT/LuaJIT",
-      "aliases": ["LuaJIT"]
+      "aliases": [
+        "LuaJIT"
+      ]
     },
     {
       "name": "Magento Open Source",
       "url": "https://github.com/magento/magento2",
-      "aliases": ["Magento Open Source"],
+      "aliases": [
+        "Magento Open Source"
+      ],
       "note": "Links to Magento upstream; the reported lab repository is not identified."
     },
     {
       "name": "mcp-remote",
       "url": "https://github.com/punkpeye/mcp-remote",
-      "aliases": ["mcp-remote"]
+      "aliases": [
+        "mcp-remote"
+      ]
     },
     {
       "name": "Metabase",
       "url": "https://github.com/metabase/metabase",
-      "aliases": ["Metabase"],
-      "source_urls": ["https://github.com/metabase/metabase"]
+      "aliases": [
+        "Metabase"
+      ],
+      "source_urls": [
+        "https://github.com/metabase/metabase"
+      ]
     },
     {
       "name": "Meterpreter (Metasploit Framework)",
       "url": "https://github.com/rapid7/metasploit-framework",
-      "aliases": ["Meterpreter"]
+      "aliases": [
+        "Meterpreter"
+      ]
     },
     {
       "name": "Microsoft Copilot Studio",
       "url": "https://www.microsoft.com/en-us/copilot/products/copilot-studio",
-      "aliases": ["Microsoft Copilot Studio"]
+      "aliases": [
+        "Microsoft Copilot Studio"
+      ]
     },
     {
       "name": "NeacController",
       "url": "https://github.com/za233/NeacController",
-      "aliases": ["NeacController"],
+      "aliases": [
+        "NeacController"
+      ],
       "note": "Public proof of concept for CVE-2025-45737. AhnLab ASEC says the fake Ollama loader largely copies it. It is not attacker infrastructure."
     },
     {
       "name": "Nmap",
       "url": "https://github.com/nmap/nmap",
-      "aliases": ["Nmap"]
+      "aliases": [
+        "Nmap"
+      ]
     },
     {
       "name": "Node.js",
       "url": "https://github.com/nodejs/node",
-      "aliases": ["node", "Node.js"]
+      "aliases": [
+        "node",
+        "Node.js"
+      ]
     },
     {
       "name": "NVIDIA SkillSpector",
       "url": "https://github.com/NVIDIA/SkillSpector",
-      "aliases": ["NVIDIA SkillSpector"]
+      "aliases": [
+        "NVIDIA SkillSpector"
+      ]
     },
     {
       "name": "Oh My Pi",
       "url": "https://github.com/can1357/oh-my-pi",
-      "aliases": ["Oh My Pi"]
+      "aliases": [
+        "Oh My Pi"
+      ]
     },
     {
       "name": "Ollama",
       "url": "https://github.com/ollama/ollama",
-      "aliases": ["Ollama"]
+      "aliases": [
+        "Ollama"
+      ]
     },
     {
       "name": "open (npm)",
       "url": "https://github.com/sindresorhus/open",
-      "aliases": ["npm open", "npm open@10.1.2", "open()"]
+      "aliases": [
+        "npm open",
+        "npm open@10.1.2",
+        "open()"
+      ]
     },
     {
       "name": "OpenCode",
       "url": "https://github.com/anomalyco/opencode",
-      "aliases": ["opencode", "opencode-ai"]
+      "aliases": [
+        "opencode",
+        "opencode-ai"
+      ]
     },
     {
       "name": "openmcp-client",
       "url": "https://github.com/LSTM-Kirigaya/openmcp-client",
-      "aliases": ["openmcp-client"]
+      "aliases": [
+        "openmcp-client"
+      ]
     },
     {
       "name": "OpenSSL",
       "url": "https://github.com/openssl/openssl",
-      "aliases": ["OpenSSL"]
+      "aliases": [
+        "OpenSSL"
+      ]
     },
     {
       "name": "PentAGI",
       "url": "https://github.com/vxcontrol/pentagi",
-      "aliases": ["PentAGI"],
+      "aliases": [
+        "PentAGI"
+      ],
       "source_urls": [
         "https://github.com/vxcontrol/pentagi",
         "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/"
@@ -390,12 +542,16 @@
     {
       "name": "PHP",
       "url": "https://github.com/php/php-src",
-      "aliases": ["PHP"]
+      "aliases": [
+        "PHP"
+      ]
     },
     {
       "name": "PHP2Shell",
       "url": "https://github.com/3em0/php2shell",
-      "aliases": ["PHP2Shell"],
+      "aliases": [
+        "PHP2Shell"
+      ],
       "note": "Public proof of concept. 9bie/php2shell-bypass-aslr-exp is a separate exploit repository cited with it.",
       "source_urls": [
         "https://github.com/3em0/php2shell",
@@ -405,12 +561,16 @@
     {
       "name": "PHPGGC",
       "url": "https://github.com/ambionics/phpggc",
-      "aliases": ["PHPGGC"]
+      "aliases": [
+        "PHPGGC"
+      ]
     },
     {
       "name": "Pi coding agent",
       "url": "https://github.com/earendil-works/pi",
-      "aliases": ["Pi coding agent"],
+      "aliases": [
+        "Pi coding agent"
+      ],
       "note": "Open-source coding-agent harness. Wiz read the operator config label pi_glm53 as this harness on a GLM-family model.",
       "source_urls": [
         "https://github.com/earendil-works/pi",
@@ -420,71 +580,108 @@
     {
       "name": "Playwright",
       "url": "https://github.com/microsoft/playwright",
-      "aliases": ["Playwright"]
+      "aliases": [
+        "Playwright"
+      ]
     },
     {
       "name": "PowerShell",
       "url": "https://github.com/PowerShell/PowerShell",
-      "aliases": ["PowerShell"]
+      "aliases": [
+        "PowerShell"
+      ]
     },
     {
       "name": "PyInstaller",
       "url": "https://github.com/pyinstaller/pyinstaller",
-      "aliases": ["PyInstaller"]
+      "aliases": [
+        "PyInstaller"
+      ]
     },
     {
       "name": "pysoxy",
       "url": "https://github.com/MisterDaneel/pysoxy",
-      "aliases": ["pysoxy"]
+      "aliases": [
+        "pysoxy"
+      ]
     },
     {
       "name": "Python",
       "url": "https://github.com/python/cpython",
-      "aliases": ["Python"]
+      "aliases": [
+        "Python"
+      ]
     },
     {
       "name": "Qwen2.5-Coder-32B-Instruct",
       "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
-      "aliases": ["Qwen2.5-Coder-32B-Instruct"],
-      "source_urls": ["https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"],
+      "aliases": [
+        "Qwen2.5-Coder-32B-Instruct"
+      ],
+      "source_urls": [
+        "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"
+      ],
       "note": "Official model page; the former GitHub repository redirects to a newer model family."
     },
     {
       "name": "revsocks",
       "url": "https://github.com/kost/revsocks",
-      "aliases": ["revsocks"]
+      "aliases": [
+        "revsocks"
+      ]
     },
     {
       "name": "sequa-mcp",
       "url": "https://github.com/sequa-ai/sequa-mcp",
-      "aliases": ["sequa-mcp"]
+      "aliases": [
+        "sequa-mcp"
+      ]
     },
     {
       "name": "UACME",
       "url": "https://github.com/hfiref0x/UACME",
-      "aliases": ["UACME"]
+      "aliases": [
+        "UACME"
+      ]
     },
     {
       "name": "Vertex AI",
       "url": "https://cloud.google.com/vertex-ai",
-      "aliases": ["Vertex AI"]
+      "aliases": [
+        "Vertex AI"
+      ]
     },
     {
       "name": "Visual Studio Code",
       "url": "https://github.com/microsoft/vscode",
-      "aliases": ["VS Code"]
+      "aliases": [
+        "VS Code"
+      ]
     },
     {
       "name": "VulnHunter",
       "url": "https://github.com/Clouditera/VulnHunter",
-      "aliases": ["VulnHunter"],
+      "aliases": [
+        "VulnHunter"
+      ],
       "note": "Profero reports a panel titled Ultra - VulnHunter and has not confirmed this build.",
-      "source_urls": ["https://github.com/Clouditera/VulnHunter"]
+      "source_urls": [
+        "https://github.com/Clouditera/VulnHunter"
+      ]
     },
     {
       "name": "webhook.site",
       "url": "https://github.com/webhooksite/webhook.site",
-      "aliases": ["webhook.site"]
+      "aliases": [
+        "webhook.site"
+      ]
+    },
+    {
+      "name": "AdaptixC2",
+      "url": "https://github.com/Adaptix-Framework/AdaptixC2",
+      "aliases": [
+        "AdaptixC2"
+      ]
     }
   ]
 }
