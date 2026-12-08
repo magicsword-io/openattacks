@@ -4,7 +4,7 @@ The catalog is maintained as one YAML file per entry in `attacks/`. To contribut
 
 1. Copy the template below into `attacks/<id>.yaml`. Use a unique lowercase, hyphenated ID that matches the filename.
 2. Read the original research. Attribute the researcher and organization, link the source of every claim, and explain what role AI played.
-3. Run `npm ci` once, then `npm run fix` (formatting, sorted registry, generated catalogs) and `npm run validate`. Preview with `npm run dev`. On PRs from this repository, CI runs `npm run fix` and commits any changes when the `AUTOFIX_TOKEN` secret is configured (see [CI and merge checks](docs/CI.md#automatic-fixes-and-pr-sync)).
+3. Run `npm ci` once, then `npm run fix` (formatting, sorted registry, generated catalogs) and `npm run validate`. Preview with `npm run dev`. On PRs from this repository, CI runs `npm run fix` and commits any changes (see [CI and merge checks](docs/CI.md#automatic-fixes-and-pr-sync)).
 4. Open a pull request against `main`. CI checks YAML formatting, validates the YAML, checks types, builds the static site, and compares the API to the YAML.
 
 CI also checks the published source and coverage URLs in added or modified entries. Run `npm run check:links -- --all` locally to audit the catalog, or `npm run check:links -- --base origin/main` to check entries changed in commits since `origin/main`. URL syntax checks run offline with `npm run validate`; live checks require network access.

@@ -5,6 +5,8 @@ on:
     types: [checks_requested]
   push:
     branches: [main]
+  # Dispatched after bot commits (GITHUB_TOKEN pushes do not start workflows).
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

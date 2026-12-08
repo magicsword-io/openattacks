@@ -1,43 +1,51 @@
 name: Sync open PRs with main
 # After main moves, flag open PRs that now conflict and bring clean ones up to date
 # so their CI runs against the current catalog (duplicate ids, stale annotations,
-# framework ids).
+# framework ids). Uses only the built-in GITHUB_TOKEN; no secret to configure.
 #
-# Updating branches needs the AUTOFIX_TOKEN secret (GitHub App installation token or
-# fine-grained PAT with contents:write and pull-requests:write). Updates made with it
-# fire the PR's normal `synchronize` event, so every required workflow runs. Without
-# the secret this workflow only labels conflicts.
+# The merge is done here with plain git (no PR code runs), so the new head is known
+# immediately. GITHUB_TOKEN pushes start no workflows, so every PR workflow is then
+# dispatched for that branch.
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
+  actions: write
 concurrency:
   group: sync-prs
   cancel-in-progress: true
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
       LABEL: merge-conflict
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
       - name: Flag or update each open PR
         run: |
           set -uo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Credentials come from the environment through a helper, never argv.
+          git config credential.helper '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+          remote="https://github.com/$GH_REPO.git"
           gh label create "$LABEL" --color B60205 \
             --description "Conflicts with main; resolve by hand" 2>/dev/null || true
-          [ -n "$AUTOFIX_TOKEN" ] || echo "::notice::AUTOFIX_TOKEN is not set: conflicts are labelled, branches are not updated."
 
-          # One PR per call. Every value comes from the API, and refs are addressed by
-          # SHA, so branch names never reach a URL or the shell unquoted.
+          # One PR per call. Values come from the API; the branch name is only ever a
+          # quoted git argument, and API URLs use SHAs.
           sync_pr() {
-            local number=$1 labelled=$2 mergeable=null pr head behind
+            local number=$1 labelled=$2 mergeable=null pr head branch behind
             # GitHub computes mergeability lazily; poll until it is known.
             for _ in 1 2 3 4 5 6; do
               pr=$(gh api "repos/$GH_REPO/pulls/$number") || return 1
@@ -63,17 +71,26 @@ jobs:
             fi
 
             head=$(jq -r '.head.sha' <<<"$pr")
+            branch=$(jq -r '.head.ref' <<<"$pr")
             behind=$(gh api "repos/$GH_REPO/compare/main...$head" --jq '.behind_by') || return 1
             if [ "$behind" = "0" ]; then
               echo "#$number: up to date"
-            elif [ -z "$AUTOFIX_TOKEN" ]; then
-              echo "#$number: $behind commits behind main (not updated: no AUTOFIX_TOKEN)"
-            else
-              # expected_head_sha makes GitHub refuse the update if the branch moved meanwhile.
-              GH_TOKEN="$AUTOFIX_TOKEN" gh api -X PUT "repos/$GH_REPO/pulls/$number/update-branch" \
-                -f expected_head_sha="$head" >/dev/null || return 1
-              echo "#$number: merging main ($behind commits behind); the PR's own CI runs on the result"
+              return 0
             fi
+
+            git fetch -q "$remote" "$head" || return 1
+            git checkout -q --detach "$head" || return 1
+            if ! git merge -q --no-edit -m "Merge main into $branch" origin/main; then
+              git merge --abort
+              echo "::warning::#$number: GitHub reported no conflict but the merge failed; left unchanged"
+              return 0
+            fi
+            # The lease refuses the push if the branch moved since we read it.
+            git push -q --force-with-lease="refs/heads/$branch:$head" "$remote" "HEAD:refs/heads/$branch" || return 1
+            for workflow in ci.yml simulation-labs.yml attack-detections.yml; do
+              gh workflow run "$workflow" --ref "$branch" || return 1
+            done
+            echo "#$number: merged main ($behind commits behind) and started CI"
           }
 
           # List first so a failed request fails the job instead of looking like "no PRs".

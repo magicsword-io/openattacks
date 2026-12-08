@@ -14,8 +14,8 @@ concurrency:
 jobs:
   # Regenerate derived and mechanical files on same-repo PRs and commit them, so
   # contributors and agents never hand-edit formatting, sort order or catalogs.
-  # Two jobs keep the PR trust boundary: `autofix` runs PR code with no secrets and
-  # hands over only a patch; `autofix-push` holds AUTOFIX_TOKEN and runs no PR code.
+  # Two jobs keep the PR trust boundary: `autofix` runs PR code read-only and hands
+  # over only a patch; `autofix-push` has write access and runs no PR code.
   autofix:
     if: >-
       github.event_name == 'pull_request' &&
@@ -64,8 +64,10 @@ jobs:
     if: needs.autofix.outputs.changed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Uses the built-in GITHUB_TOKEN; no secret to configure. This job runs no PR code.
     permissions:
-      contents: read
+      contents: write
+      actions: write
     outputs:
       pushed: ${{ steps.push.outputs.pushed }}
     steps:
@@ -78,9 +80,9 @@ jobs:
           name: autofix-patch
           path: ${{ runner.temp }}
       - id: push
-        name: Apply the patch and push it
+        name: Apply the patch, push it, and start CI for the new commit
         env:
-          AUTOFIX_TOKEN: ${{ secrets.AUTOFIX_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ github.event.pull_request.head.ref }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PATCH: ${{ runner.temp }}/autofix.patch
@@ -92,11 +94,6 @@ jobs:
             echo "::error::Refusing autofix patch that touches: $bad"
             exit 1
           fi
-          if [ -z "$AUTOFIX_TOKEN" ]; then
-            git apply --stat "$PATCH"
-            echo "::error::Run 'npm run fix' and commit the result (set the AUTOFIX_TOKEN secret to let CI do this)."
-            exit 1
-          fi
           git apply --index "$PATCH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -104,14 +101,18 @@ jobs:
           # The helper reads the token from the environment, keeping it out of argv.
           # The lease refuses the push if the branch moved since the triggering commit.
           git -c credential.helper= \
-            -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$AUTOFIX_TOKEN"; }; f' \
+            -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
             push --force-with-lease="refs/heads/$BRANCH:$HEAD_SHA" \
             "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
-          echo "::notice::Committed npm run fix output. CI runs again on the new commit."
+          # GITHUB_TOKEN pushes start no workflows, so start every PR workflow for the new commit.
+          for workflow in ci.yml simulation-labs.yml attack-detections.yml; do
+            gh workflow run "$workflow" --ref "$BRANCH"
+          done
+          echo "::notice::Committed npm run fix output and started CI for the new commit."
   validate:
     needs: [autofix, autofix-push]
-    # Skip when autofix pushed a new commit: that push starts a fresh run.
+    # Skip when autofix pushed a new commit: autofix-push starts CI for that commit.
     if: ${{ !cancelled() && needs.autofix-push.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
