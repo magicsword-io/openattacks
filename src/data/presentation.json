@@ -611,6 +611,36 @@
     "environments": ["web", "cloud"],
     "evidence": "campaign"
   },
+  "safedep-fake-mit-ai-api-blender-mcp-stealc-2026-12": {
+    "title": "Fake MIT AI API makes coding agents run StealC",
+    "summary": "A fake MIT API for OpenCode and Codex returns a forged shell tool call that installs StealC. The same loader is in fake Blender MCP add-ons.",
+    "environments": ["windows", "agents", "development"],
+    "evidence": "campaign"
+  },
+  "vero-deepseek-harness-token-free-smartloader-2026-12": {
+    "title": "Token-free DeepSeek Harness app is a SmartLoader",
+    "summary": "Fake copies of the legitimate DeepSeek Harness client run SmartLoader, which excludes C:\\ from Defender and polls a Polygon contract for its C2.",
+    "environments": ["windows"],
+    "evidence": "campaign"
+  },
+  "sophos-ctu-artex-financial-campaign-2026-11": {
+    "title": "ARTEX campaign against financial and digital-asset firms",
+    "summary": "Sophos found an ARTEX operator host with an open /tmp, an Azure AI Key Proxy, and an AdaptixC2 backdoor, tasked against financial firms.",
+    "environments": ["linux", "windows", "web"],
+    "evidence": "campaign"
+  },
+  "sans-isc-ssh-bruteforce-ai-agent-accounts-2026-12": {
+    "title": "SSH bots guess passwords for claude and openclaw",
+    "summary": "DShield saw SSH password guesses for claude and openclaw, accounts that agent setup guides create as sudo users while leaving password login on.",
+    "environments": ["linux"],
+    "evidence": "finding"
+  },
+  "cato-releak-m365-copilot-zero-click-exfiltration-2026-12": {
+    "title": "ReLeak: zero-click theft from Microsoft 365 Copilot",
+    "summary": "Research: an unread email in Copilot's context can leak data through a Bing image, a generated file, or the code interpreter. Microsoft patched all three.",
+    "environments": ["cloud"],
+    "evidence": "research"
+  },
   "artex-target-side-prompt-injection-rce-2026-11": {
     "title": "ARTEX target-side prompt injection to a shell",
     "summary": "A site an operator scans can make ARTEX run a shell in its own container, read other clients' transcripts, and leave hooks for later scans. Fixed in v0.7.1.",

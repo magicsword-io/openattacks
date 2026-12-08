@@ -74,4 +74,5 @@ linked_attacks:
   - cisa-agentic-offensive-frameworks-advisory-2026-11
   - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
   - fbi-psa-super-intelligence-agentic-attacks-2026-12
+  - sophos-ctu-artex-financial-campaign-2026-11
 linked_actors: []

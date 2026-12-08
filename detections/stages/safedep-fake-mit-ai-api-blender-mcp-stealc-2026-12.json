@@ -1,0 +1,14 @@
+{
+  "lure": {
+    "profile": "repository"
+  },
+  "forge": {
+    "profile": "agent-tools"
+  },
+  "load": {
+    "profile": "windows-shell"
+  },
+  "steal": {
+    "profile": "exfil"
+  }
+}
