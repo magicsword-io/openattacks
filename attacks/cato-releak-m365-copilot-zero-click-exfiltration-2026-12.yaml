@@ -1,0 +1,117 @@
+id: cato-releak-m365-copilot-zero-click-exfiltration-2026-12
+name: "Cato ReLeak: zero-click data theft from Microsoft 365 Copilot"
+date_reported: "2026-12-03"
+date_activity_start: "2026-07-29"
+date_activity_end: "2026-11-15"
+researcher: Vitaly Simonovich
+org: Cato AI Labs
+sources:
+  - url: https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+    title: "ReLeak: three zero-click data exfiltration chains in Microsoft 365 Copilot"
+    publisher: Cato Networks
+  - url: https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/
+    title: Zero-click attacks in Microsoft 365 Copilot enabled data theft
+    publisher: BleepingComputer
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "This is research against Microsoft 365 Copilot, not a reported intrusion. An unopened email is pulled into Copilot's context. Wording it as a routine business requirement got past the prompt-injection filters. Cato says Microsoft patched the three chains server-side and that Cato knows of no affected customer. The closest catalog entry is shareleak-copilot-studio-cve-2026-21520, which is a different Copilot product and a different bug."
+technique_summary: "Vitaly Simonovich (Cato AI Labs, 3 December 2026) describes ReLeak, three ways an unopened email in a Microsoft 365 mailbox can ride into Copilot's context and send data out without the user opening the message. The email is framed as a routine business requirement so it gets past the cross-prompt-injection filters. CVE-2026-124115 uses a Markdown image whose URL is a Bing search-by-image link, so Copilot's own fetch of the image carries the data. Cato disclosed it on 29 July, Microsoft triaged it on 30 July, and the server-side fix landed on 15 November. CVE-2026-124132 puts a link in a generated Office or PDF file that Copilot saves to OneDrive or SharePoint. Microsoft's background processing fetches that link one to eight minutes later. Cato confirmed PowerPoint, PDF, Word and Excel. Disclosed 6 August, triaged 7 August, patched 11 November. CVE-2026-78501 is code-interpreter egress: the injected instructions unset HTTP_PROXY and HTTPS_PROXY and use curl, and a second path uses Python http.client while leaving the proxy in place. Disclosed and triaged 20 August, patched 17 September. Cato knows of no affected customers. BleepingComputer's 3 December write-up (Bill Toulas) reports the same three chains and the same patch dates. This is research. There is no named actor and no reported exploitation. shareleak-copilot-studio-cve-2026-21520 is a separate Copilot Studio bug."
+initial_access: "An email sits unread in the mailbox. Copilot pulls it into context during a later chat. The user does not open the email."
+ai_tooling_and_models:
+  - "Microsoft 365 Copilot Business Chat, including its code interpreter and its file tools for OneDrive and SharePoint"
+other_tooling:
+  - "Bing search-by-image URL used as a Markdown image target"
+  - "A link inside a generated Office or PDF file"
+  - "curl after unsetting HTTP_PROXY and HTTPS_PROXY, or Python http.client"
+victims_and_sectors: "Microsoft 365 tenants where Copilot can read mailbox content. Cato reports no known affected customer. Microsoft patched the issues server-side."
+regions:
+  - unknown
+region_notes: "Research against a Microsoft cloud service. No victim organization or country is named."
+attribution_or_cluster: "None. Cato AI Labs published this as research. No intrusion and no actor are claimed."
+scale_and_metrics: "Three chains. Cato knows of no affected customer. Patches on 17 September, 11 November and 15 November 2026."
+prevention_angle: "Microsoft patched these server-side. Cato does not describe a customer configuration that closes them. The useful check is that the tenant's Copilot service is on the patched Microsoft build. A local Sigma, Splunk or Elastic rule cannot see Copilot's cloud fetches."
+related_magicsword_projects: []
+source_notes: "CVE ids, disclosure dates and the three egress paths are from the Cato page as published, corroborated by BleepingComputer on 3 December 2026. The page prints CVE-2026-124115, CVE-2026-124132 and CVE-2026-78501. shareleak-copilot-studio-cve-2026-21520 is a different product (Copilot Studio) and a different issue. No public rule in security-detections-mcp observes Microsoft-hosted Copilot tool calls, Bing image fetches or the code-interpreter proxy bypass, so detections are guidance only."
+last_reviewed: "2026-12-07"
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0051.001
+    rationale: "The instruction arrives in an unopened email that Copilot reads as context, framed as a routine business requirement."
+    source_urls:
+      - https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+  - id: AML.T0086
+    rationale: "Data leaves through Copilot's own tools: a Bing image fetch, a link in a generated file that Microsoft later retrieves, or the code interpreter."
+    source_urls:
+      - https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+  - id: AML.T0053
+    rationale: "Copilot invokes search, file generation and the code interpreter because of the injected email, without the user opening it."
+    source_urls:
+      - https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+attack_flow:
+  nodes:
+    - id: email
+      title: Unopened email enters context
+      description: "Copilot pulls an unread mailbox message into the chat context. The text is framed as a routine business requirement."
+      kind: ai
+      source_urls: &cato
+        - https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/
+        - https://www.bleepingcomputer.com/news/security/zero-click-attacks-in-microsoft-365-copilot-enabled-data-theft/
+    - id: bing
+      title: "CVE-2026-124115 Markdown image"
+      description: "A Markdown image points at a Bing search-by-image URL. Copilot fetches it. Disclosed 29 July, patched 15 November 2026."
+      kind: impact
+      source_urls: *cato
+    - id: file
+      title: "CVE-2026-124132 generated-file link"
+      description: "A link inside a generated Office or PDF file in OneDrive or SharePoint is fetched by Microsoft background processing one to eight minutes later. Patched 11 November 2026."
+      kind: impact
+      source_urls: *cato
+    - id: interpreter
+      title: "CVE-2026-78501 code interpreter"
+      description: "The interpreter unsets HTTP_PROXY and HTTPS_PROXY and uses curl, or uses Python http.client with the proxy left set. Patched 17 September 2026."
+      kind: impact
+      source_urls: *cato
+  edges:
+    - source: email
+      target: bing
+    - source: email
+      target: file
+    - source: email
+      target: interpreter
+category: attacks-on-ai
+attribution:
+  actor_name: "None (research)"
+  country: Unknown
+  motivation: unknown
+  attributed_by: "Not attributed. Cato AI Labs published this as research."
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: No public endpoint rule sees Microsoft-hosted Copilot
+    format: guidance
+    notes: "security-detections-mcp returned no Sigma, Splunk or Elastic rule for Microsoft 365 Copilot reading mailbox context, for a Bing search-by-image fetch made by that service, for Microsoft background processing of a file in OneDrive or SharePoint, or for the hosted code interpreter unsetting HTTP_PROXY. Those actions happen in Microsoft's cloud, which a customer endpoint agent does not see. Elastic's prompt-injection shell rule watches a local agent running a shell, which is a different product and a different path, so it is not cited. Microsoft patched the three chains server-side on 17 September, 11 November and 15 November 2026. Cato reports no known affected customer."
+timeline:
+  first_seen: "2026-07-29"
+  last_updated: "2026-12-03"
+  updates:
+    - date: "2026-07-29"
+      source: Cato AI Labs
+      summary: "Cato discloses CVE-2026-124115. Microsoft triages it on 30 July and patches it on 15 November."
+    - date: "2026-08-06"
+      source: Cato AI Labs
+      summary: "Cato discloses CVE-2026-124132. Microsoft triages it on 7 August and patches it on 11 November."
+    - date: "2026-08-20"
+      source: Cato AI Labs
+      summary: "Cato discloses CVE-2026-78501. Microsoft triages it the same day and patches it on 17 September."
+    - date: "2026-12-03"
+      source: "Cato AI Labs; BleepingComputer"
+      summary: "Cato and BleepingComputer publish the three chains. Cato knows of no affected customer."
+linked_tools: []

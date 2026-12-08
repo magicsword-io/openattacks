@@ -1,0 +1,168 @@
+id: sophos-ctu-artex-financial-campaign-2026-11
+name: "Sophos CTU: ARTEX campaign against financial and digital-asset firms"
+date_reported: "2026-12-02"
+date_activity_start: "2026-10-09"
+date_activity_end: "2026-11-11"
+researcher: Sophos Counter Threat Unit Research Team
+org: Sophos Counter Threat Unit
+sources:
+  - url: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+    title: Backstage at an ARTEX financial campaign
+    publisher: Sophos
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "ARTEX is the offensive agent. Prompt templates in simplified Chinese, with 'iron law' guardrails, drove discovery through exploitation against about 100 organizations. A host on the same operation served an OpenAI-compatible 'Azure AI Key Proxy' for DeepSeek-V4-Flash, GPT-4o-mini and GPT-5-mini. Sophos does not treat the operators' language as a nationality."
+technique_summary: "Sophos CTU (2 December 2026) found 85.202.161[.]25 serving /tmp through Python SimpleHTTPServer on port 9999. The listing held an ARTEX task database, per-target reports, the operators' admin scripts, a private key, and an AdaptixC2 backdoor staged as msdtc.exe (SHA-256 527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5). Port 8888 on the same host was 'Azure AI Key Proxy' v1.0.0, an OpenAI-compatible gateway advertising DeepSeek-V4-Flash, GPT-4o-mini and GPT-5-mini from a key pool. A second host, 45.249.89[.]172, served the same gateway and looked like a C2 team server: Go-default 404 pages, a certificate CN of dc-https-443, and a malformed SSH banner on port 54444. Activity ran from 9 October to 11 November 2026, with as many as 16 tasks at once, against about 100 organizations. About 80 percent were financial and about 75 percent were digital-asset or payment firms, concentrated in Indonesia, Thailand, Vietnam, the Philippines and Malaysia, with further targets in the Middle East, South Asia, West Africa and international brands. Task text is simplified Chinese. Templates named 铁律 ('iron law') guardrails. Sixty-four records tell the agent to skip mainland Chinese IP ranges. Sophos says that language shows the operators' working language and the tooling's provenance, not their nationality. The recorded techniques are SSRF, time-based and boolean-oracle SQL injection, xp_cmdshell, MySQL sys_exec and sys_eval, linked-server lateral movement, a PHP web shell, and credentials taken from config files, git history and FTP on an IBM AS/400. Sophos lists three possible motives and does not choose one: espionage, access built for use or resale, or unauthorized research. The same framework is in dfir-report-artex-fintech-open-directory-2026-11. The official AdaptixC2 project is https://github.com/Adaptix-Framework/AdaptixC2."
+initial_access: "ARTEX tasks started from a target domain and moved through public web applications: SSRF into internal address space, SQL injection, and exposed admin consoles and git history."
+ai_tooling_and_models:
+  - "ARTEX agentic offensive framework, driven by simplified-Chinese prompt templates"
+  - "Azure AI Key Proxy v1.0.0 serving DeepSeek-V4-Flash, GPT-4o-mini and GPT-5-mini"
+other_tooling:
+  - "AdaptixC2 backdoor staged as msdtc.exe. Sophos detected it as ATK/AdaptixC2-U. On victims the filename was randomized."
+  - "Python SimpleHTTPServer on port 9999 exposing /tmp"
+  - "PHP web shell written to a network backup share"
+victims_and_sectors: "About 100 organizations, mostly financial services, with a concentration of payment, e-wallet, digital-banking and digital-asset firms. Gaming and gambling organizations appear because of payment and cryptocurrency use."
+regions:
+  - Indonesia
+  - Malaysia
+  - Philippines
+  - Thailand
+  - Vietnam
+  - Multiple regions
+region_notes: "Sophos names Indonesia, Thailand, Vietnam, the Philippines and Malaysia for the Southeast Asian concentration, and also the Middle East, South Asia, West Africa and international brands with no single national market. The operators' simplified Chinese is a working language, not a victim region and not an attribution to a country."
+attribution_or_cluster: "Unattributed. Sophos CTU says the evidence points in more than one direction and lists espionage, financially motivated access, and unauthorized research as open possibilities."
+scale_and_metrics: "About 100 organizations. As many as 16 intrusion tasks at once. 143 task records. Activity from 9 October through 11 November 2026. 126 records state remote code execution or CVE validation. 111 state internal-network access. Sophos found no bulk theft, ransomware, extortion or cryptocurrency theft in the exposed task data."
+prevention_angle: "Treat a public SimpleHTTPServer on a high port that lists /tmp, and an unauthenticated OpenAI-compatible listener named Azure AI Key Proxy, as operator infrastructure. On victim networks, alert on xp_cmdshell, SQL injection in access logs, a web server spawning a shell, and linked-server command execution. The weaknesses Sophos records are misconfiguration: injectable queries, linked servers, OS command functions, secrets in config files and git history, and an old admin tool on a flat network."
+related_magicsword_projects: []
+source_notes: "All campaign facts, hashes and the three motive hypotheses are from the Sophos CTU post of 2 December 2026. The AdaptixC2 hashes are SHA-256 527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5, SHA-1 ddffc01fd55a2139e3cf9820625f82d4070e586f and MD5 46e6d7b5ed6f14b6d8d4de59d449e8d6. https://github.com/Adaptix-Framework/AdaptixC2 is the public framework repository, not an operator asset. Cross-link dfir-report-artex-fintech-open-directory-2026-11 is the earlier catalog entry for the same framework family. Sophos Taegis detections named in the post are not public Sigma, Splunk or Elastic rules, so they are not listed under detections."
+last_reviewed: "2026-12-07"
+confidence: high
+iocs:
+  domains: []
+  ips:
+    - 85.202.161[.]25
+    - 45.249.89[.]172
+  hashes:
+    - 527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5
+    - ddffc01fd55a2139e3cf9820625f82d4070e586f
+    - 46e6d7b5ed6f14b6d8d4de59d449e8d6
+  urls:
+    - https://github.com/Adaptix-Framework/AdaptixC2
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "The operators deployed ARTEX as the intrusion agent and tasked it from prompt templates."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  - id: AML.T0053
+    rationale: "The agent invoked tools for discovery, vulnerability matching, credential harvesting and exploitation, and recorded each result."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  - id: AML.T0049
+    rationale: "Entry was through public web applications, including SSRF and SQL injection."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  - id: AML.T0055
+    rationale: "Credentials came from application config, git history, an admin console, SSH, cloud keys and FTP from an AS/400."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  - id: AML.T0050
+    rationale: "Command execution used xp_cmdshell, MySQL sys_exec and sys_eval, and a PHP web shell."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  - id: AML.T0040
+    rationale: "Port 8888 exposed an inference API, Azure AI Key Proxy v1.0.0, backed by a pool of model keys."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+attack_flow:
+  nodes:
+    - id: expose
+      title: Open /tmp on the operator host
+      description: "85.202.161[.]25 published /tmp with SimpleHTTPServer on port 9999, including the ARTEX task database, reports, admin scripts and msdtc.exe."
+      kind: access
+      source_urls: &sophos
+        - https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+    - id: gateway
+      title: Azure AI Key Proxy
+      description: "Port 8888 on 85.202.161[.]25 and on 45.249.89[.]172 served Azure AI Key Proxy v1.0.0 for DeepSeek-V4-Flash, GPT-4o-mini and GPT-5-mini."
+      kind: ai
+      source_urls: *sophos
+    - id: task
+      title: Iron-law task templates
+      description: "Simplified Chinese templates with 铁律 guardrails drove tasks from 9 October to 11 November 2026 and told the agent to skip mainland Chinese IP ranges."
+      kind: ai
+      source_urls: *sophos
+    - id: exploit
+      title: Web and database exploitation
+      description: "Recorded techniques include SSRF, blind SQL injection, xp_cmdshell, MySQL sys_exec, linked-server movement, a PHP web shell, and credentials from config, git and an AS/400."
+      kind: execution
+      source_urls: *sophos
+    - id: implant
+      title: AdaptixC2 staged as msdtc.exe
+      description: "The exposed host held an AdaptixC2 backdoor, SHA-256 527b66e91b4b7d382fadffc6127e07b0c0543ef1c2d18ac0f16dfde9da8934d5. Sophos says the same family was seen on victims under random filenames. 45.249.89[.]172 also showed C2 listeners."
+      kind: impact
+      source_urls: *sophos
+  edges:
+    - source: expose
+      target: gateway
+    - source: gateway
+      target: task
+    - source: task
+      target: exploit
+    - source: exploit
+      target: implant
+category: adversary-use-of-ai
+frameworks:
+  - artex
+attribution:
+  actor_name: Unattributed
+  country: Unknown
+  motivation: unknown
+  attributed_by: Sophos CTU
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: SQL Injection Strings In URI
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/web/webserver_generic/web_sql_injection_in_access_logs.yml
+    notes: "Web access logs. SQL fragments in the URI. Sophos records boolean-oracle and time-based blind SQL injection. A blind probe that does not put those strings in the URI will not match."
+  - name: MSSQL XPCmdshell Suspicious Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/application/mssqlserver/win_mssql_xp_cmdshell_audit_log.yml
+    notes: "Windows SQL Server audit. xp_cmdshell execution. Sophos records xp_cmdshell on Microsoft SQL Server."
+  - name: Windows Sqlservr Spawning Shell
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_sqlservr_spawning_shell.yml
+    notes: "Windows. sqlservr.exe spawning a shell, the process side of xp_cmdshell."
+  - name: Linux Webshell Indicators
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml
+    notes: "Linux process creation. Web-server parents spawning shells or interpreters. Sophos records one PHP web shell on a backup share."
+  - name: Suspicious Command Execution via Web Server
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/linux/persistence_webserver_suspicious_command_execution.toml
+    notes: "Linux. A web-server process spawning a shell or interpreter."
+  - name: Linux Auditd Web or Application Server Spawning a Shell
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_auditd_web_or_application_server_spawning_a_shell.yml
+    notes: "Linux auditd. A web or application server spawning a shell."
+  - name: Operator-side ARTEX and AdaptixC2 have no public endpoint rule here
+    format: guidance
+    notes: "security-detections-mcp has no Sigma, Splunk or Elastic rule for the ARTEX task database, the Azure AI Key Proxy, SSRF timing, MySQL sys_exec, linked-server hops, AS/400 FTP or AdaptixC2. Sophos names Taegis detection 4f037d47-0548-455a-a298-a0a5940e6235 and ATK/AdaptixC2-U. Those are vendor detections, not public rule files. Hunt the two defanged IPs, the msdtc.exe hashes, and a certificate CN of dc-https-443."
+timeline:
+  first_seen: "2026-10-09"
+  last_updated: "2026-12-02"
+  updates:
+    - date: "2026-10-09"
+      source: Sophos CTU
+      summary: "Sophos dates the start of the exposed ARTEX tasking."
+    - date: "2026-11-11"
+      source: Sophos CTU
+      summary: "Sophos dates the end of the activity in the exposed task data."
+    - date: "2026-12-02"
+      source: Sophos CTU
+      summary: "Sophos publishes the open-directory analysis, the gateway, the AdaptixC2 hashes and the unattributed assessment."
+linked_tools:
+  - artex

@@ -1,0 +1,6 @@
+{
+  "title": "ReLeak: zero-click theft from Microsoft 365 Copilot",
+  "summary": "Research: an unread email in Copilot's context can leak data through a Bing image, a generated file, or the code interpreter. Microsoft patched all three.",
+  "environments": ["cloud"],
+  "evidence": "research"
+}

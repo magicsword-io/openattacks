@@ -1,6 +1,11 @@
 {
   "projects": [
     {
+      "name": "AdaptixC2",
+      "url": "https://github.com/Adaptix-Framework/AdaptixC2",
+      "aliases": ["AdaptixC2"]
+    },
+    {
       "name": "Amass",
       "url": "https://github.com/owasp-amass/amass",
       "aliases": ["Amass"]
@@ -289,6 +294,11 @@
       "name": "LLaVA",
       "url": "https://github.com/haotian-liu/LLaVA",
       "aliases": ["LLaVA"]
+    },
+    {
+      "name": "LuaJIT",
+      "url": "https://github.com/LuaJIT/LuaJIT",
+      "aliases": ["LuaJIT"]
     },
     {
       "name": "Magento Open Source",

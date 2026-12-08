@@ -1,0 +1,11 @@
+{
+  "guides": {
+    "profile": "unassessed"
+  },
+  "guess": {
+    "profile": "credentials"
+  },
+  "sudo": {
+    "profile": "linux-ssh-persistence"
+  }
+}

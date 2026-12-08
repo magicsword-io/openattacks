@@ -1,0 +1,14 @@
+{
+  "email": {
+    "profile": "agent-input"
+  },
+  "bing": {
+    "profile": "exfil"
+  },
+  "file": {
+    "profile": "exfil"
+  },
+  "interpreter": {
+    "profile": "exfil"
+  }
+}
