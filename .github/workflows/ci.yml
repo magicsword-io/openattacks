@@ -173,3 +173,20 @@ jobs:
           else
             npm run check:links -- --all
           fi
+  # Dispatched runs (after a bot commit) do not show on the PR page, so publish the
+  # result as a commit status, which does.
+  report-dispatch:
+    if: always() && github.event_name == 'workflow_dispatch'
+    needs: [validate, source-links]
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || (contains(needs.*.result, 'cancelled') && 'error' || 'success') }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$RESULT" -f context="$GITHUB_WORKFLOW (bot commit)" \
+            -f description="Dispatched run: $RESULT" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null
