@@ -1,0 +1,17 @@
+{
+  "expose": {
+    "profile": "web"
+  },
+  "gateway": {
+    "profile": "model-network"
+  },
+  "task": {
+    "profile": "agent-input"
+  },
+  "exploit": {
+    "profile": "linux-webshell"
+  },
+  "implant": {
+    "profile": "payload"
+  }
+}

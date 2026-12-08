@@ -1460,5 +1460,85 @@
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "The PSA describes internet-facing and cloud identity targets, not a product in the stack selector.",
     "rules": []
+  },
+  "safedep-fake-mit-ai-api-blender-mcp-stealc-2026-12": {
+    "status": "mapped",
+    "reviewed": "2026-12-07",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "stage_id": "forge",
+    "action": "Do not point OpenCode at an unreviewed OpenAI-compatible endpoint, and do not auto-approve shell tools for that provider.",
+    "rules": [
+      {
+        "tools": ["opencode"],
+        "systems": ["windows"],
+        "mcp": false,
+        "relationship": "target",
+        "reason": "opencode.json points OpenCode at the fake API, which returns a shell tool call. Codex is also named and is not a stack-selector tool.",
+        "conditions": [
+          "The agent must be configured to use the fake endpoint, or the user must run the published installer.",
+          "Auto-approved shell tools run the returned command without a further prompt."
+        ],
+        "source_urls": [
+          "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+          "https://corgea.com/research/fake-mit-ai-api-blender-mcp-coding-agents-stealc-december-2026"
+        ]
+      }
+    ]
+  },
+  "vero-deepseek-harness-token-free-smartloader-2026-12": {
+    "status": "mapped",
+    "reviewed": "2026-12-07",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "stage_id": "loader",
+    "action": "Install DeepSeek Harness only from the legitimate repository and treat a ZIP that starts util.exe or zen.exe as a loader.",
+    "rules": [
+      {
+        "tools": ["deepseek"],
+        "systems": ["windows"],
+        "mcp": false,
+        "relationship": "lure",
+        "reason": "The fake repositories copy the legitimate DeepSeek Harness client. The malware does not call the model.",
+        "conditions": [
+          "The user must download the fake ZIP and run Application.cmd."
+        ],
+        "source_urls": [
+          "https://www.vero.security/blog/token-free-deepseek-harness-malware-loader"
+        ]
+      }
+    ]
+  },
+  "sophos-ctu-artex-financial-campaign-2026-11": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-07",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "ARTEX and the Azure AI Key Proxy ran on the operator hosts. The victims are financial web applications and databases, which the stack selector does not map.",
+    "rules": []
+  },
+  "sans-isc-ssh-bruteforce-ai-agent-accounts-2026-12": {
+    "status": "mapped",
+    "reviewed": "2026-12-07",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "stage_id": "guess",
+    "action": "Disable SSH password authentication on hosts that follow agent setup guides, and do not leave a sudo account named claude or openclaw on the public internet.",
+    "rules": [
+      {
+        "tools": ["claude"],
+        "systems": ["linux"],
+        "mcp": false,
+        "relationship": "environment",
+        "reason": "The bots guess the username claude. openclaw is in the same list and is not a stack-selector tool. DShield ranks are attempt volume, not confirmed compromises.",
+        "conditions": [
+          "The host must expose SSH password login and have one of the listed account names with a weak password."
+        ],
+        "source_urls": ["https://isc.sans.edu/diary/33570"]
+      }
+    ]
+  },
+  "cato-releak-m365-copilot-zero-click-exfiltration-2026-12": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-07",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "This is Microsoft 365 Copilot Business Chat. The stack selector has Copilot Studio, which is a different product. Microsoft patched the three chains server-side.",
+    "rules": []
   }
 }
