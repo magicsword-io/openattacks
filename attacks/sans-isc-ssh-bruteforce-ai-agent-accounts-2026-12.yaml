@@ -1,0 +1,110 @@
+id: sans-isc-ssh-bruteforce-ai-agent-accounts-2026-12
+name: "SANS ISC: SSH bots guess passwords for claude and openclaw accounts"
+date_reported: "2026-12-02"
+date_activity_start: "2026-01-03"
+date_activity_end: "2026-12-02"
+researcher: Lenny Zeltser
+org: SANS Internet Storm Center
+sources:
+  - url: https://isc.sans.edu/diary/33570
+    title: SSH Bots Are Guessing Passwords for AI Agents' Accounts
+    publisher: SANS Internet Storm Center
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "The bots are not using a model. They guess SSH passwords for accounts that setup guides tell people to create for Claude and OpenClaw agents. The AI involvement is that those agent hosts are the target. SANS ISC does not attribute the bots."
+technique_summary: "Lenny Zeltser (SANS ISC diary 33570, 2 December 2026) reports DShield sensors seeing SSH password guesses for the usernames claude and openclaw. Setup guides tell people to create an openclaw sudo user and, in the guides he checked, most leave SSH password login on. Only two of five guides disable password authentication. As of 2 December, claude was the 20th most-tried username and openclaw the 84th. claude jumped on 3 January 2026, from about 100 attempts on 2 January to about 32,000 on 3 January, from more than 2,000 source addresses. openclaw was first seen on 21 February 2026, 23 days after the project was renamed from clawdbot. The bots share a username list. Passwords tried for these accounts include claude, claude123 and 123456. Zeltser counts 11 passwords for claude and 6 for openclaw. The same list includes clawdbot, claw, cursor, codex, hermes, aiuser, agent, ai, bot and nvidia. After a login the bots try sudo. This is the same diary series as sans-isc-litellm-mcp-rest-scans-2026-11, which covered scans for LiteLLM and MCP paths rather than SSH accounts. No operator is named."
+initial_access: "SSH password authentication against a host that has an account named claude, openclaw or another name from the shared list, with a weak password and sudo."
+ai_tooling_and_models:
+  - "Claude and OpenClaw agent hosts, as the accounts the bots guess. The bots do not call a model."
+other_tooling:
+  - "SSH password guessing against a shared username list"
+  - "sudo attempted after a successful login"
+victims_and_sectors: "Internet-facing Linux hosts running agent setup guides that create a sudo user and leave password SSH enabled. DShield is a honeypot feed, so the ranks are attempt volume, not confirmed compromises."
+regions:
+  - unknown
+region_notes: "DShield sensors do not identify victim countries. The diary does not attribute the source addresses to a country."
+attribution_or_cluster: "Unattributed SSH bots. SANS ISC does not name an operator."
+scale_and_metrics: "On 2 December 2026, claude ranked 20th and openclaw 84th among attempted usernames. claude rose from about 100 attempts on 2 January to about 32,000 on 3 January, from more than 2,000 IPs. openclaw first appeared on 21 February 2026."
+prevention_angle: "Do not create a sudo user named claude or openclaw and then leave SSH password login on. Disable password authentication, or keep the agent host off the public internet. Alert on SSH password failures for those names and on usermod adding a user to sudo."
+related_magicsword_projects: []
+source_notes: "Username ranks, the January and February dates, the password examples and the guide check are from Lenny Zeltser's diary 33570 on 2 December 2026. The cross-link sans-isc-litellm-mcp-rest-scans-2026-11 is an earlier SANS ISC diary about scans for LiteLLM and MCP HTTP paths. It is a different behavior. security-detections-mcp returned no Splunk rule for generic Linux SSH password guessing. Splunk's SSH brute-force rules in the index are for ESXi and Cisco, so they are not cited."
+last_reviewed: "2026-12-07"
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0012
+    rationale: "The bots try known account names and common passwords over SSH, then sudo."
+    source_urls:
+      - https://isc.sans.edu/diary/33570
+attack_flow:
+  nodes:
+    - id: guides
+      title: Agent setup leaves password SSH on
+      description: "Setup guides create an openclaw sudo user. Zeltser found that only two of five disable SSH password authentication."
+      kind: access
+      source_urls: &sans
+        - https://isc.sans.edu/diary/33570
+    - id: guess
+      title: Shared list of agent usernames
+      description: "Bots try claude, openclaw, clawdbot, claw, cursor, codex, hermes, aiuser, agent, ai, bot and nvidia, with passwords such as claude, claude123 and 123456."
+      kind: execution
+      source_urls: *sans
+    - id: sudo
+      title: sudo after login
+      description: "After a successful password login the bots try sudo."
+      kind: impact
+      source_urls: *sans
+  edges:
+    - source: guides
+      target: guess
+    - source: guess
+      target: sudo
+category: attacks-on-ai
+attribution:
+  actor_name: "Unattributed SSH bots"
+  country: Unknown
+  motivation: unknown
+  attributed_by: SANS ISC
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: Potential External Linux SSH Brute Force Detected
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/linux/credential_access_potential_linux_ssh_bruteforce_external.toml
+    notes: "Linux. External SSH password failures. It does not key on the username claude or openclaw. Pair it with those names."
+  - name: Potential Successful SSH Brute Force Attack
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/linux/credential_access_potential_successful_linux_ssh_bruteforce.toml
+    notes: "Linux. A success after SSH authentication failures."
+  - name: User Added To Root/Sudoers Group Using Usermod
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_usermod_susp_group.yml
+    notes: "Linux process creation. usermod adding an account to root or sudo. That is the setup step the diary describes, and the post-login sudo attempt is a separate action."
+  - name: Linux Add User Account
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_add_user_account.yml
+    notes: "Linux. useradd or adduser. Useful for the guide's account-creation step, not for the password guesses themselves."
+  - name: No public Splunk rule for generic Linux SSH password guessing
+    format: guidance
+    notes: "security-detections-mcp's Splunk SSH brute-force rules are for ESXi and Cisco, not OpenSSH on Linux. Sigma's sshd suspicious-command rule matches daemon error strings, not password guessing, so it is not cited. Hunt auth.log for Failed password on the names claude, openclaw, clawdbot, cursor, codex, hermes, aiuser, agent and nvidia, then a sudo from that session."
+timeline:
+  first_seen: "2026-01-03"
+  last_updated: "2026-12-02"
+  updates:
+    - date: "2026-01-03"
+      source: SANS ISC
+      summary: "DShield sees claude password attempts jump from about 100 the day before to about 32,000."
+    - date: "2026-02-21"
+      source: SANS ISC
+      summary: "openclaw first appears in the username attempts, 23 days after the rename from clawdbot."
+    - date: "2026-12-02"
+      source: SANS ISC
+      summary: "Lenny Zeltser publishes diary 33570. claude ranks 20th and openclaw 84th."
+linked_tools: []
