@@ -1,0 +1,142 @@
+id: rubrik-whtns-rat-codex-antigravity-2026-12
+name: "Rubrik Zero Labs: WHTNS RAT abuses local Codex and Antigravity"
+date_reported: "2026-12-04"
+researcher: Varadharajan Krishnasamy
+org: Rubrik Zero Labs
+sources:
+  - url: https://zerolabs.rubrik.com/blog/ai-agents-under-control-whtns-rat-abuse-codex-and-antigravity
+    title: "AI Agents Under Control: WHTNS RAT Abuse of Codex and Antigravity"
+    publisher: Rubrik Zero Labs
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "WHTNS does not use its own model. It abuses Codex and Antigravity already installed on the victim. It does not exploit a vulnerability in those products. The batch script's Russian comments attribute authorship to ClaudeAI. That line is in the lure. Rubrik does not find that Claude wrote the script."
+technique_summary: "Rubrik Zero Labs (Varadharajan Krishnasamy, 4 December 2026) analyzed a Windows remote access trojan named WHTNS Remote Access Toolbox. Delivery starts with a malicious batch script posing as WINDOWS LOCKER v2.1. Russian-language comments describe locking and unlocking and attribute authorship to ClaudeAI. That attribution is text in the lure, not a finding that Claude wrote the script. The batch shows a fake system update through an HTA launched by mshta.exe, while Base64 PowerShell runs in the background. PowerShell retrieves hxxps://pastebin[.]com/raw/KkFnwYiB, which points to hxxps://rat[.]whtns[.]online/d.ps1. d.ps1 downloads dropper.exe from hxxps://rat[.]whtns[.]online/agents/ab4b928c404f38f3/dropper.exe into the temp directory with a random name and a hidden window, then downloads RegistryHost.exe from the same agents path. Initial distribution of the batch script is unknown. The RAT creates mutex Local\\WHTNS_REGISTRYHOST_SINGLETON, uses user agent WHTNS-RAT-Host/1.0, and upgrades WinHTTP to a WebSocket. A web panel with registration and approval was found on related infrastructure. The dispatcher has 27 operator commands, including six for the AI agents: codex_send, get_codex_chats, get_codex_chat, agy_send, get_agy_chats, and get_agy_chat. Codex is invoked as cmd.exe /c codex exec with the prompt, -C for the working directory, -m for the model, and --skip-git-repo-check. Rubrik says that flag does not disable the sandbox or approval prompts. Empty fields default to C:\\Users\\whitenessdev\\source\\repos\\payload and gpt-6-luna. Output is captured through an anonymous pipe and sent as codex_chunk, with a 120-second timeout and a 512 KiB cap. get_codex_chats reads %USERPROFILE%\\.codex\\session_index.jsonl and returns up to 40 ids and titles. get_codex_chat searches %USERPROFILE%\\.codex\\sessions\\ for the matching JSONL. Antigravity discovery finds language_server.exe, its loopback port, and --csrf_token, using ANTIGRAVITY_LS_ADDRESS and ANTIGRAVITY_CSRF_TOKEN, or Toolhelp, GetExtendedTcpTable, or PowerShell Get-CimInstance and Get-NetTCPConnection on 127.0.0[.]1. It uses the legitimate wrapper %USERPROFILE%\\.gemini\\antigravity\\bin\\agentapi.bat, with send-message or new-conversation. The default model is flash. Conversations live under %USERPROFILE%\\.gemini\\antigravity\\brain\\<id>\\.system_generated\\logs\\transcript.jsonl. It can continue an existing conversation. After the WebSocket connects, it watches the newest transcript and sends new records as agy_new. Conventional commands include screen, webcam, mouse, keyboard, cmd, file operations, process list and kill, self_install, and steal. Rubrik maps ATT&CK T1059.003, T1059.001, T1057, T1083, T1005, T1113, T1071.001, T1105, and T1041. The post publishes YARA rule rbrk_WHTNS_RAT and does not give it a separate URL. The Codex CLI repository is https://github.com/openai/codex. Rubrik does not publish an Antigravity repository."
+initial_access: "A user runs a batch script posing as WINDOWS LOCKER v2.1. How that script was first distributed is unknown."
+ai_tooling_and_models:
+  - "Codex CLI, invoked as codex exec. Repository https://github.com/openai/codex. Default model gpt-6-luna when the operator leaves the model empty."
+  - "Antigravity, through language_server.exe and the local wrapper agentapi.bat. Default model flash. No Antigravity repository is published in the report."
+other_tooling:
+  - "WINDOWS LOCKER v2.1 batch script (Winlock.bat)"
+  - "mshta.exe launching an HTA fake system update (https://lolbas-project.github.io/lolbas/Binaries/Mshta/)"
+  - "Base64 PowerShell downloader, d.ps1, dropper.exe, and RegistryHost.exe"
+victims_and_sectors: "Windows hosts where Codex or Antigravity is already installed. Rubrik Zero Labs does not name a victim, a sector, or an infection count."
+regions:
+  - unknown
+region_notes: "Rubrik does not report victim geography. Russian-language comments in the batch script are lure text, not a victim location."
+attribution_or_cluster: "Unattributed. Rubrik Zero Labs does not name an actor, a country, or a motivation."
+scale_and_metrics: "Rubrik publishes one batch script, one PowerShell downloader, one dropper, and four WHTNS RAT hashes. It does not give an infection count. The command dispatcher implements 27 operator commands, six of them for Codex and Antigravity."
+prevention_angle: "Do not run an unsolicited screen-locker batch. WHTNS uses the Codex and Antigravity installs already on the host and does not exploit a vulnerability in those products. Alert on codex exec and agentapi.bat started by an unexpected parent, on mutex Local\\WHTNS_REGISTRYHOST_SINGLETON, and on user agent WHTNS-RAT-Host/1.0. If the batch ran, isolate the host and revoke the local agent sessions from a clean device."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "The chain, commands, paths, hashes, and the YARA rule are from the Rubrik Zero Labs post of 4 December 2026. The ClaudeAI authorship line is quoted from the lure. Rubrik does not conclude that Claude wrote the malware. The YARA rule name is rbrk_WHTNS_RAT. The post does not publish a URL for the rule file, so none is invented here. ATT&CK techniques named in the post are T1059.003, T1059.001, T1057, T1083, T1005, T1113, T1071.001, T1105, and T1041. https://github.com/openai/codex is the Codex CLI. Antigravity has no repository URL in the post. Initial distribution of Winlock.bat is unknown."
+last_reviewed: "2026-12-08"
+category: attacks-on-ai
+attribution:
+  actor_name: null
+  country: null
+  motivation: unknown
+  attributed_by: Rubrik Zero Labs
+  confidence: null
+ai_involvement_confidence: confirmed
+confidence: high
+detections:
+  - name: MSHTA
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Mshta/
+    notes: "The batch launches mshta.exe to show the fake system-update HTA. Rubrik does not publish the HTA path, so Sigma rules that require a suspicious extension or a remote URL are not cited."
+  - name: Suspicious Encoded PowerShell Command Line
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_base64_encoded_cmd.yml
+    notes: "Windows process creation. PowerShell with an encoded-command switch plus one of the listed Base64 prefixes. Rubrik says the background command is Base64 PowerShell and does not publish the blob, so a prefix that is not in the rule will not match."
+  - name: Malicious PowerShell Process - Encoded Command
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/malicious_powershell_process___encoded_command.yml
+    notes: "Windows process telemetry. PowerShell whose command line uses an EncodedCommand-family switch followed by a Base64-looking payload."
+  - name: Suspicious Windows Powershell Arguments
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/execution_windows_powershell_susp_args.toml
+    notes: "Windows process start. The query includes a command line containing ' -enc '. It also matches many other PowerShell argument patterns."
+  - name: Codex, Antigravity, and the published YARA rule
+    format: guidance
+    notes: "security-detections-mcp search for codex returned ChatGPT Enterprise Codex rules and GenAI CLI Started with Unsafe Permission Bypass. The Enterprise rules need ChatGPT Enterprise logs. The bypass rule matches --dangerously-bypass-approvals-and-sandbox, --full-auto, --yolo, or danger-full-access. This sample uses --skip-git-repo-check, which Rubrik says leaves the sandbox and approval prompts in place, so that rule is not cited. No returned rule matches agentapi.bat, language_server.exe loopback discovery, mutex Local\\WHTNS_REGISTRYHOST_SINGLETON, or user agent WHTNS-RAT-Host/1.0. The post publishes YARA rule rbrk_WHTNS_RAT (strings WHTNS-RAT-Host/1.0, codex_chunk, agy_new, get_codex_chats, get_agy_chats, on a PE file) and does not give the rule a URL. The catalog detection format has no YARA type, so the rule is recorded here rather than as a URL."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-04"
+  updates:
+    - date: "2026-12-04"
+      source: Rubrik Zero Labs
+      summary: "Varadharajan Krishnasamy publishes the WHTNS analysis, the six Codex and Antigravity commands, the hashes, and YARA rule rbrk_WHTNS_RAT. No actor is named."
+iocs:
+  domains:
+    - rat[.]whtns[.]online
+  ips: []
+  hashes:
+    - 372c691614c7d41f06a095f55d7f019c8ab6e9756e92a34d3b723bc5901a1b46
+    - 57004fc238177098e951d66011b2405e10b8ee4e0c45b2204ce9a462de17cce3
+    - e8b8b5955554272f4c4d03eeab9850e747473aa16f8a9e994fba48c327b5aa58
+    - 2bbf9d1067b2097932246fd9f8616387e029d849f68a0c1101a87a13eb97cd7d
+    - d2c2f36eb5760f4aa21ad7e18cd4bd46b8f023d167bd8b29c0ef14ac58901f6e
+    - 638580e032840d6dae4f3c51a1b106e70a9bbf5188c2e8f91364f31f1b207dc0
+    - 228cda114b37fa03f6f474a362a07adb96f0f5f3b970b81169ab3d8b25bb8bd6
+  urls:
+    - hxxps://pastebin[.]com/raw/KkFnwYiB
+    - hxxps://rat[.]whtns[.]online/d.ps1
+    - hxxps://rat[.]whtns[.]online/agents/ab4b928c404f38f3/dropper.exe
+    - hxxps://rat[.]whtns[.]online/agents/ab4b928c404f38f3/RegistryHost.exe
+linked_tools: []
+atlas_techniques:
+  - id: AML.T0011
+    rationale: "The user runs the WINDOWS LOCKER v2.1 batch. Initial distribution of that file is unknown."
+    source_urls:
+      - https://zerolabs.rubrik.com/blog/ai-agents-under-control-whtns-rat-abuse-codex-and-antigravity
+  - id: AML.T0010.005
+    rationale: "The RAT targets the Codex CLI and the Antigravity agentapi wrapper already installed on the host."
+    source_urls:
+      - https://zerolabs.rubrik.com/blog/ai-agents-under-control-whtns-rat-abuse-codex-and-antigravity
+  - id: AML.T0053
+    rationale: "codex_send runs codex exec, and agy_send runs agentapi.bat send-message or new-conversation, with the operator's prompt."
+    source_urls:
+      - https://zerolabs.rubrik.com/blog/ai-agents-under-control-whtns-rat-abuse-codex-and-antigravity
+  - id: AML.T0092
+    rationale: "agy_send can continue an existing Antigravity conversation, and the get_codex_chat and get_agy_chat commands read stored transcripts."
+    source_urls:
+      - https://zerolabs.rubrik.com/blog/ai-agents-under-control-whtns-rat-abuse-codex-and-antigravity
+attack_flow:
+  nodes:
+    - id: locker
+      title: WINDOWS LOCKER batch
+      description: "Winlock.bat poses as WINDOWS LOCKER v2.1. Russian comments describe locking and unlocking and attribute authorship to ClaudeAI. That attribution is lure text."
+      kind: access
+      source_urls: &rubrik
+        - https://zerolabs.rubrik.com/blog/ai-agents-under-control-whtns-rat-abuse-codex-and-antigravity
+    - id: stage
+      title: Fake update and hidden PowerShell
+      description: "mshta.exe shows an HTA system-update screen while Base64 PowerShell retrieves the pastebin pointer to d.ps1 on rat[.]whtns[.]online."
+      kind: execution
+      source_urls: *rubrik
+    - id: rat
+      title: RegistryHost connects
+      description: "d.ps1 saves dropper.exe under a random temp name and runs RegistryHost.exe. The RAT takes mutex Local\\WHTNS_REGISTRYHOST_SINGLETON and upgrades WinHTTP to a WebSocket with user agent WHTNS-RAT-Host/1.0."
+      kind: execution
+      source_urls: *rubrik
+    - id: agents
+      title: Codex and Antigravity commands
+      description: "Six commands run codex exec or agentapi.bat, list and read local chats, and stream new Antigravity transcript lines as agy_new. The malware does not exploit a vulnerability in either product."
+      kind: ai
+      source_urls: *rubrik
+    - id: collect
+      title: Conventional RAT collection
+      description: "The other commands cover screen, webcam, input, shell, files, processes, self_install, and steal."
+      kind: impact
+      source_urls: *rubrik
+  edges:
+    - source: locker
+      target: stage
+    - source: stage
+      target: rat
+    - source: rat
+      target: agents
+    - source: agents
+      target: collect
