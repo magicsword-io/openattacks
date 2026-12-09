@@ -33,4 +33,5 @@ linked_attacks:
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
   - cisa-agentic-offensive-frameworks-advisory-2026-11
   - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
+  - sophos-ctu-agentic-sql-injection-azure-2026-12
 linked_actors: []

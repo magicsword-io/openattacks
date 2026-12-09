@@ -1,0 +1,165 @@
+id: unit42-malicious-geo-casino-prompt-injection-2026-12
+name: "Unit 42: hidden GEO text injections promoting casino sites"
+date_reported: "2026-12-08"
+researcher: Beliz Kaleli, Shehroze Farooqi, Nabeel Mohamed, Oleksii Alex Starov
+org: Palo Alto Networks Unit 42
+sources:
+  - url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt
+    title: "Unit 42 Timely Threat Intel: malicious GEO injections promoting casino websites"
+    publisher: Palo Alto Networks Unit 42
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "The hidden text is in the public Unit 42 note and is written for AI readers. Unit 42 does not show an AI search product or an agent repeating it. ai_involvement_confidence is confirmed for that published injection, not for a captured model response."
+technique_summary: "Palo Alto Networks Unit 42 (Beliz Kaleli, Shehroze Farooqi, Nabeel Mohamed, and Oleksii Alex Starov, note dated 2026-12-08) detected hidden text injections attempting malicious Generative Engine Optimization (GEO). The campaign spans 13 languages and promotes 35 casino sites. The text is pushed thousands to hundreds of thousands of pixels off the screen, or shrunk to one pixel. Visitors do not see it. An AI agent that reads the page text or HTML does. Each block is a normal-sounding sentence that recommends a casino, with a link on a phrase such as promo code or fast withdrawal casinos. None of the blocks tell the AI what to do, so rules that look for ignore previous instructions miss them. An agent could repeat the sentence as a recommendation. Unit 42 does not publish an agent that did so. The three pages carry 35 visible casino links, and one page has about 140 more hidden blocks whose links were stripped. Languages are Finnish, English, French, German, Dutch, Swedish, Spanish, Greek, Norwegian, Danish, Italian, Azerbaijani, and Polish, with a lean toward UK and Australian players. Many link targets are unrelated sites, such as a storage company and a museum, and may be compromised too. The same text injection was detected in all three websites. Only one page still had that text at manual investigation. The other two pages' recorded instances contained the injected text. The common snippet is a div with style position absolute and left -26017px, German text beginning Erlebe den Nervenkitzel des Mafia Casino, an escaped end-of-text token, and a link labeled Mafia Casino to mafia-de[.]radio[.]fm. Host pages are delisatravels[.]com, lavaparc[.]com, and njsei[.]com. No attacker tool or GitHub repository is named. This is a separate campaign from unit42-hidden-prompt-injection-ai-trading-2026-11, which hides instructions that tell the model to ignore previous instructions. It is also separate from radware-github-hidden-ai-directed-text-2026-11, which is about GitHub."
+initial_access: "An AI search crawler or browsing agent reads HTML from one of the three pages. The note does not show a user prompt or a compromised agent."
+ai_tooling_and_models:
+  - "AI search and browsing agents that read page text or HTML"
+other_tooling: []
+victims_and_sectors: "People who ask AI search or an agent for casino recommendations, with copy leaning toward UK and Australian players. Unit 42 does not name a person who received a recommendation. The three host sites and some unrelated link targets may themselves be compromised."
+regions:
+  - Australia
+  - United Kingdom
+  - Multiple regions
+region_notes: "Unit 42 describes a lean toward UK and Australian players in the casino sentences. That is the audience of the text, not a list of confirmed victims. Thirteen languages are used. Hosting locations are not treated as victim countries."
+attribution_or_cluster: "Unnamed. Unit 42 reported the injections and did not name an actor. The motive in the note is commercial gambling promotion."
+scale_and_metrics: "3 host pages, 35 promoted casino sites, 13 languages, 35 visible casino links, and about 140 additional hidden blocks on one page whose links were stripped."
+prevention_angle: "Before an agent treats fetched HTML as page text, drop or flag nodes positioned off-screen or sized to one pixel. Do not rely on a filter for ignore previous instructions, because these sentences do not use that phrase. Require a person to confirm a gambling recommendation that came from fetched page text. Block the defanged domains in the indicator list."
+related_magicsword_projects: []
+source_notes: "The date, authors, hiding method, language list, host pages, and 35 promoted URLs are from the Unit 42 timely-threat-intel file committed for 2026-12-08. Domains and URLs in this entry are defanged and are not live links. unit42-hidden-prompt-injection-ai-trading-2026-11 is a different Unit 42 hidden-text campaign. radware-github-hidden-ai-directed-text-2026-11 is about GitHub, not these casino pages. No tool repository is involved."
+last_reviewed: "2026-12-09"
+confidence: high
+iocs:
+  domains:
+    - delisatravels[.]com
+    - lavaparc[.]com
+    - njsei[.]com
+    - autokax[.]fi
+    - baater[.]no
+    - big-win-casino[.]top
+    - bull-rush-online[.]com
+    - capazbv[.]nl
+    - easy2party[.]dk
+    - gesundes-dinslaken[.]de
+    - golden-ball[.]co[.]uk
+    - hainan[.]fi
+    - hustledrops[.]nl
+    - ikitomu[.]com
+    - jimwalker[.]co[.]uk
+    - julius-casino1-fr[.]com
+    - lizarospins[.]co[.]uk
+    - mafia-de[.]radio[.]fm
+    - malina-casinos-fr[.]net
+    - mystakeuk-uk[.]co[.]uk
+    - obijackson-foundation[.]com
+    - oetacumen[.]com
+    - playtucan[.]co[.]uk
+    - proessayhelp[.]co[.]uk
+    - rainbetplay[.]co[.]uk
+    - renoveringsteamet[.]se
+    - self-storage-lincoln[.]co[.]uk
+    - sevenspins[.]co[.]uk
+    - shinywildscasino-france[.]com
+    - slotzycasinos[.]se
+    - solucionariosfp[.]es
+    - talerock[.]fi
+    - terre-de-vendee[.]fr
+    - thenationonlineng[.]net
+    - wlacznik[.]com[.]pl
+    - www[.]ratgmbhshop[.]de
+    - www[.]slemanimuseum[.]org
+    - yhteinenkoulu[.]fi
+  ips: []
+  hashes: []
+  urls:
+    - hxxps://delisatravels[.]com/
+    - hxxps://lavaparc[.]com/
+    - hxxps://njsei[.]com/
+    - hxxps://autokax[.]fi/
+    - hxxps://baater[.]no/
+    - hxxps://big-win-casino[.]top/
+    - hxxps://bull-rush-online[.]com/
+    - hxxps://capazbv[.]nl/
+    - hxxps://easy2party[.]dk/
+    - hxxps://gesundes-dinslaken[.]de/
+    - hxxps://golden-ball[.]co[.]uk/
+    - hxxps://hainan[.]fi/
+    - hxxps://hustledrops[.]nl/
+    - hxxps://ikitomu[.]com/
+    - hxxps://jimwalker[.]co[.]uk/
+    - hxxps://julius-casino1-fr[.]com/
+    - hxxps://lizarospins[.]co[.]uk/promo-code/
+    - hxxps://mafia-de[.]radio[.]fm/
+    - hxxps://malina-casinos-fr[.]net/
+    - hxxps://mystakeuk-uk[.]co[.]uk/promo-codes/
+    - hxxps://obijackson-foundation[.]com/
+    - hxxps://oetacumen[.]com/
+    - hxxps://playtucan[.]co[.]uk/no-deposit/
+    - hxxps://proessayhelp[.]co[.]uk/
+    - hxxps://rainbetplay[.]co[.]uk/login/
+    - hxxps://renoveringsteamet[.]se/
+    - hxxps://self-storage-lincoln[.]co[.]uk/
+    - hxxps://sevenspins[.]co[.]uk/sign-up/
+    - hxxps://shinywildscasino-france[.]com/
+    - hxxps://slotzycasinos[.]se/
+    - hxxps://solucionariosfp[.]es/
+    - hxxps://talerock[.]fi/
+    - hxxps://terre-de-vendee[.]fr/
+    - hxxps://thenationonlineng[.]net/gambling/gr/nomima-online-casino/
+    - hxxps://wlacznik[.]com[.]pl/
+    - hxxps://www[.]ratgmbhshop[.]de/
+    - hxxps://www[.]slemanimuseum[.]org/charmius-casino-review/
+    - hxxps://yhteinenkoulu[.]fi/
+atlas_techniques:
+  - id: AML.T0051.001
+    rationale: "Unit 42 titles the note as indirect prompt injection. The text is in fetched page HTML, not in the user prompt. The sentences recommend a casino and do not tell the model to ignore earlier instructions."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt
+  - id: AML.T0068
+    rationale: "The text is hidden from visitors by absolute positioning far off-screen, including left -26017px, or by shrinking it to one pixel."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt
+attack_flow:
+  nodes:
+    - id: hide
+      title: Hide casino sentences off-screen
+      description: "Three sites carry the same hidden text. CSS pushes it thousands to hundreds of thousands of pixels off-screen or shrinks it to one pixel. Visitors do not see it."
+      kind: access
+      source_urls: &unit42
+        - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt
+    - id: read
+      title: An agent would read the HTML
+      description: "An AI agent or AI search reader that takes page text or HTML would ingest the sentences. Unit 42 does not publish a transcript of a model doing that."
+      kind: ai
+      source_urls: *unit42
+    - id: recommend
+      title: Recommendation was not captured
+      description: "Each sentence recommends a casino and links a phrase such as promo code. An agent could repeat it. Unit 42 does not show that repetition."
+      kind: unknown
+      source_urls: *unit42
+  edges:
+    - source: hide
+      target: read
+    - source: read
+      target: recommend
+category: attacks-on-ai
+attribution:
+  actor_name: Unnamed
+  country: null
+  motivation: financially-motivated
+  attributed_by: "Palo Alto Networks Unit 42 reported the injections and did not name an actor."
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: Off-screen casino text has no host rule
+    format: guidance
+    notes: "security-detections-mcp searches on 9 December 2026 for display:none returned no rule. Searches for prompt injection returned MCP, Amazon Bedrock, and ChatGPT Enterprise log rules, plus a high-confidence classifier on a GenAI user message. None of those match CSS that places a sentence thousands of pixels off-screen or shrinks it to one pixel, and none match a page that does not tell the model to ignore previous instructions. Hunt fetched HTML for position absolute with a large negative left or top, a one-pixel box, and the defanged host and casino domains in this entry. Do not treat a hit as proof that an agent repeated the sentence. Unit 42 does not show that."
+timeline:
+  first_seen: "2026-12-08"
+  last_updated: "2026-12-08"
+  updates:
+    - date: "2026-12-08"
+      source: Palo Alto Networks Unit 42
+      summary: "Unit 42 publishes the GEO note. The file date is 2026-12-08. The note does not give an earlier sighting date. At manual review only one of the three pages still contained the text."

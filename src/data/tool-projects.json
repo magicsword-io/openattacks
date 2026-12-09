@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-07",
+  "reviewed_on": "2026-12-09",
   "projects": [
     {
       "name": "AdaptixC2",
@@ -131,7 +131,7 @@
       "name": "CyberStrikeAI",
       "url": "https://github.com/AIPentest/CyberStrikeAI",
       "aliases": ["CyberStrikeAI"],
-      "note": "Ed1s0nZ/CyberStrikeAI redirects here. CyberStrikeAI/CyberStrikeAI returned HTTP 404 on 2026-11-23. aipentest/cyberstrikeai is the same repository.",
+      "note": "Ed1s0nZ/CyberStrikeAI, AIPentest/CyberStrikeAI, and aipentest/cyberstrikeai each returned HTTP 404 on 2026-12-09. CyberStrikeAI/CyberStrikeAI returned HTTP 404 on 2026-11-23. ThreatBook said it removed the open-source repository.",
       "source_urls": [
         "https://github.com/AIPentest/CyberStrikeAI",
         "https://github.com/Ed1s0nZ/CyberStrikeAI",
@@ -223,6 +223,15 @@
       "aliases": ["GLM-5.3"]
     },
     { "name": "Go", "url": "https://github.com/golang/go", "aliases": ["Go"] },
+    {
+      "name": "GodPotato",
+      "url": "https://github.com/BeichenDream/GodPotato",
+      "aliases": ["GodPotato"],
+      "source_urls": [
+        "https://github.com/BeichenDream/GodPotato",
+        "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+      ]
+    },
     {
       "name": "gpt-oss",
       "url": "https://github.com/openai/gpt-oss",
@@ -394,6 +403,15 @@
       "aliases": ["PowerShell"]
     },
     {
+      "name": "PrintSpoofer",
+      "url": "https://github.com/itm4n/PrintSpoofer",
+      "aliases": ["PrintSpoofer"],
+      "source_urls": [
+        "https://github.com/itm4n/PrintSpoofer",
+        "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+      ]
+    },
+    {
       "name": "PyInstaller",
       "url": "https://github.com/pyinstaller/pyinstaller",
       "aliases": ["PyInstaller"]
@@ -478,6 +496,17 @@
       "name": "webhook.site",
       "url": "https://github.com/webhooksite/webhook.site",
       "aliases": ["webhook.site"]
+    },
+    {
+      "name": "weex-mcp",
+      "url": "https://github.com/weex-labs/weex-mcp",
+      "aliases": ["weex-mcp"],
+      "note": "Impersonated project. The PyPI package weex-mcp is not this repository. kam193 describes dependency confusion against a project that was not published to PyPI, and the OSV record references this repository.",
+      "source_urls": [
+        "https://github.com/weex-labs/weex-mcp",
+        "https://osv.dev/vulnerability/MAL-2026-21600",
+        "https://bad-packages.kam193.eu/pypi/package/weex-mcp/"
+      ]
     }
   ]
 }

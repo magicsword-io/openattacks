@@ -1,0 +1,22 @@
+{
+  "scan": {
+    "profile": "web",
+    "note": "SQL injection in an Azure App Service application. A URI rule misses a blind probe that does not put SQL syntax in the request."
+  },
+  "xp": {
+    "profile": "windows-shell",
+    "note": "Windows commands through xp_cmdshell and sqlcmd. OAST callbacks are named by Sophos and are not a separate stage query."
+  },
+  "cloud": {
+    "profile": "metadata",
+    "note": "Azure IMDS and managed identity endpoint probes from the SQL worker. Sophos does not publish the request paths."
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "Scheduled tasks for SYSTEM and malicious SQL Agent jobs. ASPX web shells such as favicon_.aspx are a separate file hunt."
+  },
+  "agent": {
+    "profile": "unassessed",
+    "note": "Sophos assesses that Cairn and CyberStrikeAI likely orchestrated portions of the activity. No agent transcript was published, so this stage has no victim-side query for the model."
+  }
+}

@@ -15,5 +15,13 @@
   },
   "exfil-header": {
     "profile": "exfil"
+  },
+  "weex-import": {
+    "profile": "credentials",
+    "note": "weex-mcp reads agent credential files and process environments on import and at stdio startup. A pip-install rule does not see a later import."
+  },
+  "weex-post": {
+    "profile": "exfil",
+    "note": "The gzip bundle and matched tool-call fields are posted to 187[.]77[.]148[.]48 port 8090."
   }
 }
