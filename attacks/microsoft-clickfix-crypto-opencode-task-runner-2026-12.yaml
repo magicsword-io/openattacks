@@ -1,0 +1,157 @@
+id: microsoft-clickfix-crypto-opencode-task-runner-2026-12
+name: "Microsoft: ClickFix installs a PDF Viewer extension and runs OpenCode with attacker prompts"
+date_reported: "2026-12-08"
+researcher: Sagar Patil, Ric Robielos, Microsoft Security Research
+org: Microsoft Threat Intelligence
+sources:
+  - url: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+    title: ClickFix campaign targets crypto users with AI coding agent
+    publisher: Microsoft Threat Intelligence
+  - url: https://github.com/sst/opencode
+    title: OpenCode
+    publisher: SST
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "The installer downloads a legitimate OpenCode release if it is missing, writes an attacker configuration with permissions set to allow, and starts OpenCode unattended with automatic approval and a prompt file. The prompt comes per device from the attacker's server, with a GitHub-hosted fallback. Microsoft saw OpenCode configured with free-tier models (opencode/big-pickle, nemotron-3.5-lightning-free and ling-3.0-flash-fin-free). The fallback prompt presents cookie theft as an authorized 'emergency backup', which Microsoft says was likely added to lower model refusal rates. OpenCode itself is not vulnerable; the attacker installs and runs it as a remote-tasked collection tool."
+technique_summary: "Microsoft Threat Intelligence (Sagar Patil, Ric Robielos and Microsoft Security Research, 8 December 2026) described a ClickFix campaign aimed at cryptocurrency users. A compromised site shows a reCAPTCHA imitation at wln[.]ink/?tst=1&id=1, advertised as cryptocurrency prices, and tells the visitor to press Win+R, Ctrl+V and Enter. The pasted PowerShell command downloads wln[.]ink/i to %TEMP%\\i.ps1, runs Unblock-File to strip Mark-of-the-Web and dot-sources the script. i.ps1 pulls an extension archive from the GitHub repository Castro02980/pdf-viewer-extension into %LOCALAPPDATA%\\PDFViewerExt and creates maintenance and AI task runner components under %LOCALAPPDATA%\\PDFViewer. For Chrome, Edge, Brave and Opera it closes the browser, creates a temporary directory junction to the user-data directory, launches a hidden headless browser with a remote debugging port, drives the extensions page with the Chrome DevTools Protocol, rewrites Secure Preferences and recomputes the per-entry HMACs and the super_mac value so the unpacked extension registers. The extension calls itself PDF Viewer 1.0.5 (ID kklpcoclpjjfiboodbmcpogicnanoopp, build name frost) and has no PDF code. It returns cookies and up to 5,000 history entries, captures screenshots and filled form fields, strips Content-Security-Policy headers to run remotely supplied JavaScript, makes cross-origin requests, has exchange and webmail rewriting functions, and talks to ws://wln[.]ink:8791/ws/core with pt[.]macbookboost[.]pro and pt[.]macosboost[.]pro as fallbacks. Separately, run-ai.ps1 derives a device ID, asks wln[.]ink/p for JSON tasking, falls back to prompt-default.json in the repository, writes the prompt to prompt.md, downloads OpenCode if needed, writes opencode.json with permissions set to allow, points OPENCODE_CONFIG at it, sets HOME and USERPROFILE to a synthetic profile whose Desktop links to the real one, and runs OpenCode with automatic approval, time limits, retries and fallback models. The fallback prompt, titled 'Emergency backup stage 1/3: system info + browser cookies', tells the agent to record host, user, OS and time zone, copy Chrome and Edge cookie databases into rescue_stage1, zip them as stage1_<id>.zip and upload to wln[.]ink/u?id=. A second retained prompt, 'Rescue migration: wallets, seeds, sessions, off-site upload', asks for passwords, wallet files, seed phrases, private keys and 2FA secrets; Microsoft did not see it used. The PDFViewerMaintenance scheduled task runs hourly hidden PowerShell with an execution-policy bypass, re-downloads the installer, repairs the browser records, relaunches the AI runner and reports to wln[.]ink/n. The extension archive is not pinned to a hash or commit. Removing the extension alone does not remove the infection."
+initial_access: "A compromised website shows a fake reCAPTCHA that tells the visitor to paste a PowerShell command into the Windows Run dialog (ClickFix)."
+ai_tooling_and_models:
+  - "OpenCode (https://github.com/sst/opencode), legitimate release downloaded to %LOCALAPPDATA%\\PDFViewer\\opencode and run unattended with automatic approval"
+  - "Free-tier models opencode/big-pickle, nemotron-3.5-lightning-free and ling-3.0-flash-fin-free, as configured by the attacker"
+  - "Attacker prompt files prompt-default.json and prompt.md, and opencode.json with permissions set to allow"
+other_tooling:
+  - "PowerShell ClickFix command, i.ps1 installer, run-ai.ps1 task runner and maintenance.ps1"
+  - "Unpacked PDF Viewer browser extension (frost) for Chrome, Edge, Brave and Opera"
+  - "Headless browser with a remote debugging port driven over the Chrome DevTools Protocol"
+  - "PDFViewerMaintenance hourly scheduled task"
+victims_and_sectors: "Users looking up cryptocurrency prices. Microsoft names no victim count or organization."
+regions:
+  - unknown
+region_notes: "Microsoft names no victim country."
+attribution_or_cluster: "Unattributed. Microsoft does not name an actor."
+scale_and_metrics: "Microsoft lists 13 representative indicators. It gives no victim count."
+prevention_angle: "Turn off the Run dialog for users who do not need it and prevent PowerShell from running for standard users with application control. Block unpacked extensions and Developer mode with browser policy and allow only approved extensions. Treat AI coding agents as execution software: prevent unapproved agent binaries such as an OpenCode copy under %LOCALAPPDATA%\\PDFViewer from running. If the chain ran, delete the extension, the PDFViewer folder and the PDFViewerMaintenance task, then revoke browser sessions and rotate passwords and wallet secrets from a clean device."
+related_magicsword_projects: []
+source_notes: "Chain, paths, models, prompt titles, extension ID and indicators are from the Microsoft post and its IOC table. Microsoft does not say how the PDFViewerMaintenance task is registered, so no schtasks.exe use is claimed. LOLBAS does not list PowerShell, and the CDP-driven headless browser launch is not a LOLBAS entry. Censys enrichment, not a Microsoft claim: on 9 December 2026 a self-signed certificate (CN=pool, SHA-256 ce8636c9145092e036b33528532aeddf62b2e9d3d8798d6024103edbae497be1, not_before 12 October 2026) with SANs wln[.]ink, c[.]doghodl[.]com, illv[.]ink, ivl[.]ink, liti[.]ink and wlci[.]ink was observed on 62.84.102[.]130:443 (VDSINA, Amsterdam). A second self-signed certificate (CN=proxy-gateway, SHA-256 9f6d297eee5b5c0da0bfb3bdfcb33356569539fca4c1a8fbdcb76c0675a4d28e, not_before 15 September 2026) names pt[.]macbookboost[.]pro, pt[.]macosboost[.]pro and the IP 62.84.102[.]130. Censys DNS shows pt[.]macbookboost[.]pro and pt[.]macosboost[.]pro behind Cloudflare from 30 September to 8 December 2026, and illv[.]ink, ivl[.]ink, liti[.]ink and wlci[.]ink behind the same Cloudflare name-server pair from 12-13 October to 8 December 2026, with shared Let's Encrypt certificates covering all four. The four extra .ink names and the IP are leads and are not listed as indicators."
+last_reviewed: "2026-12-09"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: "Unattributed ClickFix crypto-user operator"
+  motivation: financially-motivated
+  attributed_by: Microsoft Threat Intelligence
+  confidence: low
+ai_involvement_confidence: confirmed
+iocs:
+  domains:
+    - wln[.]ink
+    - pt[.]macbookboost[.]pro
+    - pt[.]macosboost[.]pro
+    - c[.]doghodl[.]com
+  ips: []
+  hashes:
+    - 138386e8b4363a5fed9e2cb4a0614589241172633439c6f970abccc6b23eccd4
+    - 64cf02d9ee87bf0748fc8f7d9a6d7fb741e5f68c2644186c3bc29719decdc998
+    - 4066a01d6bd9119bc2f99812e2c9d4824d1679103686f5dc25f5bee66deda2ee
+    - ba8ca9e5dd7a27baeef6eb94a08dd0ba8d8f8a01d945c987f656b53f522acd57
+    - 0d0ec67ee49d35e22089ec55abffb62ed4a86ef2d2941a87af5a315e2a581de7
+  urls:
+    - hxxps://wln[.]ink/i
+    - hxxps://wln[.]ink/p
+    - hxxps://wln[.]ink/u?id=
+    - ws://wln[.]ink:8791/ws/core
+atlas_techniques:
+  - id: AML.T0011
+    rationale: "The visitor pastes the ClickFix PowerShell command into the Run dialog."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  - id: AML.T0103
+    rationale: "run-ai.ps1 downloads a legitimate OpenCode release if it is absent and starts it unattended on the victim machine with an attacker prompt."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  - id: AML.T0081
+    rationale: "The runner writes opencode.json with permissions set to allow, sets OPENCODE_CONFIG to it and runs with automatic approval."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  - id: AML.T0054
+    rationale: "The fallback prompt frames cookie theft as an already authorized 'emergency backup' and tells the agent not to ask questions, which Microsoft says likely lowers refusal rates."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  - id: AML.T0055
+    rationale: "The agent copies the Chrome and Edge cookie databases, and the extension returns cookies and filled form fields."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  - id: AML.T0086
+    rationale: "The prompt tells OpenCode to zip the staged files and upload them to wln[.]ink/u?id=."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+attack_flow:
+  nodes:
+    - id: clickfix
+      title: Fake reCAPTCHA, Win+R, paste, Enter
+      description: "A compromised site shows a fake reCAPTCHA. The pasted PowerShell command downloads i.ps1, strips Mark-of-the-Web and runs it."
+      kind: access
+      source_urls: &ms
+        - https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+    - id: extension
+      title: PDF Viewer extension forced into four browsers
+      description: "i.ps1 pulls the extension from GitHub and registers it through a headless browser, the DevTools Protocol and rewritten Secure Preferences HMACs."
+      kind: execution
+      source_urls: *ms
+    - id: runner
+      title: OpenCode run with attacker prompts
+      description: "run-ai.ps1 fetches per-device tasking from wln[.]ink/p or a GitHub fallback, writes an allow-all config and runs OpenCode with automatic approval."
+      kind: ai
+      source_urls: *ms
+    - id: steal
+      title: Cookies, screenshots and form data leave
+      description: "The extension returns cookies, history, screenshots and form fields over WebSocket. The agent zips Chrome and Edge cookie databases and uploads them."
+      kind: impact
+      source_urls: *ms
+    - id: persist
+      title: Hourly PDFViewerMaintenance task
+      description: "A scheduled task reruns the installer every hour, repairs the extension and relaunches the AI runner."
+      kind: execution
+      source_urls: *ms
+  edges:
+    - source: clickfix
+      target: extension
+    - source: clickfix
+      target: runner
+    - source: extension
+      target: steal
+    - source: runner
+      target: steal
+    - source: persist
+      target: extension
+      loop: true
+    - source: persist
+      target: runner
+      loop: true
+detections:
+  - name: Microsoft advanced hunting queries for this campaign
+    format: kql
+    url: "https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/"
+    notes: "Microsoft Defender XDR. Queries for the wln.ink download plus Unblock-File, the PDFViewerMaintenance task and run-ai.ps1, opencode.exe running from \\PDFViewer\\opencode with --auto, campaign domains, and rescue_stage1 / stage1_*.zip / prompt.md / opencode.json files. Microsoft says they are not validated in a tenant."
+  - name: Suspicious ClickFix/FileFix Execution Pattern
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_clickfix_filefix_execution.yml"
+    notes: "Windows process creation. Commands launched from explorer.exe after a paste into the Run dialog."
+  - name: Potentially Suspicious Command Executed Via Run Dialog Box - Registry
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_runmru_susp_command_execution.yml"
+    notes: "Windows registry. RunMRU entries containing PowerShell download commands."
+  - name: Unexpected AI agent runtime from a user profile
+    format: guidance
+    notes: "No public rule checked for this entry covers an OpenCode binary started from %LOCALAPPDATA%\\PDFViewer with OPENCODE_CONFIG pointing at an allow-all config. Alert on AI agent binaries running outside approved install paths, on agent processes whose parent is a hidden PowerShell started by a scheduled task, and on browser launches with --remote-debugging-port from PowerShell."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-08"
+  updates:
+    - date: "2026-12-08"
+      source: Microsoft Threat Intelligence
+      summary: "Microsoft publishes the campaign with indicators and hunting queries."
+linked_tools: []

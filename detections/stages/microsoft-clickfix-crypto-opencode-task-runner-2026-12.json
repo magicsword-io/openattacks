@@ -1,0 +1,27 @@
+{
+  "clickfix": {
+    "profile": "windows-shell",
+    "note": "Pasted Win+R PowerShell downloads wln.ink/i to %TEMP%\\i.ps1, runs Unblock-File and dot-sources it.",
+    "reviewed": "2026-12-09"
+  },
+  "extension": {
+    "profile": "extension",
+    "note": "Unpacked PDF Viewer extension (ID kklpcoclpjjfiboodbmcpogicnanoopp) registered through a headless browser, the DevTools Protocol and rewritten Secure Preferences. Prefer an extension allowlist and a Developer mode block over a hash-only hunt.",
+    "reviewed": "2026-12-09"
+  },
+  "runner": {
+    "profile": "agent-tools",
+    "note": "OpenCode runs from %LOCALAPPDATA%\\PDFViewer\\opencode with OPENCODE_CONFIG pointing at an allow-all config and automatic approval. Prompt content alone is not a signature; key on the install path, the parent PowerShell and the config.",
+    "reviewed": "2026-12-09"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Chrome and Edge cookie databases staged in rescue_stage1 and uploaded as stage1_<id>.zip; the extension also returns cookies, history, screenshots and form fields.",
+    "reviewed": "2026-12-09"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "PDFViewerMaintenance scheduled task runs hidden PowerShell hourly with an execution-policy bypass. Microsoft does not say how the task is registered.",
+    "reviewed": "2026-12-09"
+  }
+}
