@@ -6,9 +6,16 @@ import { entryErrors, frameworkLinkErrors } from "../src/lib/schema.mjs";
 import {
   canonicalAttributionCountry,
   changedEntryAttributionIssues,
+  primaryCategory,
   resolvePublishers,
   sourceTier,
 } from "../src/lib/attribution.mjs";
+import {
+  chartValue,
+  monthLabel,
+  monthRange,
+  showYearLabel,
+} from "../src/lib/timeline-chart.mjs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { readStageMappings } from "../scripts/build-detections.mjs";
@@ -169,6 +176,48 @@ test("publisher resolution prefers the longer name and the first attributed_by",
       entry.id,
     );
   }
+});
+test("dot chart months keep gaps and category color follows tag order", () => {
+  assert.deepEqual(monthRange(["2024-11", "2024-01", "2024-01"]), [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+  ]);
+  assert.equal(monthLabel("2024-10"), "Oct");
+  assert.equal(showYearLabel("2024-10", 0), true);
+  assert.equal(showYearLabel("2024-10", 3), false);
+  assert.equal(showYearLabel("2025-01", 4), true);
+  assert.equal(
+    primaryCategory(["notion-import", "recon-osint", "agentic-operations"]),
+    "agentic-operations",
+  );
+  assert.equal(primaryCategory(["notion-import"]), null);
+  assert.equal(primaryCategory(undefined), null);
+  assert.equal(
+    chartValue({ attribution: {}, ai_role: "other", tags: [] }, "nation"),
+    "Unattributed",
+  );
+  assert.equal(
+    chartValue({ tags: ["notion-import", "mcp"], ai_role: "other" }, "category"),
+    "mcp",
+  );
+  assert.equal(chartValue({ tags: [], ai_role: "other" }, "category"), "none");
+  assert.equal(chartValue({ org: "unknown", ai_role: "other" }, "tier"), "none");
+  const keys = seeds.map((entry) => entry.date_reported.slice(0, 7));
+  const range = monthRange(keys);
+  const unique = [...new Set(keys)].sort();
+  assert.equal(range[0], unique[0]);
+  assert.equal(range.at(-1), unique.at(-1));
+  assert.ok(range.length > unique.length);
+  assert.ok(range.some((month) => !unique.includes(month)));
 });
 test("source URLs, missing sources, filename mismatch and dates are rejected", () => {
   assert.ok(

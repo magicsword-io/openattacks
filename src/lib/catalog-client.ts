@@ -28,8 +28,18 @@ if (root) {
     name === "attr_confidence" ? "attrConfidence" : name;
 
   function updateURL() {
+    const previous = new URL(location.href);
     const url = new URL(location.href);
     url.search = "";
+    // The dot chart owns these. Catalog filters must not drop them.
+    for (const key of ["color", "rings"]) {
+      const value = previous.searchParams.get(key);
+      if (!value) continue;
+      if (key === "color" && !["nation", "tier", "category"].includes(value))
+        continue;
+      if (key === "rings" && value !== "1") continue;
+      url.searchParams.set(key, value);
+    }
     if (search.value.trim()) url.searchParams.set("q", search.value.trim());
     for (const select of selects)
       if (select.value) url.searchParams.set(select.name, select.value);
@@ -64,6 +74,8 @@ if (root) {
       filters.forEach((select) =>
         addChip(select.selectedOptions[0]?.textContent || select.value, () => {
           select.value = "";
+          // The dot chart listens for this so a chip clears its highlight too.
+          select.dispatchEvent(new Event("change", { bubbles: true }));
         }),
       );
     }
@@ -207,6 +219,9 @@ if (root) {
     });
     page = 1;
     render();
+    // Tell the dot chart the legend filter is gone. render() does not emit change.
+    for (const select of selects)
+      select.dispatchEvent(new Event("change", { bubbles: true }));
   }
   search.addEventListener("input", () => {
     page = 1;

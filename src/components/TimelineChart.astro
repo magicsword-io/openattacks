@@ -1,6 +1,20 @@
 ---
 import { getCollection } from "astro:content";
 import { roles, href, formatDate, type Attack, usedFrameworks } from "../lib/catalog";
+import {
+  CHART_NEUTRAL,
+  COLOR_DIMENSIONS,
+  chartLabel,
+  chartOrder,
+  chartPalette,
+  chartTitle,
+  chartValue,
+  dimensionTitle,
+  monthKey,
+  monthLabel,
+  monthRange,
+  showYearLabel,
+} from "../lib/timeline-chart.mjs";
 import Icon from "./Icon.astro";
 import { present } from "../lib/presentation";
 const { attacks, large = false } = Astro.props as {
@@ -17,35 +31,116 @@ const frameworkLabel = (entry: Attack) =>
   (entry.frameworks || [])
     .map((id) => toolNames[id] || id)
     .join(", ");
-const years = [
-  ...new Set(attacks.map((a) => a.date_reported.slice(0, 4))),
-].sort();
-const groups = years.map((year) => ({
-  year,
-  entries: attacks
-    .filter((a) => a.date_reported.startsWith(year))
-    .sort((a, b) => a.ai_role.localeCompare(b.ai_role)),
-}));
+const roleColors = Object.fromEntries(
+  Object.entries(roles).map(([id, role]) => [id, role.color]),
+);
+const roleLabels = Object.fromEntries(
+  Object.entries(roles).map(([id, role]) => [id, role.short]),
+);
+const roleOrder = Object.keys(roles);
+const chartMeta = {
+  neutral: CHART_NEUTRAL,
+  titles: Object.fromEntries(
+    COLOR_DIMENSIONS.map((dimension) => [dimension, dimensionTitle(dimension)]),
+  ),
+  order: Object.fromEntries(
+    COLOR_DIMENSIONS.map((dimension) => [
+      dimension,
+      chartOrder(dimension, roleOrder),
+    ]),
+  ),
+  palettes: Object.fromEntries(
+    COLOR_DIMENSIONS.map((dimension) => [
+      dimension,
+      chartPalette(dimension, roleColors),
+    ]),
+  ),
+  labels: Object.fromEntries(
+    COLOR_DIMENSIONS.map((dimension) => [
+      dimension,
+      Object.fromEntries(
+        chartOrder(dimension, roleOrder).map((value: string) => [
+          value,
+          chartLabel(dimension, value, roleLabels),
+        ]),
+      ),
+    ]),
+  ),
+};
+const maxRows = 8;
+const columnGap = 18;
+const rowHeight = 18;
+const hit = 18;
+const emptyWidth = 36;
+const plotInset = 16;
+const byMonth = new Map<string, Attack[]>();
+for (const attack of attacks) {
+  const key = monthKey(attack.date_reported);
+  const list = byMonth.get(key) || [];
+  list.push(attack);
+  byMonth.set(key, list);
+}
+const months = monthRange([...byMonth.keys()]);
+let cursor = plotInset;
+const groups = months.map((month, index) => {
+  const entries = (byMonth.get(month) || [])
+    .slice()
+    .sort(
+      (a, b) =>
+        a.ai_role.localeCompare(b.ai_role) || a.id.localeCompare(b.id),
+    );
+  const columns = Math.max(1, Math.ceil(entries.length / maxRows));
+  const width =
+    entries.length === 0
+      ? emptyWidth
+      : Math.max(columnGap + 14, columns * columnGap + 10);
+  const group = { month, entries, x: cursor, width, columns, index };
+  cursor += width;
+  return group;
+});
+const chartWidth = Math.max(320, cursor + plotInset);
+const usedRows = Math.max(
+  1,
+  ...groups.map((group) => Math.min(maxRows, group.entries.length)),
+);
+const baseline = 22 + usedRows * rowHeight + 14;
+const chartHeight = baseline + 54;
+const summary = groups
+  .map((group) => {
+    const count = group.entries.length;
+    return `${group.month}: ${count} ${count === 1 ? "entry" : "entries"}`;
+  })
+  .join(". ");
+const chartMetaJSON = JSON.stringify({ ...chartMeta, summary });
+const title = chartTitle("role", summary);
 const chartID = large ? "timeline-overview" : "home-overview";
-const chartWidth = 1400;
-const plotInset = 13;
-const plotWidth = chartWidth - plotInset * 2;
-const yearWidth = plotWidth / years.length;
-const columnGap = 17;
-const columns = Math.max(
-  4,
-  Math.min(22, Math.floor((yearWidth - 30) / columnGap)),
-);
-const rowHeight = 17;
-const baseline = Math.max(
-  205,
-  Math.ceil(
-    Math.max(...groups.map((group) => group.entries.length)) / columns,
-  ) *
-    rowHeight +
-    42,
-);
-const chartHeight = baseline + 49;
+const first = months[0];
+const last = months[months.length - 1];
+const period =
+  first && last
+    ? `${attacks.length} ENTRIES · ${monthLabel(first)} ${first.slice(0, 4)}—${monthLabel(last)} ${last.slice(0, 4)}`
+    : `${attacks.length} ENTRIES`;
+const dotPoint = (
+  group: (typeof groups)[number],
+  index: number,
+) => {
+  const col = index % group.columns;
+  const row = Math.floor(index / group.columns);
+  const origin =
+    group.x + (group.width - group.columns * columnGap) / 2 + columnGap / 2;
+  return {
+    cx: origin + col * columnGap,
+    cy: baseline - 12 - row * rowHeight,
+  };
+};
+const countY = (group: (typeof groups)[number]) => {
+  if (!group.entries.length) return baseline - 28;
+  const rows = Math.ceil(group.entries.length / group.columns);
+  return baseline - 12 - (rows - 1) * rowHeight - 16;
+};
+const countLabel = (count: number) =>
+  count === 0 ? "0" : String(count).padStart(2, "0");
+const rolePalette = chartPalette("role", roleColors);
 ---
 
 <div
@@ -55,6 +150,8 @@ const chartHeight = baseline + 49;
     { "timeline-chart-large": large },
   ]}
   data-dot-chart
+  data-color="role"
+  data-rings="false"
 >
   <div class="chart-header">
     <span class="eyebrow">
@@ -62,7 +159,7 @@ const chartHeight = baseline + 49;
     </span>
     <div class="chart-header-actions">
       <span class="chart-period mono">
-        {attacks.length} ENTRIES · {years[0]}—{years.at(-1)}
+        {period}
       </span>
       <button
         class="chart-motion-toggle"
@@ -75,126 +172,172 @@ const chartHeight = baseline + 49;
       </button>
     </div>
   </div>
-  <svg
-    class="dot-chart"
-    viewBox={`0 0 ${chartWidth} ${chartHeight}`}
-    role="group"
-    aria-labelledby={`${chartID}-title`}
+  <div
+    class="dot-chart-scroll"
+    tabindex="0"
+    aria-label="Attack chart by month. Scroll horizontally for more months."
   >
-    <title
-      id={`${chartID}-title`}
-    >Catalog entries by report year and AI role. {groups.map(g => `${g.year}: ${g.entries.length} entries`).join('. ')}. Each dot opens one catalog entry.</title>
-    <defs>
-      <pattern
-        id={`${chartID}-grid`}
-        width="16"
-        height="16"
-        patternUnits="userSpaceOnUse"
-      >
-        <circle cx="2" cy="2" r=".65" fill="currentColor" opacity=".16" />
-      </pattern>
-    </defs>
-    <rect
-      x={plotInset}
-      y="10"
-      width={plotWidth}
-      height={baseline - 10}
-      fill={`url(#${chartID}-grid)`}
-    />
-    {groups.map((_, index) => (
+    <svg
+      class="dot-chart"
+      viewBox={`0 0 ${chartWidth} ${chartHeight}`}
+      width={chartWidth}
+      height={chartHeight}
+      role="group"
+      aria-labelledby={`${chartID}-title`}
+    >
+      <title id={`${chartID}-title`}>{title}</title>
+      <defs>
+        <pattern
+          id={`${chartID}-grid`}
+          width="16"
+          height="16"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="2" cy="2" r=".65" fill="currentColor" opacity=".16" />
+        </pattern>
+      </defs>
+      <rect
+        x={plotInset}
+        y="8"
+        width={chartWidth - plotInset * 2}
+        height={baseline - 8}
+        fill={`url(#${chartID}-grid)`}
+      />
+      {groups.map((group) => (
+        <line
+          x1={group.x}
+          y1="8"
+          x2={group.x}
+          y2={baseline + 4}
+          stroke="currentColor"
+          opacity={showYearLabel(group.month, group.index) && group.index > 0
+            ? 0.28
+            : 0.08}
+        />
+      ))}
       <line
-        x1={plotInset + index * yearWidth}
-        y1="10"
-        x2={plotInset + index * yearWidth}
+        x1={plotInset}
+        y1={baseline + 6}
+        x2={chartWidth - plotInset}
         y2={baseline + 6}
         stroke="currentColor"
-        opacity=".1"
+        opacity=".2"
       />
-    ))}
-    <line
-      x1={plotInset}
-      y1={baseline + 7}
-      x2={chartWidth - plotInset}
-      y2={baseline + 7}
-      stroke="currentColor"
-      opacity=".2"
-    />
-    {groups.map((group, i) => {
-      const center = plotInset + (i + 0.5) * yearWidth;
-      const dotStart = center - ((columns - 1) * columnGap) / 2;
-      return (
-        <g>
-          {group.entries.map((entry, j) => (
-            <a
-              class="chart-entry"
-              data-attack-id={entry.id}
-              href={href(`attacks/${entry.id}/`)}
-              aria-label={`${present(entry).title}, ${formatDate(entry.date_reported)}${frameworkLabel(entry) ? `, used ${frameworkLabel(entry)}` : ""}`}
-              data-role={entry.ai_role}
-              data-frameworks={JSON.stringify(entry.frameworks || [])}
-              data-year={group.year}
-              data-name={present(entry).title}
-              data-date={formatDate(entry.date_reported)}
-              style={`--dot-delay:${i * 100 + j * 22}ms;--pulse-delay:${3 + ((j * 7 + i) % 17) / 3}s`}
-            >
-              <rect
-                class="chart-hit"
-                x={center - 40 + (j % columns) * 20}
-                y={baseline - 21.5 - Math.floor(j / columns) * rowHeight}
-                width="20"
-                height={rowHeight}
-              />
-              <g class="dot-arrival">
-                <circle
-                  class="attack-dot"
-                  cx={dotStart + (j % columns) * columnGap}
-                  cy={baseline - 12 - Math.floor(j / columns) * rowHeight}
-                  r="5.5"
-                  fill={roles[entry.ai_role].color}
-                >
-                  <title>{entry.name} · {roles[entry.ai_role].label}{frameworkLabel(entry) ? ` · ${frameworkLabel(entry)}` : ""}</title>
-                </circle>
-                {entry.frameworks?.length ? (
+      {groups.map((group) => (
+        <g data-month-column={group.month}>
+          {group.entries.map((entry, j) => {
+            const point = dotPoint(group, j);
+            const nation = chartValue(entry, "nation");
+            const tier = chartValue(entry, "tier");
+            const category = chartValue(entry, "category");
+            return (
+              <a
+                class="chart-entry"
+                data-attack-id={entry.id}
+                href={href(`attacks/${entry.id}/`)}
+                aria-label={`${present(entry).title}, ${formatDate(entry.date_reported)}${frameworkLabel(entry) ? `, used ${frameworkLabel(entry)}` : ""}`}
+                data-role={entry.ai_role}
+                data-nation={nation}
+                data-tier={tier}
+                data-category={category}
+                data-frameworks={JSON.stringify(entry.frameworks || [])}
+                data-month={group.month}
+                data-name={present(entry).title}
+                data-date={formatDate(entry.date_reported)}
+                style={`--dot-delay:${group.index * 40 + j * 18}ms;--pulse-delay:${3 + ((j * 7 + group.index) % 17) / 3}s`}
+              >
+                <rect
+                  class="chart-hit"
+                  x={point.cx - hit / 2}
+                  y={point.cy - hit / 2}
+                  width={hit}
+                  height={hit}
+                />
+                <g class="dot-arrival">
                   <circle
-                    class="framework-ring"
-                    cx={dotStart + (j % columns) * columnGap}
-                    cy={baseline - 12 - Math.floor(j / columns) * rowHeight}
-                    r="7.7"
-                  />
-                ) : null}
-              </g>
-            </a>
-          ))}
+                    class="attack-dot"
+                    cx={point.cx}
+                    cy={point.cy}
+                    r="5.5"
+                    fill={rolePalette[entry.ai_role] || CHART_NEUTRAL}
+                  >
+                    <title>
+                      {entry.name} · {roles[entry.ai_role].label}{frameworkLabel(
+                        entry,
+                      )
+                        ? ` · ${frameworkLabel(entry)}`
+                        : ""}
+                    </title>
+                  </circle>
+                  {entry.frameworks?.length ? (
+                    <circle
+                      class="framework-ring"
+                      cx={point.cx}
+                      cy={point.cy}
+                      r="7.7"
+                    />
+                  ) : null}
+                </g>
+              </a>
+            );
+          })}
           <text
-            x={center}
-            y={baseline + 34}
+            x={group.x + group.width / 2}
+            y={baseline + 22}
             fill="currentColor"
             text-anchor="middle"
-            class="chart-year"
+            class="chart-month"
           >
-            {group.year}
+            {monthLabel(group.month)}
           </text>
+          {showYearLabel(group.month, group.index) && (
+            <text
+              x={group.x + group.width / 2}
+              y={baseline + 38}
+              fill="currentColor"
+              text-anchor="middle"
+              class="chart-year"
+            >
+              {group.month.slice(0, 4)}
+            </text>
+          )}
           <text
-            x={center}
-            y={
-              baseline -
-              40 -
-              Math.floor((group.entries.length - 1) / columns) * rowHeight
-            }
+            x={group.x + group.width / 2}
+            y={countY(group)}
             fill="currentColor"
             text-anchor="middle"
             class="chart-count"
-            data-chart-year-count={group.year}
+            data-chart-month-count={group.month}
           >
-            {String(group.entries.length).padStart(2, "0")}
+            {countLabel(group.entries.length)}
           </text>
         </g>
-      );
-    })}
-  </svg>
+      ))}
+    </svg>
+  </div>
+  <fieldset class="chart-color-by" data-color-by>
+    <legend>Color by</legend>
+    {COLOR_DIMENSIONS.map((dimension) => (
+      <label>
+        <input
+          type="radio"
+          name={`${chartID}-color`}
+          value={dimension}
+          checked={dimension === "role"}
+        />
+        {dimensionTitle(dimension) === "AI role"
+          ? "AI role"
+          : dimension === "nation"
+            ? "Nation"
+            : dimension === "tier"
+              ? "Source tier"
+              : "Category"}
+      </label>
+    ))}
+  </fieldset>
   <div class="chart-legend-heading">
-    <h2>Attack categories</h2>
-    <p>Select a category to highlight its reports.</p>
+    <h2>Color legend</h2>
+    <p>Select a value to highlight its reports and filter the list.</p>
   </div>
   <div
     class="chart-legend"
@@ -203,20 +346,23 @@ const chartHeight = baseline + 49;
   >
     <button
       class="legend-button legend-all"
+      type="button"
       aria-pressed="true"
       data-highlight=""
     >
-      All roles <span class="legend-count">{attacks.length}</span>
+      <span data-all-label>All roles</span>
+      <span class="legend-count">{attacks.length}</span>
     </button>
-    {Object.entries(roles).map(([id, role]) => (
+    {roleOrder.map((id) => (
       <button
         class="legend-button"
-        style={`--role-color:${role.color}`}
+        type="button"
+        style={`--role-color:${roleColors[id]}`}
         data-highlight={id}
         aria-pressed="false"
       >
         <i aria-hidden="true"></i>
-        {role.short}
+        <span>{roleLabels[id]}</span>
         <span class="legend-count">
           {attacks.filter((attack) => attack.ai_role === id).length}
         </span>
@@ -236,9 +382,17 @@ const chartHeight = baseline + 49;
             stroke="var(--accent)"
             stroke-width="1.6"></circle>
         </svg>
-        A ring marks an attack that used an offensive AI framework. Dot color
-        still shows the AI role.
+        A ring marks an attack that used an offensive AI framework. Rings stay
+        off until you turn them on, so the month columns stay readable. The
+        menu still filters dots.
       </p>
+      <button
+        class="chart-rings-toggle"
+        type="button"
+        aria-pressed="false"
+      >
+        Show framework use
+      </button>
       <label>
         Framework
         <select
@@ -270,21 +424,34 @@ const chartHeight = baseline + 49;
     </span>
   </div>
   <span class="sr-only" data-chart-status aria-live="polite"></span>
+  <script type="application/json" is:inline data-chart-meta set:html={chartMetaJSON}></script>
 </div>
 <script>
   document
     .querySelectorAll<HTMLElement>("[data-dot-chart]")
     .forEach((chart) => {
+      const meta = JSON.parse(
+        chart.querySelector("[data-chart-meta]")?.textContent || "{}",
+      ) as {
+        neutral: string;
+        titles: Record<string, string>;
+        order: Record<string, string[]>;
+        palettes: Record<string, Record<string, string>>;
+        labels: Record<string, Record<string, string>>;
+        summary: string;
+      };
       const entries = Array.from(
         chart.querySelectorAll<SVGAElement>(".chart-entry"),
-      );
-      const legend = Array.from(
-        chart.querySelectorAll<HTMLButtonElement>("[data-highlight]"),
       );
       const inspector = chart.querySelector<HTMLElement>(
         "[data-chart-inspector]",
       )!;
-      let activeRole = "";
+      const legend = chart.querySelector<HTMLElement>(".chart-legend")!;
+      const ringButton = chart.querySelector<HTMLButtonElement>(
+        ".chart-rings-toggle",
+      );
+      let colorBy = "role";
+      let activeValue = "";
       let activeFramework = "";
       let stackIDs: Set<string> | null = null;
       const frameworkSelect = chart.querySelector<HTMLSelectElement>(
@@ -301,67 +468,202 @@ const chartHeight = baseline + 49;
           return [];
         }
       };
-      const matches = (entry: SVGAElement, role = activeRole) =>
+      const colorOf = (entry: SVGAElement) =>
+        entry.dataset[colorBy] || "none";
+      const matches = (entry: SVGAElement, value = activeValue) =>
         inStack(entry) &&
-        (!role || entry.dataset.role === role) &&
+        (!value || colorOf(entry) === value) &&
         (!activeFramework || entryFrameworks(entry).includes(activeFramework));
       const period = chart.querySelector<HTMLElement>(".chart-period")!;
       const originalPeriod = period.textContent;
+      const writeParam = (key: string, value: string) => {
+        const url = new URL(location.href);
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+        history.replaceState(null, "", url);
+      };
+      const filterSelect = (dimension: string) => {
+        if (dimension === "role") {
+          return (
+            document.querySelector<HTMLSelectElement>(
+              '[data-catalog] select[name="role"]',
+            ) || document.querySelector<HTMLSelectElement>("#timeline-role")
+          );
+        }
+        return document.querySelector<HTMLSelectElement>(
+          `[data-catalog] select[name="${dimension}"]`,
+        );
+      };
       const defaultMessage = () => {
         const shown = entries.filter((entry) => matches(entry)).length;
         const frameworkNote = activeFramework
           ? ` using ${frameworkSelect?.selectedOptions[0]?.textContent || activeFramework}`
           : "";
+        const groupNote = activeValue
+          ? colorBy === "role"
+            ? " in this role"
+            : " in this group"
+          : "";
         if (stackIDs)
-          return `${shown} highlighted${activeRole ? " in this role" : ""}${frameworkNote} · ${stackIDs.size} of ${entries.length} reports match your selections. Check their conditions below.`;
-        if (activeRole || activeFramework)
+          return `${shown} highlighted${groupNote}${frameworkNote} · ${stackIDs.size} of ${entries.length} reports match your selections. Check their conditions below.`;
+        if (activeValue || activeFramework)
           return `${shown} entries highlighted${frameworkNote}. Select a dot to explore.`;
         return "";
       };
-      function highlight(role: string) {
-        activeRole = role;
-        entries.forEach(
-          (entry) => (entry.dataset.muted = String(!matches(entry, role))),
-        );
-        legend.forEach((button) => {
-          button.setAttribute(
-            "aria-pressed",
-            String(button.dataset.highlight === role),
-          );
-          button.querySelector(".legend-count")!.textContent = String(
-            entries.filter((entry) =>
-              matches(
-                entry,
-                button.dataset.highlight ? button.dataset.highlight : "",
-              ),
-            ).length,
-          );
+      const updateTitle = () => {
+        const title = chart.querySelector("svg title");
+        if (!title) return;
+        title.textContent = `Catalog entries by report month, colored by ${meta.titles[colorBy] || "AI role"}. ${meta.summary}. Each dot opens one catalog entry.`;
+      };
+      const applyColors = () => {
+        const palette = meta.palettes[colorBy] || {};
+        entries.forEach((entry) => {
+          const value = colorOf(entry);
+          entry
+            .querySelector(".attack-dot")
+            ?.setAttribute("fill", palette[value] || meta.neutral);
         });
+      };
+      function rebuildLegend() {
+        legend
+          .querySelectorAll(".legend-button:not(.legend-all)")
+          .forEach((button) => button.remove());
+        const allLabel = legend.querySelector("[data-all-label]");
+        if (allLabel)
+          allLabel.textContent = colorBy === "role" ? "All roles" : "All";
+        legend.setAttribute(
+          "aria-label",
+          `Highlight timeline by ${meta.titles[colorBy] || "AI role"}`,
+        );
+        const counts = new Map<string, number>();
+        entries.forEach((entry) => {
+          const value = colorOf(entry);
+          counts.set(value, (counts.get(value) || 0) + 1);
+        });
+        const order = meta.order[colorBy] || [];
+        const palette = meta.palettes[colorBy] || {};
+        const labels = meta.labels[colorBy] || {};
+        for (const value of order) {
+          const count = counts.get(value) || 0;
+          if (!count) continue;
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "legend-button";
+          button.dataset.highlight = value;
+          button.style.setProperty(
+            "--role-color",
+            palette[value] || meta.neutral,
+          );
+          button.setAttribute("aria-pressed", "false");
+          const swatch = document.createElement("i");
+          swatch.setAttribute("aria-hidden", "true");
+          const name = document.createElement("span");
+          name.textContent = labels[value] || value;
+          const badge = document.createElement("span");
+          badge.className = "legend-count";
+          badge.textContent = String(count);
+          button.append(swatch, name, badge);
+          legend.append(button);
+        }
+      }
+      function highlight(value: string, sync = false) {
+        activeValue = value;
+        entries.forEach(
+          (entry) => (entry.dataset.muted = String(!matches(entry, value))),
+        );
+        legend.querySelectorAll<HTMLButtonElement>("[data-highlight]").forEach(
+          (button) => {
+            button.setAttribute(
+              "aria-pressed",
+              String((button.dataset.highlight || "") === value),
+            );
+            const badge = button.querySelector(".legend-count");
+            if (badge)
+              badge.textContent = String(
+                entries.filter((entry) =>
+                  matches(entry, button.dataset.highlight || ""),
+                ).length,
+              );
+          },
+        );
         period.textContent = stackIDs
           ? `${stackIDs.size} OF ${entries.length} MATCHED · ${originalPeriod?.split("·").at(-1)?.trim()}`
           : originalPeriod;
         chart
-          .querySelectorAll<SVGTextElement>("[data-chart-year-count]")
+          .querySelectorAll<SVGTextElement>("[data-chart-month-count]")
           .forEach((label) => {
-            const yearCount = entries.filter(
+            const monthCount = entries.filter(
               (entry) =>
-                entry.dataset.year === label.dataset.chartYearCount &&
-                matches(entry, role),
+                entry.dataset.month === label.dataset.chartMonthCount &&
+                matches(entry, value),
             ).length;
-            // Unfiltered labels zero-pad on purpose (05, 12). A filtered year
-            // can be empty; padStart would print that as 00, so show 0.
+            // Unfiltered labels zero-pad on purpose (05, 12). An empty month,
+            // including a filtered one, must read 0 rather than 00.
             label.textContent =
-              yearCount === 0 ? "0" : String(yearCount).padStart(2, "0");
+              monthCount === 0 ? "0" : String(monthCount).padStart(2, "0");
           });
         inspector.textContent = defaultMessage();
         chart.querySelector("[data-chart-status]")!.textContent =
           defaultMessage();
+        if (sync) syncFilter(value);
+      }
+      function syncFilter(value: string) {
+        const select = filterSelect(colorBy);
+        if (select) {
+          if (select.value === value) return;
+          select.value = value;
+          if (value) {
+            const advanced = select.closest<HTMLElement>(".advanced-filters");
+            if (advanced?.hidden) {
+              advanced.hidden = false;
+              document
+                .querySelector(".more-filters")
+                ?.setAttribute("aria-expanded", "true");
+            }
+          }
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+          return;
+        }
+        writeParam(colorBy, value);
+      }
+      function setRings(on: boolean, write: boolean) {
+        chart.dataset.rings = on ? "true" : "false";
+        ringButton?.setAttribute("aria-pressed", String(on));
+        if (write) writeParam("rings", on ? "1" : "");
+      }
+      function setColor(next: string) {
+        if (next === colorBy) return;
+        if (!["role", "nation", "tier", "category"].includes(next)) return;
+        const previous = colorBy;
+        const previousValue = activeValue;
+        colorBy = next;
+        chart.dataset.color = next;
+        writeParam("color", next === "role" ? "" : next);
+        if (previousValue) {
+          activeValue = "";
+          const select = filterSelect(previous);
+          if (select) {
+            if (select.value) {
+              select.value = "";
+              select.dispatchEvent(new Event("change", { bubbles: true }));
+            }
+          } else writeParam(previous, "");
+        }
+        chart
+          .querySelectorAll<HTMLInputElement>("[data-color-by] input")
+          .forEach((input) => {
+            input.checked = input.value === colorBy;
+          });
+        rebuildLegend();
+        applyColors();
+        updateTitle();
+        highlight("", false);
       }
       const applyFramework = (id: string) => {
         activeFramework = id;
         if (frameworkSelect && frameworkSelect.value !== id)
           frameworkSelect.value = id;
-        highlight(activeRole);
+        highlight(activeValue);
       };
       frameworkSelect?.addEventListener("change", () => {
         applyFramework(frameworkSelect.value);
@@ -379,7 +681,7 @@ const chartHeight = baseline + 49;
       }) as EventListener);
       const applyStack = (detail: { active: boolean; ids: string[] }) => {
         stackIDs = detail.active ? new Set(detail.ids) : null;
-        highlight(activeRole);
+        highlight(activeValue);
       };
       document.addEventListener("stack:change", ((
         event: CustomEvent<{ active: boolean; ids: string[] }>,
@@ -392,15 +694,32 @@ const chartHeight = baseline + 49;
           active: stack.dataset.stackActive === "true",
           ids: JSON.parse(stack.dataset.matchedIds),
         });
-      legend.forEach((button) =>
-        button.addEventListener("click", () =>
-          highlight(
-            button.dataset.highlight === activeRole
-              ? ""
-              : button.dataset.highlight!,
-          ),
-        ),
+      legend.addEventListener("click", (event) => {
+        const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+          "[data-highlight]",
+        );
+        if (!button || !legend.contains(button)) return;
+        const value = button.dataset.highlight || "";
+        highlight(value === activeValue ? "" : value, true);
+      });
+      chart
+        .querySelectorAll<HTMLInputElement>("[data-color-by] input")
+        .forEach((input) =>
+          input.addEventListener("change", () => {
+            if (input.checked) setColor(input.value);
+          }),
+        );
+      ringButton?.addEventListener("click", () =>
+        setRings(chart.dataset.rings !== "true", true),
       );
+      document.addEventListener("change", (event) => {
+        const target = event.target;
+        if (!(target instanceof HTMLSelectElement)) return;
+        if (target === frameworkSelect) return;
+        const select = filterSelect(colorBy);
+        if (target !== select || target.value === activeValue) return;
+        highlight(target.value, false);
+      });
       entries.forEach((entry) => {
         const show = () => {
           inspector.textContent = `${entry.dataset.date} · ${entry.dataset.name}`;
@@ -434,5 +753,28 @@ const chartHeight = baseline + 49;
       toggle.addEventListener("click", () =>
         setPaused(chart.dataset.paused !== "true"),
       );
+      const applyFromURL = () => {
+        const params = new URLSearchParams(location.search);
+        const requested = params.get("color");
+        colorBy =
+          requested === "nation" ||
+          requested === "tier" ||
+          requested === "category"
+            ? requested
+            : "role";
+        chart.dataset.color = colorBy;
+        setRings(params.get("rings") === "1", false);
+        chart
+          .querySelectorAll<HTMLInputElement>("[data-color-by] input")
+          .forEach((input) => {
+            input.checked = input.value === colorBy;
+          });
+        rebuildLegend();
+        applyColors();
+        updateTitle();
+        highlight(params.get(colorBy) || "", false);
+      };
+      window.addEventListener("popstate", applyFromURL);
+      applyFromURL();
     });
 </script>

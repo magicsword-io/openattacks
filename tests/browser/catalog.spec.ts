@@ -302,6 +302,75 @@ test("dot timeline supports highlighting, pausing and reduced motion", async ({
   );
 });
 
+test("dot chart colors by the URL and a legend click filters the catalog", async ({
+  page,
+}) => {
+  const keys = attacks.map((attack) => attack.date_reported.slice(0, 7)).sort();
+  const start = keys[0];
+  const end = keys[keys.length - 1];
+  let year = Number(start.slice(0, 4));
+  let month = Number(start.slice(5, 7));
+  const endYear = Number(end.slice(0, 4));
+  const endMonth = Number(end.slice(5, 7));
+  let span = 0;
+  while (year < endYear || (year === endYear && month <= endMonth)) {
+    span += 1;
+    month += 1;
+    if (month === 13) {
+      month = 1;
+      year += 1;
+    }
+  }
+  await page.goto("/?color=nation");
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-color",
+    "nation",
+  );
+  await expect(page.locator("[data-chart-month-count]")).toHaveCount(span);
+  await expect
+    .poll(() => page.locator("#home-overview-title").textContent())
+    .toContain("report month");
+  await expect
+    .poll(() => page.locator("#home-overview-title").textContent())
+    .toContain("nation");
+  await expect(page.getByRole("radio", { name: "Nation" })).toBeChecked();
+  const china = attacks.filter(
+    (attack) => (attack.attribution?.nation || "Unattributed") === "China",
+  );
+  expect(china.length).toBeGreaterThan(0);
+  await page.locator('.legend-button[data-highlight="China"]').click();
+  await expect(page).toHaveURL(/color=nation/);
+  await expect(page).toHaveURL(/nation=China/);
+  await expect(
+    page.getByRole("combobox", { name: "Filter by nation" }),
+  ).toHaveValue("China");
+  await expect(
+    page.locator(".active-filter-chip", { hasText: "China" }),
+  ).toBeVisible();
+  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
+    china.length,
+  );
+  await page.locator('.legend-button[data-highlight=""]').click();
+  await expect(
+    page.getByRole("combobox", { name: "Filter by nation" }),
+  ).toHaveValue("");
+  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
+    attacks.length,
+  );
+  await expect(page).not.toHaveURL(/nation=/);
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-rings",
+    "false",
+  );
+  await page.getByRole("button", { name: "Show framework use" }).click();
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-rings",
+    "true",
+  );
+  await expect(page).toHaveURL(/rings=1/);
+  await expect(page).toHaveURL(/color=nation/);
+});
+
 test("map markers lead to normalized region filters", async ({ page }) => {
   const hongKong = attacks.filter((attack) =>
     attack.regions.includes("Hong Kong"),

@@ -102,8 +102,11 @@
 .home-timeline {
   margin-bottom: 28px;
 }
-.home-timeline .dot-chart {
-  max-height: 300px;
+.home-timeline .dot-chart-scroll {
+  margin-bottom: 8px;
+}
+.home-timeline .dot-chart-scroll > .dot-chart {
+  max-height: none;
 }
 .catalog-controls {
   border-top: 1px solid var(--line);

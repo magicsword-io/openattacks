@@ -1102,8 +1102,8 @@ p {
   max-width: 900px;
   margin-bottom: 30px;
 }
-.timeline-chart-large .dot-chart {
-  max-height: 370px;
+.timeline-chart-large .dot-chart-scroll > .dot-chart {
+  max-height: none;
 }
 .timeline-chart-large .chart-header .eyebrow,
 .timeline-chart-large .chart-period {
@@ -2320,25 +2320,46 @@ p {
   padding: 25px 28px 17px;
 }
 .interactive-timeline .dot-chart {
-  max-height: 345px;
+  max-height: none;
+  margin: 0;
+}
+.dot-chart-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
   margin: 10px 0 12px;
+}
+.dot-chart-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dot-chart-scroll > .dot-chart {
+  width: auto;
+  max-width: none;
+  max-height: none;
 }
 .interactive-timeline .chart-header .eyebrow {
   font-size: 11px;
 }
-.interactive-timeline .chart-year {
-  font-size: 16px;
+.interactive-timeline .chart-year,
+.interactive-timeline .chart-month {
+  font-size: 11px;
+}
+.chart-month {
+  font: 11px var(--mono);
+  fill: var(--muted);
 }
 .interactive-timeline .chart-count {
-  font-size: 16px;
+  font-size: 12px;
   opacity: 1;
 }
-/* SVG text scales with the chart; a phone renders the 800-unit chart at
-   ~350px, so the year labels need larger user units to stay readable. */
+/* The chart keeps its own pixel size and scrolls sideways, so phone labels
+   stay at the same size instead of scaling with a squashed viewBox. */
 @media (max-width: 580px) {
   .interactive-timeline .chart-year,
+  .interactive-timeline .chart-month,
   .interactive-timeline .chart-count {
-    font-size: 28px;
+    font-size: 11px;
   }
 }
 .chart-header-actions {
@@ -2397,6 +2418,65 @@ p {
 }
 .interactive-timeline[data-paused="true"] .attack-dot {
   animation-play-state: paused;
+}
+.chart-color-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  border: 0;
+  padding: 0;
+}
+.chart-color-by legend {
+  padding: 0;
+  margin-right: 2px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.chart-color-by label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.chart-color-by label:has(input:checked) {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.chart-color-by label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.chart-color-by input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+.chart-rings-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.chart-rings-toggle[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+[data-dot-chart][data-rings="false"] .framework-ring {
+  display: none;
 }
 .chart-legend-heading {
   display: flex;

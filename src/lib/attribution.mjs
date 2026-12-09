@@ -280,6 +280,19 @@ export function categoryTagsOf(tags) {
   return (tags || []).filter(isCategoryTag);
 }
 
+/**
+ * One category for chart color when an entry has several tags.
+ * The primary tag is the first match in CATEGORY_TAGS order.
+ * `notion-import` is ignored. No category tag returns null.
+ */
+export function primaryCategory(tags) {
+  const present = new Set(categoryTagsOf(tags));
+  for (const tag of Object.keys(CATEGORY_TAGS)) {
+    if (present.has(tag)) return tag;
+  }
+  return null;
+}
+
 const PUBLISHER_HELP =
   "does not match a publisher in src/data/publishers.json. Add the canonical name and its spellings there.";
 
