@@ -35,5 +35,13 @@ tags:
   - malware-tooling-dev
 category: adversary-use-of-ai
 attribution:
+  actor_name: UNC6780 (TeamPCP)
+  actors:
+    - name: UNC6780
+      aliases:
+        - TeamPCP
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Google Threat Intelligence Group
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

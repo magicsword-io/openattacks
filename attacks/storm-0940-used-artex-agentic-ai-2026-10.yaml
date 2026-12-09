@@ -42,10 +42,14 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-0940
+  actors:
+    - name: Storm-0940
   country: China
+  nation: China
   motivation: nation-state
   attributed_by: Microsoft Threat Intelligence
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Password Spray Activity

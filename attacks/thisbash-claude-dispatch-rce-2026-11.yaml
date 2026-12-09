@@ -79,11 +79,12 @@ attack_flow:
       target: execute-command
 category: attacks-on-ai
 attribution:
-  actor_name: "Researcher disclosure only"
-  country: Unknown
+  actor_name: Researcher disclosure only
+  nation: Unattributed
   motivation: unknown
   attributed_by: Forever Security
   confidence: low
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed
 detections:
   - name: Claude Dispatch security monitoring
@@ -96,3 +97,5 @@ timeline:
     - date: "2026-11-06"
       source: Forever Security
       summary: "Gal Weizman discloses ThisBash vulnerability; Anthropic announces Dispatch retirement; no in-wild exploitation"
+tags:
+  - ai-supply-chain

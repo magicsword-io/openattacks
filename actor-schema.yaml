@@ -22,6 +22,19 @@ properties:
     type:
       - string
       - "null"
+  nation:
+    type:
+      - string
+      - "null"
+    enum:
+      - China
+      - North Korea
+      - Russia
+      - Iran
+      - Other
+      - Language hint
+      - Unattributed
+      - null
   motivation:
     type:
       - string

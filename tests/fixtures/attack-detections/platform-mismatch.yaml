@@ -2,7 +2,7 @@ id: platform-mismatch
 name: Fixture with a Windows rule on a macOS entry
 date_reported: 2026-11-11
 researcher: Fixture
-org: Fixture
+org: CrowdStrike
 sources:
   - url: https://example.org/report
 borderline: false
@@ -22,6 +22,9 @@ related_magicsword_projects: []
 category: adversary-use-of-ai
 attribution:
   actor_name: Fixture actor
+  nation: Unattributed
+  attributed_by: CrowdStrike
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Scheduled Task Creation Via Schtasks

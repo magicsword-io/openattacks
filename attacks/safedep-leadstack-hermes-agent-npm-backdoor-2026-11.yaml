@@ -126,9 +126,11 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: SafeDep
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Systemd Service Created
@@ -163,3 +165,5 @@ timeline:
     - date: "2026-11-19"
       source: SafeDep
       summary: "SafeDep publishes the report. The optional dependency was a benign token validator that day. Port 3000 no longer answered."
+tags:
+  - ai-supply-chain

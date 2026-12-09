@@ -89,10 +89,11 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed
-  country: Unknown
+  nation: Unattributed
   motivation: cybercrime
-  attributed_by: Cisco Talos (Ryan Fetterman)
+  attributed_by: Cisco Talos
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Browser Execution In Headless Mode

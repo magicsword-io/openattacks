@@ -32,6 +32,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: North Korean IT workers
+  actors:
+    - name: North Korean IT workers
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: FBI
+  basis: named-actor
 ai_involvement_confidence: confirmed

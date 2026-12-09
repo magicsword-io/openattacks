@@ -21,7 +21,11 @@ if (root) {
     region: "regions",
     tool: "tools",
     framework: "frameworks",
+    actor: "actors",
+    category: "tags",
   };
+  const scalarKey = (name: string) =>
+    name === "attr_confidence" ? "attrConfidence" : name;
 
   function updateURL() {
     const url = new URL(location.href);
@@ -85,7 +89,7 @@ if (root) {
                   row.dataset[arrayFields[select.name]] || "[]",
                 ) as string[]
               ).includes(select.value);
-            return row.dataset[select.name] === select.value;
+            return row.dataset[scalarKey(select.name)] === select.value;
           }),
       )
       .sort(

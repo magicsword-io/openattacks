@@ -95,3 +95,10 @@ attack_flow:
       target: inject
     - source: inject
       target: adware
+attribution:
+  actor_name: haiou-666
+  actors:
+    - name: haiou-666
+  nation: Unattributed
+  attributed_by: Check Point Research
+  basis: named-actor

@@ -11,6 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { readCatalog } from "./lib/catalog.mjs";
+import { sourceTier, tierBadge } from "../src/lib/attribution.mjs";
 import { toolingSegments } from "../src/lib/tool-projects.mjs";
 
 export const root = fileURLToPath(new URL("..", import.meta.url));
@@ -127,7 +128,12 @@ function indexLine(attack) {
   const frameworks = attack.frameworks?.length
     ? `; frameworks: ${attack.frameworks.join(", ")}`
     : "";
-  return `- [${title}](${url}): ${attack.id}; ${categoryKey(attack)}; ${actorLabel(attack)}; ${attack.date_reported}${frameworks}`;
+  const nation = attack.attribution?.nation
+    ? `; nation: ${attack.attribution.nation}`
+    : "";
+  const tier = sourceTier(attack);
+  const tierNote = tier ? `; tier: ${tier.tier}` : "";
+  return `- [${title}](${url}): ${attack.id}; ${categoryKey(attack)}; ${actorLabel(attack)}; ${attack.date_reported}${nation}${tierNote}${frameworks}`;
 }
 
 function loadTools() {
@@ -175,8 +181,20 @@ function attackDocument(attack) {
   const attribution = attack.attribution;
   const attributionLines = [body(attack.attribution_or_cluster)];
   if (attribution && typeof attribution === "object") {
+    const tier = sourceTier(attack);
+    const actorNames = Array.isArray(attribution.actors)
+      ? attribution.actors
+          .map((actor) => {
+            const aliases = actor.aliases?.length
+              ? ` (${actor.aliases.join(", ")})`
+              : "";
+            return `${actor.name}${aliases}`;
+          })
+          .join("; ")
+      : null;
     const rows = [
-      ["Actor", attribution.actor_name],
+      ["Source tier", tier ? tierBadge(tier.tier) : null],
+      ["Actor", actorNames || attribution.actor_name || "Unattributed"],
       ["Actor ID", attribution.actor_id],
       [
         "Aliases",
@@ -184,10 +202,16 @@ function attackDocument(attack) {
           ? attribution.aliases.join(", ")
           : null,
       ],
+      ["Nation", attribution.nation],
+      [
+        "Nation hint",
+        attribution.nation === "Language hint" ? attribution.nation_hint : null,
+      ],
       ["Country", attribution.country],
       ["Motivation", attribution.motivation],
       ["Attributed by", attribution.attributed_by],
       ["Confidence", attribution.confidence],
+      ["Basis", attribution.basis],
     ];
     const details = rows
       .filter(([, value]) => value != null && String(value).trim())

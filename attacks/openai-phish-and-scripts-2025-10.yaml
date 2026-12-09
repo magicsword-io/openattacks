@@ -70,9 +70,17 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: Chinese-language cyber cluster (OpenAI)
+  actors:
+    - name: Chinese-language cyber cluster (OpenAI)
+  nation: Language hint
+  nation_hint: Chinese-language
+  attributed_by: OpenAI
+  basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: "Monitor for the techniques described in OpenAI disruption: Phish and
       Scripts cyber cluster. Refer to sources for specific IOCs and TTPs."
+tags:
+  - phishing-social-eng

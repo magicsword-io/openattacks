@@ -40,11 +40,10 @@ last_reviewed: "2026-12-04"
 confidence: high
 category: adversary-use-of-ai
 attribution:
-  actor_name: null
-  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: null
-  confidence: null
+  attributed_by: Amazon Threat Intelligence
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections: []
 iocs:

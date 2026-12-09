@@ -76,9 +76,16 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: CL-UNK-1211
+  actors:
+    - name: CL-UNK-1211
+  nation: Unattributed
+  attributed_by: Unit 42
+  basis: named-actor
 ai_involvement_confidence: unverified
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in CL-UNK-1211 AI-assisted Linux
       government campaign. Refer to sources for specific IOCs and TTPs.
+tags:
+  - malware-tooling-dev

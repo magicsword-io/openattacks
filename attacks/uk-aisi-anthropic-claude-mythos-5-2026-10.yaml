@@ -37,3 +37,7 @@ tags:
   - phishing-social-eng
 category: adversary-use-of-ai
 ai_involvement_confidence: confirmed
+attribution:
+  nation: Unattributed
+  attributed_by: UK AI Security Institute; Anthropic
+  basis: no-human-adversary

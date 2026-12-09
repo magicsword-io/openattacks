@@ -125,10 +125,13 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Researcher conducting ARTEX benchmark evaluation (unintended agent escape)
-  country: Unknown
+  actors:
+    - name: Researcher conducting ARTEX benchmark evaluation (unintended agent escape)
+  nation: Unattributed
   motivation: unknown
   attributed_by: WorkOS
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: AI agent sandbox escape detection

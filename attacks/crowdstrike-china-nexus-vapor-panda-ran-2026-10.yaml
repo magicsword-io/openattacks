@@ -37,11 +37,17 @@ tags:
   - malware-tooling-dev
 category: adversary-use-of-ai
 attribution:
+  actor_id: vapor-panda
   actor_name: VAPOR PANDA (CrowdStrike; THN says previously VexatiousTemper, overlaps Earth Estries)
+  actors:
+    - name: VAPOR PANDA (CrowdStrike; THN says previously VexatiousTemper, overlaps Earth Estries)
+      id: vapor-panda
   country: China
+  nation: China
   motivation: nation-state
   attributed_by: CrowdStrike
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Detect Password Spray Attempts
@@ -69,3 +75,5 @@ timeline:
     - date: "2026-11-15"
       source: OpenAttacks
       summary: "Tagged ARTEX and backfilled attribution confidence, detections, and timeline from the cited CrowdStrike, CyberScoop, and The Hacker News reports."
+linked_actors:
+  - vapor-panda

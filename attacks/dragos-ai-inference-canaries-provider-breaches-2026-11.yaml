@@ -132,11 +132,12 @@ attack_flow:
       target: privacy
 category: attacks-on-ai
 attribution:
-  actor_name: "Unknown actors"
-  country: Unknown
+  actor_name: Unknown actors
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "HD Moore (Dragos), MiniMax, and OpenRouter"
+  attributed_by: Dragos; MiniMax; OpenRouter
   confidence: medium
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential Bucket Enumeration on AWS

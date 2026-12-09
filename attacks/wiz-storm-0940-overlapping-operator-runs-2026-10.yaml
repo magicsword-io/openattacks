@@ -33,10 +33,14 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-0940 (overlap per Wiz)
+  actors:
+    - name: Storm-0940 (overlap per Wiz)
   country: China
+  nation: China
   motivation: nation-state
-  attributed_by: Wiz Research
+  attributed_by: Wiz
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential Okta Password Spray (Single Source)

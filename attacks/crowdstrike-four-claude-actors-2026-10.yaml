@@ -78,3 +78,13 @@ attack_flow:
       target: post-exploitation
     - source: post-exploitation
       target: exfiltration
+attribution:
+  actor_name: PALE PYTHON; SWIFT FALCON; IRON SABLE; CRIMSON LEOPARD
+  actors:
+    - name: PALE PYTHON
+    - name: SWIFT FALCON
+    - name: IRON SABLE
+    - name: CRIMSON LEOPARD
+  nation: Unattributed
+  attributed_by: CrowdStrike
+  basis: named-actor

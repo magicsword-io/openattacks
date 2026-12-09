@@ -57,10 +57,15 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: underground cybercrime marketplace
+  nation: Unattributed
   motivation: financially-motivated
+  attributed_by: Check Point Research; Underground market
+  basis: no-attribution
 ai_involvement_confidence: unverified
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in WormGPT underground malicious
       LLM. Refer to sources for specific IOCs and TTPs.
+tags:
+  - phishing-social-eng

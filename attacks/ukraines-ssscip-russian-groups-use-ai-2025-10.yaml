@@ -31,6 +31,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: UAC-0219 and other Russia-linked clusters (UAC-0218, UAC-0226, UAC-0227, APT28, Sandworm)
+  actors:
+    - name: UAC-0219 and other Russia-linked clusters (UAC-0218, UAC-0226, UAC-0227, APT28, Sandworm)
   country: Russia
+  nation: Russia
   motivation: nation-state
+  attributed_by: SSSCIP
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

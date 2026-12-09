@@ -1,20 +1,58 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { href } from "../../lib/catalog";
+import { getAttacks, href } from "../../lib/catalog";
+import { actorSlug } from "../../lib/attribution.mjs";
 
 const actors = (await getCollection("actors")).sort((a, b) =>
   a.data.name.localeCompare(b.data.name),
 );
+const attacks = await getAttacks();
+const pageIds = new Set(actors.map((actor) => actor.id));
+const attackCount = (id: string) =>
+  attacks.filter(
+    (attack) =>
+      attack.linked_actors?.includes(id) ||
+      attack.attribution?.actor_id === id ||
+      attack.attribution?.actors?.some((actor) => actor.id === id),
+  ).length;
+const named = new Map<
+  string,
+  { key: string; name: string; nation?: string | null; count: number }
+>();
+for (const attack of attacks) {
+  for (const actor of attack.attribution?.actors || []) {
+    if (actor.id && pageIds.has(actor.id)) continue;
+    const key = actor.id || actorSlug(actor.name);
+    if (!key) continue;
+    const current = named.get(key) || {
+      key,
+      name: actor.name,
+      nation: attack.attribution?.nation,
+      count: 0,
+    };
+    current.count += 1;
+    if (actor.name.length < current.name.length) current.name = actor.name;
+    named.set(key, current);
+  }
+}
+const namedActors = [...named.values()].sort(
+  (a, b) => b.count - a.count || a.name.localeCompare(b.name),
+);
 ---
 
-<Layout title="Threat Actors — OpenAttacks" description="Threat actors documented in the OpenAttacks catalog">
+<Layout
+  title="Threat Actors — OpenAttacks"
+  description="Threat actors documented in the OpenAttacks catalog"
+  active="actors"
+>
   <div class="container">
     <header class="page-header">
       <h1>Threat Actors</h1>
       <p>
-        Adversary groups and operations documented in the OpenAttacks catalog.
-        {actors.length} {actors.length === 1 ? "actor" : "actors"} tracked.
+        Adversary groups with a profile, plus every normalized actor named on an
+        attack. {actors.length} profiles. {namedActors.length} other names across
+        the catalog.
       </p>
     </header>
     <div class="actors-grid">
@@ -30,12 +68,20 @@ const actors = (await getCollection("actors")).sort((a, b) =>
             </p>
           )}
           <dl class="actor-metadata">
+            {actor.data.nation && (
+              <>
+                <dt>Nation:</dt>
+                <dd>{actor.data.nation}</dd>
+              </>
+            )}
             {actor.data.country && (
               <>
                 <dt>Country:</dt>
                 <dd>{actor.data.country}</dd>
               </>
             )}
+            <dt>Attacks:</dt>
+            <dd>{attackCount(actor.id)}</dd>
             {actor.data.motivation && (
               <>
                 <dt>Motivation:</dt>
@@ -47,6 +93,37 @@ const actors = (await getCollection("actors")).sort((a, b) =>
         </article>
       ))}
     </div>
+    {namedActors.length > 0 && (
+      <section class="named-actors">
+        <h2>Also named on attacks</h2>
+        <p>
+          These names come from attack records. They do not have a profile page.
+          The link opens the catalog filtered to that actor.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Actor</th>
+              <th>Nation</th>
+              <th>Attacks</th>
+            </tr>
+          </thead>
+          <tbody>
+            {namedActors.map((actor) => (
+              <tr>
+                <td>
+                  <a href={href(`catalog/?actor=${encodeURIComponent(actor.key)}`)}>
+                    {actor.name}
+                  </a>
+                </td>
+                <td>{actor.nation || "Unattributed"}</td>
+                <td>{actor.count}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+    )}
   </div>
 </Layout>
 
@@ -101,5 +178,19 @@ const actors = (await getCollection("actors")).sort((a, b) =>
     font-size: 0.9rem;
     line-height: 1.5;
     margin: 0;
+  }
+  .named-actors {
+    margin-top: 3rem;
+  }
+  .named-actors table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  .named-actors th,
+  .named-actors td {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--border);
   }
 </style>

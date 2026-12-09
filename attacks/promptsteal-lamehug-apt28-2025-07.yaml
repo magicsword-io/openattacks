@@ -36,13 +36,20 @@ related_magicsword_projects:
 source_notes: null
 category: adversary-use-of-ai
 attribution:
+  actor_id: apt28
   actor_name: APT28
-  aliases:
+  aliases: &a1
     - FROZENLAKE
+  actors:
+    - name: APT28
+      id: apt28
+      aliases: *a1
   country: Russia
+  nation: Russia
   motivation: nation-state
-  attributed_by: Google GTIG, CERT-UA
+  attributed_by: Google Threat Intelligence Group; CERT-UA
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Detect Hugging Face API connections from endpoints
@@ -95,3 +102,5 @@ atlas_techniques:
   - id: AML.T0102
     rationale: The miner generates collection commands using a hosted Qwen model.
     source_urls: *a1
+tags:
+  - malware-tooling-dev

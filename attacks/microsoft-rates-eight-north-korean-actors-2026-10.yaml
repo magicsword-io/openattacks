@@ -38,11 +38,24 @@ tags:
   - agentic-operations
 category: adversary-use-of-ai
 attribution:
-  actor_name: Jade Sleet; Coral Sleet; Jasper Sleet; Diamond Sleet; Onyx Sleet; Pearl Sleet; Sapphire Sleet; Emerald Sleet
+  actor_name:
+    Jade Sleet; Coral Sleet; Jasper Sleet; Diamond Sleet; Onyx Sleet; Pearl Sleet; Sapphire
+    Sleet; Emerald Sleet
+  actors:
+    - name: Jade Sleet
+    - name: Coral Sleet
+    - name: Jasper Sleet
+    - name: Diamond Sleet
+    - name: Onyx Sleet
+    - name: Pearl Sleet
+    - name: Sapphire Sleet
+    - name: Emerald Sleet
   country: North Korea
+  nation: North Korea
   motivation: nation-state
   attributed_by: Microsoft Threat Intelligence
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: North Korean AI-adoption activity has no shared host rule

@@ -142,6 +142,19 @@ test("index, bundles, and JSON cover every attack exactly once", () => {
   );
 });
 
+test("attack documents include nation and source tier", () => {
+  const doc = outputs.get(
+    "llms/attacks/gtg-1002-anthropic-claude-code-espionage-2025-11.md",
+  );
+  assert.match(doc, /- Nation: China/);
+  assert.match(doc, /- Source tier: \d · /);
+  const index = outputs.get("llms.txt");
+  assert.match(
+    index,
+    /gtg-1002-anthropic-claude-code-espionage-2025-11\.md.*nation: China/,
+  );
+});
+
 test("export schema accepts the generated catalog", () => {
   const schema = JSON.parse(outputs.get("data/attacks.schema.json"));
   const catalog = JSON.parse(outputs.get("data/attacks.json"));

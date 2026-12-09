@@ -81,6 +81,15 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: CAIRN families FRUITSHELL, PLOTSAFE, HOLLOWCLAD, MANTLEMAZE, ROZESHELL
+  actors:
+    - name: CAIRN families FRUITSHELL
+    - name: PLOTSAFE
+    - name: HOLLOWCLAD
+    - name: MANTLEMAZE
+    - name: ROZESHELL
+  nation: Unattributed
+  attributed_by: Cisco Talos
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators
@@ -88,3 +97,5 @@ detections:
     notes: Monitor for the techniques described in A3 AI-analysis evasion
       (FRUITSHELL / HOLLOWCLAD / MANTLEMAZE). Refer to sources for specific IOCs
       and TTPs.
+tags:
+  - vuln-discovery-exploit

@@ -31,6 +31,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-1516 (CopyCop; John Mark Dougan network)
+  actors:
+    - name: Storm-1516 (CopyCop; John Mark Dougan network)
   country: Russia
+  nation: Russia
   motivation: nation-state
+  attributed_by: CORRECTIV; NewsGuard; Gnida Project
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

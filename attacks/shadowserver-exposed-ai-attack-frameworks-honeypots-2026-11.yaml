@@ -44,10 +44,11 @@ confidence: high
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed operators
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: The Shadowserver Foundation
   confidence: medium
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Source Code Enumeration Detection by Keyword
@@ -173,3 +174,5 @@ linked_tools:
   - cyberstrikeai
   - cairn
   - pentagi
+tags:
+  - vuln-discovery-exploit

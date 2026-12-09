@@ -41,5 +41,19 @@ tags:
   - jailbreak-misuse
 category: adversary-use-of-ai
 attribution:
+  actor_name: APT45; APT27; UNC2814; UNC6201; UNC5673; UNC6780 (TeamPCP); Operation Overload
+  actors:
+    - name: APT45
+    - name: APT27
+    - name: UNC2814
+    - name: UNC6201
+    - name: UNC5673
+    - name: UNC6780
+      aliases:
+        - TeamPCP
+    - name: Operation Overload
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: Google Threat Intelligence Group
+  basis: named-actor
 ai_involvement_confidence: confirmed

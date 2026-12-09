@@ -63,15 +63,21 @@ related_magicsword_projects:
 source_notes: "Acronis TRU analysis. Attribution via OPSEC failures: GitHub account TIAN0517 with email linking to 99 Gas Store (九九瓦斯行) in Hualien County; lstjks SSH key identity matching GitHub; Jy技術團隊 logo across infrastructure; home IP exposed in SSH sessions; legitimate SaaS 行銷快手 (SnapPost) Facebook auto-post tool, INCELLDERM K-beauty reseller, and gas delivery business ran from same residential IP; WeChat QR tied to Tencent iLink enterprise registration; hardcoded credentials throughout (Shodan API, Cloudflare API, MiniMax API, NVIDIA API keys)"
 category: adversary-use-of-ai
 attribution:
-  actor_id: bossjy
   actor_name: bossjy
   aliases:
     - TIAN0517
     - lstjks
+  actors:
+    - name: bossjy
+      aliases:
+        - TIAN0517
+        - lstjks
   country: Taiwan
+  nation: Other
   motivation: financially-motivated
-  attributed_by: Acronis TRU
+  attributed_by: Acronis
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Nmap/Zenmap Execution

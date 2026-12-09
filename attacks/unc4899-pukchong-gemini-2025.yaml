@@ -68,6 +68,12 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: UNC4899 aka PUKCHONG
+  actors:
+    - name: UNC4899 aka PUKCHONG
+  country: North Korea
+  nation: North Korea
+  attributed_by: Google Threat Intelligence Group
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators

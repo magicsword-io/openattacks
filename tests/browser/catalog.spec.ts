@@ -661,3 +661,36 @@ test("qualifications stay before the diagram and custom schema guidance stays ex
     expect(result.violations, name).toEqual([]);
   }
 });
+
+test("nation and actor URL filters limit the catalog", async ({ page }) => {
+  const china = attacks.filter(
+    (attack) => attack.attribution?.nation === "China",
+  );
+  expect(china.length).toBeGreaterThan(0);
+  await page.goto("/catalog/?nation=China");
+  await expect(
+    page.getByRole("combobox", { name: "Filter by nation" }),
+  ).toHaveValue("China");
+  await expect(page.locator("[data-results-count]")).toHaveText(
+    `Found ${china.length} entries of ${attacks.length}`,
+  );
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
+    Math.min(10, china.length),
+  );
+  const actor = "vapor-panda";
+  const matching = attacks.filter((attack) =>
+    (attack.attribution?.actors || []).some((item) => item.id === actor),
+  );
+  expect(matching.length).toBeGreaterThan(0);
+  await page.goto(`/catalog/?actor=${actor}`);
+  await expect(
+    page.getByRole("combobox", { name: "Filter by actor" }),
+  ).toHaveValue(actor);
+  const actorLabel = matching.length === 1 ? "entry" : "entries";
+  await expect(page.locator("[data-results-count]")).toHaveText(
+    `Found ${matching.length} ${actorLabel} of ${attacks.length}`,
+  );
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
+    matching.length,
+  );
+});

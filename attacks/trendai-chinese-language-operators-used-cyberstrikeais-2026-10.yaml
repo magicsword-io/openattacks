@@ -40,11 +40,15 @@ tags:
   - ai-infra-intrusion
 category: adversary-use-of-ai
 attribution:
-  actor_name: Unnamed operators (three Simplified Chinese-language cases; not linked to each other)
-  country: Unknown
+  actor_name: Unnamed (three Simplified Chinese-language operators)
+  actors:
+    - name: Unnamed (Simplified Chinese-language)
+  nation: Language hint
+  nation_hint: Simplified Chinese-language
   motivation: unknown
-  attributed_by: TrendAI (Trend Micro)
+  attributed_by: Trend Micro
   confidence: low
+  basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
 detections:
   - name: Attacker-side consoles without a victim command line

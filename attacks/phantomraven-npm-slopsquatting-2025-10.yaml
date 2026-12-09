@@ -87,12 +87,17 @@ category: attacks-on-ai
 ai_involvement_confidence: confirmed
 attribution:
   actor_name: JPD
-  country: Unknown
+  actors:
+    - name: JPD
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: CrowdStrike
   confidence: medium
+  basis: named-actor
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in PhantomRaven npm campaign with
       slopsquatting names. Refer to sources for specific IOCs and TTPs.
+tags:
+  - ai-supply-chain

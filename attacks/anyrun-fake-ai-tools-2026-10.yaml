@@ -79,11 +79,15 @@ region_notes: The seed describes a global campaign cluster. India and United
   locations, and are excluded from country counts.
 category: adversary-use-of-ai
 attribution:
-  actor_name: Multiple overlapping kits (InstallFix, ClickFix Claude, trojanized
-    installer, AI Ads BiTB)
+  actor_name: Multiple overlapping kits (InstallFix, ClickFix Claude, trojanized installer, AI Ads BiTB)
+  nation: Unattributed
+  attributed_by: ANY.RUN
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in Fake AI tools campaign cluster
       (ANY.RUN). Refer to sources for specific IOCs and TTPs.
+tags:
+  - phishing-social-eng

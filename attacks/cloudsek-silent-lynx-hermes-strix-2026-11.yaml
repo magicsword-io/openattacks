@@ -148,13 +148,18 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Silent Lynx
-  aliases:
+  aliases: &a1
     - UAT-6275
     - TAG-193
+  actors:
+    - name: Silent Lynx
+      aliases: *a1
   country: Kazakhstan
+  nation: Other
   motivation: unknown
-  attributed_by: CloudSEK TRIAD
+  attributed_by: CloudSEK
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: PowerShell Download and Execution Cradles

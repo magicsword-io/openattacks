@@ -28,6 +28,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Green Cicada
+  actors:
+    - name: Green Cicada
   country: China
+  nation: China
   motivation: nation-state
+  attributed_by: Clemson University Media Forensics Hub
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

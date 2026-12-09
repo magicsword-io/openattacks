@@ -37,11 +37,17 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 attribution:
-  actor_name: UNC7228 (GTIG; overlaps Microsoft's Storm-0940); other unnamed financially motivated and suspected PRC-nexus clusters
+  actor_name:
+    UNC7228 (GTIG; overlaps Microsoft's Storm-0940); other unnamed financially motivated and
+    suspected PRC-nexus clusters
+  actors:
+    - name: UNC7228 (GTIG; overlaps Microsoft's Storm-0940)
   country: China
+  nation: China
   motivation: nation-state
-  attributed_by: Google Threat Intelligence Group and Mandiant
+  attributed_by: Google Threat Intelligence Group
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Kerberoasting Activity - Initial Query

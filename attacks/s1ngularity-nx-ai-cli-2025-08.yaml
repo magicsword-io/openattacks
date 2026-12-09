@@ -88,9 +88,16 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: s1ngularity
+  actors:
+    - name: s1ngularity
+  nation: Unattributed
+  attributed_by: Wiz; Nx
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in s1ngularity Nx npm supply chain
       abusing AI CLIs. Refer to sources for specific IOCs and TTPs.
+tags:
+  - ai-supply-chain

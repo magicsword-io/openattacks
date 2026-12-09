@@ -3,6 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
 import { entryErrors, frameworkLinkErrors } from "../src/lib/schema.mjs";
+import {
+  canonicalAttributionCountry,
+  changedEntryAttributionIssues,
+  resolvePublishers,
+  sourceTier,
+} from "../src/lib/attribution.mjs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { readStageMappings } from "../scripts/build-detections.mjs";
@@ -66,6 +72,103 @@ test("unknown fields and invalid enums fail with field-level errors", () => {
     ),
     /confidence/,
   );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, nation: "Mars" },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /nation/,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, actor_id: "not-a-real-actor" },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /unknown actor id not-a-real-actor/,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        linked_actors: ["not-a-real-actor"],
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /unknown actor id not-a-real-actor/,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, country: "DPRK" },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /not a canonical country/,
+  );
+  assert.equal(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, country: "North Korea" },
+      },
+      `${sample.id}.yaml`,
+    ).some((error) => error.includes("/attribution/country")),
+    false,
+  );
+  assert.match(
+    entryErrors(
+      { ...sample, org: "Totally Unknown Labs XYZ" },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /publishers\.json/,
+  );
+});
+test("publisher resolution prefers the longer name and the first attributed_by", () => {
+  assert.deepEqual(
+    resolvePublishers("Palo Alto Networks Unit 42").map((item) => item.name),
+    ["Unit 42"],
+  );
+  assert.deepEqual(
+    resolvePublishers("Microsoft Threat Intelligence").map((item) => ({
+      name: item.name,
+      tier: item.tier,
+    })),
+    [{ name: "Microsoft Threat Intelligence", tier: 2 }],
+  );
+  assert.deepEqual(
+    resolvePublishers("CISA / NSA / FBI").map((item) => item.name),
+    ["CISA", "NSA", "FBI"],
+  );
+  assert.equal(
+    sourceTier({
+      org: "The Hacker News",
+      attribution: { attributed_by: "CISA; The Hacker News" },
+    }).tier,
+    1,
+  );
+  assert.equal(
+    resolvePublishers("Swarmchasers (independent researchers)").some(
+      (item) => item.name === "Independent",
+    ),
+    false,
+  );
+  assert.equal(canonicalAttributionCountry("DPRK").country, "North Korea");
+  assert.equal(canonicalAttributionCountry("Global").country, null);
+  for (const entry of seeds) {
+    assert.ok(entry.attribution?.nation, `${entry.id} nation`);
+    assert.equal(
+      changedEntryAttributionIssues(entry).length,
+      0,
+      entry.id,
+    );
+  }
 });
 test("source URLs, missing sources, filename mismatch and dates are rejected", () => {
   assert.ok(

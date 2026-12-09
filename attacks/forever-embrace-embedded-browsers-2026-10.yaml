@@ -81,9 +81,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: Forever Security
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Embedded-browser findings have no single host rule
@@ -108,3 +110,5 @@ timeline:
     - date: "2026-10-29"
       source: Forever Security
       summary: "Gal Weizman publishes EMBRACE. Codex and VS Code are described as still unpatched."
+tags:
+  - ai-supply-chain

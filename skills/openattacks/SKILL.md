@@ -44,7 +44,11 @@ Useful filters:
 - `ai_tooling_and_models` lists reported AI tools and models. Match the tool the user named; do not treat a shared tool as shared attribution.
 - `frameworks` lists tool-page ids for an offensive or testing framework the attack used (`artex`, `antifox`, `cairn`, `cyberstrikeai`, `hexstrike`, `pentagi`). Absent means none was recorded, not that the report never said the name. Use `llms/by-framework/<id>.md` for that set. Do not treat a passing mention, a lookalike, or a framework that was the target as a `frameworks` value.
 - `victims_and_sectors`, `regions`, and `region_notes` describe what the sources report. `regions` is target geography. "Multiple regions" is not a list of countries.
-- `attribution.actor_name`, `attribution.country`, `attribution.motivation`, `attribution.attributed_by`, and `attribution.confidence` (`high`, `medium`, `low`). Missing attribution is unknown.
+- `attribution.actors[]` is the normalized actor list (`name`, optional `id`, optional `aliases`). `attribution.actor_name` is the human-readable label. No actors means unattributed.
+- `attribution.nation` is `China`, `North Korea`, `Russia`, `Iran`, `Other`, `Language hint`, or `Unattributed`. `Language hint` means language, timezone, or region only. Read `nation_hint`. Do not turn a language hint into a country.
+- `attribution.country` is a canonical country or empty. `attribution.basis` is `named-actor`, `cluster`, `language-or-timezone-hint`, `no-attribution`, or `no-human-adversary`.
+- `attribution.attributed_by` is the canonical publisher (or publishers joined with `; `). Source tier is derived, not stored: 1 Government, 2 Foundation lab, 3 AI / AI-security startup, 4 Cyber vendor, 5 Researcher / News. The first `attributed_by` publisher wins, then `org`.
+- `attribution.motivation` and `attribution.confidence` (`high`, `medium`, `low`) describe the attribution. Top-level `confidence` is AI-role confidence, a different field. Missing attribution is unknown.
 - `ai_involvement_confidence` is `confirmed`, `vendor-asserted`, or `unverified`. Missing means unassessed.
 - `detections[]` has `name`, `format` (`sigma`, `splunk`, `elastic`, `kql`, `lolbas`, `guidance`), optional `url`, and optional `notes`.
 - `atlas_techniques[]` has `id`, `rationale`, and `source_urls`.

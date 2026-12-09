@@ -29,11 +29,17 @@ related_magicsword_projects: []
 source_notes: null
 category: adversary-use-of-ai
 attribution:
+  actor_id: apt42
   actor_name: APT42
+  actors:
+    - name: APT42
+      id: apt42
   country: Iran
+  nation: Iran
   motivation: nation-state
-  attributed_by: Google GTIG
+  attributed_by: Google Threat Intelligence Group
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 last_reviewed: 2026-10-20
 attack_flow:
@@ -76,3 +82,5 @@ atlas_techniques:
       The supplied source explicitly describes generative-model tooling assisting the reported
       activity; this mapping does not establish additional autonomy or victim impact.
     source_urls: *a1
+tags:
+  - phishing-social-eng

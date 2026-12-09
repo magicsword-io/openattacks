@@ -2,7 +2,7 @@ id: guidance-only
 name: Fixture with guidance and no detection rule
 date_reported: 2026-11-11
 researcher: Fixture
-org: Fixture
+org: CrowdStrike
 sources:
   - url: https://example.org/report
 borderline: false
@@ -23,6 +23,9 @@ related_magicsword_projects: []
 category: adversary-use-of-ai
 attribution:
   actor_name: Fixture actor
+  nation: Unattributed
+  attributed_by: CrowdStrike
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Review new LaunchAgent plists

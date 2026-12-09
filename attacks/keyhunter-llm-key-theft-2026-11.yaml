@@ -54,12 +54,17 @@ source_notes: "SOCRadar STRU analysis. Attribution via open directory at 209.112
 category: attacks-on-ai
 attribution:
   actor_name: leepsmarts
-  aliases:
+  aliases: &a1
     - "@leepsmartsx"
-  country: China
+  actors:
+    - name: leepsmarts
+      aliases: *a1
+  nation: Language hint
+  nation_hint: Chinese-speaking
   motivation: financially-motivated
-  attributed_by: SOCRadar STRU
+  attributed_by: SOCRadar
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: AWS IMDS Malicious Usage
@@ -183,3 +188,5 @@ attack_flow:
       target: validate
     - source: validate
       target: monetize
+tags:
+  - vuln-discovery-exploit

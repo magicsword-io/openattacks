@@ -71,3 +71,9 @@ detections:
     notes: Monitor for the techniques described in Rilide/Vidar via fake
       Sora/Gemini/Midjourney AI tools. Refer to sources for specific IOCs and
       TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: ESET
+  basis: no-attribution
+tags:
+  - phishing-social-eng

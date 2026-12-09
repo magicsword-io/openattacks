@@ -48,10 +48,15 @@ source_notes: "All facts, file names and indicators are from the CloudSEK report
 last_reviewed: "2026-11-30"
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Rhysida affiliate (CloudSEK Caught in 4K)"
+  actor_name: Rhysida affiliate (CloudSEK Caught in 4K)
+  actors:
+    - name: Rhysida affiliate (CloudSEK Caught in 4K)
+  nation: Language hint
+  nation_hint: Russian-speaking
   motivation: financially-motivated
   attributed_by: CloudSEK
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Rhysida affiliate Metabase, GPO and backup activity
@@ -144,3 +149,5 @@ attack_flow:
       target: exfil
     - source: exfil
       target: encrypt
+tags:
+  - vuln-discovery-exploit

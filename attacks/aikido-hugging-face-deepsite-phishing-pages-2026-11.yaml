@@ -138,15 +138,16 @@ attack_flow:
       target: down
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Multiple unattributed operators"
+  actor_name: Multiple unattributed operators
   aliases:
     - Account-sign-in
     - asigmaguy
     - ntrsdasda
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: Aikido Security
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: DeepSite Spaces posting credentials off-platform
@@ -175,3 +176,5 @@ timeline:
       source: Hackread
       summary: "Deeba Ahmed restates the Aikido findings."
 linked_tools: []
+tags:
+  - phishing-social-eng

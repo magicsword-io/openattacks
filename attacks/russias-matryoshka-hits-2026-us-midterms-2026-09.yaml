@@ -34,6 +34,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Matryoshka / Operation Overload / Storm-1679
+  actors:
+    - name: Matryoshka / Operation Overload / Storm-1679
   country: Russia
+  nation: Russia
   motivation: nation-state
+  attributed_by: Mother Jones
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

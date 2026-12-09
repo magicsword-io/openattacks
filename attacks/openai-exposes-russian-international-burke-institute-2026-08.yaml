@@ -27,5 +27,13 @@ tags:
   - influence-ops
 category: adversary-use-of-ai
 attribution:
+  actor_name: International Burke Institute
+  actors:
+    - name: International Burke Institute
+      aliases:
+        - IBI
   country: Russia
+  nation: Russia
+  attributed_by: OpenAI
+  basis: cluster
 ai_involvement_confidence: confirmed

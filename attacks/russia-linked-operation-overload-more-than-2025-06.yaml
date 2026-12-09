@@ -32,6 +32,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Operation Overload (also tracked as Matryoshka)
+  actors:
+    - name: Operation Overload (also tracked as Matryoshka)
   country: Russia
+  nation: Russia
   motivation: nation-state
+  attributed_by: CheckFirst
+  basis: named-actor
 ai_involvement_confidence: confirmed

@@ -37,10 +37,14 @@ source_notes: "Unit 42 analysis of knaithe/KnYuan; Hunt.io vendor assertion for 
 category: adversary-use-of-ai
 attribution:
   actor_name: knaithe/KnYuan (Unit 42), Unknown (Thailand)
-  country: Unknown
+  actors:
+    - name: knaithe/KnYuan (Unit 42)
+    - name: Unknown (Thailand)
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Unit 42, Hunt.io
+  attributed_by: Unit 42; Hunt.io
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Hermes agent detection

@@ -31,5 +31,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: RevengeHotels (TA558)
+  actors:
+    - name: RevengeHotels (TA558)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Kaspersky
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

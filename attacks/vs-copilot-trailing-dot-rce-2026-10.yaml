@@ -75,6 +75,9 @@ atlas_techniques:
 category: attacks-on-ai
 attribution:
   actor_name: Vulnerability research
+  nation: Unattributed
+  attributed_by: Embrace The Red
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators
@@ -82,3 +85,5 @@ detections:
     notes: Monitor for the techniques described in Visual Studio / SSMS Copilot
       trailing-dot RCE (CVE-2026-103572). Refer to sources for specific IOCs and
       TTPs.
+tags:
+  - vuln-discovery-exploit

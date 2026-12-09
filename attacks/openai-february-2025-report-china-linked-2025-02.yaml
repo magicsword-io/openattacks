@@ -36,6 +36,20 @@ tags:
   - recon-osint
 category: adversary-use-of-ai
 attribution:
-  actor_name: Peer Review; Sponsored Discontent; DPRK-linked IT workers; VELVET CHOLLIMA (Kimsuky) and STARDUST CHOLLIMA-linked actor; IUVM / STORM-2035; DigitSol; Cambodia-based scam operators
+  actor_name:
+    Peer Review; Sponsored Discontent; DPRK-linked IT workers; VELVET CHOLLIMA (Kimsuky) and
+    STARDUST CHOLLIMA-linked actor; IUVM / STORM-2035; DigitSol; Cambodia-based scam operators
+  actors:
+    - name: Peer Review
+    - name: Sponsored Discontent
+    - name: DPRK-linked IT workers
+    - name: VELVET CHOLLIMA (Kimsuky) and STARDUST CHOLLIMA-linked actor
+    - name: IUVM / STORM-2035
+    - name: DigitSol
+    - name: Cambodia-based scam operators
+  country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: OpenAI
+  basis: named-actor
 ai_involvement_confidence: confirmed

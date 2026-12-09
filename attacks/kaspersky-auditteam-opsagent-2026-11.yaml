@@ -105,10 +105,13 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: AuditTeam
-  country: Unknown
+  actors:
+    - name: AuditTeam
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Kaspersky GReAT
+  attributed_by: Kaspersky
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: kvcore.sys is not on the public vulnerable-driver name list
@@ -142,3 +145,5 @@ timeline:
     - date: "2026-11-18"
       source: Kaspersky GReAT
       summary: "Securelist publishes the OpsAgent report. The GitHub repository had already been removed in November. Kaspersky's LLM comment is an inference from code patterns."
+tags:
+  - vuln-discovery-exploit

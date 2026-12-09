@@ -75,9 +75,16 @@ atlas_techniques:
 category: attacks-on-ai
 attribution:
   actor_name: GTIG QUIETVAULT
+  actors:
+    - name: GTIG QUIETVAULT
+  nation: Unattributed
+  attributed_by: Google Threat Intelligence Group
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in QUIETVAULT AI-assisted credential
       stealer. Refer to sources for specific IOCs and TTPs.
+tags:
+  - ai-supply-chain

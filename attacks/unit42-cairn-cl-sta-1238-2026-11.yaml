@@ -100,10 +100,14 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: CL-STA-1238
+  actors:
+    - name: CL-STA-1238
   country: China
+  nation: China
   motivation: nation-state
-  attributed_by: Palo Alto Networks Unit 42
+  attributed_by: Unit 42
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Cairn web outcomes have no single host rule
@@ -124,3 +128,5 @@ timeline:
       summary: "GTIG's quarterly tracker says Cairn was used in an intrusion with targets including a US aerospace organization. No indicators are published, and GTIG does not identify the activity as CL-STA-1238."
 linked_tools:
   - cairn
+tags:
+  - ai-supply-chain

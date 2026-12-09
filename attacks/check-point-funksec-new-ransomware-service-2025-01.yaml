@@ -31,5 +31,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: FunkSec (Scorpion / DesertStorm, El_Farado; possible links to XTN, Blako, Bjorka)
+  actors:
+    - name: FunkSec (Scorpion / DesertStorm, El_Farado; possible links to XTN, Blako, Bjorka)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Check Point Research
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

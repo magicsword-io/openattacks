@@ -76,6 +76,11 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: unknown commercially motivated operator
+  actors:
+    - name: unknown commercially motivated operator
+  nation: Unattributed
+  attributed_by: Anthropic
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators

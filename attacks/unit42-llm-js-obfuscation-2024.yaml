@@ -73,3 +73,9 @@ detections:
     format: guidance
     notes: "Monitor for the techniques described in Unit 42: LLMs obfuscating
       malicious JavaScript. Refer to sources for specific IOCs and TTPs."
+attribution:
+  nation: Unattributed
+  attributed_by: Unit 42
+  basis: no-attribution
+tags:
+  - malware-tooling-dev

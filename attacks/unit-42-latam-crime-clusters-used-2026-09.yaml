@@ -32,5 +32,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: CL-CRI-1131; CL-CRI-1163 (overlap with Trend Micro SHADOW-AETHER-040/064)
+  actors:
+    - name: CL-CRI-1131
+    - name: CL-CRI-1163 (overlap with Trend Micro SHADOW-AETHER-040/064)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Unit 42
+  basis: named-actor
 ai_involvement_confidence: confirmed

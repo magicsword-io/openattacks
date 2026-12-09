@@ -69,5 +69,11 @@ tags:
   - malware-tooling-dev
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed (Chinese-nexus)
+  actors:
+    - name: Unnamed (Chinese-nexus)
   country: China
+  nation: China
+  attributed_by: Dream Research
+  basis: cluster
 ai_involvement_confidence: vendor-asserted

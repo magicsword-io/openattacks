@@ -29,12 +29,19 @@ related_magicsword_projects: []
 source_notes: null
 category: adversary-use-of-ai
 attribution:
+  actor_id: storm-2139
   actor_name: Storm-2139
-  aliases:
+  aliases: &a1
     - FizzDogg
+  actors:
+    - name: Storm-2139
+      id: storm-2139
+      aliases: *a1
+  nation: Unattributed
   motivation: cybercrime
-  attributed_by: Microsoft Digital Crimes Unit
+  attributed_by: Microsoft
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 last_reviewed: 2026-10-20
 attack_flow:

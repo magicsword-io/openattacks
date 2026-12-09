@@ -123,11 +123,12 @@ attack_flow:
       target: orion-move
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed"
-  country: Unknown
+  actor_name: Unnamed
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: "Symantec Threat Hunter Team (Broadcom)"
+  attributed_by: Broadcom
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Suspicious Process By Web Server Process

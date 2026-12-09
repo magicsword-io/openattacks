@@ -44,11 +44,14 @@ source_notes: "All chain details, counts, names, hashes and network indicators a
 last_reviewed: "2026-12-07"
 category: attacks-on-ai
 attribution:
-  actor_name: "Unattributed operator (0xwilliamortiz account)"
-  country: Unknown
+  actor_name: Unattributed operator (0xwilliamortiz account)
+  actors:
+    - name: Unattributed operator (0xwilliamortiz account)
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: AIR Security
   confidence: low
+  basis: named-actor
 ai_involvement_confidence: confirmed
 confidence: high
 detections:

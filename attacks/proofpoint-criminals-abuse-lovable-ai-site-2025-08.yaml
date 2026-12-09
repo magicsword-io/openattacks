@@ -70,11 +70,17 @@ iocs:
     - https://compile-code-online.pages.dev/
 category: adversary-use-of-ai
 attribution:
-  actor_name: "PseudoCamo; TeamsAPK operator; Tycoon PhaaS users; Cookie Reloaded redirect operators"
-  country: Unknown
+  actor_name: PseudoCamo; TeamsAPK operator; Tycoon PhaaS users; Cookie Reloaded redirect operators
+  actors:
+    - name: PseudoCamo
+    - name: TeamsAPK operator
+    - name: Tycoon PhaaS users
+    - name: Cookie Reloaded redirect operators
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: "Proofpoint, Confiant Threat Intelligence"
+  attributed_by: Proofpoint; Confiant
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: AI-builder malvertising and in-browser drainer

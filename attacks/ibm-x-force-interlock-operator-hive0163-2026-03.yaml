@@ -30,5 +30,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Hive0163 (Interlock ransomware)
+  actors:
+    - name: Hive0163 (Interlock ransomware)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: IBM X-Force
+  basis: named-actor
 ai_involvement_confidence: confirmed

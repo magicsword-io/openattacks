@@ -31,5 +31,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: APT36 / Transparent Tribe
+  actors:
+    - name: APT36 / Transparent Tribe
+  country: Pakistan
+  nation: Other
   motivation: nation-state
+  attributed_by: Bitdefender
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

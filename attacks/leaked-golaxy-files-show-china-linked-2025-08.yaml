@@ -35,6 +35,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: GoLaxy (Beijing-based firm with reported Chinese government ties)
+  actors:
+    - name: GoLaxy (Beijing-based firm with reported Chinese government ties)
   country: China
+  nation: China
   motivation: nation-state
+  attributed_by: Vanderbilt Institute of National Security
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

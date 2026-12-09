@@ -29,6 +29,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Chinese Communist Party propaganda apparatus and contracted marketing firms
+  actors:
+    - name: Chinese Communist Party propaganda apparatus and contracted marketing firms
   country: China
+  nation: China
   motivation: nation-state
+  attributed_by: Reuters; Taiwan National Security Bureau
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

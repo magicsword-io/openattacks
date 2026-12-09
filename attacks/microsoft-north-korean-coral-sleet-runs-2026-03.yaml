@@ -38,6 +38,14 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Coral Sleet (Storm-1877), Jasper Sleet, Sapphire Sleet, Emerald Sleet
+  actors:
+    - name: Coral Sleet (Storm-1877)
+    - name: Jasper Sleet
+    - name: Sapphire Sleet
+    - name: Emerald Sleet
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: Microsoft Threat Intelligence
+  basis: named-actor
 ai_involvement_confidence: confirmed

@@ -173,6 +173,12 @@ const imageAlt =
         </a>
         <nav aria-label="Main navigation">
           <a
+            class:list={{ active: active === "actors" }}
+            href={href("actors/")}
+          >
+            Actors
+          </a>
+          <a
             class:list={{ active: active === "patterns" }}
             href={href("patterns/")}
           >

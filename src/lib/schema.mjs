@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { attributionValueErrors } from "./attribution.mjs";
 import { entryLinks, sourceUrlError } from "./source-urls.mjs";
 
 export const schema = parse(
@@ -101,6 +102,7 @@ export function entryErrors(data, filename) {
           `${filename}/frameworks: unknown tool id ${id} (no tools/${id}.yaml)`,
         );
   }
+  errors.push(...attributionValueErrors(data, filename));
   return errors;
 }
 

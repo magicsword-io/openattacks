@@ -12,8 +12,12 @@ export async function getStaticPaths() {
 }
 
 const { actor } = Astro.props;
-const attacks = (await getAttacks()).filter((attack) =>
-  actor.linked_attacks?.includes(attack.id),
+const attacks = (await getAttacks()).filter(
+  (attack) =>
+    actor.linked_attacks?.includes(attack.id) ||
+    attack.linked_actors?.includes(actor.id) ||
+    attack.attribution?.actor_id === actor.id ||
+    attack.attribution?.actors?.some((named) => named.id === actor.id),
 );
 ---
 
@@ -36,6 +40,12 @@ const attacks = (await getAttacks()).filter((attack) =>
       <h2>Overview</h2>
       <p>{actor.description}</p>
       <dl class="technical-facts">
+        {actor.nation && (
+          <>
+            <dt>Nation</dt>
+            <dd>{actor.nation}</dd>
+          </>
+        )}
         {actor.country && (
           <>
             <dt>Country</dt>

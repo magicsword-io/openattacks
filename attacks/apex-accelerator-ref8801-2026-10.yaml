@@ -155,10 +155,13 @@ attribution:
   actor_name: REF8801
   aliases:
     - Apex Accelerator
-  country: null
+  actors:
+    - name: REF8801
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Elastic Security Labs, extended by Corgea
+  attributed_by: Elastic Security Labs; Corgea
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Windows Script Executing PowerShell
@@ -209,3 +212,5 @@ timeline:
     - date: "2026-11-24"
       source: Corgea
       summary: "npm replaces @apexscore/cli at 17:35 UTC (GHSA-r68v-jq2f-qcf8) and @apexfdn/copilot-mcp at 17:41 UTC (GHSA-8q2p-w9w5-552h). Corgea publishes the package lineage, the 412 tool-text path, and the hashes."
+tags:
+  - ai-supply-chain

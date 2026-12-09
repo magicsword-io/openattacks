@@ -32,4 +32,7 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Symantec researchers (PoC)
+  nation: Unattributed
+  attributed_by: Broadcom
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed

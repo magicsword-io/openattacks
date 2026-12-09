@@ -32,5 +32,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-3168 (linked to JADEPUFFER)
+  actors:
+    - name: Storm-3168 (linked to JADEPUFFER)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Microsoft Threat Intelligence
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

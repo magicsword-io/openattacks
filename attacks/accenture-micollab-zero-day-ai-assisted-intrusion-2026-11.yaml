@@ -44,11 +44,14 @@ source_notes: "All intrusion facts, timings, file names and indicators are from 
 last_reviewed: "2026-11-29"
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unattributed MiCollab exploitation actor"
-  country: Unknown
+  actor_name: Unattributed MiCollab exploitation actor
+  actors:
+    - name: Unattributed MiCollab exploitation actor
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Accenture APEX Labs
+  attributed_by: Accenture
   confidence: low
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 confidence: medium
 detections:
@@ -164,3 +167,5 @@ attack_flow:
       target: directory
     - source: directory
       target: exfil
+tags:
+  - vuln-discovery-exploit

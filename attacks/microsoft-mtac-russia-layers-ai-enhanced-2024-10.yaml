@@ -30,6 +30,15 @@ tags:
   - deepfake-voice
 category: adversary-use-of-ai
 attribution:
-  actor_name: Storm-1516 and other Russian actors; Cotton Sandstorm and Bushnell's Men persona (Iran); unnamed Chinese actors
+  actor_name:
+    Storm-1516 and other Russian actors; Cotton Sandstorm and Bushnell's Men persona (Iran);
+    unnamed Chinese actors
+  actors:
+    - name: Storm-1516 and other Russian actors
+    - name: Cotton Sandstorm and Bushnell's Men persona (Iran)
+    - name: unnamed Chinese actors
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: Microsoft Threat Intelligence
+  basis: named-actor
 ai_involvement_confidence: confirmed

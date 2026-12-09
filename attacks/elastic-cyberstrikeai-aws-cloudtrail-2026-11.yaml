@@ -91,11 +91,14 @@ attack_flow:
       target: return
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed CyberStrikeAI operator"
-  country: Unknown
+  actor_name: Unnamed CyberStrikeAI operator
+  actors:
+    - name: Unnamed CyberStrikeAI operator
+  nation: Unattributed
   motivation: unknown
   attributed_by: Elastic Security Labs
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: AWS EC2 User Data Retrieval for EC2 Instance

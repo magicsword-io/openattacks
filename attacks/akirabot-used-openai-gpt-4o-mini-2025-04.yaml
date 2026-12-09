@@ -32,5 +32,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: AkiraBot operators (Akira / ServiceWrap SEO services; earlier Shopbot)
+  actors:
+    - name: AkiraBot operators (Akira / ServiceWrap SEO services; earlier Shopbot)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: SentinelOne
+  basis: named-actor
 ai_involvement_confidence: confirmed

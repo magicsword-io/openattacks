@@ -118,10 +118,11 @@ frameworks:
   - artex
 attribution:
   actor_name: Unattributed
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Sophos CTU
+  attributed_by: Sophos
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: SQL Injection Strings In URI

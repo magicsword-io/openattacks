@@ -94,3 +94,9 @@ attack_flow:
       target: execute
     - source: execute
       target: impact
+attribution:
+  nation: Unattributed
+  attributed_by: Forever Security
+  basis: no-attribution
+tags:
+  - ai-supply-chain

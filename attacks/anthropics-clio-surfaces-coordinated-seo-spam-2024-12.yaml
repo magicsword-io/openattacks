@@ -29,5 +29,11 @@ tags:
   - api-key-account-abuse
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed automated account network
+  actors:
+    - name: Unnamed automated account network
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Anthropic
+  basis: cluster
 ai_involvement_confidence: confirmed

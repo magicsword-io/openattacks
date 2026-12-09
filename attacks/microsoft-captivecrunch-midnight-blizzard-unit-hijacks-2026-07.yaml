@@ -31,6 +31,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-2945 (sub-cluster of Midnight Blizzard / SVR)
+  actors:
+    - name: Storm-2945 (sub-cluster of Midnight Blizzard / SVR)
   country: Russia
+  nation: Russia
   motivation: nation-state
+  attributed_by: Microsoft
+  basis: named-actor
 ai_involvement_confidence: confirmed

@@ -4656,6 +4656,19 @@ p {
   color: var(--muted);
   overflow-wrap: anywhere;
 }
+.attribution-actors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.attribution-actors li + li {
+  margin-top: 0.25rem;
+}
+.attribution-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .technical-facts {
   display: grid;
   grid-template-columns: 155px minmax(0, 1fr);

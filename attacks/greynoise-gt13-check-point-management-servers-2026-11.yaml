@@ -134,10 +134,11 @@ attribution:
   actor_name: Unknown
   aliases:
     - GT13
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: GreyNoise
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: SSH Authorized Keys File Activity
@@ -177,3 +178,5 @@ timeline:
       source: GreyNoise
       summary: "GreyNoise publishes the GT13 summary. The Hacker News carries Check Point's statement that CVE-2026-16232 is patched and is not a new vulnerability."
 linked_tools: []
+tags:
+  - vuln-discovery-exploit

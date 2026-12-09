@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content";
+import { sourceTier } from "./attribution.mjs";
 
 export interface Attack {
   id: string;
@@ -31,10 +32,28 @@ export interface Attack {
     actor_id?: string | null;
     actor_name?: string | null;
     aliases?: string[];
+    actors?: { name: string; id?: string; aliases?: string[] }[];
     country?: string | null;
+    nation?:
+      | "China"
+      | "North Korea"
+      | "Russia"
+      | "Iran"
+      | "Other"
+      | "Language hint"
+      | "Unattributed"
+      | null;
+    nation_hint?: string | null;
     motivation?: "nation-state" | "cybercrime" | "financially-motivated" | "hacktivism" | "unknown" | null;
     attributed_by?: string | null;
     confidence?: "high" | "medium" | "low" | null;
+    basis?:
+      | "named-actor"
+      | "cluster"
+      | "language-or-timezone-hint"
+      | "no-attribution"
+      | "no-human-adversary"
+      | null;
   } | null;
   ai_involvement_confidence?: "confirmed" | "vendor-asserted" | "unverified" | null;
   detections?: Array<{
@@ -235,6 +254,14 @@ export async function getAttacks(): Promise<Attack[]> {
         a.name.localeCompare(b.name),
     );
 }
+function csvCell(attack: Attack, key: string) {
+  if (key === "nation") return attack.attribution?.nation ?? "";
+  if (key === "tier") return sourceTier(attack)?.tier ?? "";
+  if (key === "actors")
+    return (attack.attribution?.actors || []).map((actor) => actor.name).join("; ");
+  if (key === "attributed_by") return attack.attribution?.attributed_by ?? "";
+  return (attack as unknown as Record<string, unknown>)[key];
+}
 export function toCSV(attacks: Attack[]) {
   const columns = [
     "id",
@@ -278,6 +305,10 @@ export function toCSV(attacks: Attack[]) {
     "linked_actors",
     "linked_tools",
     "frameworks",
+    "nation",
+    "tier",
+    "actors",
+    "attributed_by",
   ];
   const quote = (value: unknown) => {
     let text =
@@ -295,9 +326,7 @@ export function toCSV(attacks: Attack[]) {
       columns.join(","),
       ...attacks.map((attack) =>
         columns
-          .map((key) =>
-            quote((attack as unknown as Record<string, unknown>)[key]),
-          )
+          .map((key) => quote(csvCell(attack, key)))
           .join(","),
       ),
     ].join("\r\n") + "\r\n"

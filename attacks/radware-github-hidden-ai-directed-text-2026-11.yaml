@@ -86,10 +86,13 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: unnamed GitHub users
-  country: null
+  actors:
+    - name: unnamed GitHub users
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Gabi Nakibly and Zvika Babo
+  attributed_by: Gabi Nakibly; Zvika Babo
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Execution via GitHub Actions Runner

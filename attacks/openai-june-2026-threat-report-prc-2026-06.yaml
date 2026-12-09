@@ -32,6 +32,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Data Center Bandwagon; Tech and Tariffs (likely PRC-origin clusters)
+  actors:
+    - name: Data Center Bandwagon
+    - name: Tech and Tariffs (likely PRC-origin clusters)
   country: China
+  nation: China
   motivation: nation-state
+  attributed_by: OpenAI
+  basis: named-actor
 ai_involvement_confidence: confirmed

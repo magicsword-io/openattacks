@@ -12,6 +12,15 @@ import {
   sectorGroups,
   usedFrameworks,
 } from "../lib/catalog";
+import {
+  actorKeys,
+  categoryLabel,
+  categoryTagsOf,
+  isCategoryTag,
+  sourceTier,
+  tierBadge,
+  NATIONS,
+} from "../lib/attribution.mjs";
 import { present, environments, evidenceTypes } from "../lib/presentation";
 import Icon from "./Icon.astro";
 import FrameworkBadges from "./FrameworkBadges.astro";
@@ -33,6 +42,34 @@ const populatedEnvironments = new Set(
 );
 const populatedEvidence = new Set(attacks.map((a) => present(a).evidence));
 const hasConfidence = attacks.some((a) => a.confidence);
+const actorOptions = (() => {
+  const labels = new Map<string, string>();
+  for (const attack of attacks) {
+    for (const actor of attack.attribution?.actors || []) {
+      const key = actor.id || actor.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      if (!key) continue;
+      const current = labels.get(key);
+      if (!current || actor.name.length < current.length) labels.set(key, actor.name);
+    }
+  }
+  return [...labels.entries()]
+    .map(([id, name]) => ({ id, name }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+})();
+const nationOptions = NATIONS.filter((nation) =>
+  attacks.some((attack) => attack.attribution?.nation === nation),
+);
+const tierOptions = [1, 2, 3, 4, 5].filter((tier) =>
+  attacks.some((attack) => sourceTier(attack)?.tier === tier),
+);
+const categoryOptions = [
+  ...new Set(attacks.flatMap((attack) => categoryTagsOf(attack.tags))),
+]
+  .map((id) => ({ id, label: categoryLabel(id) }))
+  .sort((a, b) => a.label.localeCompare(b.label));
+const attrConfidenceOptions = ["high", "medium", "low"].filter((value) =>
+  attacks.some((attack) => attack.attribution?.confidence === value),
+);
 const monthLabel = (month: string) =>
   new Intl.DateTimeFormat("en", {
     month: "long",
@@ -216,6 +253,65 @@ attacks.slice(0, 10).forEach((attack) => {
         </select>
       </label>
     )}
+    {nationOptions.length > 0 && (
+      <label>
+        Nation
+        <select name="nation" class="filter-select" aria-label="Filter by nation">
+          <option value="">Any nation</option>
+          {nationOptions.map((nation) => (
+            <option value={nation}>{nation}</option>
+          ))}
+        </select>
+      </label>
+    )}
+    {tierOptions.length > 0 && (
+      <label>
+        Source tier
+        <select name="tier" class="filter-select" aria-label="Filter by source tier">
+          <option value="">Any source tier</option>
+          {tierOptions.map((tier) => (
+            <option value={String(tier)}>{tierBadge(tier)}</option>
+          ))}
+        </select>
+      </label>
+    )}
+    {actorOptions.length > 0 && (
+      <label>
+        Actor
+        <select name="actor" class="filter-select" aria-label="Filter by actor">
+          <option value="">Any actor</option>
+          {actorOptions.map((actor) => (
+            <option value={actor.id}>{actor.name}</option>
+          ))}
+        </select>
+      </label>
+    )}
+    {attrConfidenceOptions.length > 0 && (
+      <label>
+        Attribution confidence
+        <select
+          name="attr_confidence"
+          class="filter-select"
+          aria-label="Filter by attribution confidence"
+        >
+          <option value="">Any attribution confidence</option>
+          {attrConfidenceOptions.map((value) => (
+            <option value={value}>{value}</option>
+          ))}
+        </select>
+      </label>
+    )}
+    {categoryOptions.length > 0 && (
+      <label>
+        Category
+        <select name="category" class="filter-select" aria-label="Filter by category">
+          <option value="">Any category</option>
+          {categoryOptions.map((tag) => (
+            <option value={tag.id}>{tag.label}</option>
+          ))}
+        </select>
+      </label>
+    )}
     <p class="advanced-filter-note">
       Products and sectors use normalized groups. Original names, commands and
       artifacts remain searchable and available in the source record.
@@ -267,6 +363,19 @@ attacks.slice(0, 10).forEach((attack) => {
               hasConfidence ? attack.confidence || "unassessed" : undefined
             }
             data-evidence={display.evidence}
+            data-actors={JSON.stringify([
+              ...new Set(
+                (attack.attribution?.actors || []).flatMap((actor) =>
+                  actorKeys(actor),
+                ),
+              ),
+            ])}
+            data-nation={attack.attribution?.nation || undefined}
+            data-tier={sourceTier(attack)?.tier || undefined}
+            data-attr-confidence={attack.attribution?.confidence || undefined}
+            data-tags={JSON.stringify(
+              (attack.tags || []).filter((tag) => isCategoryTag(tag)),
+            )}
             data-search={[
               display.title,
               display.summary,
@@ -276,6 +385,15 @@ attacks.slice(0, 10).forEach((attack) => {
               attack.researcher,
               attack.org,
               attack.attribution_or_cluster,
+              attack.attribution?.actor_name,
+              attack.attribution?.attributed_by,
+              attack.attribution?.nation,
+              ...(attack.attribution?.actors || []).flatMap((actor) => [
+                actor.name,
+                actor.id,
+                ...(actor.aliases || []),
+              ]),
+              ...(attack.attribution?.aliases || []),
               ...attack.ai_tooling_and_models,
               ...attack.other_tooling,
               ...(attack.frameworks || []).flatMap((id) => [
@@ -314,6 +432,20 @@ attacks.slice(0, 10).forEach((attack) => {
                   </span>
                 )}
                 <span>{roles[attack.ai_role].short}</span>
+                {attack.attribution?.nation && (
+                  <span class="evidence-badge">
+                    {attack.attribution.nation}
+                    {attack.attribution.nation === "Language hint" &&
+                    attack.attribution.nation_hint
+                      ? ` · ${attack.attribution.nation_hint}`
+                      : ""}
+                  </span>
+                )}
+                {sourceTier(attack) && (
+                  <span class="evidence-badge">
+                    {tierBadge(sourceTier(attack)!.tier)}
+                  </span>
+                )}
                 <FrameworkBadges ids={attack.frameworks} names={toolNames} />
                 {simulationPreview(attack.id) && (
                   <a

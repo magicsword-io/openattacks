@@ -29,6 +29,16 @@ tags:
   - influence-ops
 category: adversary-use-of-ai
 attribution:
-  actor_name: Storm-1516/CopyCop, Portal Kombat, Rybar, Chinese state media and Chinese-operated accounts, Iranian state media
+  actor_name: Storm-1516/CopyCop, Portal Kombat, Rybar, Chinese state media and Chinese-operated
+    accounts, Iranian state media
+  actors:
+    - name: Storm-1516/CopyCop
+    - name: Portal Kombat
+    - name: Rybar
+    - name: Chinese state media and Chinese-operated accounts
+    - name: Iranian state media
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: Alethea
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

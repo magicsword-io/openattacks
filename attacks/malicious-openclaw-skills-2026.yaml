@@ -100,10 +100,13 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: ClawHavoc
-  country: Unknown
+  actors:
+    - name: ClawHavoc
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: Koi Security
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Linux Base64 Encoded Pipe to Shell

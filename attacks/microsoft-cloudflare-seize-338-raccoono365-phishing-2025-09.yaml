@@ -28,5 +28,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: RaccoonO365 (Storm-2246); leader named as Joshua Ogundipe
+  actors:
+    - name: RaccoonO365 (Storm-2246)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Microsoft
+  basis: named-actor
 ai_involvement_confidence: confirmed

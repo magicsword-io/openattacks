@@ -80,3 +80,11 @@ attack_flow:
       target: recon-lateral
     - source: recon-lateral
       target: exfil-ransomware
+attribution:
+  actor_name: INC Ransom; The Gentlemen
+  actors:
+    - name: INC Ransom
+    - name: The Gentlemen
+  nation: Unattributed
+  attributed_by: SOCRadar
+  basis: named-actor

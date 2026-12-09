@@ -33,6 +33,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: WaterPlum (Contagious Interview); North Korean IT workers
+  actors:
+    - name: WaterPlum (Contagious Interview)
+    - name: North Korean IT workers
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: NPA Japan; NCO Japan; FBI; DC3; ASD ACSC; BND; BfV
+  basis: named-actor
 ai_involvement_confidence: confirmed

@@ -1,3 +1,4 @@
+import { sourceTier, tierBadge } from "./attribution.mjs";
 import type { Attack } from "./catalog";
 import { roles } from "./catalog";
 import { attackFlow } from "./attack-flow";
@@ -10,6 +11,43 @@ import { toolingSegments } from "./tool-projects.mjs";
 // Treat catalog content as quoted data. Project links come only from the reviewed registry.
 const plain = (value: string) =>
   value.replace(/[\r\n]+/g, " ").replace(/[\\`*_{}\[\]<>#|]/g, "\\$&");
+
+function attributionLines(attack: Attack) {
+  const attribution = attack.attribution;
+  const tier = sourceTier(attack);
+  const actors = attribution?.actors || [];
+  const lines = [
+    tier ? `Source tier: ${tierBadge(tier.tier)} (${tier.publisher})` : "",
+    attribution?.attributed_by
+      ? `Attributed by: ${plain(attribution.attributed_by)}`
+      : "",
+    actors.length
+      ? `Actors: ${actors
+          .map((actor) => {
+            const aliases = actor.aliases?.length
+              ? ` (${actor.aliases.map(plain).join(", ")})`
+              : "";
+            return `${plain(actor.name)}${aliases}`;
+          })
+          .join("; ")}`
+      : "Actors: Unattributed",
+    attribution?.nation
+      ? `Nation: ${attribution.nation}${
+          attribution.nation === "Language hint" && attribution.nation_hint
+            ? ` (${plain(attribution.nation_hint)})`
+            : ""
+        }`
+      : "",
+    attribution?.country ? `Country: ${plain(attribution.country)}` : "",
+    attribution?.motivation ? `Motivation: ${attribution.motivation}` : "",
+    attribution?.confidence
+      ? `Attribution confidence: ${attribution.confidence}`
+      : "",
+    attribution?.basis ? `Basis: ${attribution.basis}` : "",
+  ].filter(Boolean);
+  return lines;
+}
+
 export function attackMarkdown(
   attack: Attack,
   absolute: (path: string) => string,
@@ -108,6 +146,7 @@ export function attackMarkdown(
     "",
     "## Attribution",
     plain(attack.attribution_or_cluster),
+    ...attributionLines(attack),
     "",
     "## Scale and metrics",
     plain(attack.scale_and_metrics),

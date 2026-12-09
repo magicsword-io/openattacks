@@ -33,6 +33,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: KONNI (Opal Sleet, TA406)
+  actors:
+    - name: KONNI (Opal Sleet, TA406)
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: Check Point Research
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

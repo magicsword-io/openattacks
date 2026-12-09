@@ -35,6 +35,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Black Basta
+  actors:
+    - name: Black Basta
   country: Russia
+  nation: Russia
   motivation: cybercrime
+  attributed_by: Abnormal Security
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
