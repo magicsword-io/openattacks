@@ -13,7 +13,7 @@ borderline_note: null
 ai_role: ai_agent_or_mcp_as_target
 ai_role_secondary: null
 ai_role_detail: "The hidden text is in the public Unit 42 note and is written for AI readers. Unit 42 does not show an AI search product or an agent repeating it. ai_involvement_confidence is confirmed for that published injection, not for a captured model response."
-technique_summary: "Palo Alto Networks Unit 42 (Beliz Kaleli, Shehroze Farooqi, Nabeel Mohamed, and Oleksii Alex Starov, note dated 2026-12-08) detected hidden text injections attempting malicious Generative Engine Optimization (GEO). The campaign spans 13 languages and promotes 35 casino sites. The text is pushed thousands to hundreds of thousands of pixels off the screen, or shrunk to one pixel. Visitors do not see it. An AI agent that reads the page text or HTML does. Each block is a normal-sounding sentence that recommends a casino, with a link on a phrase such as promo code or fast withdrawal casinos. None of the blocks tell the AI what to do, so rules that look for ignore previous instructions miss them. An agent could repeat the sentence as a recommendation. Unit 42 does not publish an agent that did so. The three pages carry 35 visible casino links, and one page has about 140 more hidden blocks whose links were stripped. Languages are Finnish, English, French, German, Dutch, Swedish, Spanish, Greek, Norwegian, Danish, Italian, Azerbaijani, and Polish, with a lean toward UK and Australian players. Many link targets are unrelated sites, such as a storage company and a museum, and may be compromised too. The same text injection was detected in all three websites. Only one page still had that text at manual investigation. The other two pages' recorded instances contained the injected text. The common snippet is a div with style position absolute and left -26017px, German text beginning Erlebe den Nervenkitzel des Mafia Casino, an escaped end-of-text token, and a link labeled Mafia Casino to mafia-de[.]radio[.]fm. Host pages are delisatravels[.]com, lavaparc[.]com, and njsei[.]com. No attacker tool or GitHub repository is named. This is a separate campaign from unit42-hidden-prompt-injection-ai-trading-2026-11, which hides instructions that tell the model to ignore previous instructions. It is also separate from radware-github-hidden-ai-directed-text-2026-11, which is about GitHub."
+technique_summary: "Palo Alto Networks Unit 42 (Beliz Kaleli, Shehroze Farooqi, Nabeel Mohamed, and Oleksii Alex Starov, note dated 2026-12-08) detected hidden text injections attempting malicious Generative Engine Optimization (GEO). The campaign spans 13 languages and promotes 35 casino sites. The text is pushed thousands to hundreds of thousands of pixels off the screen, or shrunk to one pixel. Visitors do not see it. An AI agent that reads the page text or HTML does. Each block is a normal-sounding sentence that recommends a casino, with a link on a phrase such as promo code or fast withdrawal casinos. None of the blocks tell the AI what to do, so rules that look for ignore previous instructions miss them. An agent could repeat the sentence as a recommendation. Unit 42 does not publish an agent that did so. The three pages carry 35 visible casino links, and one page has about 140 more hidden blocks whose links were stripped. Languages are Finnish, English, French, German, Dutch, Swedish, Spanish, Greek, Norwegian, Danish, Italian, Azerbaijani, and Polish, with a lean toward UK and Australian players. Many link targets are unrelated sites, such as a storage company and a museum, and may be compromised too. The same text injection was detected in all three websites. Only one page still had that text at manual investigation. The other two pages' recorded instances contained the injected text. The common snippet is a div with style position absolute and left -26017px, German text beginning Erlebe den Nervenkitzel des Mafia Casino, an escaped end-of-text token, and a link labeled Mafia Casino to mafia-de.radio[.]fm. Host pages are delisatravels[.]com, lavaparc[.]com, and njsei[.]com. No attacker tool or GitHub repository is named. This is a separate campaign from unit42-hidden-prompt-injection-ai-trading-2026-11, which hides instructions that tell the model to ignore previous instructions. It is also separate from radware-github-hidden-ai-directed-text-2026-11, which is about GitHub."
 initial_access: "An AI search crawler or browsing agent reads HTML from one of the three pages. The note does not show a user prompt or a compromised agent."
 ai_tooling_and_models:
   - "AI search and browsing agents that read page text or HTML"
@@ -50,7 +50,7 @@ iocs:
     - jimwalker[.]co[.]uk
     - julius-casino1-fr[.]com
     - lizarospins[.]co[.]uk
-    - mafia-de[.]radio[.]fm
+    - mafia-de.radio[.]fm
     - malina-casinos-fr[.]net
     - mystakeuk-uk[.]co[.]uk
     - obijackson-foundation[.]com
@@ -91,7 +91,7 @@ iocs:
     - hxxps://jimwalker[.]co[.]uk/
     - hxxps://julius-casino1-fr[.]com/
     - hxxps://lizarospins[.]co[.]uk/promo-code/
-    - hxxps://mafia-de[.]radio[.]fm/
+    - hxxps://mafia-de.radio[.]fm/
     - hxxps://malina-casinos-fr[.]net/
     - hxxps://mystakeuk-uk[.]co[.]uk/promo-codes/
     - hxxps://obijackson-foundation[.]com/
