@@ -119,3 +119,20 @@ test("PR 60 response headers and asset redirects stay in place", () => {
     assert.equal(rule?.permanent, true);
   }
 });
+
+test("the dataset API rewrite and the TypeScript setting its function needs stay in place", () => {
+  // api/datasets.ts reads the route from this rewrite's `route` parameter.
+  assert.deepEqual(config.rewrites, [
+    {
+      source: "/api/datasets/:path(.*)",
+      destination: "/api/datasets?route=:path",
+    },
+  ]);
+  // @vercel/node otherwise leaves the function's `.ts` import specifiers in
+  // place, and the deployed function fails with ERR_MODULE_NOT_FOUND. Neither
+  // astro check nor the Node tests notice it missing.
+  const tsconfig = JSON.parse(
+    readFileSync(new URL("../tsconfig.json", import.meta.url), "utf8"),
+  );
+  assert.equal(tsconfig.compilerOptions.rewriteRelativeImportExtensions, true);
+});

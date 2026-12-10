@@ -1,0 +1,4259 @@
+[
+ {
+  "name": "sentinel-4688",
+  "table": "law_mizan_soc.securityevent",
+  "id": 5433,
+  "ts": "2026-12-06 02:02:30.341223+00",
+  "doc": {
+   "MG": "00000000-0000-0000-0000-000000000001",
+   "Fqbn": "",
+   "Task": 13312,
+   "Type": "SecurityEvent",
+   "Level": "0",
+   "Filter": "",
+   "IpPort": "",
+   "Opcode": "0",
+   "RowKey": "",
+   "Status": "",
+   "Account": "MIZAN\\dc01$",
+   "Channel": "Security",
+   "ClassId": "",
+   "EAPType": "",
+   "EventID": 4688,
+   "LogonID": "",
+   "NASPort": "",
+   "NewDate": "",
+   "NewTime": "",
+   "Process": "appidcertstorecheck.exe",
+   "Subject": "",
+   "TableId": "",
+   "Version": 2,
+   "Activity": "4688 - A new process has been created.",
+   "Computer": "dc01.corp.mizanchain.com",
+   "DeviceId": "",
+   "FileHash": "",
+   "FilePath": "",
+   "HandleId": "",
+   "HomePath": "",
+   "Keywords": "0x8020000000000000",
+   "NewValue": "",
+   "OldValue": "",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "ClassName": "",
+   "DCDNSName": "",
+   "DomainSid": "",
+   "ErrorCode": null,
+   "EventData": "",
+   "IpAddress": "",
+   "KeyLength": null,
+   "LogonGuid": "",
+   "LogonType": null,
+   "MemberSid": "",
+   "NewRemark": "",
+   "OldRemark": "",
+   "ProcessId": "0x990",
+   "RequestId": "",
+   "Requester": "",
+   "ShareName": "",
+   "SubStatus": "",
+   "TargetSid": "",
+   "VendorIds": "",
+   "AccessList": "",
+   "AccessMask": "",
+   "Attributes": "",
+   "CategoryId": "",
+   "ClientName": "",
+   "DomainName": "",
+   "LogonHours": "",
+   "MemberName": "",
+   "ObjectName": "",
+   "ObjectType": "",
+   "Properties": "",
+   "RemotePort": "",
+   "ScriptPath": "",
+   "SidHistory": "",
+   "TargetInfo": "",
+   "TargetUser": "",
+   "AccountName": "",
+   "AccountType": "Machine",
+   "CommandLine": "\"C:\\Windows\\system32\\appidcertstorecheck.exe\"",
+   "Correlation": "",
+   "DisplayName": "",
+   "Disposition": "",
+   "ForceLogoff": "",
+   "HardwareIds": "",
+   "NASPortType": "",
+   "NewMaxUsers": "",
+   "NewUacValue": "",
+   "OldMaxUsers": "",
+   "OldUacValue": "",
+   "PackageName": "",
+   "ProcessName": "",
+   "ProfilePath": "",
+   "RowsDeleted": "",
+   "ServiceName": "",
+   "ServiceType": "",
+   "SessionName": "",
+   "TemplateOID": "",
+   "Workstation": "",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/dc01",
+   "AccessReason": "",
+   "MachineLogon": "",
+   "NewProcessId": "0x1020",
+   "NewValueType": "",
+   "ObjectServer": "",
+   "OldValueType": "",
+   "PartitionKey": "",
+   "PreviousDate": "",
+   "PreviousTime": "",
+   "SourceSystem": "OpsManager",
+   "SystemUserId": "N/A",
+   "AccountDomain": "",
+   "ClientAddress": "",
+   "CompatibleIds": "",
+   "ElevatedToken": "",
+   "EventOriginId": "526ebbd4-4688-486a-b82a-3336b9c662fd",
+   "EventRecordId": "479175",
+   "FailureReason": "",
+   "HomeDirectory": "",
+   "InterfaceUuid": "",
+   "LmPackageName": "",
+   "LoggingResult": "",
+   "LogonTypeName": "",
+   "NASIdentifier": "",
+   "NewShareFlags": "",
+   "OldShareFlags": "",
+   "OperationType": "",
+   "PrivilegeList": "",
+   "SubcategoryId": "",
+   "TargetAccount": "NT AUTHORITY\\LOCAL SERVICE",
+   "TargetLogonId": "0x3e5",
+   "TargetUserSid": "S-1-5-19",
+   "TimeCollected": "2026-12-06T02:17:33.478533Z",
+   "TimeGenerated": "2026-12-06T02:02:30.3412233Z",
+   "AccountExpires": "",
+   "AdditionalInfo": "",
+   "AzureTableName": "",
+   "EventLevelName": "LogAlways",
+   "FilePathNoUser": "",
+   "MandatoryLabel": "S-1-16-16384",
+   "MaxPasswordAge": "",
+   "MinPasswordAge": "",
+   "NASIPv4Address": "",
+   "NASIPv6Address": "",
+   "NewProcessName": "C:\\Windows\\System32\\appidcertstorecheck.exe",
+   "OemInformation": "",
+   "PrimaryGroupId": "",
+   "SamAccountName": "",
+   "ServiceAccount": "",
+   "ShareLocalPath": "",
+   "StorageAccount": "",
+   "SubjectAccount": "MIZAN\\dc01$",
+   "SubjectLogonId": "0x3e7",
+   "SubjectUserSid": "S-1-5-18",
+   "SystemThreadId": 4472,
+   "TargetUserName": "LOCAL SERVICE",
+   "UserParameters": "",
+   "VirtualAccount": "",
+   "AdditionalInfo2": "",
+   "AuditsDiscarded": null,
+   "CAPublicKeyHash": "",
+   "CalledStationID": "",
+   "CallerProcessId": "",
+   "ClientIPAddress": "",
+   "EventSourceName": "Microsoft-Windows-Security-Auditing",
+   "GroupMembership": "",
+   "LockoutDuration": "",
+   "MixedDomainMode": "",
+   "ObjectValueName": "",
+   "PasswordLastSet": "",
+   "ProxyPolicyName": "",
+   "QuarantineState": "",
+   "RemoteIpAddress": "",
+   "ServiceFileName": "",
+   "SubcategoryGuid": "",
+   "SubjectUserName": "dc01$",
+   "SystemProcessId": 4,
+   "TargetLogonGuid": "",
+   "TemplateContent": "",
+   "TemplateVersion": "",
+   "WorkstationName": "",
+   "CallingStationID": "",
+   "LockoutThreshold": "",
+   "LogonProcessName": "",
+   "MachineInventory": "",
+   "ProtocolSequence": "",
+   "ServiceStartType": null,
+   "SourceComputerId": "526ebbd4-4688-486a-b82a-3336b9c662fc",
+   "TargetDomainName": "NT AUTHORITY",
+   "TargetServerName": "",
+   "UserWorkstations": "",
+   "AzureDeploymentID": "",
+   "CACertificateHash": "",
+   "CallerProcessName": "",
+   "DeviceDescription": "",
+   "MinPasswordLength": "",
+   "NetworkPolicyName": "",
+   "ParentProcessName": "C:\\Windows\\System32\\svchost.exe",
+   "QuarantineHelpURL": "",
+   "SubjectDomainName": "MIZAN",
+   "SubjectMachineSID": "",
+   "UserPrincipalName": "",
+   "AuditPolicyChanges": "",
+   "AuthenticationType": "",
+   "ImpersonationLevel": "",
+   "PasswordProperties": "",
+   "RelativeTargetName": "",
+   "SecurityDescriptor": "",
+   "SubjectMachineName": "",
+   "TokenElevationType": "%%1936",
+   "UserAccountControl": "",
+   "AllowedToDelegateTo": "",
+   "AuthenticationLevel": null,
+   "DomainPolicyChanged": "",
+   "LocationInformation": "",
+   "MachineAccountQuota": "",
+   "ManagementGroupName": "AOI-e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "QuarantineSessionID": "",
+   "RestrictedAdminMode": "",
+   "TargetLinkedLogonId": "",
+   "TransmittedServices": "",
+   "AuthenticationServer": "",
+   "PrivateKeyUsageCount": "",
+   "SubjectKeyIdentifier": "",
+   "TemplateDSObjectFQDN": "",
+   "TemplateInternalName": "",
+   "AuthenticationService": null,
+   "DomainBehaviorVersion": "",
+   "PasswordHistoryLength": "",
+   "TemplateSchemaVersion": "",
+   "AuthenticationProvider": "",
+   "TargetOutboundUserName": "",
+   "CertificateDatabaseHash": "",
+   "ExtendedQuarantineState": "",
+   "AccountSessionIdentifier": "",
+   "LockoutObservationWindow": "",
+   "TargetOutboundDomainName": "",
+   "AuthenticationPackageName": "",
+   "QuarantineSessionIdentifier": "",
+   "QuarantineSystemHealthResult": "",
+   "FullyQualifiedSubjectUserName": "",
+   "FullyQualifiedSubjectMachineName": ""
+  }
+ },
+ {
+  "name": "sentinel-4624",
+  "table": "law_mizan_soc.securityevent",
+  "id": 23050,
+  "ts": "2026-12-06 02:36:59.60509+00",
+  "doc": {
+   "MG": "00000000-0000-0000-0000-000000000001",
+   "Fqbn": "",
+   "Task": 12544,
+   "Type": "SecurityEvent",
+   "Level": "0",
+   "Filter": "",
+   "IpPort": "54536",
+   "Opcode": "0",
+   "RowKey": "",
+   "Status": "",
+   "Account": "CORP.MIZANCHAIN.COM\\WS05$",
+   "Channel": "Security",
+   "ClassId": "",
+   "EAPType": "",
+   "EventID": 4624,
+   "LogonID": "",
+   "NASPort": "",
+   "NewDate": "",
+   "NewTime": "",
+   "Process": "-",
+   "Subject": "",
+   "TableId": "",
+   "Version": 3,
+   "Activity": "4624 - An account was successfully logged on.",
+   "Computer": "dc01.corp.mizanchain.com",
+   "DeviceId": "",
+   "FileHash": "",
+   "FilePath": "",
+   "HandleId": "",
+   "HomePath": "",
+   "Keywords": "0x8020000000000000",
+   "NewValue": "",
+   "OldValue": "",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "ClassName": "",
+   "DCDNSName": "",
+   "DomainSid": "",
+   "ErrorCode": null,
+   "EventData": "",
+   "IpAddress": "10.10.2.14",
+   "KeyLength": 0,
+   "LogonGuid": "21b9c55c-6548-c99d-262e-014ca0f7501a",
+   "LogonType": 3,
+   "MemberSid": "",
+   "NewRemark": "",
+   "OldRemark": "",
+   "ProcessId": "0x0",
+   "RequestId": "",
+   "Requester": "",
+   "ShareName": "",
+   "SubStatus": "",
+   "TargetSid": "",
+   "VendorIds": "",
+   "AccessList": "",
+   "AccessMask": "",
+   "Attributes": "",
+   "CategoryId": "",
+   "ClientName": "",
+   "DomainName": "",
+   "LogonHours": "",
+   "MemberName": "",
+   "ObjectName": "",
+   "ObjectType": "",
+   "Properties": "",
+   "RemotePort": "",
+   "ScriptPath": "",
+   "SidHistory": "",
+   "TargetInfo": "",
+   "TargetUser": "",
+   "AccountName": "",
+   "AccountType": "Machine",
+   "CommandLine": "",
+   "Correlation": "{b954c377-c0df-41b2-8d1f-77603ad57255}",
+   "DisplayName": "",
+   "Disposition": "",
+   "ForceLogoff": "",
+   "HardwareIds": "",
+   "NASPortType": "",
+   "NewMaxUsers": "",
+   "NewUacValue": "",
+   "OldMaxUsers": "",
+   "OldUacValue": "",
+   "PackageName": "",
+   "ProcessName": "-",
+   "ProfilePath": "",
+   "RowsDeleted": "",
+   "ServiceName": "",
+   "ServiceType": "",
+   "SessionName": "",
+   "TemplateOID": "",
+   "Workstation": "",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/dc01",
+   "AccessReason": "",
+   "MachineLogon": "",
+   "NewProcessId": "",
+   "NewValueType": "",
+   "ObjectServer": "",
+   "OldValueType": "",
+   "PartitionKey": "",
+   "PreviousDate": "",
+   "PreviousTime": "",
+   "SourceSystem": "OpsManager",
+   "SystemUserId": "N/A",
+   "AccountDomain": "",
+   "ClientAddress": "",
+   "CompatibleIds": "",
+   "ElevatedToken": "%%1842",
+   "EventOriginId": "526ebbd4-4688-486a-b82a-3336b9c662fd",
+   "EventRecordId": "494868",
+   "FailureReason": "",
+   "HomeDirectory": "",
+   "InterfaceUuid": "",
+   "LmPackageName": "-",
+   "LoggingResult": "",
+   "LogonTypeName": "3 - Network",
+   "NASIdentifier": "",
+   "NewShareFlags": "",
+   "OldShareFlags": "",
+   "OperationType": "",
+   "PrivilegeList": "",
+   "SubcategoryId": "",
+   "TargetAccount": "CORP.MIZANCHAIN.COM\\WS05$",
+   "TargetLogonId": "0xcec1e8",
+   "TargetUserSid": "S-1-5-21-2125119760-3374649821-188723107-1142",
+   "TimeCollected": "2026-12-06T02:37:13.1026749Z",
+   "TimeGenerated": "2026-12-06T02:36:59.6050901Z",
+   "AccountExpires": "",
+   "AdditionalInfo": "",
+   "AzureTableName": "",
+   "EventLevelName": "LogAlways",
+   "FilePathNoUser": "",
+   "MandatoryLabel": "",
+   "MaxPasswordAge": "",
+   "MinPasswordAge": "",
+   "NASIPv4Address": "",
+   "NASIPv6Address": "",
+   "NewProcessName": "",
+   "OemInformation": "",
+   "PrimaryGroupId": "",
+   "SamAccountName": "",
+   "ServiceAccount": "",
+   "ShareLocalPath": "",
+   "StorageAccount": "",
+   "SubjectAccount": "-\\-",
+   "SubjectLogonId": "0x0",
+   "SubjectUserSid": "S-1-0-0",
+   "SystemThreadId": 1168,
+   "TargetUserName": "WS05$",
+   "UserParameters": "",
+   "VirtualAccount": "%%1843",
+   "AdditionalInfo2": "",
+   "AuditsDiscarded": null,
+   "CAPublicKeyHash": "",
+   "CalledStationID": "",
+   "CallerProcessId": "",
+   "ClientIPAddress": "",
+   "EventSourceName": "Microsoft-Windows-Security-Auditing",
+   "GroupMembership": "",
+   "LockoutDuration": "",
+   "MixedDomainMode": "",
+   "ObjectValueName": "",
+   "PasswordLastSet": "",
+   "ProxyPolicyName": "",
+   "QuarantineState": "",
+   "RemoteIpAddress": "",
+   "ServiceFileName": "",
+   "SubcategoryGuid": "",
+   "SubjectUserName": "-",
+   "SystemProcessId": 956,
+   "TargetLogonGuid": "",
+   "TemplateContent": "",
+   "TemplateVersion": "",
+   "WorkstationName": "-",
+   "CallingStationID": "",
+   "LockoutThreshold": "",
+   "LogonProcessName": "Kerberos",
+   "MachineInventory": "",
+   "ProtocolSequence": "",
+   "ServiceStartType": null,
+   "SourceComputerId": "526ebbd4-4688-486a-b82a-3336b9c662fc",
+   "TargetDomainName": "CORP.MIZANCHAIN.COM",
+   "TargetServerName": "",
+   "UserWorkstations": "",
+   "AzureDeploymentID": "",
+   "CACertificateHash": "",
+   "CallerProcessName": "",
+   "DeviceDescription": "",
+   "MinPasswordLength": "",
+   "NetworkPolicyName": "",
+   "ParentProcessName": "",
+   "QuarantineHelpURL": "",
+   "SubjectDomainName": "-",
+   "SubjectMachineSID": "",
+   "UserPrincipalName": "",
+   "AuditPolicyChanges": "",
+   "AuthenticationType": "",
+   "ImpersonationLevel": "%%1833",
+   "PasswordProperties": "",
+   "RelativeTargetName": "",
+   "SecurityDescriptor": "",
+   "SubjectMachineName": "",
+   "TokenElevationType": "",
+   "UserAccountControl": "",
+   "AllowedToDelegateTo": "",
+   "AuthenticationLevel": null,
+   "DomainPolicyChanged": "",
+   "LocationInformation": "",
+   "MachineAccountQuota": "",
+   "ManagementGroupName": "AOI-e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "QuarantineSessionID": "",
+   "RestrictedAdminMode": "-",
+   "TargetLinkedLogonId": "0x0",
+   "TransmittedServices": "-",
+   "AuthenticationServer": "",
+   "PrivateKeyUsageCount": "",
+   "SubjectKeyIdentifier": "",
+   "TemplateDSObjectFQDN": "",
+   "TemplateInternalName": "",
+   "AuthenticationService": null,
+   "DomainBehaviorVersion": "",
+   "PasswordHistoryLength": "",
+   "TemplateSchemaVersion": "",
+   "AuthenticationProvider": "",
+   "TargetOutboundUserName": "-",
+   "CertificateDatabaseHash": "",
+   "ExtendedQuarantineState": "",
+   "AccountSessionIdentifier": "",
+   "LockoutObservationWindow": "",
+   "TargetOutboundDomainName": "-",
+   "AuthenticationPackageName": "Kerberos",
+   "QuarantineSessionIdentifier": "",
+   "QuarantineSystemHealthResult": "",
+   "FullyQualifiedSubjectUserName": "",
+   "FullyQualifiedSubjectMachineName": ""
+  }
+ },
+ {
+  "name": "elastic-4688",
+  "table": "elastic.system_security",
+  "id": 632,
+  "ts": "2026-12-07 15:48:20.366+00",
+  "doc": {
+   "ecs": {
+    "version": "8.11.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "host": {
+    "id": "9e64b91a-4ad9-4d24-8629-91710406e563",
+    "ip": [
+     "fe80::d9c9:4b98:b996:7f5d",
+     "10.10.1.25"
+    ],
+    "os": {
+     "name": "Windows Server 2025 Datacenter",
+     "type": "windows",
+     "build": "26100.33828",
+     "family": "windows",
+     "kernel": "10.0.26100.33828 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "7C-1E-52-22-25-19"
+    ],
+    "name": "ca01",
+    "hostname": "ca01",
+    "architecture": "x86_64"
+   },
+   "tags": [
+    "_geoip_database_unavailable_GeoLite2-City.mmdb",
+    "_geoip_database_unavailable_GeoLite2-ASN.mmdb"
+   ],
+   "user": {
+    "id": "S-1-5-18",
+    "name": "ca01$",
+    "domain": "MIZAN",
+    "effective": {
+     "id": "S-1-0-0"
+    }
+   },
+   "agent": {
+    "id": "d0cfbc51-2b9d-462f-8912-c38a5b60181d",
+    "name": "ca01",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "bbcd201e-6256-4f31-bce3-80f1f0fe1d20"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_E2bs_v5"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "c48cafb0-2374-4625-ae7f-e1554fffd5ba",
+     "name": "ca01"
+    },
+    "provider": "azure"
+   },
+   "event": {
+    "code": "4688",
+    "kind": "event",
+    "type": [
+     "start"
+    ],
+    "action": "created-process",
+    "module": "system",
+    "created": "2026-12-07T15:48:21.620Z",
+    "dataset": "system.security",
+    "outcome": "success",
+    "category": [
+     "process"
+    ],
+    "ingested": "2026-12-07T15:48:23Z",
+    "provider": "Microsoft-Windows-Security-Auditing",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "winlog": {
+    "task": "Process Creation",
+    "logon": {
+     "id": "0x3e7"
+    },
+    "opcode": "Info",
+    "channel": "Security",
+    "process": {
+     "pid": 4,
+     "thread": {
+      "id": 1940
+     }
+    },
+    "version": 2,
+    "event_id": "4688",
+    "keywords": [
+     "Audit Success"
+    ],
+    "record_id": "379932",
+    "event_data": {
+     "ProcessId": "0xfa4",
+     "CommandLine": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1",
+     "TargetLogonId": "0x0",
+     "TargetUserSid": "S-1-0-0",
+     "MandatoryLabel": "S-1-16-16384",
+     "SubjectLogonId": "0x3e7",
+     "SubjectUserSid": "S-1-5-18",
+     "SubjectUserName": "ca01$",
+     "SubjectDomainName": "MIZAN",
+     "TokenElevationType": "TokenElevationTypeDefault (1)"
+    },
+    "computer_name": "ca01.corp.mizanchain.com",
+    "provider_guid": "{54849625-5478-4994-A5BA-3E3B0328C30D}",
+    "provider_name": "Microsoft-Windows-Security-Auditing"
+   },
+   "message": "A new process has been created.\n\nCreator Subject:\n\tSecurity ID:\t\tS-1-5-18\n\tAccount Name:\t\tca01$\n\tAccount Domain:\t\tMIZAN\n\tLogon ID:\t\t0x3e7\n\nTarget Subject:\n\tSecurity ID:\t\tS-1-0-0\n\tAccount Name:\t\t-\n\tAccount Domain:\t\t-\n\tLogon ID:\t\t0x0\n\nProcess Information:\n\tNew Process ID:\t\t0x165c\n\tNew Process Name:\tC:\\Windows\\System32\\conhost.exe\n\tToken Elevation Type:\tTokenElevationTypeDefault (1)\n\tMandatory Label:\t\tS-1-16-16384\n\tCreator Process ID:\t0xfa4\n\tCreator Process Name:\tC:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\n\tProcess Command Line:\t\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1\n\nToken Elevation Type indicates the type of token that was assigned to the new process in accordance with User Account Control policy.\n\nType 1 is a full token with no privileges removed or groups disabled.  A full token is only used if User Account Control is disabled or if the user is the built-in Administrator account or a service account.\n\nType 2 is an elevated token with no privileges removed or groups disabled.  An elevated token is used when User Account Control is enabled and the user chooses to start the program using Run as administrator.  An elevated token is also used when an application is configured to always require administrative privilege or to always require maximum privilege, and the user is a member of the Administrators group.\n\nType 3 is a limited token with administrative privileges removed and administrative groups disabled.  The limited token is used when User Account Control is enabled, the application does not require administrative privilege, and the user does not choose to start the program using Run as administrator.",
+   "process": {
+    "pid": 5724,
+    "args": [
+     "\\??\\C:\\Windows\\system32\\conhost.exe",
+     "0xffffffff",
+     "-ForceV1"
+    ],
+    "name": "conhost.exe",
+    "parent": {
+     "pid": 4004,
+     "name": "powershell.exe",
+     "executable": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"
+    },
+    "args_count": 3,
+    "executable": "C:\\Windows\\System32\\conhost.exe",
+    "command_line": "\\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1"
+   },
+   "related": {
+    "user": [
+     "ca01$"
+    ]
+   },
+   "@timestamp": "2026-12-07T15:48:20.366Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "system.security",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "d0cfbc51-2b9d-462f-8912-c38a5b60181d",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "elastic-4624",
+  "table": "elastic.system_security",
+  "id": 62007,
+  "ts": "2026-12-07 15:20:20.79+00",
+  "doc": {
+   "ecs": {
+    "version": "8.11.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "host": {
+    "id": "c2a8f070-c433-415e-b864-b55bc35c406e",
+    "ip": [
+     "fe80::d101:4467:bc00:6f54",
+     "10.10.2.13"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "38-33-C5-D1-59-34"
+    ],
+    "name": "ws04",
+    "hostname": "ws04",
+    "architecture": "x86_64"
+   },
+   "tags": [
+    "_geoip_database_unavailable_GeoLite2-City.mmdb",
+    "_geoip_database_unavailable_GeoLite2-ASN.mmdb"
+   ],
+   "user": {
+    "id": "S-1-5-18",
+    "name": "SYSTEM",
+    "domain": "NT AUTHORITY"
+   },
+   "agent": {
+    "id": "4edb3edd-d09b-4845-9f04-0ba9b32dc19c",
+    "name": "ws04",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "a55b4975-bd1b-439f-b45c-a1b87112323d"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_D2s_v6"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "e348da14-ef7c-4905-953d-95a23c4e427b",
+     "name": "ws04"
+    },
+    "provider": "azure"
+   },
+   "event": {
+    "code": "4624",
+    "kind": "event",
+    "type": [
+     "start"
+    ],
+    "action": "logged-in",
+    "module": "system",
+    "created": "2026-12-07T15:20:21.682Z",
+    "dataset": "system.security",
+    "outcome": "success",
+    "category": [
+     "authentication"
+    ],
+    "ingested": "2026-12-07T15:20:25Z",
+    "provider": "Microsoft-Windows-Security-Auditing",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "winlog": {
+    "task": "Logon",
+    "logon": {
+     "id": "0x3e7",
+     "type": "Service"
+    },
+    "opcode": "Info",
+    "channel": "Security",
+    "process": {
+     "pid": 968,
+     "thread": {
+      "id": 496
+     }
+    },
+    "version": 3,
+    "event_id": "4624",
+    "keywords": [
+     "Audit Success"
+    ],
+    "record_id": "665876",
+    "event_data": {
+     "KeyLength": "0",
+     "LogonType": "5",
+     "ElevatedToken": "Yes",
+     "TargetLogonId": "0x3e7",
+     "TargetUserSid": "S-1-5-18",
+     "SubjectLogonId": "0x3e7",
+     "SubjectUserSid": "S-1-5-18",
+     "TargetUserName": "SYSTEM",
+     "VirtualAccount": "No",
+     "SubjectUserName": "ws04$",
+     "LogonProcessName": "Advapi  ",
+     "TargetDomainName": "NT AUTHORITY",
+     "SubjectDomainName": "MIZAN",
+     "ImpersonationLevel": "Impersonation",
+     "TargetLinkedLogonId": "0x0",
+     "AuthenticationPackageName": "Negotiate"
+    },
+    "activity_id": "{A341F614-01A5-4F01-AE5A-A4DECC9FB28E}",
+    "computer_name": "ws04.corp.mizanchain.com",
+    "provider_guid": "{54849625-5478-4994-A5BA-3E3B0328C30D}",
+    "provider_name": "Microsoft-Windows-Security-Auditing"
+   },
+   "message": "An account was successfully logged on.\n\nSubject:\n\tSecurity ID:\t\tS-1-5-18\n\tAccount Name:\t\tws04$\n\tAccount Domain:\t\tMIZAN\n\tLogon ID:\t\t0x3e7\n\nLogon Information:\n\tLogon Type:\t\t5\n\tRestricted Admin Mode:\t-\n\tRemote Credential Guard:\t-\n\tVirtual Account:\t\tNo\n\tElevated Token:\t\tYes\n\nImpersonation Level:\t\tImpersonation\n\nNew Logon:\n\tSecurity ID:\t\tS-1-5-18\n\tAccount Name:\t\tSYSTEM\n\tAccount Domain:\t\tNT AUTHORITY\n\tLogon ID:\t\t0x3e7\n\tLinked Logon ID:\t\t0x0\n\tNetwork Account Name:\t-\n\tNetwork Account Domain:\t-\n\tLogon GUID:\t\t{00000000-0000-0000-0000-000000000000}\n\nProcess Information:\n\tProcess ID:\t\t0x3ac\n\tProcess Name:\t\tC:\\Windows\\System32\\services.exe\n\nNetwork Information:\n\tWorkstation Name:\t-\n\tSource Network Address:\t-\n\tSource Port:\t\t-\n\nDetailed Authentication Information:\n\tLogon Process:\t\tAdvapi  \n\tAuthentication Package:\tNegotiate\n\tTransited Services:\t-\n\tPackage Name (NTLM only):\t-\n\tKey Length:\t\t0\n\nThis event is generated when a logon session is created. It is generated on the computer that was accessed.\n\nThe subject fields indicate the account on the local system which requested the logon. This is most commonly a service such as the Server service, or a local process such as Winlogon.exe or Services.exe.\n\nThe logon type field indicates the kind of logon that occurred. The most common types are 2 (interactive) and 3 (network).\n\nThe New Logon fields indicate the account for whom the new logon was created, i.e. the account that was logged on.\n\nThe network fields indicate where a remote logon request originated. Workstation name is not always available and may be left blank in some cases.\n\nThe impersonation level field indicates the extent to which a process in the logon session can impersonate.\n\nThe authentication information fields provide detailed information about this specific logon request.\n\t- Logon GUID is a unique identifier that can be used to correlate this event with a KDC event.\n\t- Transited services indicate which intermediate services have participated in this logon request.\n\t- Package name indicates which sub-protocol was used among the NTLM protocols.\n\t- Key length indicates the length of the generated session key. This will be 0 if no session key was requested.",
+   "process": {
+    "pid": 940,
+    "name": "services.exe",
+    "executable": "C:\\Windows\\System32\\services.exe"
+   },
+   "related": {
+    "user": [
+     "SYSTEM",
+     "ws04$"
+    ]
+   },
+   "@timestamp": "2026-12-07T15:20:20.790Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "system.security",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "4edb3edd-d09b-4845-9f04-0ba9b32dc19c",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "elastic-5156",
+  "table": "elastic.system_security",
+  "id": 588,
+  "ts": "2026-12-07 15:48:33.249+00",
+  "doc": {
+   "ecs": {
+    "version": "8.11.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "host": {
+    "id": "07ee74c2-8c34-41e3-9be8-c3da2d105736",
+    "ip": [
+     "fe80::1de4:562b:8b12:1016",
+     "10.10.2.12"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "E4-FA-DE-1C-03-52"
+    ],
+    "name": "ws03",
+    "hostname": "ws03",
+    "architecture": "x86_64"
+   },
+   "tags": [
+    "_geoip_database_unavailable_GeoLite2-City.mmdb",
+    "_geoip_database_unavailable_GeoLite2-ASN.mmdb"
+   ],
+   "agent": {
+    "id": "3e67e3ba-2038-427a-b030-c763f84ceb24",
+    "name": "ws03",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "506d66df-8871-40ac-a44b-2741fd905cbf"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_D2s_v6"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "17c88174-fce1-4757-9e88-502e3270e6a9",
+     "name": "ws03"
+    },
+    "provider": "azure"
+   },
+   "event": {
+    "code": "5156",
+    "kind": "event",
+    "type": [
+     "connection",
+     "info",
+     "allowed"
+    ],
+    "action": "windows-firewall-connection",
+    "module": "system",
+    "created": "2026-12-07T15:48:35.078Z",
+    "dataset": "system.security",
+    "outcome": "success",
+    "category": [
+     "network"
+    ],
+    "ingested": "2026-12-07T15:48:45Z",
+    "provider": "Microsoft-Windows-Security-Auditing",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "source": {
+    "ip": "10.10.2.12",
+    "port": 57447
+   },
+   "winlog": {
+    "task": "Filtering Platform Connection",
+    "opcode": "Info",
+    "channel": "Security",
+    "process": {
+     "pid": 4,
+     "thread": {
+      "id": 2580
+     }
+    },
+    "version": 1,
+    "event_id": "5156",
+    "keywords": [
+     "Audit Success"
+    ],
+    "record_id": "536575",
+    "event_data": {
+     "Protocol": "6",
+     "Direction": "Outbound",
+     "LayerName": "Connect",
+     "LayerRTID": "48",
+     "ProcessId": "9248",
+     "FilterRTID": "74605",
+     "FilterOrigin": "Unknown",
+     "RemoteUserID": "S-1-0-0",
+     "InterfaceIndex": "13",
+     "RemoteMachineID": "S-1-0-0",
+     "RemoteUserDescription": "Nobody",
+     "RemoteMachineDescription": "Nobody"
+    },
+    "computer_name": "ws03.corp.mizanchain.com",
+    "provider_guid": "{54849625-5478-4994-A5BA-3E3B0328C30D}",
+    "provider_name": "Microsoft-Windows-Security-Auditing"
+   },
+   "message": "The Windows Filtering Platform has permitted a connection.\n\nApplication Information:\n\tProcess ID:\t\t9248\n\tApplication Name:\t\\device\\harddiskvolume4\\program files\\elastic\\agent\\data\\elastic-agent-9.3.8-6fa41f\\components\\elastic-otel-collector.exe\n\nNetwork Information:\n\tDirection:\t\tOutbound\n\tSource Address:\t\t10.10.2.12\n\tSource Port:\t\t57447\n\tDestination Address:\t191.215.36.104\n\tDestination Port:\t\t443\n\tProtocol:\t\t6\n\tInterface Index:\t\t13\n\nFilter Information:\n\tFilter Origin:\t\tUnknown\n\tFilter Run-Time ID:\t74605\n\tLayer Name:\t\tConnect\n\tLayer Run-Time ID:\t48\n\tRemote User ID:\t\tS-1-0-0\n\tRemote Machine ID:\tS-1-0-0",
+   "network": {
+    "transport": "tcp",
+    "iana_number": "6",
+    "community_id": "1:SjooL+7gHgdIpDmKoOwxD2J1bFU="
+   },
+   "process": {
+    "name": "elastic-otel-collector.exe",
+    "executable": "\\device\\harddiskvolume4\\program files\\elastic\\agent\\data\\elastic-agent-9.3.8-6fa41f\\components\\elastic-otel-collector.exe"
+   },
+   "related": {
+    "ip": [
+     "191.215.36.104",
+     "10.10.2.12"
+    ]
+   },
+   "@timestamp": "2026-12-07T15:48:33.249Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "system.security",
+    "namespace": "mizan"
+   },
+   "destination": {
+    "ip": "191.215.36.104",
+    "port": 443
+   },
+   "elastic_agent": {
+    "id": "3e67e3ba-2038-427a-b030-c763f84ceb24",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "sysmon-1",
+  "table": "elastic.windows_sysmon_operational",
+  "id": 1134,
+  "ts": "2026-12-07 12:48:00.454+00",
+  "doc": {
+   "ecs": {
+    "version": "8.17.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "host": {
+    "id": "07ee74c2-8c34-41e3-9be8-c3da2d105736",
+    "ip": [
+     "fe80::1de4:562b:8b12:1016",
+     "10.10.2.12"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "E4-FA-DE-1C-03-52"
+    ],
+    "name": "ws03",
+    "hostname": "ws03",
+    "architecture": "x86_64"
+   },
+   "user": {
+    "id": "S-1-5-18",
+    "name": "SYSTEM",
+    "domain": "NT AUTHORITY"
+   },
+   "agent": {
+    "id": "3e67e3ba-2038-427a-b030-c763f84ceb24",
+    "name": "ws03",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "506d66df-8871-40ac-a44b-2741fd905cbf"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_D2s_v6"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "17c88174-fce1-4757-9e88-502e3270e6a9",
+     "name": "ws03"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "code": "1",
+    "kind": "event",
+    "type": [
+     "start"
+    ],
+    "action": "Process creation",
+    "created": "2026-12-07T12:48:01.931Z",
+    "dataset": "windows.sysmon_operational",
+    "category": [
+     "process"
+    ],
+    "ingested": "2026-12-07T12:48:03Z",
+    "provider": "Microsoft-Windows-Sysmon",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "winlog": {
+    "task": "Process Create (rule: ProcessCreate)",
+    "user": {
+     "name": "SYSTEM",
+     "type": "User",
+     "domain": "NT AUTHORITY",
+     "identifier": "S-1-5-18"
+    },
+    "opcode": "Info",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "process": {
+     "pid": 3828,
+     "thread": {
+      "id": 4948
+     }
+    },
+    "version": 5,
+    "event_id": "1",
+    "record_id": "129006",
+    "event_data": {
+     "Company": "Microsoft Corporation",
+     "LogonId": "0x3e7",
+     "Product": "Microsoft\u00ae Windows\u00ae Operating System",
+     "LogonGuid": "{07EE74C2-25D5-6B16-E703-000000000000}",
+     "ParentUser": "NT AUTHORITY\\SYSTEM",
+     "Description": "Host Process for Windows Services",
+     "FileVersion": "10.0.26100.8737 (WinBuild.160101.0800)",
+     "IntegrityLevel": "System",
+     "TerminalSessionId": "0"
+    },
+    "computer_name": "ws03.corp.mizanchain.com",
+    "provider_guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+    "provider_name": "Microsoft-Windows-Sysmon"
+   },
+   "message": "Process Create:\nRuleName: -\nUtcTime: 2026-12-07 12:48:00.454\nProcessGuid: {07EE74C2-AB00-6B16-F909-000000000900}\nProcessId: 10152\nImage: C:\\Windows\\System32\\svchost.exe\nFileVersion: 10.0.26100.8737 (WinBuild.160101.0800)\nDescription: Host Process for Windows Services\nProduct: Microsoft\u00ae Windows\u00ae Operating System\nCompany: Microsoft Corporation\nOriginalFileName: svchost.exe\nCommandLine: C:\\Windows\\system32\\svchost.exe -k wsappx -p -s AppXSvc\nCurrentDirectory: C:\\Windows\\system32\\\nUser: NT AUTHORITY\\SYSTEM\nLogonGuid: {07EE74C2-25D5-6B16-E703-000000000000}\nLogonId: 0x3e7\nTerminalSessionId: 0\nIntegrityLevel: System\nHashes: SHA256=1222A44A5FDB4EFDE4DFCB41093648627950E7EC02D8667F1C26CCAE31D922E2,IMPHASH=DE43BD45CC98C143357416C7519ECCFD\nParentProcessGuid: {07EE74C2-25D4-6B16-0C00-000000000900}\nParentProcessId: 892\nParentImage: C:\\Windows\\System32\\services.exe\nParentCommandLine: C:\\Windows\\system32\\services.exe\nParentUser: NT AUTHORITY\\SYSTEM",
+   "process": {
+    "pe": {
+     "company": "Microsoft Corporation",
+     "imphash": "de43bd45cc98c143357416c7519eccfd",
+     "product": "Microsoft\u00ae Windows\u00ae Operating System",
+     "description": "Host Process for Windows Services",
+     "file_version": "10.0.26100.8737 (WinBuild.160101.0800)",
+     "original_file_name": "svchost.exe"
+    },
+    "pid": 10152,
+    "args": [
+     "C:\\Windows\\system32\\svchost.exe",
+     "-k",
+     "wsappx",
+     "-p",
+     "-s",
+     "AppXSvc"
+    ],
+    "hash": {
+     "sha256": "1222a44a5fdb4efde4dfcb41093648627950e7ec02d8667f1c26ccae31d922e2"
+    },
+    "name": "svchost.exe",
+    "parent": {
+     "pid": 892,
+     "args": [
+      "C:\\Windows\\system32\\services.exe"
+     ],
+     "name": "services.exe",
+     "entity_id": "{07EE74C2-25D4-6B16-0C00-000000000900}",
+     "args_count": 1,
+     "executable": "C:\\Windows\\System32\\services.exe",
+     "command_line": "C:\\Windows\\system32\\services.exe"
+    },
+    "entity_id": "{07EE74C2-AB00-6B16-F909-000000000900}",
+    "args_count": 6,
+    "executable": "C:\\Windows\\System32\\svchost.exe",
+    "command_line": "C:\\Windows\\system32\\svchost.exe -k wsappx -p -s AppXSvc",
+    "working_directory": "C:\\Windows\\system32\\"
+   },
+   "related": {
+    "hash": [
+     "1222a44a5fdb4efde4dfcb41093648627950e7ec02d8667f1c26ccae31d922e2",
+     "de43bd45cc98c143357416c7519eccfd"
+    ],
+    "user": [
+     "SYSTEM"
+    ]
+   },
+   "@timestamp": "2026-12-07T12:48:00.454Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "windows.sysmon_operational",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "3e67e3ba-2038-427a-b030-c763f84ceb24",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "sysmon-3",
+  "table": "elastic.windows_sysmon_operational",
+  "id": 3389,
+  "ts": "2026-12-07 12:39:34.551+00",
+  "doc": {
+   "ecs": {
+    "version": "8.17.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "host": {
+    "id": "58deb2f7-8427-4886-afa4-47973868ca56",
+    "ip": [
+     "fe80::da79:fe33:cb9d:e5d",
+     "10.10.2.14"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "70-A8-A5-52-5D-27"
+    ],
+    "name": "ws05",
+    "hostname": "ws05",
+    "architecture": "x86_64"
+   },
+   "rule": {
+    "name": "include"
+   },
+   "user": {
+    "id": "S-1-5-18"
+   },
+   "agent": {
+    "id": "ad365cac-157d-4d33-b021-ac7b7f5eeb51",
+    "name": "ws05",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "f445065d-1fc3-4618-82ad-0798f18b8873"
+   },
+   "event": {
+    "code": "3",
+    "kind": "event",
+    "type": [
+     "start",
+     "connection",
+     "protocol"
+    ],
+    "action": "Network connection",
+    "created": "2026-12-07T12:39:35.902Z",
+    "dataset": "windows.sysmon_operational",
+    "category": [
+     "network"
+    ],
+    "ingested": "2026-12-07T12:39:43Z",
+    "provider": "Microsoft-Windows-Sysmon",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "source": {
+    "ip": "10.10.2.14",
+    "port": 55357
+   },
+   "winlog": {
+    "task": "Network connection detected (rule: NetworkConnect)",
+    "user": {
+     "name": "SYSTEM",
+     "type": "User",
+     "domain": "NT AUTHORITY",
+     "identifier": "S-1-5-18"
+    },
+    "opcode": "Info",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "process": {
+     "pid": 3592,
+     "thread": {
+      "id": 4644
+     }
+    },
+    "version": 5,
+    "event_id": "3",
+    "record_id": "126910",
+    "computer_name": "ws05.corp.mizanchain.com",
+    "provider_guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+    "provider_name": "Microsoft-Windows-Sysmon"
+   },
+   "message": "Network connection detected:\nRuleName: include\nUtcTime: 2026-12-07 12:39:34.551\nProcessGuid: {00000000-0000-0000-0000-000000000000}\nProcessId: 9724\nImage: <unknown process>\nUser: -\nProtocol: tcp\nInitiated: true\nSourceIsIpv6: false\nSourceIp: 10.10.2.14\nSourceHostname: -\nSourcePort: 55357\nSourcePortName: -\nDestinationIsIpv6: false\nDestinationIp: 10.10.1.10\nDestinationHostname: -\nDestinationPort: 135\nDestinationPortName: -",
+   "network": {
+    "type": "ipv4",
+    "direction": "egress",
+    "transport": "tcp",
+    "community_id": "1:kj1ztAj7+6RtWUiDXHmAArSWUdg="
+   },
+   "process": {
+    "pid": 9724,
+    "executable": "<unknown process>"
+   },
+   "related": {
+    "ip": [
+     "10.10.2.14",
+     "10.10.1.10"
+    ]
+   },
+   "@timestamp": "2026-12-07T12:39:34.551Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "windows.sysmon_operational",
+    "namespace": "mizan"
+   },
+   "destination": {
+    "ip": "10.10.1.10",
+    "port": 135
+   },
+   "elastic_agent": {
+    "id": "ad365cac-157d-4d33-b021-ac7b7f5eeb51",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "sysmon-13",
+  "table": "elastic.windows_sysmon_operational",
+  "id": 6333,
+  "ts": "2026-12-07 12:36:46.384+00",
+  "doc": {
+   "ecs": {
+    "version": "8.17.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "host": {
+    "id": "58deb2f7-8427-4886-afa4-47973868ca56",
+    "ip": [
+     "fe80::da79:fe33:cb9d:e5d",
+     "10.10.2.14"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "70-A8-A5-52-5D-27"
+    ],
+    "name": "ws05",
+    "hostname": "ws05",
+    "architecture": "x86_64"
+   },
+   "rule": {
+    "name": "include"
+   },
+   "user": {
+    "id": "S-1-5-18",
+    "name": "SYSTEM",
+    "domain": "NT AUTHORITY"
+   },
+   "agent": {
+    "id": "ad365cac-157d-4d33-b021-ac7b7f5eeb51",
+    "name": "ws05",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "f445065d-1fc3-4618-82ad-0798f18b8873"
+   },
+   "event": {
+    "code": "13",
+    "kind": "event",
+    "type": [
+     "change"
+    ],
+    "action": "RegistryEvent (Value Set)",
+    "created": "2026-12-07T12:36:47.531Z",
+    "dataset": "windows.sysmon_operational",
+    "category": [
+     "configuration",
+     "registry"
+    ],
+    "ingested": "2026-12-07T12:36:53Z",
+    "provider": "Microsoft-Windows-Sysmon",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "winlog": {
+    "task": "Registry value set (rule: RegistryEvent)",
+    "user": {
+     "name": "SYSTEM",
+     "type": "User",
+     "domain": "NT AUTHORITY",
+     "identifier": "S-1-5-18"
+    },
+    "opcode": "Info",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "process": {
+     "pid": 3592,
+     "thread": {
+      "id": 4652
+     }
+    },
+    "version": 2,
+    "event_id": "13",
+    "record_id": "126577",
+    "event_data": {
+     "EventType": "SetValue"
+    },
+    "computer_name": "ws05.corp.mizanchain.com",
+    "provider_guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+    "provider_name": "Microsoft-Windows-Sysmon"
+   },
+   "message": "Registry value set:\nRuleName: include\nEventType: SetValue\nUtcTime: 2026-12-07 12:36:46.384\nProcessGuid: {58DEB2F7-A502-6B15-5100-000000000900}\nProcessId: 3764\nImage: C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MsMpEng.exe\nTargetObject: HKU\\.DEFAULT\\Software\\Microsoft\\Windows Defender\\CachedProxyAccessType \nDetails: DWORD (0x00000001)\nUser: NT AUTHORITY\\SYSTEM",
+   "process": {
+    "pid": 3764,
+    "name": "MsMpEng.exe",
+    "entity_id": "{58DEB2F7-A502-6B15-5100-000000000900}",
+    "executable": "C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\4.18.26100.4-0\\MsMpEng.exe"
+   },
+   "related": {
+    "user": [
+     "SYSTEM"
+    ]
+   },
+   "registry": {
+    "key": ".DEFAULT\\Software\\Microsoft\\Windows Defender\\CachedProxyAccessType ",
+    "data": {
+     "type": "SZ_DWORD",
+     "strings": [
+      "1"
+     ]
+    },
+    "hive": "HKU",
+    "path": "HKU\\.DEFAULT\\Software\\Microsoft\\Windows Defender\\CachedProxyAccessType ",
+    "value": "CachedProxyAccessType "
+   },
+   "@timestamp": "2026-12-07T12:36:46.384Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "windows.sysmon_operational",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "ad365cac-157d-4d33-b021-ac7b7f5eeb51",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "sysmon-22",
+  "table": "elastic.windows_sysmon_operational",
+  "id": 478,
+  "ts": "2026-12-07 12:49:49.251+00",
+  "doc": {
+   "dns": {
+    "answers": [
+     {
+      "data": "login.mso.msidentity.com",
+      "type": "CNAME"
+     },
+     {
+      "data": "ak.privatelink.msidentity.com",
+      "type": "CNAME"
+     },
+     {
+      "data": "www.tm.a.prd.aadg.trafficmanager.net",
+      "type": "CNAME"
+     },
+     {
+      "data": "20.190.181.1",
+      "type": "A"
+     },
+     {
+      "data": "20.190.181.6",
+      "type": "A"
+     },
+     {
+      "data": "40.126.53.9",
+      "type": "A"
+     },
+     {
+      "data": "40.126.53.6",
+      "type": "A"
+     },
+     {
+      "data": "40.126.53.7",
+      "type": "A"
+     },
+     {
+      "data": "40.126.53.21",
+      "type": "A"
+     },
+     {
+      "data": "20.190.181.5",
+      "type": "A"
+     },
+     {
+      "data": "40.126.53.10",
+      "type": "A"
+     }
+    ],
+    "question": {
+     "name": "login.microsoftonline.com",
+     "subdomain": "login",
+     "top_level_domain": "com",
+     "registered_domain": "microsoftonline.com"
+    },
+    "resolved_ip": [
+     "20.190.181.1",
+     "20.190.181.6",
+     "40.126.53.9",
+     "40.126.53.6",
+     "40.126.53.7",
+     "40.126.53.21",
+     "20.190.181.5",
+     "40.126.53.10"
+    ]
+   },
+   "ecs": {
+    "version": "8.17.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "host": {
+    "id": "20f97077-9d67-4924-9be2-1ea839151bc0",
+    "ip": [
+     "fe80::f68e:d65a:205e:e1b3",
+     "10.10.2.10"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "60-45-BD-FB-88-9A"
+    ],
+    "name": "ws01",
+    "hostname": "ws01",
+    "architecture": "x86_64"
+   },
+   "user": {
+    "id": "S-1-5-18",
+    "name": "r.cruz",
+    "domain": "MIZAN"
+   },
+   "agent": {
+    "id": "9177040b-7eb3-40bf-9f12-80fa94cff125",
+    "name": "ws01",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "44a067f4-2188-4d97-906a-909e732efdc3"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_D2s_v6"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "ca94d8d4-a619-4c2e-b945-08634f4ef2c3",
+     "name": "ws01"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "code": "22",
+    "kind": "event",
+    "type": [
+     "connection",
+     "protocol",
+     "info"
+    ],
+    "action": "DNSEvent (DNS query)",
+    "created": "2026-12-07T12:49:51.118Z",
+    "dataset": "windows.sysmon_operational",
+    "category": [
+     "network"
+    ],
+    "ingested": "2026-12-07T12:49:53Z",
+    "provider": "Microsoft-Windows-Sysmon",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "sysmon": {
+    "dns": {
+     "status": "SUCCESS"
+    }
+   },
+   "winlog": {
+    "task": "Dns query (rule: DnsQuery)",
+    "user": {
+     "name": "SYSTEM",
+     "type": "User",
+     "domain": "NT AUTHORITY",
+     "identifier": "S-1-5-18"
+    },
+    "opcode": "Info",
+    "channel": "Microsoft-Windows-Sysmon/Operational",
+    "process": {
+     "pid": 3116,
+     "thread": {
+      "id": 4600
+     }
+    },
+    "version": 5,
+    "event_id": "22",
+    "record_id": "139785",
+    "computer_name": "ws01.corp.mizanchain.com",
+    "provider_guid": "{5770385F-C22A-43E0-BF4C-06F5698FFBD9}",
+    "provider_name": "Microsoft-Windows-Sysmon"
+   },
+   "message": "Dns query:\nRuleName: -\nUtcTime: 2026-12-07 12:49:49.251\nProcessGuid: {00000000-0000-0000-0000-000000000000}\nProcessId: 7644\nQueryName: login.microsoftonline.com\nQueryStatus: 0\nQueryResults: type: 5 login.mso.msidentity.com;type: 5 ak.privatelink.msidentity.com;type: 5 www.tm.a.prd.aadg.trafficmanager.net;::ffff:20.190.181.1;::ffff:20.190.181.6;::ffff:40.126.53.9;::ffff:40.126.53.6;::ffff:40.126.53.7;::ffff:40.126.53.21;::ffff:20.190.181.5;::ffff:40.126.53.10;\nImage: <unknown process>\nUser: MIZAN\\r.cruz",
+   "network": {
+    "protocol": "dns"
+   },
+   "process": {
+    "pid": 7644,
+    "executable": "<unknown process>"
+   },
+   "related": {
+    "ip": [
+     "20.190.181.1",
+     "20.190.181.6",
+     "40.126.53.9",
+     "40.126.53.6",
+     "40.126.53.7",
+     "40.126.53.21",
+     "20.190.181.5",
+     "40.126.53.10"
+    ],
+    "user": [
+     "r.cruz"
+    ],
+    "hosts": [
+     "login.mso.msidentity.com",
+     "ak.privatelink.msidentity.com",
+     "www.tm.a.prd.aadg.trafficmanager.net",
+     "login.microsoftonline.com"
+    ]
+   },
+   "@timestamp": "2026-12-07T12:49:49.251Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "windows.sysmon_operational",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "9177040b-7eb3-40bf-9f12-80fa94cff125",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "ps-4104",
+  "table": "elastic.windows_powershell_operational",
+  "id": 30072,
+  "ts": "2026-12-07 12:36:06.518+00",
+  "doc": {
+   "ecs": {
+    "version": "8.17.0"
+   },
+   "log": {
+    "level": "verbose"
+   },
+   "host": {
+    "id": "14b077c8-4b70-4789-b034-5d734c9b1a51",
+    "ip": [
+     "fe80::fc0c:2092:8060:b858",
+     "10.10.2.16"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "7C-ED-8D-26-5E-B2"
+    ],
+    "name": "ws07",
+    "hostname": "ws07",
+    "architecture": "x86_64"
+   },
+   "user": {
+    "id": "S-1-5-18",
+    "name": "SYSTEM",
+    "domain": "NT AUTHORITY"
+   },
+   "agent": {
+    "id": "c91d7503-2773-46ba-84c7-8b460c1bf435",
+    "name": "ws07",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "51866cf7-2993-49b9-aef3-da8cb7909ff6"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_D2as_v6"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "78858352-3fe8-4536-8ccb-7caf78c921e9",
+     "name": "ws07"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "code": "4104",
+    "kind": "event",
+    "type": [
+     "info"
+    ],
+    "action": "Execute a Remote Command",
+    "created": "2026-12-07T12:36:07.406Z",
+    "dataset": "windows.powershell_operational",
+    "category": [
+     "process"
+    ],
+    "ingested": "2026-12-07T12:36:11Z",
+    "provider": "Microsoft-Windows-PowerShell",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "winlog": {
+    "task": "Execute a Remote Command",
+    "user": {
+     "name": "SYSTEM",
+     "type": "User",
+     "domain": "NT AUTHORITY",
+     "identifier": "S-1-5-18"
+    },
+    "opcode": "On create calls",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "process": {
+     "pid": 1644,
+     "thread": {
+      "id": 6996
+     }
+    },
+    "version": 1,
+    "event_id": "4104",
+    "record_id": "142410",
+    "activity_id": "{78858352-3FE8-0001-D861-5B58FA85DD01}",
+    "computer_name": "ws07.corp.mizanchain.com",
+    "provider_guid": "{A0C1853B-5C40-4B15-8766-3CF1C58F985A}",
+    "provider_name": "Microsoft-Windows-PowerShell"
+   },
+   "message": "Creating Scriptblock text (1 of 1):\n{ Set-StrictMode -Version 1; $_.PSMessageDetails }\n\nScriptBlock ID: a4e4d5ab-f308-4f78-b46f-3b416ecb29be\nPath: ",
+   "process": {
+    "pid": 1644
+   },
+   "related": {
+    "user": [
+     "SYSTEM"
+    ],
+    "hosts": [
+     "NT AUTHORITY"
+    ]
+   },
+   "@timestamp": "2026-12-07T12:36:06.518Z",
+   "powershell": {
+    "file": {
+     "script_block_id": "a4e4d5ab-f308-4f78-b46f-3b416ecb29be",
+     "script_block_hash": "Yu9JrmFHMOHIIU+5MQTfmKzq97k=",
+     "script_block_text": "{ Set-StrictMode -Version 1; $_.PSMessageDetails }",
+     "script_block_length": 50,
+     "script_block_entropy_bits": 4.391272380112911,
+     "script_block_unique_symbols": 26,
+     "script_block_surprisal_stdev": 0.9557537750985047,
+     "script_block_entropy_normalized": 0.7780624155641693
+    },
+    "total": 1,
+    "sequence": 1
+   },
+   "data_stream": {
+    "type": "logs",
+    "dataset": "windows.powershell_operational",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "c91d7503-2773-46ba-84c7-8b460c1bf435",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "ps-4103",
+  "table": "elastic.windows_powershell_operational",
+  "id": 21774,
+  "ts": "2026-12-07 12:39:57.445+00",
+  "doc": {
+   "ecs": {
+    "version": "8.17.0"
+   },
+   "log": {
+    "level": "information"
+   },
+   "file": {
+    "name": "a391f42c-7e1a-4611-8494-1817d2420e09.ps1",
+    "path": "C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8849.17747847.0.17747847-a42061f9a89b1bd1f649c62ebc684672d637b2f1\\a391f42c-7e1a-4611-8494-1817d2420e09.ps1",
+    "directory": "C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8849.17747847.0.17747847-a42061f9a89b1bd1f649c62ebc684672d637b2f1",
+    "extension": "ps1"
+   },
+   "host": {
+    "id": "14b077c8-4b70-4789-b034-5d734c9b1a51",
+    "ip": [
+     "fe80::fc0c:2092:8060:b858",
+     "10.10.2.16"
+    ],
+    "os": {
+     "name": "Windows 11 Enterprise",
+     "type": "windows",
+     "build": "26300.9974",
+     "family": "windows",
+     "kernel": "10.0.26100.9974 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "7C-ED-8D-26-5E-B2"
+    ],
+    "name": "ws07",
+    "hostname": "ws07",
+    "architecture": "x86_64"
+   },
+   "user": {
+    "id": "S-1-5-18",
+    "name": "SYSTEM",
+    "domain": "NT AUTHORITY"
+   },
+   "agent": {
+    "id": "c91d7503-2773-46ba-84c7-8b460c1bf435",
+    "name": "ws07",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "51866cf7-2993-49b9-aef3-da8cb7909ff6"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_D2as_v6"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "78858352-3fe8-4536-8ccb-7caf78c921e9",
+     "name": "ws07"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "code": "4103",
+    "kind": "event",
+    "type": [
+     "info"
+    ],
+    "action": "Executing Pipeline",
+    "created": "2026-12-07T12:39:57.682Z",
+    "dataset": "windows.powershell_operational",
+    "category": [
+     "process"
+    ],
+    "ingested": "2026-12-07T12:40:02Z",
+    "provider": "Microsoft-Windows-PowerShell",
+    "sequence": 25929,
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "winlog"
+   },
+   "winlog": {
+    "task": "Executing Pipeline",
+    "user": {
+     "name": "SYSTEM",
+     "type": "User",
+     "domain": "NT AUTHORITY",
+     "identifier": "S-1-5-18"
+    },
+    "opcode": "To be used when operation is just executing a method",
+    "channel": "Microsoft-Windows-PowerShell/Operational",
+    "process": {
+     "pid": 6580,
+     "thread": {
+      "id": 10492
+     }
+    },
+    "version": 1,
+    "event_id": "4103",
+    "record_id": "150736",
+    "activity_id": "{78858352-3FE8-0000-ED96-3758FA85DD01}",
+    "computer_name": "ws07.corp.mizanchain.com",
+    "provider_guid": "{A0C1853B-5C40-4B15-8766-3CF1C58F985A}",
+    "provider_name": "Microsoft-Windows-PowerShell"
+   },
+   "message": "CommandInvocation(Get-ItemProperty): \"Get-ItemProperty\"\nParameterBinding(Get-ItemProperty): name=\"Path\"; value=\"Registry::hkey_local_machine\\software\\policies\\microsoft\\windowsfirewall\"\nParameterBinding(Get-ItemProperty): name=\"Name\"; value=\"policyversion\"\nParameterBinding(Get-ItemProperty): name=\"ErrorAction\"; value=\"SilentlyContinue\"\nNonTerminatingError(Get-ItemProperty): \"Cannot find path 'hkey_local_machine\\software\\policies\\microsoft\\windowsfirewall' because it does not exist.\"\n\n\nContext:\n        Severity = Informational\n        Host Name = ConsoleHost\n        Host Version = 5.1.26100.9818\n        Host ID = 7f412bb3-cdd8-45a8-a9c9-53ccf4e14f41\n        Host Application = C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy AllSigned -NoProfile -NonInteractive -Command & {if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') {$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8}else {chcp 65001}; &  'C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8849.17747847.0.17747847-a42061f9a89b1bd1f649c62ebc684672d637b2f1\\a391f42c-7e1a-4611-8494-1817d2420e09.ps1' }\n        Engine Version = 5.1.26100.9818\n        Runspace ID = 935000c5-7435-4628-a2a1-909787fa768d\n        Pipeline ID = 1\n        Command Name = Get-ItemProperty\n        Command Type = Cmdlet\n        Script Name = C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8849.17747847.0.17747847-a42061f9a89b1bd1f649c62ebc684672d637b2f1\\a391f42c-7e1a-4611-8494-1817d2420e09.ps1\n        Command Path = \n        Sequence Number = 25929\n        User = MIZAN\\SYSTEM\n        Connected User = \n        Shell ID = Microsoft.PowerShell\n\n\nUser Data:",
+   "process": {
+    "pid": 6580,
+    "args": [
+     "C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe",
+     "-ExecutionPolicy",
+     "AllSigned",
+     "-NoProfile",
+     "-NonInteractive",
+     "-Command",
+     "&",
+     "{if",
+     "($ExecutionContext.SessionState.LanguageMode",
+     "-eq",
+     "'FullLanguage')",
+     "{$OutputEncoding",
+     "=",
+     "[Console]::OutputEncoding",
+     "=[System.Text.Encoding]::UTF8}else",
+     "{chcp",
+     "65001};",
+     "&",
+     "'C:\\ProgramData\\Microsoft\\Windows",
+     "Defender",
+     "Advanced",
+     "Threat",
+     "Protection\\DataCollection\\8849.17747847.0.17747847-a42061f9a89b1bd1f649c62ebc684672d637b2f1\\a391f42c-7e1a-4611-8494-1817d2420e09.ps1'",
+     "}"
+    ],
+    "title": "ConsoleHost",
+    "entity_id": "7f412bb3-cdd8-45a8-a9c9-53ccf4e14f41",
+    "args_count": 24,
+    "command_line": "C:\\Windows\\system32\\WindowsPowerShell\\v1.0\\powershell.exe -ExecutionPolicy AllSigned -NoProfile -NonInteractive -Command & {if ($ExecutionContext.SessionState.LanguageMode -eq 'FullLanguage') {$OutputEncoding = [Console]::OutputEncoding =[System.Text.Encoding]::UTF8}else {chcp 65001}; &  'C:\\ProgramData\\Microsoft\\Windows Defender Advanced Threat Protection\\DataCollection\\8849.17747847.0.17747847-a42061f9a89b1bd1f649c62ebc684672d637b2f1\\a391f42c-7e1a-4611-8494-1817d2420e09.ps1' }"
+   },
+   "related": {
+    "user": [
+     "SYSTEM"
+    ],
+    "hosts": [
+     "NT AUTHORITY"
+    ]
+   },
+   "@timestamp": "2026-12-07T12:39:57.445Z",
+   "powershell": {
+    "id": "Microsoft.PowerShell",
+    "engine": {
+     "version": "5.1.26100.9818"
+    },
+    "command": {
+     "name": "Get-ItemProperty",
+     "type": "Cmdlet",
+     "invocation_details": [
+      {
+       "type": "CommandInvocation",
+       "value": "\"Get-ItemProperty\"",
+       "related_command": "Get-ItemProperty"
+      },
+      {
+       "name": "\"Path\"",
+       "type": "ParameterBinding",
+       "value": "\"Registry::hkey_local_machine\\software\\policies\\microsoft\\windowsfirewall\"",
+       "related_command": "Get-ItemProperty"
+      },
+      {
+       "name": "\"Name\"",
+       "type": "ParameterBinding",
+       "value": "\"policyversion\"",
+       "related_command": "Get-ItemProperty"
+      },
+      {
+       "name": "\"ErrorAction\"",
+       "type": "ParameterBinding",
+       "value": "\"SilentlyContinue\"",
+       "related_command": "Get-ItemProperty"
+      },
+      {
+       "type": "NonTerminatingError",
+       "value": "\"Cannot find path 'hkey_local_machine\\software\\policies\\microsoft\\windowsfirewall' because it does not exist.\"",
+       "related_command": "Get-ItemProperty"
+      }
+     ]
+    },
+    "process": {
+     "executable_version": "5.1.26100.9818"
+    },
+    "pipeline_id": "1",
+    "runspace_id": "935000c5-7435-4628-a2a1-909787fa768d"
+   },
+   "data_stream": {
+    "type": "logs",
+    "dataset": "windows.powershell_operational",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "c91d7503-2773-46ba-84c7-8b460c1bf435",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "dpe",
+  "table": "defender_xdr.deviceprocessevents",
+  "id": 394,
+  "ts": "2026-12-05 10:31:51.759204+00",
+  "doc": {
+   "MD5": "303330f9f1b6617b3b533e4dcfe1faf0",
+   "SHA1": "a9780149dac8c3a136bb1e7734764dab530ad173",
+   "Type": "DeviceProcessEvents",
+   "SHA256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+   "LogonId": 4294967295,
+   "DeviceId": "d732dab90486cbcf4c83244a598ee69a092e7730",
+   "FileName": "bash",
+   "FileSize": 1446024,
+   "ReportId": 37,
+   "TenantId": "",
+   "ProcessId": 30066,
+   "Timestamp": "2026-12-05T10:31:51.759204Z",
+   "AccountSid": "",
+   "AccountUpn": "",
+   "ActionType": "ProcessCreated",
+   "DeviceName": "k8s01",
+   "FolderPath": "/usr/bin/bash",
+   "AccountName": "root",
+   "MachineGroup": "",
+   "SourceSystem": "",
+   "AccountDomain": "k8s01",
+   "TimeGenerated": "2026-12-05T10:31:51.759204Z",
+   "AccountObjectId": "",
+   "ProcessUniqueId": "0",
+   "AdditionalFields": "{\"InitiatingProcessPosixEffectiveUser\":{\"Name\":\"root\",\"DomainName\":\"k8s01\",\"LogonId\":4294967295,\"PosixUserId\":0,\"PrimaryPosixGroup\":{\"Name\":\"root\",\"PosixGroupId\":0}},\"InitiatingProcessPosixEffectiveGroup\":{\"Name\":\"root\",\"PosixGroupId\":0},\"InitiatingProcessPosixProcessGroupId\":29952,\"InitiatingProcessPosixSessionId\":29952,\"InitiatingProcessCurrentWorkingDirectory\":\"/var/lib/waagent/Microsoft.Azure.AzureDefenderForServers.MDE.Linux-1.0.17.2\",\"InitiatingProcessPosixFilePermissions\":[\"OthersExecute\",\"OthersRead\",\"GroupExecute\",\"GroupRead\",\"UserExecute\",\"UserWrite\",\"UserRead\",\"UserAll\"],\"InitiatingProcessPosixUserOwner\":{\"Name\":\"root\",\"DomainName\":\"k8s01\",\"LogonId\":0,\"PosixUserId\":0,\"PrimaryPosixGroup\":{\"Name\":\"root\",\"PosixGroupId\":0}},\"InitiatingProcessPosixGroupOwner\":{\"Name\":\"root\",\"PosixGroupId\":0},\"InitiatingProcessPosixRealUser\":{\"Name\":\"root\",\"DomainName\":\"k8s01\",\"LogonId\":4294967295,\"PosixUserId\":0,\"PrimaryPosixGroup\":{\"Name\":\"root\",\"PosixGroupId\":0}},\"ProcessPosixEffectiveUser\":{\"Name\":\"root\",\"DomainName\":\"k8s01\",\"LogonId\":4294967295,\"PosixUserId\":0,\"PrimaryPosixGroup\":{\"Name\":\"root\",\"PosixGroupId\":0}},\"ProcessPosixEffectiveGroup\":{\"Name\":\"root\",\"PosixGroupId\":0},\"ProcessPosixProcessGroupId\":29952,\"ProcessPosixSessionId\":29952,\"ProcessCurrentWorkingDirectory\":\"/var/lib/waagent/Microsoft.Azure.AzureDefenderForServers.MDE.Linux-1.0.17.2\",\"ProcessPosixFilePermissions\":[\"OthersExecute\",\"OthersRead\",\"GroupExecute\",\"GroupRead\",\"UserExecute\",\"UserWrite\",\"UserRead\",\"UserAll\"],\"ProcessPosixFileUserOwner\":{\"Name\":\"root\",\"DomainName\":\"k8s01\",\"LogonId\":0,\"PosixUserId\":0,\"PrimaryPosixGroup\":{\"Name\":\"root\",\"PosixGroupId\":0}},\"ProcessPosixFileGroupOwner\":{\"Name\":\"root\",\"PosixGroupId\":0},\"CloudPlatform\":\"Azure\"}",
+   "LogonId@odata.type": "#Int64",
+   "ProcessCommandLine": "",
+   "AppGuardContainerId": "",
+   "FileSize@odata.type": "#Int64",
+   "InitiatingProcessId": 30065,
+   "ProcessCreationTime": "2026-12-05T10:31:51.75Z",
+   "ReportId@odata.type": "#Int64",
+   "InitiatingProcessMD5": "303330f9f1b6617b3b533e4dcfe1faf0",
+   "ProcessId@odata.type": "#Int64",
+   "InitiatingProcessSHA1": "a9780149dac8c3a136bb1e7734764dab530ad173",
+   "ProcessIntegrityLevel": "",
+   "ProcessTokenElevation": "None",
+   "IsProcessRemoteSession": 0,
+   "ProcessRemoteSessionIP": "",
+   "CreatedProcessSessionId": {},
+   "InitiatingProcessSHA256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+   "InitiatingProcessLogonId": 4294967295,
+   "InitiatingProcessFileName": "bash",
+   "InitiatingProcessFileSize": 1446024,
+   "InitiatingProcessParentId": 30064,
+   "InitiatingProcessUniqueId": "0",
+   "InitiatingProcessSessionId": {},
+   "InitiatingProcessAccountSid": "",
+   "InitiatingProcessAccountUpn": "",
+   "InitiatingProcessFolderPath": "/usr/bin/bash",
+   "InitiatingProcessSignerType": "Unknown",
+   "InitiatingProcessAccountName": "root",
+   "InitiatingProcessCommandLine": "",
+   "InitiatingProcessCreationTime": "2026-12-05T10:31:51.75Z",
+   "ProcessVersionInfoCompanyName": "",
+   "ProcessVersionInfoProductName": "",
+   "InitiatingProcessAccountDomain": "k8s01",
+   "InitiatingProcessId@odata.type": "#Int64",
+   "ProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessIntegrityLevel": "",
+   "InitiatingProcessParentFileName": "bash",
+   "InitiatingProcessTokenElevation": "None",
+   "InitiatingProcessAccountObjectId": "",
+   "InitiatingProcessRemoteSessionIP": "",
+   "InitiatingProcessSignatureStatus": "Unknown",
+   "IsInitiatingProcessRemoteSession": 0,
+   "ProcessVersionInfoProductVersion": "",
+   "IsProcessRemoteSession@odata.type": "#SByte",
+   "ProcessVersionInfoFileDescription": "",
+   "ProcessVersionInfoInternalFileName": "",
+   "ProcessVersionInfoOriginalFileName": "",
+   "InitiatingProcessLogonId@odata.type": "#Int64",
+   "InitiatingProcessParentCreationTime": "2026-12-05T10:31:51.75Z",
+   "InitiatingProcessFileSize@odata.type": "#Int64",
+   "InitiatingProcessParentId@odata.type": "#Int64",
+   "InitiatingProcessVersionInfoCompanyName": "",
+   "InitiatingProcessVersionInfoProductName": "",
+   "InitiatingProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessVersionInfoProductVersion": "",
+   "InitiatingProcessVersionInfoFileDescription": "",
+   "IsInitiatingProcessRemoteSession@odata.type": "#SByte",
+   "InitiatingProcessVersionInfoInternalFileName": "",
+   "InitiatingProcessVersionInfoOriginalFileName": ""
+  }
+ },
+ {
+  "name": "dne",
+  "table": "defender_xdr.devicenetworkevents",
+  "id": 27,
+  "ts": "2026-12-05 10:22:25.634609+00",
+  "doc": {
+   "Type": "DeviceNetworkEvents",
+   "LocalIP": "10.10.2.10",
+   "DeviceId": "5f98a8243769379e28aad5400a7e421e3e4931d8",
+   "Protocol": "Tcp",
+   "RemoteIP": "20.38.157.145",
+   "ReportId": 342,
+   "TenantId": "",
+   "LocalPort": 51469,
+   "RemoteUrl": "",
+   "Timestamp": "2026-12-05T10:22:25.6346087Z",
+   "ActionType": "SslConnectionInspected",
+   "DeviceName": "ws01.corp.mizanchain.com",
+   "RemotePort": 443,
+   "LocalIPType": "",
+   "MachineGroup": "",
+   "RemoteIPType": "",
+   "SourceSystem": "",
+   "TimeGenerated": "2026-12-05T10:22:25.6346087Z",
+   "AdditionalFields": "{\"direction\":\"Out\",\"version\":\"TLSv12\",\"curve\":\"secp384r1\",\"server_name\":\"ae-v20.events.endpoint.security.microsoft.com\",\"resumed\":\"false\",\"next_protocol\":\"h2\",\"established\":\"true\",\"subject\":\"CN=*.events.data.microsoft.com,OU=WSE,O=Microsoft,L=Redmond,ST=WA,C=US\",\"uid\":\"CJKFoj4bpHEhTeaRoj\",\"issuer\":\"CN=Microsoft Secure Server CA 2011,O=Microsoft Corporation,L=Redmond,ST=Washington,C=US\",\"cipher\":\"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384\",\"ts\":\"134409397338417050\",\"ja3\":\"091f51a7a1c3a4504a224cc081ce9cee\",\"ja3s\":\"2fe9b0e731d3d41b2b84e8e1d6186836\",\"ja4\":\"t12d1809h2_4b22cbed5bed_7af1ed941c26\",\"ja4s\":\"t1204h2_c030_b252f78b95f6\"}",
+   "AppGuardContainerId": "",
+   "InitiatingProcessId": 0,
+   "ReportId@odata.type": "#Int64",
+   "InitiatingProcessMD5": "",
+   "InitiatingProcessSHA1": "",
+   "InitiatingProcessSHA256": "",
+   "InitiatingProcessFileName": "",
+   "InitiatingProcessFileSize": {},
+   "InitiatingProcessParentId": 0,
+   "InitiatingProcessUniqueId": "0",
+   "InitiatingProcessSessionId": {},
+   "InitiatingProcessAccountSid": "",
+   "InitiatingProcessAccountUpn": "",
+   "InitiatingProcessFolderPath": "",
+   "InitiatingProcessAccountName": "",
+   "InitiatingProcessCommandLine": "",
+   "InitiatingProcessCreationTime": {},
+   "InitiatingProcessAccountDomain": "",
+   "InitiatingProcessId@odata.type": "#Int64",
+   "InitiatingProcessIntegrityLevel": "",
+   "InitiatingProcessParentFileName": "",
+   "InitiatingProcessTokenElevation": "None",
+   "InitiatingProcessAccountObjectId": "",
+   "InitiatingProcessRemoteSessionIP": "",
+   "IsInitiatingProcessRemoteSession": 0,
+   "InitiatingProcessParentCreationTime": {},
+   "InitiatingProcessParentId@odata.type": "#Int64",
+   "InitiatingProcessVersionInfoCompanyName": "",
+   "InitiatingProcessVersionInfoProductName": "",
+   "InitiatingProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessVersionInfoProductVersion": "",
+   "InitiatingProcessVersionInfoFileDescription": "",
+   "IsInitiatingProcessRemoteSession@odata.type": "#SByte",
+   "InitiatingProcessVersionInfoInternalFileName": "",
+   "InitiatingProcessVersionInfoOriginalFileName": ""
+  }
+ },
+ {
+  "name": "dfe",
+  "table": "defender_xdr.devicefileevents",
+  "id": 246,
+  "ts": "2026-12-05 10:30:51.648803+00",
+  "doc": {
+   "MD5": "",
+   "SHA1": "",
+   "Type": "DeviceFileEvents",
+   "SHA256": "",
+   "DeviceId": "20aa536a6121d82c20dc7bdfecc11100a40804ba",
+   "FileName": "5bdnz4zz.dll",
+   "FileSize": {},
+   "ReportId": 20,
+   "TenantId": "",
+   "ShareName": "",
+   "Timestamp": "2026-12-05T10:30:51.6488033Z",
+   "ActionType": "FileCreated",
+   "DeviceName": "web01.corp.mizanchain.com",
+   "FolderPath": "C:\\Windows\\SystemTemp\\5bdnz4zz\\5bdnz4zz.dll",
+   "FileOriginIP": "",
+   "MachineGroup": "",
+   "SourceSystem": "",
+   "FileOriginUrl": "",
+   "TimeGenerated": "2026-12-05T10:30:51.6488033Z",
+   "RequestProtocol": "Local",
+   "RequestSourceIP": "",
+   "AdditionalFields": "{\"FileType\":\"Error\"}",
+   "PreviousFileName": "",
+   "SensitivityLabel": "",
+   "RequestAccountSid": "S-1-5-18",
+   "RequestSourcePort": {},
+   "PreviousFolderPath": "",
+   "RequestAccountName": "SYSTEM",
+   "AppGuardContainerId": "",
+   "InitiatingProcessId": 1328,
+   "ReportId@odata.type": "#Int64",
+   "SensitivitySubLabel": "",
+   "InitiatingProcessMD5": "27b53760e936445399a2f92223323383",
+   "RequestAccountDomain": "NT AUTHORITY",
+   "FileOriginReferrerUrl": "",
+   "InitiatingProcessSHA1": "3f57ba45706e793efb1feead04eaa469cc408cd0",
+   "InitiatingProcessSHA256": "46809206887326d2d24db1eff1f3064de972c3451abe766b49111450a5e08e00",
+   "InitiatingProcessFileName": "csc.exe",
+   "InitiatingProcessFileSize": 2569832,
+   "InitiatingProcessParentId": 6560,
+   "InitiatingProcessUniqueId": "1407374883554873",
+   "InitiatingProcessSessionId": 0,
+   "InitiatingProcessAccountSid": "S-1-5-18",
+   "InitiatingProcessAccountUpn": "",
+   "InitiatingProcessFolderPath": "c:\\windows\\microsoft.net\\framework64\\v4.0.30319\\csc.exe",
+   "InitiatingProcessAccountName": "system",
+   "InitiatingProcessCommandLine": "\"csc.exe\" /noconfig /fullpaths @\"C:\\Windows\\SystemTemp\\5bdnz4zz\\5bdnz4zz.cmdline\"",
+   "IsAzureInfoProtectionApplied": {},
+   "InitiatingProcessCreationTime": "2026-12-05T10:30:51.055661Z",
+   "InitiatingProcessAccountDomain": "nt authority",
+   "InitiatingProcessId@odata.type": "#Int64",
+   "InitiatingProcessIntegrityLevel": "System",
+   "InitiatingProcessParentFileName": "powershell.exe",
+   "InitiatingProcessTokenElevation": "TokenElevationTypeDefault",
+   "InitiatingProcessAccountObjectId": "",
+   "InitiatingProcessRemoteSessionIP": "",
+   "IsInitiatingProcessRemoteSession": 0,
+   "InitiatingProcessParentCreationTime": "2026-12-05T10:30:48.9032485Z",
+   "InitiatingProcessFileSize@odata.type": "#Int64",
+   "InitiatingProcessParentId@odata.type": "#Int64",
+   "InitiatingProcessSessionId@odata.type": "#Int64",
+   "InitiatingProcessVersionInfoCompanyName": "Microsoft Corporation",
+   "InitiatingProcessVersionInfoProductName": "Microsoft\u00ae .NET Framework",
+   "InitiatingProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessVersionInfoProductVersion": "4.8.9221.0",
+   "InitiatingProcessVersionInfoFileDescription": "Visual C# Command Line Compiler",
+   "IsInitiatingProcessRemoteSession@odata.type": "#SByte",
+   "InitiatingProcessVersionInfoInternalFileName": "csc.exe",
+   "InitiatingProcessVersionInfoOriginalFileName": "csc.exe"
+  }
+ },
+ {
+  "name": "dre",
+  "table": "defender_xdr.deviceregistryevents",
+  "id": 131,
+  "ts": "2026-12-05 10:31:30.582762+00",
+  "doc": {
+   "Type": "DeviceRegistryEvents",
+   "DeviceId": "82ec7ff7e330e2c9acfb1c392ed4fd0965b9d0e4",
+   "ReportId": 57,
+   "TenantId": "",
+   "Timestamp": "2026-12-05T10:31:30.5827625Z",
+   "ActionType": "RegistryValueDeleted",
+   "DeviceName": "fs01.corp.mizanchain.com",
+   "RegistryKey": "",
+   "MachineGroup": "",
+   "SourceSystem": "",
+   "TimeGenerated": "2026-12-05T10:31:30.5827625Z",
+   "RegistryValueData": "",
+   "RegistryValueName": "",
+   "RegistryValueType": "None",
+   "AppGuardContainerId": "",
+   "InitiatingProcessId": 10232,
+   "PreviousRegistryKey": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows Defender",
+   "ReportId@odata.type": "#Int64",
+   "InitiatingProcessMD5": "bc12aa313665a7513b39d5a3b9670dde",
+   "InitiatingProcessSHA1": "7b385b466f2cccf296776103d2f1c5e8c400f641",
+   "InitiatingProcessSHA256": "0365d64d786e4c8ebb34c0f6fb017441b0a34c866d9e6e5673d00c5bfed56afb",
+   "InitiatingProcessFileName": "msmpeng.exe",
+   "InitiatingProcessFileSize": 378128,
+   "InitiatingProcessParentId": 848,
+   "InitiatingProcessUniqueId": "1407374883554833",
+   "PreviousRegistryValueData": "1",
+   "PreviousRegistryValueName": "ServiceStartStates",
+   "InitiatingProcessSessionId": 0,
+   "InitiatingProcessAccountSid": "S-1-5-18",
+   "InitiatingProcessAccountUpn": "",
+   "InitiatingProcessFolderPath": "c:\\programdata\\microsoft\\windows defender\\platform\\4.18.26100.4-0\\msmpeng.exe",
+   "InitiatingProcessAccountName": "system",
+   "InitiatingProcessCommandLine": "\"MsMpEng.exe\"",
+   "InitiatingProcessCreationTime": "2026-12-05T10:30:51.6615674Z",
+   "InitiatingProcessAccountDomain": "nt authority",
+   "InitiatingProcessId@odata.type": "#Int64",
+   "InitiatingProcessIntegrityLevel": "System",
+   "InitiatingProcessParentFileName": "services.exe",
+   "InitiatingProcessTokenElevation": "TokenElevationTypeDefault",
+   "InitiatingProcessAccountObjectId": "",
+   "InitiatingProcessRemoteSessionIP": "",
+   "IsInitiatingProcessRemoteSession": 0,
+   "InitiatingProcessParentCreationTime": "2026-12-04T23:53:15.2309781Z",
+   "InitiatingProcessFileSize@odata.type": "#Int64",
+   "InitiatingProcessParentId@odata.type": "#Int64",
+   "InitiatingProcessSessionId@odata.type": "#Int64",
+   "InitiatingProcessVersionInfoCompanyName": "Microsoft Corporation",
+   "InitiatingProcessVersionInfoProductName": "Microsoft\u00ae Windows\u00ae Operating System",
+   "InitiatingProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessVersionInfoProductVersion": "4.18.26100.4",
+   "InitiatingProcessVersionInfoFileDescription": "Microsoft Defender Antimalware Service",
+   "IsInitiatingProcessRemoteSession@odata.type": "#SByte",
+   "InitiatingProcessVersionInfoInternalFileName": "MsMpEng.exe",
+   "InitiatingProcessVersionInfoOriginalFileName": "MsMpEng.exe"
+  }
+ },
+ {
+  "name": "dle",
+  "table": "defender_xdr.devicelogonevents",
+  "id": 1154,
+  "ts": "2026-12-05 12:22:16.939101+00",
+  "doc": {
+   "Type": "DeviceLogonEvents",
+   "LogonId": 69255325,
+   "DeviceId": "be8dd9e5e7076a70d94966b09d6817d1c20a2309",
+   "Protocol": "Kerberos",
+   "RemoteIP": "10.10.2.10",
+   "ReportId": 3230,
+   "TenantId": "",
+   "LogonType": "Network",
+   "Timestamp": "2026-12-05T12:22:16.9391011Z",
+   "AccountSid": "S-1-5-21-2125119760-3374649821-188723107-1126",
+   "ActionType": "LogonSuccess",
+   "DeviceName": "dc01.corp.mizanchain.com",
+   "RemotePort": 56749,
+   "AccountName": "r.cruz",
+   "IsLocalAdmin": {},
+   "MachineGroup": "",
+   "RemoteIPType": "Private",
+   "SourceSystem": "",
+   "AccountDomain": "corp",
+   "FailureReason": "",
+   "TimeGenerated": "2026-12-05T12:22:16.9391011Z",
+   "AdditionalFields": "",
+   "RemoteDeviceName": "",
+   "LogonId@odata.type": "#Int64",
+   "AppGuardContainerId": "",
+   "InitiatingProcessId": 0,
+   "ReportId@odata.type": "#Int64",
+   "InitiatingProcessMD5": "",
+   "InitiatingProcessSHA1": "",
+   "InitiatingProcessSHA256": "",
+   "InitiatingProcessFileName": "",
+   "InitiatingProcessFileSize": {},
+   "InitiatingProcessParentId": 0,
+   "InitiatingProcessUniqueId": "0",
+   "InitiatingProcessSessionId": 0,
+   "InitiatingProcessAccountSid": "",
+   "InitiatingProcessAccountUpn": "",
+   "InitiatingProcessFolderPath": "",
+   "InitiatingProcessAccountName": "",
+   "InitiatingProcessCommandLine": "",
+   "InitiatingProcessCreationTime": {},
+   "InitiatingProcessAccountDomain": "",
+   "InitiatingProcessId@odata.type": "#Int64",
+   "InitiatingProcessIntegrityLevel": "",
+   "InitiatingProcessParentFileName": "",
+   "InitiatingProcessTokenElevation": "None",
+   "InitiatingProcessAccountObjectId": "",
+   "InitiatingProcessRemoteSessionIP": "",
+   "IsInitiatingProcessRemoteSession": 0,
+   "InitiatingProcessParentCreationTime": {},
+   "InitiatingProcessParentId@odata.type": "#Int64",
+   "InitiatingProcessSessionId@odata.type": "#Int64",
+   "InitiatingProcessVersionInfoCompanyName": "",
+   "InitiatingProcessVersionInfoProductName": "",
+   "InitiatingProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessVersionInfoProductVersion": "",
+   "InitiatingProcessVersionInfoFileDescription": "",
+   "IsInitiatingProcessRemoteSession@odata.type": "#SByte",
+   "InitiatingProcessVersionInfoInternalFileName": "",
+   "InitiatingProcessVersionInfoOriginalFileName": ""
+  }
+ },
+ {
+  "name": "dev",
+  "table": "defender_xdr.deviceevents",
+  "id": 347,
+  "ts": "2026-12-05 10:28:27.042613+00",
+  "doc": {
+   "MD5": "",
+   "SHA1": "",
+   "Type": "DeviceEvents",
+   "SHA256": "",
+   "LocalIP": "",
+   "LogonId": {},
+   "DeviceId": "e0b517d9587cd0a904087dd74e7e06142ce85a7c",
+   "FileName": "",
+   "FileSize": 73,
+   "RemoteIP": "",
+   "ReportId": 768,
+   "TenantId": "",
+   "LocalPort": {},
+   "ProcessId": {},
+   "RemoteUrl": "",
+   "Timestamp": "2026-12-05T10:28:27.0426128Z",
+   "AccountSid": "",
+   "ActionType": "DpapiAccessed",
+   "DeviceName": "ws02.corp.mizanchain.com",
+   "FolderPath": "",
+   "RemotePort": {},
+   "AccountName": "",
+   "RegistryKey": "",
+   "FileOriginIP": "",
+   "MachineGroup": "",
+   "SourceSystem": "",
+   "AccountDomain": "",
+   "FileOriginUrl": "",
+   "TimeGenerated": "2026-12-05T10:28:27.0426128Z",
+   "AdditionalFields": "{\"CallerProcessID\":9136,\"DataDescription\":\"Microsoft Edge\",\"MasterKeyGUID\":\"94a60570-4ab9-4cb4-bbf3-977550a5fda5\",\"OperationType\":\"SPCryptUnprotect\",\"ProtectionFlags\":\"CRYPTPROTECT_AUDIT\",\"ReturnValue\":0}",
+   "RemoteDeviceName": "",
+   "RegistryValueData": "",
+   "RegistryValueName": "",
+   "ProcessCommandLine": "",
+   "AppGuardContainerId": "",
+   "FileSize@odata.type": "#Int64",
+   "InitiatingProcessId": 9136,
+   "ProcessCreationTime": {},
+   "ReportId@odata.type": "#Int64",
+   "InitiatingProcessMD5": "5eacc4924fb8a19efb0b1d0f304ac638",
+   "InitiatingProcessSHA1": "8f746755e7c1b3aa1585e2828f6880e0ff1ae511",
+   "ProcessTokenElevation": "",
+   "IsProcessRemoteSession": 0,
+   "ProcessRemoteSessionIP": "",
+   "CreatedProcessSessionId": {},
+   "InitiatingProcessSHA256": "e0735acc6b736aea1f8a9b6bf6e4889c875fb049fffa9ff1bdd1fd2e8b05fd4d",
+   "InitiatingProcessLogonId": 999,
+   "InitiatingProcessFileName": "elevation_service.exe",
+   "InitiatingProcessFileSize": 4209992,
+   "InitiatingProcessParentId": 908,
+   "InitiatingProcessUniqueId": "1688849860265246",
+   "InitiatingProcessSessionId": 0,
+   "InitiatingProcessAccountSid": "S-1-5-18",
+   "InitiatingProcessAccountUpn": "",
+   "InitiatingProcessFolderPath": "c:\\program files (x86)\\microsoft\\edge\\application\\158.0.4370.61\\elevation_service.exe",
+   "InitiatingProcessAccountName": "system",
+   "InitiatingProcessCommandLine": "\"elevation_service.exe\"",
+   "InitiatingProcessCreationTime": "2026-12-05T10:28:26.9569314Z",
+   "InitiatingProcessAccountDomain": "nt authority",
+   "InitiatingProcessId@odata.type": "#Int64",
+   "ProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessParentFileName": "services.exe",
+   "InitiatingProcessAccountObjectId": "",
+   "InitiatingProcessRemoteSessionIP": "",
+   "IsInitiatingProcessRemoteSession": 0,
+   "IsProcessRemoteSession@odata.type": "#SByte",
+   "InitiatingProcessLogonId@odata.type": "#Int64",
+   "InitiatingProcessParentCreationTime": "2026-12-05T07:12:06.8499612Z",
+   "InitiatingProcessFileSize@odata.type": "#Int64",
+   "InitiatingProcessParentId@odata.type": "#Int64",
+   "InitiatingProcessSessionId@odata.type": "#Int64",
+   "InitiatingProcessVersionInfoCompanyName": "Microsoft Corporation",
+   "InitiatingProcessVersionInfoProductName": "Microsoft Edge",
+   "InitiatingProcessRemoteSessionDeviceName": "",
+   "InitiatingProcessVersionInfoProductVersion": "158.0.4370.61",
+   "InitiatingProcessVersionInfoFileDescription": "Microsoft Edge",
+   "IsInitiatingProcessRemoteSession@odata.type": "#SByte",
+   "InitiatingProcessVersionInfoInternalFileName": "elevation_service_exe",
+   "InitiatingProcessVersionInfoOriginalFileName": "elevation_service.exe"
+  }
+ },
+ {
+  "name": "law-syslog",
+  "table": "law_mizan_soc.syslog",
+  "id": 20,
+  "ts": "2026-12-06 02:27:18.013875+00",
+  "doc": {
+   "MG": "00000000-0000-0000-0000-000000000002",
+   "Type": "Syslog",
+   "HostIP": "10.10.1.30",
+   "Computer": "lnx01",
+   "Facility": "user",
+   "HostName": "lnx01",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "EventTime": "2026-12-06T02:27:17Z",
+   "ProcessID": null,
+   "ProcessName": "audisp-syslog",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/lnx01",
+   "SourceSystem": "Linux",
+   "SeverityLevel": "info",
+   "SyslogMessage": "type=PATH msg=audit(1796524037.896:3711): item=2 name=\"/lib64/ld-linux-x86-64.so.2\" inode=6436 dev=08:01 mode=0100755 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0 cap_frootid=0 OUID=\"root\" OGID=\"root\"",
+   "TimeGenerated": "2026-12-06T02:27:18.013875Z",
+   "CollectorHostName": ""
+  }
+ },
+ {
+  "name": "es-syslog",
+  "table": "elastic.system_syslog",
+  "id": 517,
+  "ts": "2026-12-07 15:15:00.011+00",
+  "doc": {
+   "ecs": {
+    "version": "8.0.0"
+   },
+   "log": {
+    "syslog": {
+     "appname": "MetricsExtension",
+     "facility": {
+      "code": 3
+     },
+     "priority": 6
+    }
+   },
+   "host": {
+    "id": "4df19c5c2b0d494eb0ad219128431d50",
+    "ip": [
+     "10.10.0.4",
+     "fe80::72a8:a5ff:fe78:d6b4"
+    ],
+    "os": {
+     "name": "Ubuntu",
+     "type": "linux",
+     "family": "debian",
+     "kernel": "7.0.0-1020-azure",
+     "version": "24.04.5 LTS (Noble Numbat)",
+     "codename": "noble",
+     "platform": "ubuntu"
+    },
+    "mac": [
+     "70-A8-A5-78-D6-B4"
+    ],
+    "name": "egress01",
+    "hostname": "egress01",
+    "architecture": "x86_64",
+    "containerized": false
+   },
+   "user": {
+    "id": "997",
+    "group": {
+     "id": "988"
+    }
+   },
+   "agent": {
+    "id": "a3e9cd36-86e4-46ad-b0f8-3aadf329d546",
+    "name": "egress01",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "21b79c85-fb87-48fd-9636-92ae08b90b8d"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_E2bds_v5"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "834f9c74-bd34-4887-a00f-ccec6b044811",
+     "name": "egress01"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "kind": "event",
+    "module": "system",
+    "created": "2026-12-07T15:15:00.347Z",
+    "dataset": "system.syslog",
+    "ingested": "2026-12-07T15:15:10Z",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "journald"
+   },
+   "message": "2026-12-07T15:15:00.011\tInfo\tTID:133477462697088\tMetricsExtensionService\tMainLoop\tMetricsExtensionService.cpp(1192)\tEventsProcessedLastPeriod: 0",
+   "process": {
+    "pid": 23089,
+    "args": [
+     "/opt/microsoft/azuremonitoragent/bin/MetricsExtension",
+     "-EnableDcrManagedSources",
+     "-ManagedIdentity",
+     "sai",
+     "-DataDirectory",
+     "/var/run/azuremetricsext",
+     "-Input",
+     "influxdb_local",
+     "-InfluxDbSocketPath",
+     "/var/run/azuremetricsext/mdm_influxdb.socket",
+     "-LogLevel",
+     "Info",
+     "-Logger",
+     "Console",
+     "-OperationEnvironment",
+     "AMA-Linux/1.46.1"
+    ],
+    "name": "MetricsExtensio",
+    "args_count": 16,
+    "command_line": "/opt/microsoft/azuremonitoragent/bin/MetricsExtension -EnableDcrManagedSources -ManagedIdentity sai -DataDirectory /var/run/azuremetricsext -Input influxdb_local -InfluxDbSocketPath /var/run/azuremetricsext/mdm_influxdb.socket -LogLevel Info -Logger Console -OperationEnvironment AMA-Linux/1.46.1"
+   },
+   "related": {
+    "hosts": [
+     "egress01"
+    ]
+   },
+   "@timestamp": "2026-12-07T15:15:00.011Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "system.syslog",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "a3e9cd36-86e4-46ad-b0f8-3aadf329d546",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "auditd",
+  "table": "elastic.auditd_log",
+  "id": 536,
+  "ts": "2026-12-07 14:43:44.904+00",
+  "doc": {
+   "ecs": {
+    "version": "8.17.0"
+   },
+   "log": {
+    "file": {
+     "path": "/var/log/audit/audit.log"
+    },
+    "offset": 3324180
+   },
+   "host": {
+    "id": "4df19c5c2b0d494eb0ad219128431d50",
+    "ip": [
+     "10.10.0.4",
+     "fe80::72a8:a5ff:fe78:d6b4"
+    ],
+    "os": {
+     "name": "Ubuntu",
+     "type": "linux",
+     "family": "debian",
+     "kernel": "7.0.0-1020-azure",
+     "version": "24.04.5 LTS (Noble Numbat)",
+     "codename": "noble",
+     "platform": "ubuntu"
+    },
+    "mac": [
+     "70-A8-A5-78-D6-B4"
+    ],
+    "name": "egress01",
+    "hostname": "egress01",
+    "architecture": "x86_64",
+    "containerized": false
+   },
+   "tags": [
+    "auditd-log",
+    "_geoip_database_unavailable_GeoLite2-City.mmdb",
+    "_geoip_database_unavailable_GeoLite2-ASN.mmdb"
+   ],
+   "agent": {
+    "id": "a3e9cd36-86e4-46ad-b0f8-3aadf329d546",
+    "name": "egress01",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "70d14897-e944-4c6a-8935-8616fbfbc4d2"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_E2bds_v5"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "834f9c74-bd34-4887-a00f-ccec6b044811",
+     "name": "egress01"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "kind": "event",
+    "action": "execve",
+    "dataset": "auditd.log",
+    "ingested": "2026-12-07T14:43:49Z",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "log"
+   },
+   "auditd": {
+    "log": {
+     "sequence": 41617,
+     "record_type": "EXECVE"
+    }
+   },
+   "process": {
+    "args": [
+     "grep",
+     "-v",
+     "grep"
+    ],
+    "args_count": 3,
+    "executable": "grep"
+   },
+   "@timestamp": "2026-12-07T14:43:44.904Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "auditd.log",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "a3e9cd36-86e4-46ad-b0f8-3aadf329d546",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "law-event",
+  "table": "law_mizan_soc.event",
+  "id": 78,
+  "ts": "2026-12-06 02:01:41.282675+00",
+  "doc": {
+   "MG": "00000000-0000-0000-0000-000000000001",
+   "Role": "",
+   "Type": "Event",
+   "Source": "Microsoft-Windows-TaskScheduler",
+   "EventID": 100,
+   "Message": "",
+   "Computer": "dc01.corp.mizanchain.com",
+   "EventLog": "Microsoft-Windows-TaskScheduler/Operational",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "UserName": "NT AUTHORITY/SYSTEM",
+   "EventData": "<DataItem Type=\"System.XmlData\" time=\"2026-12-06T02:01:41.2826753Z\" sourceHealthServiceId=\"526ebbd4-4688-486a-b82a-3336b9c662fd\"><EventData Name=\"TaskStartEvent\" xmlns=\"http://schemas.microsoft.com/win/2004/08/events/event\"><Data Name=\"TaskName\">\\MizanChain\\Agent Folder Lock</Data><Data Name=\"UserContext\">NT AUTHORITY\\SYSTEM</Data><Data Name=\"InstanceId\">{fe4eb1e3-c520-43a5-93f3-42f59def8b14}</Data></EventData></DataItem>",
+   "EventLevel": 4,
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/dc01",
+   "ParameterXml": "<Param>\\MizanChain\\Agent Folder Lock</Param><Param>NT AUTHORITY\\SYSTEM</Param><Param>{fe4eb1e3-c520-43a5-93f3-42f59def8b14}</Param>",
+   "SourceSystem": "OpsManager",
+   "EventCategory": 100,
+   "TimeGenerated": "2026-12-06T02:01:41.2826753Z",
+   "EventLevelName": "Information",
+   "AzureDeploymentID": "",
+   "ManagementGroupName": "AOI-e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "RenderedDescription": "Task Scheduler started \"{fe4eb1e3-c520-43a5-93f3-42f59def8b14}\" instance of the \"\\MizanChain\\Agent Folder Lock\" task for user \"NT AUTHORITY\\SYSTEM\"."
+  }
+ },
+ {
+  "name": "asimdns",
+  "table": "law_mizan_soc.asimdnsactivitylogs",
+  "id": 93,
+  "ts": "2026-12-06 04:07:17.589913+00",
+  "doc": {
+   "Dst": "",
+   "Dvc": "",
+   "Src": "",
+   "Type": "ASimDnsActivityLogs",
+   "DvcId": "",
+   "DvcOs": "Windows",
+   "DstFQDN": "",
+   "DvcFQDN": "",
+   "DvcZone": "",
+   "SrcFQDN": "",
+   "DnsFlags": "256",
+   "DnsQuery": "vm0-proxy-hisgeneral-ncus-chi01p-6.connector.his.msappproxy.net",
+   "DstDvcId": "",
+   "DvcScope": "",
+   "RuleName": "",
+   "SrcDvcId": "",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "ThreatId": "",
+   "DnsFlagsZ": null,
+   "DstDomain": "",
+   "DstIpAddr": "10.10.1.10",
+   "DvcAction": "",
+   "DvcDomain": "corp.mizanchain.com",
+   "DvcIdType": "",
+   "DvcIpAddr": "10.10.1.10",
+   "EventType": "Query",
+   "SrcDomain": "",
+   "SrcIpAddr": "10.10.1.15",
+   "SrcUserId": "",
+   "DstGeoCity": "",
+   "DvcMacAddr": "",
+   "DvcScopeId": "",
+   "EventCount": 1,
+   "EventOwner": "",
+   "RuleNumber": null,
+   "SrcGeoCity": "",
+   "ThreatName": "",
+   "DstDvcScope": "",
+   "DstHostname": "",
+   "DvcHostname": "dc01",
+   "EventResult": "NA",
+   "EventVendor": "Microsoft",
+   "SrcDvcScope": "",
+   "SrcHostname": "",
+   "SrcUserType": "",
+   "SrcUsername": "",
+   "ThreatField": "",
+   "UrlCategory": "",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/dc01",
+   "DnsQueryType": 1,
+   "DnsSessionId": "{F6C474B6-E420-4ECC-A9D5-653C2FA08A19}",
+   "DstDvcIdType": "",
+   "DstGeoRegion": "",
+   "DstRiskLevel": null,
+   "DvcEntityKey": "",
+   "DvcInterface": "",
+   "DvcOsVersion": "10.0.26100.0",
+   "EventEndTime": "2026-12-06T04:07:17.589913Z",
+   "EventMessage": "",
+   "EventProduct": "DNS Server",
+   "EventSubType": "request",
+   "SourceSystem": "",
+   "SrcDvcIdType": "",
+   "SrcGeoRegion": "",
+   "SrcProcessId": "",
+   "SrcRiskLevel": null,
+   "SrcUserScope": "",
+   "ThreatIpAddr": "",
+   "DnsQueryClass": 1,
+   "DstDeviceType": "",
+   "DstDomainType": "",
+   "DstDvcScopeId": "",
+   "DstGeoCountry": "",
+   "DstPortNumber": null,
+   "DvcDomainType": "FQDN",
+   "EventSeverity": "",
+   "SrcDeviceType": "",
+   "SrcDomainType": "",
+   "SrcDvcScopeId": "",
+   "SrcGeoCountry": "",
+   "SrcPortNumber": 53999,
+   "SrcUserIdType": "",
+   "TimeGenerated": "2026-12-06T04:07:17.589913Z",
+   "DstDescription": "",
+   "DstGeoLatitude": null,
+   "DvcDescription": "",
+   "EventReportUrl": "",
+   "EventStartTime": "2026-12-06T04:07:17.589913Z",
+   "SrcDescription": "",
+   "SrcGeoLatitude": null,
+   "SrcProcessGuid": "",
+   "SrcProcessName": "",
+   "SrcUserScopeId": "",
+   "ThreatCategory": "",
+   "ThreatIsActive": null,
+   "DnsResponseCode": null,
+   "DnsResponseName": "[]",
+   "DstGeoLongitude": null,
+   "NetworkProtocol": "UDP",
+   "SrcGeoLongitude": null,
+   "SrcUsernameType": "",
+   "ThreatRiskLevel": null,
+   "AdditionalFields": "{}",
+   "DnsQueryTypeName": "A",
+   "EventOriginalUid": "",
+   "SrcUserEntityKey": "",
+   "SrcUserSessionId": "",
+   "ThreatConfidence": null,
+   "TransactionIdHex": "F568",
+   "DnsFlagsTruncated": false,
+   "DnsQueryClassName": "IN",
+   "DnsResponseIpCity": "",
+   "DvcOriginalAction": "",
+   "EventOriginalType": "256",
+   "AdditionalEntities": null,
+   "DnsNetworkDuration": null,
+   "DstSystemEntityKey": "",
+   "EventResultDetails": "NA",
+   "EventSchemaVersion": "",
+   "SrcSystemEntityKey": "",
+   "DnsResponseIpRegion": "",
+   "EventProductVersion": "",
+   "SrcOriginalUserType": "",
+   "SrcProcessEntityKey": "",
+   "DnsResponseIpCountry": "",
+   "DstOriginalRiskLevel": "",
+   "SrcOriginalRiskLevel": "",
+   "SrcUserAdditionalIds": null,
+   "DnsFlagsAuthenticated": null,
+   "DnsFlagsAuthoritative": null,
+   "DnsResponseIpLatitude": null,
+   "EventOriginalSeverity": "",
+   "DnsResponseIpLongitude": null,
+   "NetworkProtocolVersion": "",
+   "ThreatLastReportedTime": "",
+   "ThreatFirstReportedTime": "",
+   "ThreatOriginalRiskLevel": null,
+   "DnsFlagsCheckingDisabled": null,
+   "DnsFlagsRecursionDesired": true,
+   "ThreatLastReportedTime_d": null,
+   "ThreatOriginalConfidence": "",
+   "ThreatFirstReportedTime_d": null,
+   "ThreatOriginalRiskLevel_s": "",
+   "DnsFlagsRecursionAvailable": false
+  }
+ },
+ {
+  "name": "dnsq",
+  "table": "law_mizan_soc.dnsquerylogs",
+  "id": 206,
+  "ts": "2026-12-06 02:09:06.74+00",
+  "doc": {
+   "Type": "DNSQueryLogs",
+   "Answer": "[{\"Type\":\"CNAME\",\"Class\":\"IN\",\"TTL\":2,\"RData\":\"ns-prod-gvx01-501.swedencentral.cloudapp.azure.com.\"},{\"Type\":\"A\",\"Class\":\"IN\",\"TTL\":2,\"RData\":\"51.12.30.14\"}]",
+   "Region": "swedencentral",
+   "Version": "1.0",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "Authority": "[]",
+   "QueryName": "gsm3383730996eh.servicebus.windows.net.",
+   "QueryType": "A",
+   "Transport": "UDP",
+   "QueryClass": "IN",
+   "SourcePort": 33987,
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-network/providers/microsoft.network/dnsresolverpolicies/dnspol-vnet-prod",
+   "ResponseCode": 0,
+   "SourceSystem": "",
+   "OperationName": "RESPONSE_SUCCESS",
+   "TimeGenerated": "2026-12-06T02:09:06.74Z",
+   "ResolutionPath": "PublicResolution",
+   "DestinationPort": null,
+   "SourceIpAddress": "10.10.4.4",
+   "ResolverPolicyId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourceGroups/rg-prod-network/providers/Microsoft.Network/dnsResolverPolicies/dnspol-vnet-prod",
+   "VirtualNetworkId": "9051ff56-e87e-4f2d-abb5-cda0da6511d8",
+   "AdditionalRecords": "[]",
+   "QueryResponseTime": 1,
+   "DestinationIpAddress": "[]",
+   "DnsForwardingRulesetId": "",
+   "ResolverPolicyRuleAction": "None",
+   "PrivateResolverEndpointId": "[]",
+   "DnsForwardingRulesetDomain": "",
+   "ResolverPolicyDomainListId": ""
+  }
+ },
+ {
+  "name": "proxy",
+  "table": "elastic.mizan_egress_proxy",
+  "id": 61,
+  "ts": "2026-12-07 12:43:48.428+00",
+  "doc": {
+   "ecs": {
+    "version": "8.0.0"
+   },
+   "log": {
+    "file": {
+     "path": "/var/log/haproxy.log"
+    },
+    "offset": 43493766
+   },
+   "tls": {
+    "client": {
+     "server_name": "es.agentic-ir.com"
+    }
+   },
+   "host": {
+    "id": "4df19c5c2b0d494eb0ad219128431d50",
+    "ip": [
+     "10.10.0.4",
+     "fe80::72a8:a5ff:fe78:d6b4"
+    ],
+    "os": {
+     "name": "Ubuntu",
+     "type": "linux",
+     "family": "debian",
+     "kernel": "7.0.0-1020-azure",
+     "version": "24.04.5 LTS (Noble Numbat)",
+     "codename": "noble",
+     "platform": "ubuntu"
+    },
+    "mac": [
+     "70-A8-A5-78-D6-B4"
+    ],
+    "name": "egress01",
+    "hostname": "egress01",
+    "architecture": "x86_64",
+    "containerized": false
+   },
+   "tags": [
+    "mizan-egress"
+   ],
+   "agent": {
+    "id": "a3e9cd36-86e4-46ad-b0f8-3aadf329d546",
+    "name": "egress01",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "70d14897-e944-4c6a-8935-8616fbfbc4d2"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_E2bds_v5"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "834f9c74-bd34-4887-a00f-ccec6b044811",
+     "name": "egress01"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "action": "egress-proxy",
+    "dataset": "mizan_egress.proxy",
+    "category": [
+     "network"
+    ],
+    "ingested": "2026-12-07T12:43:54Z",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "log"
+   },
+   "mizan": {
+    "egress": {
+     "dst": "191.215.36.104:443",
+     "sni": "es.agentic-ir.com",
+     "src": "10.10.2.11:61794",
+     "mode": "deny",
+     "term": "--",
+     "proto": "tls",
+     "dur_ms": 3323,
+     "verdict": "allow",
+     "bytes_up": 108127,
+     "bytes_down": 4247
+    }
+   },
+   "source": {
+    "ip": "10.10.2.11",
+    "port": 61794
+   },
+   "message": "2026-12-07T12:43:48.428496+00:00 egress01 haproxy[1576]: MZC-PROXY proto=tls mode=deny verdict=allow src=10.10.2.11:61794 dst=191.215.36.104:443 sni=\"es.agentic-ir.com\" bytes_up=108127 bytes_down=4247 term=-- dur_ms=3323",
+   "network": {
+    "protocol": "tls"
+   },
+   "@timestamp": "2026-12-07T12:43:48.428Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "mizan_egress.proxy",
+    "namespace": "mizan"
+   },
+   "destination": {
+    "ip": "191.215.36.104",
+    "port": 443
+   },
+   "elastic_agent": {
+    "id": "a3e9cd36-86e4-46ad-b0f8-3aadf329d546",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "iis",
+  "table": "elastic.iis_access",
+  "id": 191,
+  "ts": "2026-12-07 11:44:12+00",
+  "doc": {
+   "ecs": {
+    "version": "8.11.0"
+   },
+   "iis": {
+    "access": {
+     "site_name": "W3SVC2",
+     "sub_status": 0,
+     "server_name": "web01",
+     "win32_status": 0
+    }
+   },
+   "log": {
+    "file": {
+     "path": "C:\\inetpub\\logs\\LogFiles\\W3SVC2\\u_ex26120711_x.log"
+    },
+    "offset": 38577
+   },
+   "url": {
+    "path": "/robots.txt",
+    "domain": "10.10.1.20",
+    "original": "/robots.txt",
+    "extension": "txt"
+   },
+   "host": {
+    "id": "92f3a1c8-8d3b-40e4-92e7-18a843909b0c",
+    "ip": [
+     "fe80::111e:9874:914b:5baa",
+     "10.10.1.20"
+    ],
+    "os": {
+     "name": "Windows Server 2025 Datacenter",
+     "type": "windows",
+     "build": "26100.33828",
+     "family": "windows",
+     "kernel": "10.0.26100.33828 (WinBuild.160101.0800)",
+     "version": "10.0",
+     "platform": "windows"
+    },
+    "mac": [
+     "70-A8-A5-7A-44-1E"
+    ],
+    "name": "web01",
+    "hostname": "web01",
+    "architecture": "x86_64"
+   },
+   "http": {
+    "request": {
+     "body": {
+      "bytes": 65
+     },
+     "method": "GET"
+    },
+    "version": "1.1",
+    "response": {
+     "body": {
+      "bytes": 343
+     },
+     "status_code": 200
+    }
+   },
+   "tags": [
+    "iis-access",
+    "_geoip_database_unavailable_GeoLite2-City.mmdb",
+    "_geoip_database_unavailable_GeoLite2-ASN.mmdb"
+   ],
+   "agent": {
+    "id": "49c95bfd-a906-4366-bd29-1a5a2bcf1b25",
+    "name": "web01",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "52c66193-a7e7-433f-8b35-479fa6272b41"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_E2bds_v5"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "fc2ac644-d354-4433-9dfc-1cfb9e597efe",
+     "name": "web01"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "kind": "event",
+    "type": [
+     "connection"
+    ],
+    "created": "2026-12-07T11:44:25.255Z",
+    "dataset": "iis.access",
+    "outcome": "success",
+    "category": [
+     "web",
+     "network"
+    ],
+    "duration": 0,
+    "ingested": "2026-12-07T11:44:35Z",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "log"
+   },
+   "source": {
+    "ip": "10.10.4.4",
+    "address": "10.10.4.4"
+   },
+   "related": {
+    "ip": [
+     "10.10.4.4",
+     "10.10.1.20"
+    ],
+    "hosts": [
+     "web01"
+    ]
+   },
+   "@timestamp": "2026-12-07T11:44:12.000Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "iis.access",
+    "namespace": "mizan"
+   },
+   "destination": {
+    "ip": "10.10.1.20",
+    "port": 80,
+    "domain": "10.10.1.20",
+    "address": "10.10.1.20"
+   },
+   "orchestrator": {
+    "cluster": {
+     "id": "",
+     "name": ""
+    }
+   },
+   "elastic_agent": {
+    "id": "49c95bfd-a906-4366-bd29-1a5a2bcf1b25",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "w3c",
+  "table": "law_mizan_soc.w3ciislog",
+  "id": 24,
+  "ts": "2026-12-06 02:22:59+00",
+  "doc": {
+   "MG": "",
+   "cIP": "10.10.4.5",
+   "sIP": "10.10.1.20",
+   "Date": "2026-12-06",
+   "Role": "",
+   "Time": "02:22:59",
+   "Type": "W3CIISLog",
+   "sPort": 80,
+   "csHost": "10.10.1.20",
+   "FileUri": "",
+   "csBytes": 46,
+   "scBytes": 324,
+   "Computer": "web01.corp.mizanchain.com",
+   "IsActive": "",
+   "Severity": null,
+   "TLPLevel": "",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "csCookie": "-",
+   "csMethod": "GET",
+   "scStatus": "200",
+   "TimeTaken": 0,
+   "csReferer": "-",
+   "csUriStem": "/robots.txt",
+   "csVersion": "HTTP/1.1",
+   "sSiteName": "MizanPay",
+   "Confidence": "",
+   "FileOffset": null,
+   "csUriQuery": "-",
+   "csUserName": "-",
+   "Description": "",
+   "MaliciousIP": "",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/web01",
+   "csUserAgent": "-",
+   "scSubStatus": "0",
+   "RoleInstance": "",
+   "SourceSystem": "AMA",
+   "TimeGenerated": "2026-12-06T02:22:59Z",
+   "sComputerName": "web01",
+   "scWin32Status": "0",
+   "StorageAccount": "",
+   "RemoteIPCountry": "",
+   "RemoteIPLatitude": null,
+   "AzureDeploymentID": "",
+   "RemoteIPLongitude": null,
+   "IndicatorThreatType": "",
+   "ManagementGroupName": "",
+   "ReportReferenceLink": "",
+   "LastReportedDateTime": "",
+   "AdditionalInformation": "",
+   "FirstReportedDateTime": ""
+  }
+ },
+ {
+  "name": "entra-signin",
+  "table": "entra.signins_noninteractiveuser",
+  "id": 5761,
+  "ts": "2026-12-06 04:58:26+00",
+  "doc": {
+   "id": "7d1d3c1f-2856-45cb-aa90-b431e2753100",
+   "agent": {
+    "agentType": "notAgentic",
+    "parentAppId": "",
+    "agentSubjectType": "notAgentic",
+    "agentSubjectParentId": ""
+   },
+   "appId": "80ccca67-54bd-44ab-8625-4b79c4dc7775",
+   "status": {
+    "errorCode": 0,
+    "failureReason": "Other.",
+    "additionalDetails": "MFA requirement satisfied by claim in the token"
+   },
+   "userId": "8a045aed-07a5-471c-b8ea-5b7c579e07b9",
+   "location": {
+    "city": "Dubayy",
+    "state": "Dubayy",
+    "geoCoordinates": {
+     "altitude": null,
+     "latitude": 25.26851,
+     "longitude": 55.3107
+    },
+    "countryOrRegion": "AE"
+   },
+   "userType": "member",
+   "ipAddress": "5.30.164.213",
+   "mfaDetail": null,
+   "riskState": "none",
+   "sessionId": "00b80d4a-7289-8360-a839-417a6778e2d5",
+   "userAgent": "",
+   "resourceId": "00000003-0000-0000-c000-000000000000",
+   "riskDetail": "none",
+   "rootActorId": "",
+   "deviceDetail": {
+    "browser": "Rich Client 4.90.0.0",
+    "deviceId": "",
+    "isManaged": false,
+    "trustType": null,
+    "displayName": "",
+    "isCompliant": false,
+    "operatingSystem": "MacOs"
+   },
+   "homeTenantId": "074e3f93-4944-43f3-9f8d-6847e6bd7e04",
+   "clientAppUsed": "Browser",
+   "correlationId": "4e3c9175-a7f6-437c-ba90-dfe3a5d4006b",
+   "isInteractive": false,
+   "appDisplayName": "Microsoft 365 Security and Compliance Center",
+   "homeTenantName": "",
+   "clientSessionId": "",
+   "createdDateTime": "2026-12-06T04:58:26Z",
+   "tokenIssuerName": "",
+   "tokenIssuerType": "AzureAD",
+   "userDisplayName": "Emergency Admin",
+   "appOwnerTenantId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a",
+   "flaggedForReview": false,
+   "resourceTenantId": "074e3f93-4944-43f3-9f8d-6847e6bd7e04",
+   "signInEventTypes": [
+    "nonInteractiveUser"
+   ],
+   "signInIdentifier": "",
+   "incomingTokenType": "none",
+   "originalRequestId": "7d1d3c1f-2856-45cb-aa90-b431e2753100",
+   "riskEventTypes_v2": [],
+   "userPrincipalName": "admin@mizanchain.onmicrosoft.com",
+   "isTenantRestricted": false,
+   "privateLinkDetails": {
+    "policyId": "",
+    "policyName": "",
+    "resourceId": "",
+    "policyTenantId": null
+   },
+   "servicePrincipalId": "36e18b1b-50f3-478a-aa3e-1fbf4a9ece85",
+   "resourceDisplayName": "Microsoft Graph",
+   "riskLevelAggregated": "none",
+   "clientCredentialType": "clientAssertion",
+   "servicePrincipalName": null,
+   "signInIdentifierType": null,
+   "appliedEventListeners": [],
+   "authenticationDetails": [
+    {
+     "succeeded": true,
+     "authenticationMethod": "Previously satisfied",
+     "authenticationMethodDetail": "",
+     "authenticationStepDateTime": "2026-12-06T04:58:26Z",
+     "authenticationStepRequirement": "",
+     "authenticationStepResultDetail": "MFA requirement satisfied by claim in the token"
+    }
+   ],
+   "crossTenantAccessType": "none",
+   "federatedCredentialId": null,
+   "resourceOwnerTenantId": "f8cdef31-a31e-4b4a-93e4-5f571e91255a",
+   "riskLevelDuringSignIn": "none",
+   "uniqueTokenIdentifier": "HzwdfVYoy0WqkLQx4nUxAA",
+   "authenticationProtocol": "none",
+   "autonomousSystemNumber": 15802,
+   "managedServiceIdentity": {
+    "msiType": "none",
+    "federatedTokenId": null,
+    "associatedResourceId": null,
+    "federatedTokenIssuer": null
+   },
+   "networkLocationDetails": [],
+   "originalTransferMethod": "none",
+   "conditionalAccessStatus": "notApplied",
+   "sessionLifetimePolicies": [],
+   "authenticationMethodsUsed": [],
+   "authenticationRequirement": "multiFactorAuthentication",
+   "conditionalAccessAudiences": [
+    "00000002-0000-0ff1-ce00-000000000000",
+    "00000003-0000-0ff1-ce00-000000000000",
+    "00000002-0000-0000-c000-000000000000",
+    "9c31bd49-9f18-4580-84a0-e6e6dbd13640",
+    "1b912ec3-a9dd-4c4d-a53e-76aa7adb28d7",
+    "26ec3824-24e6-4a75-a3f1-d614f5121545",
+    "cc15fd57-2c6c-4117-a88c-83b1d56b4bbe",
+    "0000000a-0000-0000-c000-000000000000",
+    "a3dfc3c6-2c7d-4f42-aeec-b2877f9bce97",
+    "40775b29-2688-46b6-a3b5-b256bd04df9f",
+    "9d4afbbc-06a4-49e0-8005-4e5afd1d4fec",
+    "ba26d027-990d-468f-9bd1-576e149408fc",
+    "61ae9cd9-7bca-458c-affc-861e2f24ba3b"
+   ],
+   "resourceServicePrincipalId": "3fcf82bb-ea60-4761-b767-b43f9d2e3669",
+   "globalSecureAccessIpAddress": "",
+   "isThroughGlobalSecureAccess": false,
+   "signInTokenProtectionStatus": "unbound",
+   "processingTimeInMilliseconds": 385,
+   "tokenProtectionStatusDetails": {
+    "signInSessionStatus": "unbound",
+    "signInSessionStatusCode": 1002
+   },
+   "ipAddressFromResourceProvider": null,
+   "authenticationAppDeviceDetails": null,
+   "authenticationProcessingDetails": [
+    {
+     "key": "Is Legacy Store Used",
+     "value": "0"
+    },
+    {
+     "key": "Legacy Store Use Information",
+     "value": ""
+    },
+    {
+     "key": "Oauth Scope Info",
+     "value": "[\"Application.Read.All\",\"AppRoleAssignment.ReadWrite.All\",\"AuditLog.Read.All\",\"Channel.ReadBasic.All\",\"ChannelMessage.Send\",\"DeviceManagementConfiguration.Read.All\",\"DeviceManagementManagedDevices.Read.All\",\"DeviceManagementManagedDevices.ReadWrite.All\",\"Directory.Read.All\",\"eDiscovery.Read.All\",\"eDiscovery.ReadWrite.All\",\"email\",\"Group.Read.All\",\"IdentityRiskyUser.Read.All\",\"InformationProtectionPolicy.Read\",\"MailboxSettings.Read\",\"openid\",\"People.Read.All\",\"Policy.Read.All\",\"Policy.ReadWrite.AuthenticationMethod\",\"Policy.ReadWrite.ConditionalAccess\",\"profile\",\"Reports.Read.All\",\"SecurityEvents.ReadWrite.All\",\"ServiceHealth.Read.All\",\"ServiceMessage.Read.All\",\"Sites.Read.All\",\"User.Read\",\"User.Read.All\",\"_C.AL\",\"_C.AO\",\"AgentCollection.Read.Global\",\"AgentInstance.Read.All\",\"CaseManagement.Read.All\",\"DeviceManagementScripts.ReadWrite.All\",\"IdentityRiskyAgent.Read.All\",\"NetworkAccess.ReadWrite.All\",\"WindowsUpdates.Read.All\"]"
+    },
+    {
+     "key": "wids",
+     "value": "[\"62e90394-69f5-4237-9190-012177145e10\",\"b79fbf4d-3ef9-4689-8143-76b194e85509\"]"
+    }
+   ],
+   "servicePrincipalCredentialKeyId": null,
+   "appliedConditionalAccessPolicies": [],
+   "authenticationRequirementPolicies": [
+    {
+     "detail": "Security Defaults",
+     "requirementProvider": "securityDefaults"
+    }
+   ],
+   "authenticationContextClassReferences": [],
+   "servicePrincipalCredentialThumbprint": "",
+   "authenticationAppPolicyEvaluationDetails": []
+  }
+ },
+ {
+  "name": "azact",
+  "table": "law_mizan_soc.azureactivity",
+  "id": 4025,
+  "ts": "2026-12-06 17:42:37.38+00",
+  "doc": {
+   "Type": "AzureActivity",
+   "Level": "Informational",
+   "Caller": "",
+   "Claims": "",
+   "Category": "",
+   "Claims_d": null,
+   "Resource": "",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "Hierarchy": "",
+   "Properties": "{\"title\":\"Stopping and deallocating\",\"details\":\"The Virtual Machine is in the process of being stopped and deallocated as requested by an authorized user or process. No other action is required at this time.\",\"currentHealthStatus\":\"Unavailable\",\"previousHealthStatus\":\"Unavailable\",\"type\":\"Downtime\",\"cause\":\"UserInitiated\",\"eventDataId\":\"81cfc781-c368-8218-4036-6a2f993e15cf\",\"eventSubmissionTimestamp\":\"2026-12-06T17:42:37.38Z\",\"resource\":\"ws03\",\"resourceGroup\":\"RG-PROD-COMPUTE\",\"resourceProviderValue\":\"MICROSOFT.COMPUTE\",\"subscriptionId\":\"8DD530E7-EA00-47A8-914D-97E55B939292\",\"activityStatusValue\":\"Updated\"}",
+   "ResourceId": "",
+   "EventDataId": "81cfc781-c368-8218-4036-6a2f993e15cf",
+   "HTTPRequest": "",
+   "OperationId": "",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/ws03",
+   "Properties_d": "{\"eventDataId\":\"81cfc781-c368-8218-4036-6a2f993e15cf\",\"eventSubmissionTimestamp\":\"2026-12-06T17:42:37.3800000Z\",\"resource\":\"ws03\",\"resourceGroup\":\"RG-PROD-COMPUTE\",\"resourceProviderValue\":\"MICROSOFT.COMPUTE\",\"subscriptionId\":\"8dd530e7-ea00-47a8-914d-97e55b939292\",\"activityStatusValue\":\"Updated\",\"title\":\"Stopping and deallocating\",\"details\":\"The Virtual Machine is in the process of being stopped and deallocated as requested by an authorized user or process. No other action is required at this time.\",\"currentHealthStatus\":\"Unavailable\",\"previousHealthStatus\":\"Unavailable\",\"type\":\"Downtime\",\"cause\":\"UserInitiated\"}",
+   "SourceSystem": "Azure",
+   "Authorization": "",
+   "CategoryValue": "ResourceHealth",
+   "CorrelationId": "bb100f5f-f321-4b33-a5ce-8046fa5f7541",
+   "OperationName": "",
+   "ResourceGroup": "RG-PROD-COMPUTE",
+   "TimeGenerated": "2026-12-06T17:42:37.38Z",
+   "ActivityStatus": "",
+   "SubscriptionId": "8dd530e7-ea00-47a8-914d-97e55b939292",
+   "Authorization_d": null,
+   "CallerIpAddress": "",
+   "ResourceProvider": "",
+   "ActivitySubstatus": "",
+   "OperationNameValue": "Microsoft.Resourcehealth/healthevent/InProgress/action",
+   "ActivityStatusValue": "Updated",
+   "ResourceProviderValue": "MICROSOFT.COMPUTE",
+   "ActivitySubstatusValue": "",
+   "EventSubmissionTimestamp": "2026-12-06T17:42:37.38Z"
+  }
+ },
+ {
+  "name": "k8s",
+  "table": "elastic.k8s_audit",
+  "id": 2929,
+  "ts": "2026-12-07 02:52:17.586+00",
+  "doc": {
+   "ecs": {
+    "version": "8.0.0"
+   },
+   "k8s": {
+    "audit": {
+     "kind": "Event",
+     "user": {
+      "extra": {
+       "authentication.kubernetes.io/credential-id": [
+        "X509SHA256=9ff77acfee45c3a99e716ad764e9dbf1c1dece8706751ed8278d1ead61f33668"
+       ]
+      },
+      "groups": [
+       "system:authenticated"
+      ],
+      "username": "k3s-cloud-controller-manager"
+     },
+     "verb": "watch",
+     "level": "Metadata",
+     "stage": "ResponseComplete",
+     "auditID": "e7558d8c-f26c-4598-abe5-c2e63ff5b042",
+     "objectRef": {
+      "name": "extension-apiserver-authentication",
+      "resource": "configmaps",
+      "namespace": "kube-system",
+      "apiVersion": "v1"
+     },
+     "sourceIPs": [
+      "127.0.0.1"
+     ],
+     "userAgent": "k3s/v1.37.3+k3s1 (linux/amd64) kubernetes/77c4746",
+     "apiVersion": "audit.k8s.io/v1",
+     "requestURI": "/api/v1/namespaces/kube-system/configmaps?allowWatchBookmarks=true&fieldSelector=metadata.name%3Dextension-apiserver-authentication&resourceVersion=417046&timeout=6m13s&timeoutSeconds=373&watch=true",
+     "annotations": {
+      "authorization.k8s.io/reason": "RBAC: allowed by RoleBinding \"k3s-cloud-controller-manager-authentication-reader/kube-system\" of Role \"extension-apiserver-authentication-reader\" to User \"k3s-cloud-controller-manager\"",
+      "authorization.k8s.io/decision": "allow"
+     },
+     "responseStatus": {
+      "code": 200,
+      "metadata": {}
+     },
+     "stageTimestamp": "2026-12-07T02:52:16.537177Z",
+     "requestReceivedTimestamp": "2026-12-07T02:46:03.535023Z"
+    }
+   },
+   "log": {
+    "file": {
+     "path": "/var/log/kubernetes/audit/audit.log"
+    },
+    "offset": 16386883
+   },
+   "host": {
+    "id": "90cd751605f743109387fd2d1cf3a01e",
+    "ip": [
+     "10.10.3.10",
+     "fe80::72a8:a5ff:fe51:9175",
+     "10.42.0.0",
+     "fe80::84f9:9eff:fe50:2f3d",
+     "10.42.0.1",
+     "fe80::5446:b9ff:fe3c:1ef8",
+     "fe80::b4ad:8aff:fe46:45b1",
+     "fe80::3075:78ff:fe5d:2a10",
+     "fe80::24bb:5aff:fe2c:36de",
+     "fe80::70ff:b8ff:fedc:8b9f",
+     "fe80::5867:afff:fe15:f4d6",
+     "fe80::384b:e7ff:fe22:a917"
+    ],
+    "os": {
+     "name": "Ubuntu",
+     "type": "linux",
+     "family": "debian",
+     "kernel": "7.0.0-1020-azure",
+     "version": "24.04.5 LTS (Noble Numbat)",
+     "codename": "noble",
+     "platform": "ubuntu"
+    },
+    "mac": [
+     "26-BB-5A-2C-36-DE",
+     "32-75-78-5D-2A-10",
+     "3A-4B-E7-22-A9-17",
+     "56-46-B9-3C-1E-F8",
+     "5A-65-4B-20-28-F1",
+     "5A-67-AF-15-F4-D6",
+     "70-A8-A5-51-91-75",
+     "72-FF-B8-DC-8B-9F",
+     "86-F9-9E-50-2F-3D"
+    ],
+    "name": "k8s01",
+    "hostname": "k8s01",
+    "architecture": "x86_64",
+    "containerized": false
+   },
+   "tags": [
+    "mizan-core",
+    "kube-audit"
+   ],
+   "agent": {
+    "id": "661ca509-fab1-48d9-a615-d86bba5080b5",
+    "name": "k8s01",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "4c815377-8732-4eb8-a63c-85aa25bede1c"
+   },
+   "cloud": {
+    "region": "SwedenCentral",
+    "account": {
+     "id": "8dd530e7-ea00-47a8-914d-97e55b939292"
+    },
+    "machine": {
+     "type": "Standard_E2bs_v5"
+    },
+    "service": {
+     "name": "Virtual Machines"
+    },
+    "instance": {
+     "id": "e3a3d2de-44f5-4819-a395-5b3e0a858090",
+     "name": "k8s01"
+    },
+    "provider": "azure",
+    "availability_zone": ""
+   },
+   "event": {
+    "dataset": "k8s.audit",
+    "ingested": "2026-12-07T02:52:26Z",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "log"
+   },
+   "message": "{\"kind\":\"Event\",\"apiVersion\":\"audit.k8s.io/v1\",\"level\":\"Metadata\",\"auditID\":\"e7558d8c-f26c-4598-abe5-c2e63ff5b042\",\"stage\":\"ResponseComplete\",\"requestURI\":\"/api/v1/namespaces/kube-system/configmaps?allowWatchBookmarks=true\\u0026fieldSelector=metadata.name%3Dextension-apiserver-authentication\\u0026resourceVersion=417046\\u0026timeout=6m13s\\u0026timeoutSeconds=373\\u0026watch=true\",\"verb\":\"watch\",\"user\":{\"username\":\"k3s-cloud-controller-manager\",\"groups\":[\"system:authenticated\"],\"extra\":{\"authentication.kubernetes.io/credential-id\":[\"X509SHA256=9ff77acfee45c3a99e716ad764e9dbf1c1dece8706751ed8278d1ead61f33668\"]}},\"sourceIPs\":[\"127.0.0.1\"],\"userAgent\":\"k3s/v1.37.3+k3s1 (linux/amd64) kubernetes/77c4746\",\"objectRef\":{\"resource\":\"configmaps\",\"namespace\":\"kube-system\",\"name\":\"extension-apiserver-authentication\",\"apiVersion\":\"v1\"},\"responseStatus\":{\"metadata\":{},\"code\":200},\"requestReceivedTimestamp\":\"2026-12-07T02:46:03.535023Z\",\"stageTimestamp\":\"2026-12-07T02:52:16.537177Z\",\"annotations\":{\"authorization.k8s.io/decision\":\"allow\",\"authorization.k8s.io/reason\":\"RBAC: allowed by RoleBinding \\\"k3s-cloud-controller-manager-authentication-reader/kube-system\\\" of Role \\\"extension-apiserver-authentication-reader\\\" to User \\\"k3s-cloud-controller-manager\\\"\"}}",
+   "@timestamp": "2026-12-07T02:52:17.586Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "k8s.audit",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "661ca509-fab1-48d9-a615-d86bba5080b5",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "mde",
+  "table": "elastic.microsoft_defender_endpoint_log",
+  "id": 39,
+  "ts": "2026-12-07 12:33:20.064+00",
+  "doc": {
+   "ecs": {
+    "version": "8.11.0"
+   },
+   "host": {
+    "id": "fcfa504dce8c681d58a534f627702735f40bc01c",
+    "name": "lnx01",
+    "hostname": "lnx01"
+   },
+   "rule": {
+    "description": "A suspicious process accessed a file on this device. Attackers might be searching for data that they can utilize during the attack or exfiltrate"
+   },
+   "tags": [
+    "microsoft-defender-endpoint",
+    "forwarded"
+   ],
+   "agent": {
+    "id": "209b5e7a-37cb-4707-b4fb-18a07889b4c8",
+    "name": "mizan-cloud-collector",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "1a7f0a3d-0b74-4d8a-9a47-ad89ecfd38c0"
+   },
+   "cloud": {
+    "account": {
+     "id": "074e3f93-4944-43f3-9f8d-6847e6bd7e04"
+    },
+    "instance": {
+     "id": "fcfa504dce8c681d58a534f627702735f40bc01c"
+    },
+    "provider": "azure"
+   },
+   "event": {
+    "id": "dafa580ab7-0e00-4360-952e-8195ad00c42b_1",
+    "end": "2026-12-06T20:26:50.191216Z",
+    "kind": "alert",
+    "type": [
+     "access",
+     "start"
+    ],
+    "start": "2026-12-06T20:26:50.190382Z",
+    "action": "Collection",
+    "created": "2026-12-06T20:32:57.68Z",
+    "dataset": "microsoft_defender_endpoint.log",
+    "category": [
+     "host"
+    ],
+    "duration": 834000,
+    "ingested": "2026-12-07T12:33:30Z",
+    "provider": "defender_endpoint",
+    "severity": 21,
+    "timezone": "UTC",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "httpjson"
+   },
+   "threat": {
+    "framework": "MITRE ATT&CK",
+    "technique": {
+     "name": [
+      "Collection"
+     ]
+    }
+   },
+   "message": "Suspicious process collected data from local system",
+   "related": {
+    "hosts": [
+     "lnx01"
+    ]
+   },
+   "observer": {
+    "name": "WindowsDefenderAtp",
+    "vendor": "Microsoft",
+    "product": "Defender for Endpoint"
+   },
+   "microsoft": {
+    "defender_endpoint": {
+     "status": "New",
+     "evidence": {
+      "domainName": "lnx01",
+      "entityType": "User",
+      "accountName": "postgres",
+      "evidenceCreationTime": "2026-12-06T20:32:57.69Z"
+     },
+     "detectorId": "7436def7-2293-4660-b12a-c3345ea96f1e",
+     "incidentId": "215",
+     "loggedOnUsers": [
+      {
+       "accountName": "LOGIN"
+      }
+     ],
+     "rbacGroupName": "Mizan Devices",
+     "lastUpdateTime": "2026-12-06T20:32:57.9633333Z",
+     "mitreTechniques": [
+      "T1005",
+      "T1083",
+      "T1119",
+      "T1559"
+     ],
+     "investigationState": "UnsupportedAlertType"
+    }
+   },
+   "@timestamp": "2026-12-07T12:33:20.064Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "microsoft_defender_endpoint.log",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "209b5e7a-37cb-4707-b4fb-18a07889b4c8",
+    "version": "9.3.8",
+    "snapshot": false
+   }
+  }
+ },
+ {
+  "name": "m365ev",
+  "table": "elastic.m365_defender_event",
+  "id": 233,
+  "ts": "2026-12-07 12:16:57.876+00",
+  "doc": {
+   "ecs": {
+    "version": "8.11.0"
+   },
+   "file": {
+    "hash": {
+     "md5": "925264b49db4f68d1cffbd7e7b4056e4",
+     "sha1": "7337e2ff563454799b9ccebc4baa4ee7c60d5f4d",
+     "sha256": "f090a8accc966fdea583dac4a2c317a2e31baa63624f35cba5bd44be18175f23"
+    },
+    "name": "Projects (fs01).lnk",
+    "path": "C:\\Users\\l.mansour\\AppData\\Roaming\\Microsoft\\Windows\\Recent\\Projects (fs01).lnk",
+    "size": 1272,
+    "directory": "C:\\Users\\l.mansour\\AppData\\Roaming\\Microsoft\\Windows\\Recent",
+    "extension": "lnk"
+   },
+   "host": {
+    "id": "4da1f9e91222006a0d8f4e1e35ebca393c141efc",
+    "os": {
+     "type": "windows"
+    },
+    "name": "ws07.corp.mizanchain.com",
+    "hostname": "ws07.corp.mizanchain.com"
+   },
+   "tags": [
+    "preserve_original_event",
+    "mizan-xdr",
+    "forwarded",
+    "_geoip_database_unavailable_GeoLite2-ASN.mmdb",
+    "_geoip_database_unavailable_GeoLite2-ASN.mmdb"
+   ],
+   "user": {
+    "id": "S-1-5-21-2125119760-3374649821-188723107-2107",
+    "name": "l.mansour",
+    "domain": "MIZAN"
+   },
+   "agent": {
+    "id": "209b5e7a-37cb-4707-b4fb-18a07889b4c8",
+    "name": "mizan-cloud-collector",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "1b6e3bc8-5e88-4f51-b8bc-78b37b7baa1f"
+   },
+   "azure": {
+    "offset": "231928432880",
+    "eventhub": "defender-xdr",
+    "partition_id": "0",
+    "enqueued_time": "2026-12-07T12:21:58.040Z",
+    "consumer_group": "elastic",
+    "sequence_number": 7966
+   },
+   "event": {
+    "kind": "event",
+    "type": [
+     "creation"
+    ],
+    "action": "creation",
+    "dataset": "m365_defender.event",
+    "category": [
+     "file"
+    ],
+    "ingested": "2026-12-07T12:22:07Z",
+    "original": "{\"Tenant\":\"DefaultTenant\",\"_TimeReceivedBySvc\":\"2026-12-07T12:20:53.2892073Z\",\"category\":\"AdvancedHunting-DeviceFileEvents\",\"operationName\":\"Publish\",\"properties\":{\"ActionType\":\"FileCreated\",\"AdditionalFields\":\"{\\\"FileType\\\":\\\"Unknown\\\"}\",\"AppGuardContainerId\":\"\",\"DeviceId\":\"4da1f9e91222006a0d8f4e1e35ebca393c141efc\",\"DeviceName\":\"ws07.corp.mizanchain.com\",\"FileName\":\"Projects (fs01).lnk\",\"FileOriginIP\":null,\"FileOriginReferrerUrl\":null,\"FileOriginUrl\":null,\"FileSize\":1272,\"FolderPath\":\"C:\\\\Users\\\\l.mansour\\\\AppData\\\\Roaming\\\\Microsoft\\\\Windows\\\\Recent\\\\Projects (fs01).lnk\",\"InitiatingProcessAccountDomain\":\"mizan\",\"InitiatingProcessAccountName\":\"l.mansour\",\"InitiatingProcessAccountObjectId\":null,\"InitiatingProcessAccountSid\":\"S-1-5-21-2125119760-3374649821-188723107-2107\",\"InitiatingProcessAccountUpn\":\"l.mansour@mizanchain.com\",\"InitiatingProcessCommandLine\":\"Explorer.EXE\",\"InitiatingProcessCreationTime\":\"2026-12-07T03:23:53.7966592Z\",\"InitiatingProcessFileName\":\"explorer.exe\",\"InitiatingProcessFileSize\":3358576,\"InitiatingProcessFolderPath\":\"c:\\\\windows\\\\explorer.exe\",\"InitiatingProcessId\":6156,\"InitiatingProcessIntegrityLevel\":\"Medium\",\"InitiatingProcessMD5\":\"013e04b9cb6a319c0eecb9c8c916d06b\",\"InitiatingProcessParentCreationTime\":\"2026-12-07T03:23:53.6266783Z\",\"InitiatingProcessParentFileName\":\"userinit.exe\",\"InitiatingProcessParentId\":5416,\"InitiatingProcessRemoteSessionDeviceName\":null,\"InitiatingProcessRemoteSessionIP\":null,\"InitiatingProcessSHA1\":\"0c76c6be34029ab64565060d66130f10c6b11e31\",\"InitiatingProcessSHA256\":\"eee840f2bce235dce1da0a5f4eacdb94a2bfb11acf13822d7dbcd243273219c3\",\"InitiatingProcessSessionId\":1,\"InitiatingProcessTokenElevation\":\"TokenElevationTypeDefault\",\"InitiatingProcessUniqueId\":\"2251799813685404\",\"InitiatingProcessVersionInfoCompanyName\":\"Microsoft Corporation\",\"InitiatingProcessVersionInfoFileDescription\":\"Windows Explorer\",\"InitiatingProcessVersionInfoInternalFileName\":\"explorer\",\"InitiatingProcessVersionInfoOriginalFileName\":\"EXPLORER.EXE\",\"InitiatingProcessVersionInfoProductName\":\"Microsoft\u00ae Windows\u00ae Operating System\",\"InitiatingProcessVersionInfoProductVersion\":\"10.0.26100.9974\",\"IsAzureInfoProtectionApplied\":null,\"IsInitiatingProcessRemoteSession\":false,\"MD5\":\"925264b49db4f68d1cffbd7e7b4056e4\",\"MachineGroup\":\"Mizan Devices\",\"PreviousFileName\":\"\",\"PreviousFolderPath\":\"\",\"ReportId\":7009,\"RequestAccountDomain\":\"MIZAN\",\"RequestAccountName\":\"l.mansour\",\"RequestAccountSid\":\"S-1-5-21-2125119760-3374649821-188723107-2107\",\"RequestProtocol\":\"Local\",\"RequestSourceIP\":null,\"RequestSourcePort\":null,\"SHA1\":\"7337e2ff563454799b9ccebc4baa4ee7c60d5f4d\",\"SHA256\":\"f090a8accc966fdea583dac4a2c317a2e31baa63624f35cba5bd44be18175f23\",\"SensitivityLabel\":null,\"SensitivitySubLabel\":null,\"ShareName\":null,\"Timestamp\":\"2026-12-07T12:16:57.876483Z\"},\"tenantId\":\"074e3f93-4944-43f3-9f8d-6847e6bd7e04\",\"time\":\"2026-12-07T12:21:35.0028609Z\"}",
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "azure-eventhub"
+   },
+   "process": {
+    "pe": {
+     "company": "Microsoft Corporation",
+     "product": "Microsoft\u00ae Windows\u00ae Operating System",
+     "description": "Windows Explorer",
+     "file_version": "10.0.26100.9974",
+     "original_file_name": "EXPLORER.EXE"
+    },
+    "pid": 6156,
+    "args": [
+     "Explorer.EXE"
+    ],
+    "hash": {
+     "md5": "013e04b9cb6a319c0eecb9c8c916d06b",
+     "sha1": "0c76c6be34029ab64565060d66130f10c6b11e31",
+     "sha256": "eee840f2bce235dce1da0a5f4eacdb94a2bfb11acf13822d7dbcd243273219c3"
+    },
+    "name": "explorer.exe",
+    "start": "2026-12-07T03:23:53.796Z",
+    "parent": {
+     "pid": 5416,
+     "name": "userinit.exe",
+     "start": "2026-12-07T03:23:53.626Z"
+    },
+    "args_count": 1,
+    "executable": "c:\\windows\\explorer.exe",
+    "command_line": "Explorer.EXE"
+   },
+   "related": {
+    "hash": [
+     "925264b49db4f68d1cffbd7e7b4056e4",
+     "7337e2ff563454799b9ccebc4baa4ee7c60d5f4d",
+     "f090a8accc966fdea583dac4a2c317a2e31baa63624f35cba5bd44be18175f23",
+     "013e04b9cb6a319c0eecb9c8c916d06b",
+     "0c76c6be34029ab64565060d66130f10c6b11e31",
+     "eee840f2bce235dce1da0a5f4eacdb94a2bfb11acf13822d7dbcd243273219c3"
+    ],
+    "user": [
+     "l.mansour"
+    ],
+    "hosts": [
+     "4da1f9e91222006a0d8f4e1e35ebca393c141efc",
+     "ws07.corp.mizanchain.com",
+     "MIZAN",
+     "mizan"
+    ]
+   },
+   "@timestamp": "2026-12-07T12:16:57.876Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "m365_defender.event",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "209b5e7a-37cb-4707-b4fb-18a07889b4c8",
+    "version": "9.3.8",
+    "snapshot": false
+   },
+   "m365_defender": {
+    "event": {
+     "time": "2026-12-07T12:21:35.002Z",
+     "tenant": {
+      "id": "074e3f93-4944-43f3-9f8d-6847e6bd7e04",
+      "name": "DefaultTenant"
+     },
+     "request": {
+      "account_sid": "S-1-5-21-2125119760-3374649821-188723107-2107"
+     },
+     "category": "AdvancedHunting-DeviceFileEvents",
+     "report_id": "7009",
+     "timestamp": "2026-12-07T12:16:57.876Z",
+     "machine_group": "Mizan Devices",
+     "operation_name": "Publish",
+     "additional_fields": {
+      "FileType": "Unknown"
+     },
+     "initiating_process": {
+      "account_sid": "S-1-5-21-2125119760-3374649821-188723107-2107",
+      "account_upn": "l.mansour@mizanchain.com",
+      "account_name": "l.mansour",
+      "creation_time": "2026-12-07T03:23:53.796Z",
+      "account_domain": "mizan",
+      "integrity_level": "Medium",
+      "token_elevation": "TokenElevationTypeDefault",
+      "version_info_internal_file_name": "explorer"
+     }
+    }
+   }
+  }
+ },
+ {
+  "name": "m365alert",
+  "table": "elastic.m365_defender_alert",
+  "id": 205,
+  "ts": "2026-12-07 05:12:16.293+00",
+  "doc": {
+   "ecs": {
+    "version": "8.11.0"
+   },
+   "host": {
+    "ip": [
+     "10.10.1.20",
+     "31.97.59.174"
+    ]
+   },
+   "tags": [
+    "forwarded",
+    "m365_defender-alert"
+   ],
+   "agent": {
+    "id": "209b5e7a-37cb-4707-b4fb-18a07889b4c8",
+    "name": "mizan-cloud-collector",
+    "type": "filebeat",
+    "version": "9.3.8",
+    "ephemeral_id": "1a7f0a3d-0b74-4d8a-9a47-ad89ecfd38c0"
+   },
+   "cloud": {
+    "account": {
+     "id": "074e3f93-4944-43f3-9f8d-6847e6bd7e04"
+    }
+   },
+   "event": {
+    "id": "sn88c867c2-38db-437d-8a80-965530a15167",
+    "end": "2026-12-07T05:07:08.053Z",
+    "url": "https://security.microsoft.com/alerts/sn88c867c2-38db-437d-8a80-965530a15167?tid=074e3f93-4944-43f3-9f8d-6847e6bd7e04",
+    "kind": "alert",
+    "type": [
+     "info"
+    ],
+    "start": "2026-12-07T04:37:08.053Z",
+    "created": "2026-12-07T05:12:15.940Z",
+    "dataset": "m365_defender.alert",
+    "category": [
+     "network"
+    ],
+    "duration": 1800000000000,
+    "ingested": "2026-12-07T05:14:31Z",
+    "provider": "unknownFutureValue",
+    "severity": 47,
+    "agent_id_status": "verified"
+   },
+   "input": {
+    "type": "httpjson"
+   },
+   "threat": {
+    "tactic": {
+     "name": [
+      "Exfiltration"
+     ]
+    },
+    "technique": {
+     "subtechnique": {
+      "id": [
+       "T1041",
+       "T1048"
+      ]
+     }
+    }
+   },
+   "message": "More than 20 MB sent from a lab host to one public address in 30 minutes, excluding the Elastic server (flow logs).",
+   "related": {
+    "ip": [
+     "10.10.1.20",
+     "31.97.59.174"
+    ]
+   },
+   "@timestamp": "2026-12-07T05:12:16.293Z",
+   "data_stream": {
+    "type": "logs",
+    "dataset": "m365_defender.alert",
+    "namespace": "mizan"
+   },
+   "elastic_agent": {
+    "id": "209b5e7a-37cb-4707-b4fb-18a07889b4c8",
+    "version": "9.3.8",
+    "snapshot": false
+   },
+   "m365_defender": {
+    "alert": {
+     "title": "Mizan SOC - Large outbound transfer from a lab host",
+     "status": "new",
+     "evidence": [
+      {
+       "verdict": "suspicious",
+       "odata_type": "#microsoft.graph.security.ipEvidence",
+       "created_datetime": "2026-12-07T05:12:16.020Z",
+       "remediation_status": "none"
+      },
+      {
+       "verdict": "suspicious",
+       "odata_type": "#microsoft.graph.security.ipEvidence",
+       "created_datetime": "2026-12-07T05:12:16.020Z",
+       "remediation_status": "none"
+      }
+     ],
+     "severity": "medium",
+     "detector_id": "e0169fcf-80cf-4e40-9669-84379db9dcc0_a1a67523-1046-5c14-8160-38e",
+     "incident_id": "587",
+     "detection_source": "unknownFutureValue",
+     "incident_web_url": {
+      "path": "/incident2/587/overview",
+      "query": "tid=074e3f93-4944-43f3-9f8d-6847e6bd7e04",
+      "domain": "security.microsoft.com",
+      "scheme": "https",
+      "original": "https://security.microsoft.com/incident2/587/overview?tid=074e3f93-4944-43f3-9f8d-6847e6bd7e04"
+     },
+     "provider_alert_id": "88c867c2-38db-437d-8a80-965530a15167"
+    }
+   }
+  }
+ },
+ {
+  "name": "pstranscript",
+  "table": "law_mizan_soc.pstranscript_cl",
+  "id": 1596,
+  "ts": "2026-12-06 02:32:22+00",
+  "doc": {
+   "Type": "PSTranscript_CL",
+   "RawData": "**********************",
+   "Computer": "web01.corp.mizanchain.com",
+   "FilePath": "C:\\ProgramData\\MizanChain\\PSTranscripts\\20261206\\PowerShell_transcript.web01.+zhGYO8v.20261206023221.txt",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-compute/providers/microsoft.compute/virtualmachines/web01",
+   "TimeGenerated": "2026-12-06T02:32:22Z"
+  }
+ },
+ {
+  "name": "agw",
+  "table": "law_mizan_soc.agwfirewalllogs",
+  "id": 112,
+  "ts": "2026-12-06 03:42:18+00",
+  "doc": {
+   "Site": "",
+   "Type": "AGWFirewallLogs",
+   "Action": "Detected",
+   "RuleId": "949110",
+   "Message": "Inbound Anomaly Score Exceeded (Total Score: 81)",
+   "ClientIp": "5.30.164.213",
+   "Hostname": "20.240.246.0",
+   "PolicyId": "4#_subscriptions_8dd530e7-ea00-47a8-914d-97e55b939292_resourceGroups_rg-prod-network_providers_Microsoft.Network_ApplicationGatewayWebApplicationFirewallPolicies_wafp-mizan-portal",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "ClientPort": null,
+   "InstanceId": "appgw_1",
+   "RequestUri": "/Track.aspx?ref=x%27+UNION+SELECT+%27MZC-QA-UNION%27%2c+now%28%29%2c+current_user%2c+%27AED%27%2c+1%2c+%28SELECT+full_name+FROM+customers+ORDER+BY+customer_id+LIMIT+1%29%2c+%28SELECT+count%28%2a%29+FROM+customers%29%3a%3atext+%7c%7c+%27%2f%27+%7c%7c+%28SELECT+count%28%2a%29+FROM+admin_users%29%3a%3atext--",
+   "FileDetails": "BLOCKING-EVALUATION.conf",
+   "LineDetails": "36",
+   "PolicyScope": "Global",
+   "RuleSetType": "Microsoft_DefaultRuleSet",
+   "_ResourceId": "/subscriptions/8dd530e7-ea00-47a8-914d-97e55b939292/resourcegroups/rg-prod-network/providers/microsoft.network/applicationgateways/agw-mizan-portal",
+   "DetailedData": "",
+   "SourceSystem": "",
+   "OperationName": "ApplicationGatewayFirewall",
+   "ParanoiaLevel": "1",
+   "TimeGenerated": "2026-12-06T03:42:18Z",
+   "TransactionId": "68f64e17f6ac8c89f6fd5285318d47b8",
+   "RuleSetVersion": "2.1",
+   "DetailedMessage": "Greater and Equal to Tx:inbound_anomaly_score_threshold at TX:anomaly_score.",
+   "PolicyScopeName": "Global"
+  }
+ },
+ {
+  "name": "graph",
+  "table": "defender_xdr.graphapiauditevents",
+  "id": 299,
+  "ts": "2026-12-05 09:56:49.736827+00",
+  "doc": {
+   "Type": "GraphAPIAuditEvents",
+   "Scopes": "",
+   "Location": "UAE North",
+   "ReportId": "05e463c4-e012-424e-9dba-ec7f22c84731",
+   "TenantId": "",
+   "IpAddress": "20.203.89.33",
+   "RequestId": "c2627502-2a89-42c8-bb89-2ff5501072c8",
+   "Timestamp": "2026-12-05T09:56:49.7368267Z",
+   "ApiVersion": "beta",
+   "EntityType": "app",
+   "RequestUri": "https://graph.microsoft.com/beta/servicePrincipals/d0c625a0-ac02-4601-b817-6168d1d71f49/ownedObjects",
+   "OperationId": "c2627502-2a89-42c8-bb89-2ff5501072c8",
+   "ResponseSize": 91,
+   "SourceSystem": "",
+   "ApplicationId": "60ca1954-583c-4d1f-86de-39d835f3e452",
+   "RequestMethod": "GET",
+   "TimeGenerated": "2026-12-05T09:56:49.7368267Z",
+   "TargetWorkload": "Microsoft.DirectoryServices",
+   "AccountObjectId": "",
+   "ClientRequestId": "c2627502-2a89-42c8-bb89-2ff5501072c8",
+   "RequestDuration": "1619902",
+   "IdentityProvider": "AAD",
+   "ResponseStatusCode": "200",
+   "ServicePrincipalId": "1096d0c9-baad-4540-9ebe-129bcbe1f28c",
+   "UniqueTokenIdentifier": "m6vdi10d9kKnLL5RLyUSAQ",
+   "ResponseSize@odata.type": "#Int64"
+  }
+ },
+ {
+  "name": "idlogon",
+  "table": "defender_xdr.identitylogonevents",
+  "id": 442,
+  "ts": "2026-12-06 03:07:04.145201+00",
+  "doc": {
+   "ISP": "INTERNAL_NETWORK",
+   "Port": 53397,
+   "Type": "IdentityLogonEvents",
+   "Location": "",
+   "Protocol": "Kerberos",
+   "ReportId": "5ce9c236-c331-4b68-b6e7-cf5bf878a7ed",
+   "TenantId": "",
+   "IPAddress": "10.10.1.20",
+   "LogonType": "Interactive",
+   "Timestamp": "2026-12-06T03:07:04.1452008Z",
+   "AccountSid": "S-1-5-21-2125119760-3374649821-188723107-1127",
+   "AccountUpn": "adm.r.cruz@mizanchain.com",
+   "ActionType": "LogonSuccess",
+   "DeviceName": "web01.corp.mizanchain.com",
+   "DeviceType": "",
+   "OSPlatform": "",
+   "AccountName": "adm.r.cruz",
+   "Application": "Active Directory",
+   "SourceSystem": "",
+   "AccountDomain": "mizanchain.com",
+   "FailureReason": "",
+   "TimeGenerated": "2026-12-06T03:07:04.1452008Z",
+   "AccountObjectId": "",
+   "DestinationPort": 0,
+   "LastSeenForUser": null,
+   "UncommonForUser": null,
+   "AdditionalFields": {
+    "Count": "1",
+    "UserId": "1127",
+    "Category": "Initial Access",
+    "FullName": "renzon cruz (admin)",
+    "GroupIds": "513;512;1104;1103;519;518",
+    "ExtraSids": "s-1-18-1",
+    "LogonTime": "12/06/2026 02:39:02",
+    "KdcOptions": "canonicalize, renewable, forwardable",
+    "LogonCount": "102",
+    "@odata.type": "#microsoft.graph.security.dynamicColumnValue",
+    "RequestorSid": "s-1-5-21-2125119760-3374649821-188723107-1127",
+    "EffectiveName": "adm.r.cruz",
+    "LogonDomainId": "s-1-5-21-2125119760-3374649821-188723107",
+    "TicketEndTime": "12/06/2026 13:07:04",
+    "EncryptionType": "Aes256CtsHmacSha196",
+    "PrimaryGroupId": "513",
+    "TicketAuthTime": "12/06/2026 03:07:04",
+    "ActionTypeInner": "interactivelogon",
+    "LogonDomainName": "mizan",
+    "SourceAccountId": "7be9040f-672b-456f-aad3-9704e576eb68",
+    "TicketStartTime": "12/06/2026 03:07:04",
+    "AttackTechniques": "Valid Accounts (T1078), Domain Accounts (T1078.002)",
+    "BadPasswordCount": "0",
+    "PrimaryGroupName": "domain users",
+    "SourceAccountSid": "S-1-5-21-2125119760-3374649821-188723107-1127",
+    "SourceComputerId": "fc3926eb-b35b-4b85-bd5b-e2840769250d",
+    "TicketRenewUntil": "12/13/2026 03:07:04",
+    "RequestTicketHash": "6eb0d6ef6a741b85687a4a699e715960f83ca94d145dd8b922b73affd3bc2b22",
+    "SourceComputerSid": "S-1-5-21-2125119760-3374649821-188723107-1135",
+    "ResponseTicketHash": "7da54879f7dbea563019e155de0bb5838a5bb9cf60f8f0bf555c6ec62d16e378",
+    "GroupMembershipNames": "domain users;domain admins;server admins;it admins;enterprise admins;schema admins",
+    "PasswordCanChangeTime": "12/05/2026 00:11:01",
+    "PasswordLastChangeTime": "12/05/2026 00:11:01",
+    "UserAccountControlFlags": "normalaccount, dontexpirepassword",
+    "SourceComputerObjectGuid": "fc3926eb-b35b-4b85-bd5b-e2840769250d",
+    "DestinationComputerObjectGuid": "8e411bad-5013-439b-bbfb-5c26601a81ad",
+    "SourceComputerOperatingSystem": "windows server 2025 datacenter",
+    "SourceComputerOperatingSystemType": "windows",
+    "DestinationComputerOperatingSystem": "windows server 2025 datacenter",
+    "SourceComputerOperatingSystemVersion": "10.0 (26100)",
+    "DestinationComputerOperatingSystemType": "windows",
+    "DestinationComputerOperatingSystemVersion": "10.0 (26100)"
+   },
+   "TargetDeviceName": "",
+   "AccountDisplayName": "Renzon Cruz (admin)",
+   "DestinationIPAddress": "10.10.1.10",
+   "DestinationDeviceName": "dc01.corp.mizanchain.com",
+   "TargetAccountDisplayName": ""
+  }
+ },
+ {
+  "name": "netinfo",
+  "table": "defender_xdr.devicenetworkinfo",
+  "id": 58,
+  "ts": "2026-12-05 10:25:05.007869+00",
+  "doc": {
+   "Type": "DeviceNetworkInfo",
+   "DeviceId": "602e125426bf3b24562a29e3643696eccc5ff9d3",
+   "IPv4Dhcp": "",
+   "IPv6Dhcp": "",
+   "ReportId": 639320636955143200,
+   "TenantId": "",
+   "Timestamp": "2026-12-05T10:25:05.0078689Z",
+   "DeviceName": "egress01",
+   "MacAddress": "70-A8-A5-78-D6-B4",
+   "TunnelType": "None",
+   "IPAddresses": "[{\"IPAddress\":\"10.10.0.4\",\"SubnetPrefix\":null,\"AddressType\":\"Private\"}]",
+   "DnsAddresses": "",
+   "MachineGroup": "",
+   "SourceSystem": "",
+   "TimeGenerated": "2026-12-05T10:25:05.0078689Z",
+   "DefaultGateways": "",
+   "ConnectedNetworks": "",
+   "NetworkAdapterName": "",
+   "NetworkAdapterType": "",
+   "ReportId@odata.type": "#Int64",
+   "NetworkAdapterStatus": "Unknown",
+   "NetworkAdapterVendor": "Microsoft Corporation"
+  }
+ },
+ {
+  "name": "blob",
+  "table": "law_mizan_soc.storagebloblogs",
+  "id": 381,
+  "ts": "2026-12-06 02:45:44.831487+00",
+  "doc": {
+   "Uri": "https://stmzcevidbe5d71.blob.core.windows.net:443/insights-activity-logs/resourceId=/SUBSCRIPTIONS/8DD530E7-EA00-47A8-914D-97E55B939292/y=2026/m=12/d=06/h=02/m=00/PT1H.json?comp=appendblock&timeout=10",
+   "Etag": "\"0x8DF534306959747\"",
+   "Type": "StorageBlobLogs",
+   "Category": "StorageWrite",
+   "Location": "swedencentral",
+   "Protocol": "HTTPS",
+   "TenantId": "e0169fcf-80cf-4e40-9669-84379db9dcc0",
+   "ObjectKey": "/stmzcevidbe5d71/insights-activity-logs/resourceId=/SUBSCRIPTIONS/8DD530E7-EA00-47A8-914D-97E55B939292/y=2026/m=12/d=06/h=02/m=00/PT1H.json",
+   "SourceUri": "",
+   "AccessTier": "",
+   "DurationMs": 4,
+   "RequestMd5": "",
+   "StatusCode": "201",
+   "StatusText": "Success",
+   "TlsVersion": "TLS 1.3",
+   "AccountName": "stmzcevidbe5d71",
+   "ResponseMd5": "",
+   "ServiceType": "blob",
+   "_ResourceId": "/subscriptions/be5d71e9-5628-443a-abb3-ebad9fb67ea3/resourcegroups/rg-sec-evidence/providers/microsoft.storage/storageaccounts/stmzcevidbe5d71/blobservices/default",
+   "RequesterUpn": "",
+   "SourceSystem": "Azure",
+   "CorrelationId": "0369aa82-a01e-0029-5d2b-8513be000000",
+   "OperationName": "AppendBlock",
+   "RequestRegion": "",
+   "SchemaVersion": "1.0",
+   "TimeGenerated": "2026-12-06T02:45:44.8314867Z",
+   "ConditionsUsed": "",
+   "DestinationUri": "",
+   "OperationCount": null,
+   "ReferrerHeader": "",
+   "RequesterAppId": "11c174dc-1945-4a9a-a36b-c79a0f246b9b",
+   "CallerIpAddress": "10.1.0.99:60623",
+   "ClientRequestId": "d5e09397-5ffd-40e2-9a5d-46fc1bb2fdf6",
+   "RequestBodySize": 22059,
+   "SasExpiryStatus": "",
+   "ServerLatencyMs": 4,
+   "UserAgentHeader": "Azure-Storage/9.3.2 (.NET CLR 4.0.30319.42000; Win32NT 6.2.9200.0)",
+   "LastModifiedTime": "2026-12-06T02:45:44Z",
+   "OperationVersion": "2022-11-02",
+   "ResponseBodySize": null,
+   "SourceAccessTier": "Invalid",
+   "RehydratePriority": "",
+   "RequestHeaderSize": 2439,
+   "RequesterAudience": "https://storage.azure.com/",
+   "RequesterObjectId": "14d71ebc-327e-4334-8a19-e68a01258b0b",
+   "RequesterTenantId": "074e3f93-4944-43f3-9f8d-6847e6bd7e04",
+   "AuthenticationHash": "DE1FCC2A8433CA3A89E92F7972EBD8112AA950E95EB865B231E251DE79E79855",
+   "AuthenticationType": "OAuth",
+   "MetricResponseType": "Success",
+   "ResponseHeaderSize": 366,
+   "ContentLengthHeader": 22059,
+   "AuthorizationDetails": "[{\"action\":\"Microsoft.Storage/storageAccounts/blobServices/containers/blobs/write\",\"roleAssignmentId\":\"496762a9-5767-4dfd-8a99-57e9575f4cf7\",\"roleDefinitionId\":\"dd9d4347-f397-45f2-b538-85f21c90037b\",\"type\":\"RBAC\",\"principals\":[{\"type\":\"ServicePrincipal\",\"id\":\"14d71ebc-327e-4334-8a19-e68a01258b0b\"}],\"denyAssignmentId\":\"\",\"result\":\"Granted\",\"reason\":\"Policy\"}]",
+   "CopyDestinationArmId": "",
+   "RequesterTokenIssuer": "https://sts.windows.net/074e3f93-4944-43f3-9f8d-6847e6bd7e04/",
+   "TrafficClassification": "",
+   "EncryptionKeyTypeOfBlob": ""
+  }
+ }
+]
