@@ -125,8 +125,10 @@ attribution:
   actor_name: UNC6993, Jet Night operators, D1337-KAIROS
   actors:
     - name: UNC6993
+      id: unc6993
     - name: Jet Night operators
     - name: D1337-KAIROS
+      id: d1337-kairos
   nation: Other
   motivation: financially-motivated
   attributed_by: Google Threat Intelligence Group; Fireworks AI

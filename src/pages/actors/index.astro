@@ -114,6 +114,9 @@ const namedActors = [...named.values()].sort(
     <div class="actor-overview">
       <section class="actor-panel">
         <h2>Nation and AI role</h2>
+        <p class="actor-meta">
+          Profiles with no nation on the record are not in this table.
+        </p>
         <div class="actor-heat-scroll" tabindex="0" aria-label="Nation by AI role heatmap. Scroll horizontally if needed.">
           <table class="actor-heatmap">
             <caption class="sr-only">
@@ -274,10 +277,12 @@ const namedActors = [...named.values()].sort(
             </div>
           </div>
           <div class="actor-facts">
-            <span class="evidence-badge nation-badge">
-              {FLAGS[card.nation] ? `${FLAGS[card.nation]} ` : ""}
-              {card.nation}
-            </span>
+            {card.nation && (
+              <span class="evidence-badge nation-badge">
+                {FLAGS[card.nation] ? `${FLAGS[card.nation]} ` : ""}
+                {card.nation}
+              </span>
+            )}
             {card.hints.map((hint) => (
               <span class="evidence-badge">{hint}</span>
             ))}

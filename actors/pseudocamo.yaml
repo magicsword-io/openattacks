@@ -1,0 +1,18 @@
+id: pseudocamo
+name: PseudoCamo
+description: "PseudoCamo is named by Proofpoint in \"Cybercriminals Abuse AI Website Creation App for Phishing\"."
+sources:
+  - url: "https://www.proofpoint.com/us/blog/threat-insight/cybercriminals-abuse-ai-website-creation-app-phishing"
+    title: Cybercriminals Abuse AI Website Creation App for Phishing
+    publisher: Proofpoint
+  - url: "https://thehackernews.com/2025/08/experts-find-ai-browsers-can-be-tricked.html"
+    title: Experts Find AI Browsers Can Be Tricked by PromptFix Exploit to Run Malicious Hidden Prompts
+    publisher: The Hacker News
+  - url: "https://lovable.dev/blog/lovable-security"
+    title: Lovable security statement
+    publisher: Lovable
+  - url: "https://blog.confiant.com/p/field-intelligence-5-scareware-at-scale"
+    title: "Field Intelligence #5: Scareware at scale. Investment scams built on AI platforms"
+    publisher: Confiant
+linked_attacks:
+  - proofpoint-criminals-abuse-lovable-ai-site-2025-08

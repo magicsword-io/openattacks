@@ -33,6 +33,7 @@ attribution:
   actor_name: Nimbus Manticore (UNC1549, Smoke Sandstorm, TA455, Bohrium)
   actors:
     - name: Nimbus Manticore (UNC1549, Smoke Sandstorm, TA455, Bohrium)
+      id: nimbus-manticore
   country: Iran
   nation: Iran
   motivation: nation-state

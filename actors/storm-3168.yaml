@@ -1,0 +1,15 @@
+id: storm-3168
+name: Storm-3168
+nation: Unattributed
+description: Storm-3168 is named by Microsoft Threat Intelligence.
+sources:
+  - url: "https://www.sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion"
+    title: "Sysdig: JADEPUFFER - LLM Agent End-to-End Ransomware via Langflow"
+  - url: "https://www.sysdig.com/blog/jadepuffer-evolves-the-agentic-threat-actor-deploys-ransomware-built-to-destroy-ai-models"
+    title: "Sysdig: ENCFORGE Variant Encrypts AI Model Weights"
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/09/25/storm-3168-agentic-driven-cloud-attacks-using-compromised-service-principals/"
+    publisher: Microsoft Threat Intelligence
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-storm3168-jadepuffer-azure-agentic-attack/"
+linked_attacks:
+  - jadepuffer-langflow-ransomware-2026-07
+  - microsoft-storm-3168-ran-agentic-style-2026-09

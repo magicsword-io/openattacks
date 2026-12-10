@@ -30,6 +30,7 @@ attribution:
   actor_name: RaccoonO365 (Storm-2246); leader named as Joshua Ogundipe
   actors:
     - name: RaccoonO365 (Storm-2246)
+      id: raccoono365
   nation: Unattributed
   motivation: cybercrime
   attributed_by: Microsoft

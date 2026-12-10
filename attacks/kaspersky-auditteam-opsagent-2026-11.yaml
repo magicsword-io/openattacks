@@ -107,6 +107,7 @@ attribution:
   actor_name: AuditTeam
   actors:
     - name: AuditTeam
+      id: auditteam
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Kaspersky

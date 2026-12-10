@@ -310,6 +310,7 @@ attribution:
   actor_name: CementBeetleSteeple (GitHub account); Miasma-family, Shai-Hulud-descendant
   actors:
     - name: CementBeetleSteeple (GitHub account)
+      id: cementbeetlesteeple
     - name: Miasma-family, Shai-Hulud-descendant
   nation: Unattributed
   motivation: cybercrime

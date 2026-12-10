@@ -1,0 +1,9 @@
+id: ordinairy-people-network
+name: OrdinAIry People network
+nation: Unattributed
+description: OrdinAIry People network is named by Graphika.
+sources:
+  - url: "https://www.graphika.com/blogs/ordinary-outrage-the-ordinary-ai-people-that-couldn-t-steal-christmas"
+    publisher: Graphika
+linked_attacks:
+  - graphika-ordinairy-people-network-500-plus-2025-12

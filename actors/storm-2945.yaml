@@ -1,0 +1,11 @@
+id: storm-2945
+name: Storm-2945
+country: Russia
+nation: Russia
+motivation: nation-state
+description: Storm-2945 is named by Microsoft.
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/07/31/captivecrunch-midnight-blizzard-targets-travelers-worldwide-for-malware-delivery-and-credential-theft/"
+    publisher: Microsoft
+linked_attacks:
+  - microsoft-captivecrunch-midnight-blizzard-unit-hijacks-2026-07

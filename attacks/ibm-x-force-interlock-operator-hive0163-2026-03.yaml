@@ -32,6 +32,7 @@ attribution:
   actor_name: Hive0163 (Interlock ransomware)
   actors:
     - name: Hive0163 (Interlock ransomware)
+      id: hive0163
   nation: Unattributed
   motivation: cybercrime
   attributed_by: IBM X-Force

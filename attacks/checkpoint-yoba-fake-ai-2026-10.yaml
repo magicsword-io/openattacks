@@ -99,6 +99,7 @@ attribution:
   actor_name: Yoba
   actors:
     - name: Yoba
+      id: yoba
   nation: Language hint
   nation_hint: Russian-origin (language, timezone)
   attributed_by: Check Point Research

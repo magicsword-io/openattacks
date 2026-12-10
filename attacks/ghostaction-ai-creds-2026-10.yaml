@@ -79,6 +79,7 @@ attribution:
   actor_name: GhostAction
   actors:
     - name: GhostAction
+      id: ghostaction
   nation: Unattributed
   attributed_by: Jamf; OpenSourceMalware
   basis: named-actor

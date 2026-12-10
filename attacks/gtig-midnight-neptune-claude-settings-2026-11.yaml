@@ -80,6 +80,7 @@ attribution:
   actor_name: Suspected MIDNIGHT NEPTUNE
   actors:
     - name: Suspected MIDNIGHT NEPTUNE
+      id: suspected-midnight-neptune
   country: North Korea
   nation: North Korea
   motivation: nation-state

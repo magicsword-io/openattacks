@@ -71,6 +71,7 @@ attribution:
   actor_name: ScopeCreep (OpenAI designation)
   actors:
     - name: ScopeCreep (OpenAI designation)
+      id: scopecreep
   nation: Unattributed
   attributed_by: OpenAI
   basis: named-actor

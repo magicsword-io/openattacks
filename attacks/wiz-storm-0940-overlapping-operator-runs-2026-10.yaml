@@ -35,6 +35,7 @@ attribution:
   actor_name: Storm-0940 (overlap per Wiz)
   actors:
     - name: Storm-0940 (overlap per Wiz)
+      id: storm-0940
   country: China
   nation: China
   motivation: nation-state

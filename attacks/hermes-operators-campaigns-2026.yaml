@@ -39,6 +39,7 @@ attribution:
   actor_name: knaithe/KnYuan (Unit 42), Unknown (Thailand)
   actors:
     - name: knaithe/KnYuan (Unit 42)
+      id: knaithe-knyuan
     - name: Unknown (Thailand)
   nation: Unattributed
   motivation: financially-motivated

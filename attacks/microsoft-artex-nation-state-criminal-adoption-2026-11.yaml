@@ -133,11 +133,17 @@ attribution:
     - Salt Typhoon
   actors:
     - name: Storm-0940
+      id: storm-0940
     - name: Storm-3358
+      id: storm-3358
     - name: Onyx Sleet
+      id: onyx-sleet
     - name: Pearl Sleet
+      id: pearl-sleet
     - name: Crystal Typhoon
-    - name: and Salt Typhoon
+      id: crystal-typhoon
+    - name: Salt Typhoon
+      id: salt-typhoon
   nation: Unattributed
   attributed_by: Microsoft Threat Intelligence
   confidence: high

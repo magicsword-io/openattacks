@@ -1,0 +1,17 @@
+id: cementbeetlesteeple
+name: CementBeetleSteeple
+description: "CementBeetleSteeple is named by Socket in \"Socket: Shai-Hulud Descendant - Malicious Ruby Gem\"."
+sources:
+  - url: "https://research.jfrog.com/post/beyond-testmetest-42-hijacked-github-repos/"
+    title: "Beyond testmetest: Native Addon Camouflage and 42 Armed GitHub Repositories"
+  - url: "https://socket.dev/blog/shai-hulud-descendant-malicious-ruby-gem"
+    title: "Socket: Shai-Hulud Descendant - Malicious Ruby Gem"
+    publisher: Socket
+  - url: "https://x.com/fr0gger_/status/2119730348699640060"
+    title: "Thomas Roccia: Hijacked repos with backdated commits and CLAUDE.md DEVOPS-SEALED blocks"
+    publisher: X/Twitter
+  - url: "https://www.bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign"
+    title: How AI agents become new targets in a GitHub malware campaign
+    publisher: Bitdefender
+linked_attacks:
+  - jfrog-testmetest-worm-2026-10

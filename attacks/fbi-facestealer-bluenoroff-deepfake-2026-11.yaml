@@ -228,6 +228,7 @@ attribution:
   actor_name: Sapphire Sleet / BlueNoroff / APT38 / UNC1069
   actors:
     - name: Sapphire Sleet / BlueNoroff / APT38 / UNC1069
+      id: sapphire-sleet
   country: North Korea
   nation: North Korea
   motivation: financially-motivated

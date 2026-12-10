@@ -90,6 +90,7 @@ attribution:
   actor_name: s1ngularity
   actors:
     - name: s1ngularity
+      id: s1ngularity
   nation: Unattributed
   attributed_by: Wiz; Nx
   basis: named-actor

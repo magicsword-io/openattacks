@@ -1,0 +1,13 @@
+id: black-basta
+name: Black Basta
+country: Russia
+nation: Russia
+motivation: cybercrime
+description: Black Basta is named by Abnormal Security.
+sources:
+  - url: "https://abnormal.ai/blog/black-basta-generative-ai-supercharge-cybercrime"
+    publisher: Abnormal Security
+  - url: "https://thehackernews.com/2025/03/leaked-black-basta-chats-suggest.html"
+  - url: "https://www.guidepointsecurity.com/blog/breaking-basta-insights-from-black-bastas-leaked-ransomware-chats/"
+linked_attacks:
+  - leaked-black-basta-chats-show-ransomware-2025-03

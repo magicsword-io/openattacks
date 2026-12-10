@@ -1,0 +1,8 @@
+id: cyberlock
+name: CyberLock
+description: CyberLock is named by Cisco Talos.
+sources:
+  - url: "https://blog.talosintelligence.com/fake-ai-tool-installers/"
+    publisher: Cisco Talos
+linked_attacks:
+  - talos-ransomware-destructive-malware-disguised-chatgpt-2025-05

@@ -38,6 +38,7 @@ attribution:
   actor_name: UNC6780 (TeamPCP)
   actors:
     - name: UNC6780
+      id: unc6780
       aliases:
         - TeamPCP
   nation: Unattributed

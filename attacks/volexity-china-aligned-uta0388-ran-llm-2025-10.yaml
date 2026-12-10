@@ -36,6 +36,7 @@ attribution:
   actor_name: UTA0388 (overlaps Proofpoint UNK_DROPPITCH)
   actors:
     - name: UTA0388 (overlaps Proofpoint UNK_DROPPITCH)
+      id: uta0388
   country: China
   nation: China
   motivation: nation-state

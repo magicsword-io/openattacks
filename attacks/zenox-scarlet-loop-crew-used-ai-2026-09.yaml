@@ -33,6 +33,7 @@ attribution:
   actor_name: SCARLET LOOP
   actors:
     - name: SCARLET LOOP
+      id: scarlet-loop
   nation: Unattributed
   motivation: cybercrime
   attributed_by: ZenoX

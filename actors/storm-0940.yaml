@@ -1,0 +1,23 @@
+id: storm-0940
+name: Storm-0940
+aliases:
+  - UNC7228
+country: China
+nation: China
+motivation: nation-state
+description: "Storm-0940 is named by Google Threat Intelligence Group in \"GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold\"."
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks"
+    publisher: Google Threat Intelligence Group / Mandiant
+  - url: "https://cellcog.ai/blog/workos-artex-breach/"
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/"
+    title: "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold"
+    publisher: Google Threat Intelligence Group
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+    title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
+    publisher: Microsoft Threat Intelligence
+linked_attacks:
+  - gtig-mandiant-unc7228-other-crews-run-2026-10
+  - microsoft-artex-nation-state-criminal-adoption-2026-11
+  - storm-0940-used-artex-agentic-ai-2026-10
+  - wiz-storm-0940-overlapping-operator-runs-2026-10

@@ -84,9 +84,13 @@ attribution:
   actors:
     - name: CAIRN families FRUITSHELL
     - name: PLOTSAFE
+      id: plotsafe
     - name: HOLLOWCLAD
+      id: hollowclad
     - name: MANTLEMAZE
+      id: mantlemaze
     - name: ROZESHELL
+      id: rozeshell
   nation: Unattributed
   attributed_by: Cisco Talos
   basis: named-actor

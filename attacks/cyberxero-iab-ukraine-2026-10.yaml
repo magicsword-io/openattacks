@@ -81,6 +81,7 @@ attribution:
   actor_name: CyberXero
   actors:
     - name: CyberXero
+      id: cyberxero
   nation: Unattributed
   attributed_by: SOCRadar
   basis: named-actor

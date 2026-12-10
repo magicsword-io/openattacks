@@ -35,6 +35,7 @@ attribution:
   actor_name: WaterPlum (Contagious Interview); North Korean IT workers
   actors:
     - name: WaterPlum (Contagious Interview)
+      id: contagious-interview
     - name: North Korean IT workers
   country: North Korea
   nation: North Korea

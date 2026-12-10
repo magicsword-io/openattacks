@@ -104,6 +104,7 @@ attribution:
   actor_name: Canto Incognito
   actors:
     - name: Canto Incognito
+      id: canto-incognito
   nation: Language hint
   nation_hint: Italian-speaking
   attributed_by: Lumen

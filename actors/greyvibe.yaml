@@ -1,0 +1,13 @@
+id: greyvibe
+name: GREYVIBE
+country: Russia
+nation: Russia
+motivation: nation-state
+description: GREYVIBE is named by WithSecure.
+sources:
+  - url: "https://www.withsecure.com/en/resources-hub/w-labs/greyvibe/"
+    publisher: WithSecure
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-greyvibe-ai-nation-state-20260530-csa-styl/"
+  - url: "https://www.team-cymru.com/post/threat-hunting-legionrelay-c2-servers-ukraine"
+linked_attacks:
+  - withsecure-exposes-greyvibe-russia-nexus-group-2026-05

@@ -82,6 +82,7 @@ attribution:
   actor_name: Sapphire Sleet (DPRK)
   actors:
     - name: Sapphire Sleet (DPRK)
+      id: sapphire-sleet
   country: North Korea
   nation: North Korea
   motivation: financially-motivated

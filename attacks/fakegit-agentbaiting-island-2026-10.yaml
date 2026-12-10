@@ -125,6 +125,7 @@ attribution:
   actor_name: FakeGit
   actors:
     - name: FakeGit
+      id: fakegit
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Island

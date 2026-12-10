@@ -30,6 +30,7 @@ attribution:
   actor_name: Lazarus Group
   actors:
     - name: Lazarus Group
+      id: lazarus-group
   country: North Korea
   nation: North Korea
   motivation: nation-state

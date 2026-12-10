@@ -36,6 +36,7 @@ attribution:
   actor_name: BlueNoroff (TA444, Sapphire Sleet)
   actors:
     - name: BlueNoroff (TA444, Sapphire Sleet)
+      id: sapphire-sleet
   country: North Korea
   nation: North Korea
   motivation: nation-state

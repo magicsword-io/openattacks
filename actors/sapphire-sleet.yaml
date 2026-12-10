@@ -1,0 +1,25 @@
+id: sapphire-sleet
+name: Sapphire Sleet
+aliases:
+  - APT38
+  - BlueNoroff
+  - MASAN
+  - TA444
+  - UNC1069
+country: North Korea
+nation: North Korea
+description: "Sapphire Sleet is named by FBI in \"FBI FLASH AC-111226-MS: FaceStealer\"."
+sources:
+  - url: "https://www.huntress.com/blog/inside-bluenoroff-web3-intrusion-analysis"
+    publisher: Huntress
+  - url: "https://www.bleepingcomputer.com/news/security/north-korean-hackers-deepfake-execs-in-zoom-call-to-spread-mac-malware/"
+  - url: "https://www.csoonline.com/article/4009603/north-koreas-bluenoroff-uses-ai-deepfakes-to-push-mac-malware-in-fake-zoom-calls.html"
+  - url: "https://thehackernews.com/2025/06/bluenoroff-deepfake-zoom-scam-hits.html"
+linked_attacks:
+  - bluenoroff-uses-deepfaked-executives-fake-zoom-2025-06
+  - fbi-facestealer-bluenoroff-deepfake-2026-11
+  - microsoft-north-korean-coral-sleet-runs-2026-03
+  - microsoft-north-korean-it-workers-use-2024-11
+  - microsoft-rates-eight-north-korean-actors-2026-10
+  - sapphire-sleet-mastra-npm-2026-06
+  - unc1069-gemini-deepfake-crypto-2025

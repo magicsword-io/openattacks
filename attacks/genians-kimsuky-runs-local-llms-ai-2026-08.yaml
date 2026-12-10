@@ -38,6 +38,7 @@ attribution:
   actor_name: Kimsuky
   actors:
     - name: Kimsuky
+      id: kimsuky
   country: North Korea
   nation: North Korea
   motivation: nation-state

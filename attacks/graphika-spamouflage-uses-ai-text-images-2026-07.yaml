@@ -30,6 +30,7 @@ attribution:
   actor_name: Spamouflage (Dragonbridge, Taizi Flood, Empire Dragon)
   actors:
     - name: Spamouflage (Dragonbridge, Taizi Flood, Empire Dragon)
+      id: spamouflage
   country: China
   nation: China
   motivation: nation-state

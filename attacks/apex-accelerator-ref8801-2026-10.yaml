@@ -157,6 +157,7 @@ attribution:
     - Apex Accelerator
   actors:
     - name: REF8801
+      id: ref8801
   nation: Unattributed
   motivation: unknown
   attributed_by: Elastic Security Labs; Corgea

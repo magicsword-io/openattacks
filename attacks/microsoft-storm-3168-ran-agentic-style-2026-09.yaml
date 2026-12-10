@@ -34,6 +34,7 @@ attribution:
   actor_name: Storm-3168 (linked to JADEPUFFER)
   actors:
     - name: Storm-3168 (linked to JADEPUFFER)
+      id: storm-3168
   nation: Unattributed
   motivation: cybercrime
   attributed_by: Microsoft Threat Intelligence

@@ -99,6 +99,7 @@ attribution:
   actor_name: haiou-666
   actors:
     - name: haiou-666
+      id: haiou-666
   nation: Unattributed
   attributed_by: Check Point Research
   basis: named-actor

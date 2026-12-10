@@ -104,6 +104,7 @@ attribution:
   actor_name: Citrus
   actors:
     - name: Citrus
+      id: citrus
   nation: Language hint
   nation_hint: Russian-speaking
   motivation: financially-motivated

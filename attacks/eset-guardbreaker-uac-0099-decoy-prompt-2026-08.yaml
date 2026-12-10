@@ -95,6 +95,7 @@ attribution:
   actor_name: UAC-0099
   actors:
     - name: UAC-0099
+      id: uac-0099
   country: Russia
   nation: Russia
   motivation: nation-state

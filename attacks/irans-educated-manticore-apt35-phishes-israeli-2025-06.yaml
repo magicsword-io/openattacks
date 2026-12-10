@@ -33,6 +33,7 @@ attribution:
   actor_name: Educated Manticore (APT35, Charming Kitten overlap)
   actors:
     - name: Educated Manticore (APT35, Charming Kitten overlap)
+      id: educated-manticore
   country: Iran
   nation: Iran
   motivation: nation-state

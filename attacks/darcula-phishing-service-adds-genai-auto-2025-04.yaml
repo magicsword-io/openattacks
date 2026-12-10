@@ -33,6 +33,7 @@ attribution:
   actor_name: Darcula PhaaS (Smishing Triad ecosystem)
   actors:
     - name: Darcula PhaaS (Smishing Triad ecosystem)
+      id: darcula-phaas
   country: China
   nation: China
   motivation: cybercrime

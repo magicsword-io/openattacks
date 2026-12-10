@@ -77,6 +77,7 @@ attribution:
   actor_name: GTIG QUIETVAULT
   actors:
     - name: GTIG QUIETVAULT
+      id: gtig-quietvault
   nation: Unattributed
   attributed_by: Google Threat Intelligence Group
   basis: named-actor

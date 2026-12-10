@@ -1,0 +1,13 @@
+id: revengehotels
+name: RevengeHotels
+aliases:
+  - TA558
+nation: Unattributed
+motivation: cybercrime
+description: RevengeHotels is named by Kaspersky (Securelist).
+sources:
+  - url: "https://securelist.com/revengehotels-attacks-with-ai-and-venomrat-across-latin-america/117493/"
+    publisher: Kaspersky (Securelist)
+  - url: "https://thehackernews.com/2025/09/ta558-uses-ai-generated-scripts-to.html"
+linked_attacks:
+  - revengehotels-ta558-shifts-llm-generated-loaders-2025-09

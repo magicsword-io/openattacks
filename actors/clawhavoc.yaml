@@ -1,0 +1,13 @@
+id: clawhavoc
+name: ClawHavoc
+nation: Unattributed
+motivation: financially-motivated
+description: "ClawHavoc is named by Cyera Research in \"Cyera: Poisoned Skills Target Developer Credentials\"."
+sources:
+  - url: "https://koi.security/blog/clawhavoc-malicious-openclaw-skills-amos"
+    title: "Koi: ClawHavoc Campaign Delivers AMOS via Malicious OpenClaw Skills"
+  - url: "https://www.cyera.com/research/poisoned-skills-target-developer-credentials"
+    title: "Cyera: Poisoned Skills Target Developer Credentials"
+    publisher: Cyera Research
+linked_attacks:
+  - malicious-openclaw-skills-2026

@@ -34,7 +34,9 @@ attribution:
   actor_name: CL-CRI-1131; CL-CRI-1163 (overlap with Trend Micro SHADOW-AETHER-040/064)
   actors:
     - name: CL-CRI-1131
+      id: cl-cri-1131
     - name: CL-CRI-1163 (overlap with Trend Micro SHADOW-AETHER-040/064)
+      id: cl-cri-1163
   nation: Unattributed
   motivation: cybercrime
   attributed_by: Unit 42

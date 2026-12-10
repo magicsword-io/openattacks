@@ -1,0 +1,13 @@
+id: qilin
+name: Qilin
+aliases:
+  - Agenda
+nation: Unattributed
+motivation: cybercrime
+description: Qilin is named by Cisco Talos.
+sources:
+  - url: "https://blog.talosintelligence.com/ransomware-incidents-in-japan-in-the-first-half-of-2026/"
+    publisher: Cisco Talos
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-japan-ransomware-qilin-ai-20260918-csa-sty/"
+linked_attacks:
+  - talos-finds-likely-llm-generated-wiper-2026-09

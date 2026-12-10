@@ -84,7 +84,9 @@ attribution:
   actor_name: INC Ransom; The Gentlemen
   actors:
     - name: INC Ransom
+      id: inc-ransom
     - name: The Gentlemen
+      id: the-gentlemen
   nation: Unattributed
   attributed_by: SOCRadar
   basis: named-actor

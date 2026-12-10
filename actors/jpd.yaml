@@ -1,0 +1,14 @@
+id: jpd
+name: JPD
+nation: Unattributed
+motivation: financially-motivated
+description: "JPD is named by CrowdStrike in \"Koi Security: PhantomRaven npm Malware Hidden in Invisible Dependencies\"."
+sources:
+  - url: "https://www.koi.ai/blog/phantomraven-npm-malware-hidden-in-invisible-dependencies"
+    title: "Koi Security: PhantomRaven npm Malware Hidden in Invisible Dependencies"
+  - url: "https://www.sonatype.com/blog/phantomraven-npm-malware"
+    title: "Sonatype: PhantomRaven npm Malware Campaign"
+  - url: "https://www.bleepingcomputer.com/news/security/phantomraven-attack-floods-npm-with-credential-stealing-packages/"
+    title: "BleepingComputer: PhantomRaven Attack Floods npm"
+linked_attacks:
+  - phantomraven-npm-slopsquatting-2025-10

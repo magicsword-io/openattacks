@@ -34,7 +34,9 @@ attribution:
   actor_name: Dark Clark (Russia-origin); Bogus Bylines (Iran-origin, likely commercial for-hire)
   actors:
     - name: Dark Clark (Russia-origin)
+      id: dark-clark
     - name: Bogus Bylines (Iran-origin, likely commercial for-hire)
+      id: bogus-bylines
   country: Russia
   nation: Russia
   motivation: nation-state

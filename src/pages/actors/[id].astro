@@ -71,11 +71,15 @@ const MOTIVATION: Record<string, string> = {
           <p class="actor-aliases">Also known as: {card.aliases.join(", ")}</p>
         )}
         <div class="actor-facts">
-          <span class="evidence-badge nation-badge">
-            {FLAGS[card.nation] ? `${FLAGS[card.nation]} ` : ""}
-            {card.nation}
-            {actor.country && actor.country !== card.nation ? ` · ${actor.country}` : ""}
-          </span>
+          {card.nation && (
+            <span class="evidence-badge nation-badge">
+              {FLAGS[card.nation] ? `${FLAGS[card.nation]} ` : ""}
+              {card.nation}
+              {actor.country && actor.country !== card.nation
+                ? ` · ${actor.country}`
+                : ""}
+            </span>
+          )}
           {card.hints.map((hint) => (
             <span class="evidence-badge">{hint}</span>
           ))}

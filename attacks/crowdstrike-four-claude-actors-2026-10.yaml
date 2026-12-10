@@ -82,9 +82,13 @@ attribution:
   actor_name: PALE PYTHON; SWIFT FALCON; IRON SABLE; CRIMSON LEOPARD
   actors:
     - name: PALE PYTHON
+      id: pale-python
     - name: SWIFT FALCON
+      id: swift-falcon
     - name: IRON SABLE
+      id: iron-sable
     - name: CRIMSON LEOPARD
+      id: crimson-leopard
   nation: Unattributed
   attributed_by: CrowdStrike
   basis: named-actor

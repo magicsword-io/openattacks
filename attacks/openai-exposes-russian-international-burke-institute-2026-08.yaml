@@ -30,6 +30,7 @@ attribution:
   actor_name: International Burke Institute
   actors:
     - name: International Burke Institute
+      id: international-burke-institute
       aliases:
         - IBI
   country: Russia

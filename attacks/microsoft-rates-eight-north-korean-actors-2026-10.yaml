@@ -43,13 +43,21 @@ attribution:
     Sleet; Emerald Sleet
   actors:
     - name: Jade Sleet
+      id: jade-sleet
     - name: Coral Sleet
+      id: coral-sleet
     - name: Jasper Sleet
+      id: jasper-sleet
     - name: Diamond Sleet
+      id: diamond-sleet
     - name: Onyx Sleet
+      id: onyx-sleet
     - name: Pearl Sleet
+      id: pearl-sleet
     - name: Sapphire Sleet
+      id: sapphire-sleet
     - name: Emerald Sleet
+      id: emerald-sleet
   country: North Korea
   nation: North Korea
   motivation: nation-state

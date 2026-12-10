@@ -1,0 +1,11 @@
+id: unc6201
+name: UNC6201
+description: UNC6201 is named by Google Threat Intelligence Group.
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access"
+    publisher: Google Threat Intelligence Group
+  - url: "https://helpnetsecurity.com/2026/05/11/google-ai-vulnerability-exploitation"
+  - url: "https://www.fortune.com/2026/05/12/google-hackers-using-ai-to-weaponize-zero-day-vulnerabilities/"
+  - url: "https://www.techmeme.com/260511/p33"
+linked_attacks:
+  - gtig-ai-threat-tracker-criminals-built-2026-05

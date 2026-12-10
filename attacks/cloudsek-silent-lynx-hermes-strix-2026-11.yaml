@@ -153,6 +153,7 @@ attribution:
     - TAG-193
   actors:
     - name: Silent Lynx
+      id: silent-lynx
       aliases: *a1
   country: Kazakhstan
   nation: Other

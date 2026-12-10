@@ -40,6 +40,7 @@ attribution:
   actor_name: Godfather Tech (教父科技)
   actors:
     - name: Godfather Tech (教父科技)
+      id: godfather-tech
   nation: Language hint
   nation_hint: Chinese-speaking
   motivation: financially-motivated

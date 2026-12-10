@@ -1,0 +1,15 @@
+id: educated-manticore
+name: Educated Manticore
+aliases:
+  - APT35
+country: Iran
+nation: Iran
+motivation: nation-state
+description: Educated Manticore is named by Check Point Research.
+sources:
+  - url: "https://research.checkpoint.com/2025/iranian-educated-manticore-targets-leading-tech-academics/"
+    publisher: Check Point Research
+  - url: "https://thehackernews.com/2025/06/iranian-apt35-hackers-targeting-israeli.html"
+  - url: "https://blog.checkpoint.com/security/educated-manticore-reemerges-iranian-spear-phishing-campaign-targeting-high-profile-figures/"
+linked_attacks:
+  - irans-educated-manticore-apt35-phishes-israeli-2025-06

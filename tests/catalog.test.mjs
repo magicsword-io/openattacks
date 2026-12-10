@@ -114,6 +114,32 @@ test("unknown fields and invalid enums fail with field-level errors", () => {
     entryErrors(
       {
         ...sample,
+        attribution: {
+          ...sample.attribution,
+          actors: [{ name: "Example", id: "not-a-real-actor" }],
+        },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /unknown actor id not-a-real-actor/,
+  );
+  assert.equal(
+    entryErrors(
+      {
+        ...sample,
+        attribution: {
+          ...sample.attribution,
+          actors: [{ name: "Unnamed example" }],
+        },
+      },
+      `${sample.id}.yaml`,
+    ).some((error) => /unknown actor id/.test(error)),
+    false,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
         attribution: { ...sample.attribution, country: "DPRK" },
       },
       `${sample.id}.yaml`,

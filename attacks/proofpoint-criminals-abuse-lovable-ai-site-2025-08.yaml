@@ -73,6 +73,7 @@ attribution:
   actor_name: PseudoCamo; TeamsAPK operator; Tycoon PhaaS users; Cookie Reloaded redirect operators
   actors:
     - name: PseudoCamo
+      id: pseudocamo
     - name: TeamsAPK operator
     - name: Tycoon PhaaS users
     - name: Cookie Reloaded redirect operators

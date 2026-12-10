@@ -30,6 +30,7 @@ attribution:
   actor_name: OrdinAIry People network (unnamed operator)
   actors:
     - name: OrdinAIry People network (unnamed operator)
+      id: ordinairy-people-network
   nation: Unattributed
   attributed_by: Graphika
   basis: named-actor

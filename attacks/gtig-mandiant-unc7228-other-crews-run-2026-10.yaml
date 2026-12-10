@@ -42,6 +42,7 @@ attribution:
     suspected PRC-nexus clusters
   actors:
     - name: UNC7228 (GTIG; overlaps Microsoft's Storm-0940)
+      id: storm-0940
   country: China
   nation: China
   motivation: nation-state

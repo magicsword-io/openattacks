@@ -1,0 +1,15 @@
+id: crystal-typhoon
+name: Crystal Typhoon
+description: "Crystal Typhoon is named by Microsoft Threat Intelligence in \"What defenders need to know about ARTEX, the agentic AI framework threat actors abuse\"."
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+    title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
+    publisher: Microsoft Threat Intelligence
+  - url: "https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool"
+    title: "Microsoft: China's Salt Typhoon hackers are using Artex"
+    publisher: The Record
+  - url: "https://www.infosecurity-magazine.com/news/chinese-north-korea-artex/"
+    title: Chinese, North Korean Hackers Adopt ARTEX AI Offensive Framework
+    publisher: Infosecurity Magazine
+linked_attacks:
+  - microsoft-artex-nation-state-criminal-adoption-2026-11

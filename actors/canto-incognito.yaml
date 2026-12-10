@@ -1,0 +1,9 @@
+id: canto-incognito
+name: Canto Incognito
+nation: Language hint
+description: "Canto Incognito is named by Lumen in \"Canto incognito: tracking the PoeLLM malware\"."
+sources:
+  - url: "https://www.lumen.com/blog/en-us/canto-incognito-tracking-the-poellm-malware"
+    title: "Canto incognito: tracking the PoeLLM malware"
+linked_attacks:
+  - lumen-poellm-botnet-2026-10

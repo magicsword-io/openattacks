@@ -102,6 +102,7 @@ attribution:
   actor_name: ClawHavoc
   actors:
     - name: ClawHavoc
+      id: clawhavoc
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Koi Security

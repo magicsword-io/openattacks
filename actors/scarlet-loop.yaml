@@ -1,0 +1,10 @@
+id: scarlet-loop
+name: SCARLET LOOP
+nation: Unattributed
+motivation: cybercrime
+description: SCARLET LOOP is named by ZenoX (reported by TI Inside).
+sources:
+  - url: "https://tiinside.com.br/en/23/09/2026/cibercriminosos-usam-agentes-de-ia-para-atacar-mais-de-6-mil-alvos-em-107-paises/"
+    publisher: ZenoX (reported by TI Inside)
+linked_attacks:
+  - zenox-scarlet-loop-crew-used-ai-2026-09

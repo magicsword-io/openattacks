@@ -58,6 +58,7 @@ attribution:
     - "@leepsmartsx"
   actors:
     - name: leepsmarts
+      id: leepsmarts
       aliases: *a1
   nation: Language hint
   nation_hint: Chinese-speaking

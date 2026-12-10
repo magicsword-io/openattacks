@@ -33,6 +33,7 @@ attribution:
   actor_name: Storm-2945 (sub-cluster of Midnight Blizzard / SVR)
   actors:
     - name: Storm-2945 (sub-cluster of Midnight Blizzard / SVR)
+      id: storm-2945
   country: Russia
   nation: Russia
   motivation: nation-state

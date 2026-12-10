@@ -83,6 +83,7 @@ attribution:
   actor_name: ChainDrop
   actors:
     - name: ChainDrop
+      id: chaindrop
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Socket

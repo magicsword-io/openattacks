@@ -1,0 +1,10 @@
+id: prisonbreak-network
+name: PRISONBREAK network
+nation: Unattributed
+motivation: nation-state
+description: PRISONBREAK network is named by Citizen Lab.
+sources:
+  - url: "https://citizenlab.ca/research/2025-10-ai-enabled-io-aimed-at-overthrowing-iranian-regime/"
+    publisher: Citizen Lab
+linked_attacks:
+  - citizen-lab-exposes-prisonbreak-ai-enabled-2025-10

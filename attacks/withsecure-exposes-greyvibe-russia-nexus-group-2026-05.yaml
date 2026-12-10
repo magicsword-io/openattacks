@@ -34,6 +34,7 @@ attribution:
   actor_name: GREYVIBE
   actors:
     - name: GREYVIBE
+      id: greyvibe
   country: Russia
   nation: Russia
   motivation: nation-state

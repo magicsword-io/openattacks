@@ -32,6 +32,7 @@ attribution:
   actor_name: QTFY
   actors:
     - name: QTFY
+      id: qtfy
   country: China
   nation: China
   motivation: nation-state

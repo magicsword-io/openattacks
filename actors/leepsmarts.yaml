@@ -1,0 +1,12 @@
+id: leepsmarts
+name: leepsmarts
+aliases:
+  - "@leepsmartsx"
+nation: Language hint
+motivation: financially-motivated
+description: "leepsmarts is named by SOCRadar in \"SOCRadar STRU: KeyHunter Operation - Harvard Alumni Data, Stanford Applications and LLM Key Theft\"."
+sources:
+  - url: "https://socradar.io/blog/keyhunter-operation-harvard-alumni-stanford-llm-key-data/"
+    title: "SOCRadar STRU: KeyHunter Operation - Harvard Alumni Data, Stanford Applications and LLM Key Theft"
+linked_attacks:
+  - keyhunter-llm-key-theft-2026-11

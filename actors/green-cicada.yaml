@@ -1,0 +1,11 @@
+id: green-cicada
+name: Green Cicada
+country: China
+nation: China
+motivation: nation-state
+description: Green Cicada is named by Clemson University Media Forensics Hub.
+sources:
+  - url: "https://open.clemson.edu/mfh_reports/9"
+    publisher: Clemson University Media Forensics Hub
+linked_attacks:
+  - clemson-chinas-llm-run-green-cicada-2026-02

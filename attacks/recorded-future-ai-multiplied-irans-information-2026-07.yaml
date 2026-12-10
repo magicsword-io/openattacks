@@ -39,15 +39,21 @@ attribution:
     Handala and others
   actors:
     - name: IRGC
+      id: irgc
     - name: MOIS
+      id: mois
     - name: Explosive Media
+      id: explosive-media
     - name: Storm-2035
+      id: storm-2035
     - name: APT42
       id: apt42
     - name: MuddyWater
       id: temp-zagros
     - name: RedKitten
+      id: redkitten
     - name: Ababil of Minab
+      id: ababil-of-minab
     - name: Handala and others
   country: Iran
   nation: Iran

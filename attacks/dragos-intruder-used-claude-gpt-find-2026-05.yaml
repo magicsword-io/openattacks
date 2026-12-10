@@ -35,6 +35,7 @@ attribution:
   actor_name: TAT26-12
   actors:
     - name: TAT26-12
+      id: tat26-12
   nation: Language hint
   nation_hint: Spanish-language
   attributed_by: Dragos

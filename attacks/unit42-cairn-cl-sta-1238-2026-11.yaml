@@ -102,6 +102,7 @@ attribution:
   actor_name: CL-STA-1238
   actors:
     - name: CL-STA-1238
+      id: cl-sta-1238
   country: China
   nation: China
   motivation: nation-state

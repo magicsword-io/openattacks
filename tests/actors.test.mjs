@@ -18,6 +18,14 @@ import {
   techniqueRollup,
 } from "../src/lib/actor-profile.mjs";
 
+test("a profile with no nation stays blank instead of Unattributed", () => {
+  const card = actorCard(
+    { id: "example", name: "Example", sources: [{ url: "https://example.com/a" }] },
+    [],
+  );
+  assert.equal(card.nation, "");
+});
+
 test("emblems are deterministic and use the nation palette", () => {
   const china = emblemSVG("apt41", "APT41", "China");
   assert.equal(china, emblemSVG("apt41", "APT41", "China"));

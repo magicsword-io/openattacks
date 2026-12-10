@@ -30,6 +30,7 @@ attribution:
   actor_name: Green Cicada
   actors:
     - name: Green Cicada
+      id: green-cicada
   country: China
   nation: China
   motivation: nation-state

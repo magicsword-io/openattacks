@@ -205,6 +205,7 @@ attribution:
   actor_name: CRAFTY FALCON
   actors:
     - name: CRAFTY FALCON
+      id: crafty-falcon
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: CERT-In

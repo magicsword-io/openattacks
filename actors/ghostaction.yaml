@@ -1,0 +1,8 @@
+id: ghostaction
+name: GhostAction
+nation: Unattributed
+description: GhostAction is named by Jamf; OpenSourceMalware.
+sources:
+  - url: "https://opensourcemalware.com/blog/ghostaction-copycats-polinrider-by-hiding-a-stealer-in-a-fake-font-file"
+linked_attacks:
+  - ghostaction-ai-creds-2026-10

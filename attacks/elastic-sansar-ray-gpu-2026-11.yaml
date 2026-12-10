@@ -97,6 +97,7 @@ attribution:
   actor_name: REF3364
   actors:
     - name: REF3364
+      id: ref3364
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Elastic Security Labs

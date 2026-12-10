@@ -35,6 +35,7 @@ attribution:
   actor_name: KONNI (Opal Sleet, TA406)
   actors:
     - name: KONNI (Opal Sleet, TA406)
+      id: konni
   country: North Korea
   nation: North Korea
   motivation: nation-state

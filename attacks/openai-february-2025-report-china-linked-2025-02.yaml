@@ -41,11 +41,15 @@ attribution:
     STARDUST CHOLLIMA-linked actor; IUVM / STORM-2035; DigitSol; Cambodia-based scam operators
   actors:
     - name: Peer Review
+      id: peer-review
     - name: Sponsored Discontent
+      id: sponsored-discontent
     - name: DPRK-linked IT workers
     - name: VELVET CHOLLIMA (Kimsuky) and STARDUST CHOLLIMA-linked actor
     - name: IUVM / STORM-2035
+      id: storm-2035
     - name: DigitSol
+      id: digitsol
     - name: Cambodia-based scam operators
   country: North Korea
   nation: North Korea

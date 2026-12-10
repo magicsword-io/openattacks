@@ -1,0 +1,18 @@
+id: cl-sta-1238
+name: CL-STA-1238
+country: China
+nation: China
+motivation: nation-state
+description: "CL-STA-1238 is named by Palo Alto Networks Unit 42 in \"Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors\"."
+sources:
+  - url: "https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/"
+    title: Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors
+    publisher: Palo Alto Networks Unit 42
+  - url: "https://github.com/oritera/Cairn"
+    title: Cairn
+    publisher: oritera
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/"
+    title: "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold"
+    publisher: Google Threat Intelligence Group
+linked_attacks:
+  - unit42-cairn-cl-sta-1238-2026-11

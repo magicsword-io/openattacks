@@ -1,0 +1,18 @@
+id: onyx-sleet
+name: Onyx Sleet
+description: "Onyx Sleet is named by Microsoft Threat Intelligence in \"What defenders need to know about ARTEX, the agentic AI framework threat actors abuse\"."
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+    title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
+    publisher: Microsoft Threat Intelligence
+  - url: "https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool"
+    title: "Microsoft: China's Salt Typhoon hackers are using Artex"
+    publisher: The Record
+  - url: "https://www.infosecurity-magazine.com/news/chinese-north-korea-artex/"
+    title: Chinese, North Korean Hackers Adopt ARTEX AI Offensive Framework
+    publisher: Infosecurity Magazine
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/"
+    publisher: Microsoft Threat Intelligence
+linked_attacks:
+  - microsoft-artex-nation-state-criminal-adoption-2026-11
+  - microsoft-rates-eight-north-korean-actors-2026-10

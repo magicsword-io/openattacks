@@ -33,6 +33,7 @@ attribution:
   actor_name: RevengeHotels (TA558)
   actors:
     - name: RevengeHotels (TA558)
+      id: revengehotels
   nation: Unattributed
   motivation: cybercrime
   attributed_by: Kaspersky

@@ -1,0 +1,11 @@
+id: peer-review
+name: Peer Review
+description: Peer Review is named by OpenAI.
+sources:
+  - url: "https://cdn.openai.com/threat-intelligence-reports/disrupting-malicious-uses-of-our-models-february-2025-update.pdf"
+    publisher: OpenAI
+  - url: "https://openai.com/global-affairs/disrupting-malicious-uses-of-ai/"
+  - url: "https://thehackernews.com/2025/02/openai-bans-accounts-misusing-chatgpt.html"
+  - url: "https://www.eweek.com/news/openai-ai-surveillance-china/"
+linked_attacks:
+  - openai-february-2025-report-china-linked-2025-02

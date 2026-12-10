@@ -52,6 +52,7 @@ attribution:
   actor_name: MIOU
   actors:
     - name: MIOU
+      id: miou
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Apiiro

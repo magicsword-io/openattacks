@@ -32,6 +32,7 @@ attribution:
   actor_name: npm user hamburgerisland
   actors:
     - name: npm user hamburgerisland
+      id: npm-user-hamburgerisland
   nation: Unattributed
   motivation: cybercrime
   attributed_by: Infosecurity Magazine; Koi Security

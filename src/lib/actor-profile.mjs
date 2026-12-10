@@ -164,7 +164,7 @@ export function actorCard(actor, attacks) {
     id: actor.id,
     name: actor.name,
     aliases: actor.aliases || [],
-    nation: actor.nation || "Unattributed",
+    nation: actor.nation || "",
     country: actor.country || "",
     motivation: actor.motivation || "",
     hints,

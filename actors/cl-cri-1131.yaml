@@ -1,0 +1,9 @@
+id: cl-cri-1131
+name: CL-CRI-1131
+description: CL-CRI-1131 is named by Palo Alto Networks Unit 42.
+sources:
+  - url: "https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/"
+    publisher: Palo Alto Networks Unit 42
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-tool-abuse-latam-campaigns-20260903-csa/"
+linked_attacks:
+  - unit-42-latam-crime-clusters-used-2026-09

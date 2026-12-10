@@ -35,6 +35,7 @@ attribution:
   actor_name: Storm-3168
   actors:
     - name: Storm-3168
+      id: storm-3168
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Microsoft; Sysdig

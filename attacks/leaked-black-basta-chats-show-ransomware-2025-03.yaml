@@ -37,6 +37,7 @@ attribution:
   actor_name: Black Basta
   actors:
     - name: Black Basta
+      id: black-basta
   country: Russia
   nation: Russia
   motivation: cybercrime

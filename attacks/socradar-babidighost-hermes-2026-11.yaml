@@ -126,6 +126,7 @@ attribution:
   actor_name: BabidiGhost (Telegram @babidighost)
   actors:
     - name: BabidiGhost (Telegram @babidighost)
+      id: babidighost
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: SOCRadar

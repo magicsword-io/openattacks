@@ -33,6 +33,7 @@ attribution:
   actor_name: Social Design Agency (SDA) / Operation Undercut
   actors:
     - name: Social Design Agency (SDA) / Operation Undercut
+      id: social-design-agency
   country: Russia
   nation: Russia
   motivation: nation-state

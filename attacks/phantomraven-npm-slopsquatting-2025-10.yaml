@@ -89,6 +89,7 @@ attribution:
   actor_name: JPD
   actors:
     - name: JPD
+      id: jpd
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: CrowdStrike

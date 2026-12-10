@@ -70,6 +70,7 @@ attribution:
   actor_name: UNC4899 aka PUKCHONG
   actors:
     - name: UNC4899 aka PUKCHONG
+      id: unc4899
   country: North Korea
   nation: North Korea
   attributed_by: Google Threat Intelligence Group

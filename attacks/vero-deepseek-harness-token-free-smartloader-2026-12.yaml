@@ -97,6 +97,7 @@ attribution:
   actor_name: TroyDen
   actors:
     - name: TroyDen
+      id: troyden
   nation: Unattributed
   motivation: financially-motivated
   attributed_by: Vero Security

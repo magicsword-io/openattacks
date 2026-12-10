@@ -35,6 +35,7 @@ attribution:
   actor_name: DPRK IT workers (Wagemole) and facilitators
   actors:
     - name: DPRK IT workers (Wagemole) and facilitators
+      id: wagemole
   country: North Korea
   nation: North Korea
   motivation: nation-state

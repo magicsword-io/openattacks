@@ -33,6 +33,7 @@ attribution:
   actor_name: Storm-1516 (CopyCop; John Mark Dougan network)
   actors:
     - name: Storm-1516 (CopyCop; John Mark Dougan network)
+      id: storm-1516
   country: Russia
   nation: Russia
   motivation: nation-state

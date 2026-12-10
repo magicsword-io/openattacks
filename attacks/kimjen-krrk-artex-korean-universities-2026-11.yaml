@@ -54,6 +54,7 @@ attribution:
     - krrk
   actors:
     - name: KimJEN
+      id: kimjen
       aliases: *a1
   nation: Unattributed
   motivation: unknown

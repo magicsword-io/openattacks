@@ -91,6 +91,7 @@ attribution:
   actor_name: GTG-1002
   actors:
     - name: GTG-1002
+      id: gtg-1002
   country: China
   nation: China
   motivation: nation-state

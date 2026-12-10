@@ -37,6 +37,7 @@ attribution:
   actor_name: GoLaxy (Beijing-based firm with reported Chinese government ties)
   actors:
     - name: GoLaxy (Beijing-based firm with reported Chinese government ties)
+      id: golaxy
   country: China
   nation: China
   motivation: nation-state

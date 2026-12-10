@@ -31,6 +31,7 @@ attribution:
   actor_name: Qilin (formerly Agenda)
   actors:
     - name: Qilin (formerly Agenda)
+      id: qilin
   nation: Unattributed
   motivation: cybercrime
   attributed_by: Cisco Talos

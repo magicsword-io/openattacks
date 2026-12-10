@@ -1,0 +1,14 @@
+id: bossjy
+name: bossjy
+aliases:
+  - lstjks
+  - TIAN0517
+country: Taiwan
+nation: Other
+motivation: financially-motivated
+description: "bossjy is named by Acronis in \"Acronis TRU: BOSSAI - Inside the AI Attack Mesh That Targeted Taiwan's Emergency Services\"."
+sources:
+  - url: "https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/"
+    title: "Acronis TRU: BOSSAI - Inside the AI Attack Mesh That Targeted Taiwan's Emergency Services"
+linked_attacks:
+  - bossai-12-agent-attack-mesh-2026-11
