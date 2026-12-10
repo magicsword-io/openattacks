@@ -1,24 +1,54 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { getAttacks, href, repo } from "../../lib/catalog";
+import { getAttacks, href, repo, roles, formatDate } from "../../lib/catalog";
+import { emblemSVG } from "../../lib/actor-emblem.mjs";
+import {
+  actorCard,
+  relatedActors,
+  techniqueRollup,
+  toolsUsed,
+  attckURL,
+} from "../../lib/actor-profile.mjs";
+import atlas from "../../data/atlas-techniques.json";
+import "../../styles/actors.css";
 
 export async function getStaticPaths() {
   const actors = await getCollection("actors");
   return actors.map((actor) => ({
     params: { id: actor.id },
-    props: { actor: actor.data },
+    props: { actor: { id: actor.id, ...actor.data } },
   }));
 }
 
 const { actor } = Astro.props;
-const attacks = (await getAttacks()).filter(
-  (attack) =>
-    actor.linked_attacks?.includes(attack.id) ||
-    attack.linked_actors?.includes(actor.id) ||
-    attack.attribution?.actor_id === actor.id ||
-    attack.attribution?.actors?.some((named) => named.id === actor.id),
+const attacks = await getAttacks();
+const records = (await getCollection("actors")).map((entry) => ({
+  id: entry.id,
+  ...entry.data,
+}));
+const tools = await getCollection("tools");
+const toolNames = Object.fromEntries(
+  tools.map((tool) => [tool.id, tool.data.name]),
 );
+const card = actorCard(actor, attacks);
+const techniques = techniqueRollup(card.attacks);
+const toolIds = toolsUsed(card.attacks);
+const related = relatedActors(actor, records, attacks);
+const atlasNames = atlas.techniques as Record<string, { name: string; url: string }>;
+const FLAGS: Record<string, string> = {
+  China: "🇨🇳",
+  "North Korea": "🇰🇵",
+  Russia: "🇷🇺",
+  Iran: "🇮🇷",
+};
+const MOTIVATION: Record<string, string> = {
+  "nation-state": "Nation-state",
+  cybercrime: "Cybercrime",
+  "financially-motivated": "Financially motivated",
+  hacktivism: "Hacktivism",
+  unknown: "Unknown",
+};
 ---
 
 <Layout title={`${actor.name} — OpenAttacks Actors`} description={actor.description}>
@@ -28,74 +58,163 @@ const attacks = (await getAttacks()).filter(
       <span aria-hidden="true">/</span>
       <span>{actor.name}</span>
     </nav>
-    <header class="entry-heading">
-      <h1>{actor.name}</h1>
-      {actor.aliases && actor.aliases.length > 0 && (
-        <p class="actor-aliases">
-          Also known as: {actor.aliases.join(", ")}
-        </p>
-      )}
+    <header class="actor-hero">
+      <div
+        class="actor-emblem actor-emblem-lg"
+        set:html={emblemSVG(actor.id, actor.name, actor.nation, {
+          title: `${actor.name} emblem`,
+        })}
+      />
+      <div>
+        <h1>{actor.name}</h1>
+        {card.aliases.length > 0 && (
+          <p class="actor-aliases">Also known as: {card.aliases.join(", ")}</p>
+        )}
+        <div class="actor-facts">
+          <span class="evidence-badge nation-badge">
+            {FLAGS[card.nation] ? `${FLAGS[card.nation]} ` : ""}
+            {card.nation}
+            {actor.country && actor.country !== card.nation ? ` · ${actor.country}` : ""}
+          </span>
+          {card.hints.map((hint) => (
+            <span class="evidence-badge">{hint}</span>
+          ))}
+          {card.motivation && (
+            <span class="evidence-badge">
+              {MOTIVATION[card.motivation] || card.motivation}
+            </span>
+          )}
+        </div>
+        {card.publishers.length > 0 && (
+          <p class="actor-meta">
+            Attributed by{" "}
+            {card.publishers.map((publisher, index) => (
+              <>
+                {index > 0 && ", "}
+                {publisher.name}
+                {publisher.badge && (
+                  <span class="evidence-badge"> {publisher.badge}</span>
+                )}
+              </>
+            ))}
+          </p>
+        )}
+      </div>
     </header>
-    <section class="entry-story">
+    <section>
       <h2>Overview</h2>
       <p>{actor.description}</p>
-      <dl class="technical-facts">
-        {actor.nation && (
-          <>
-            <dt>Nation</dt>
-            <dd>{actor.nation}</dd>
-          </>
-        )}
-        {actor.country && (
-          <>
-            <dt>Country</dt>
-            <dd>{actor.country}</dd>
-          </>
-        )}
-        {actor.motivation && (
-          <>
-            <dt>Motivation</dt>
-            <dd>{actor.motivation}</dd>
-          </>
-        )}
-      </dl>
+      <p class="actor-meta">
+        {card.count} {card.count === 1 ? "attack" : "attacks"}
+        {card.first && ` · first seen ${formatDate(card.first, true)}`}
+        {card.last && ` · last seen ${formatDate(card.last, true)}`}
+      </p>
+      {card.spark && <div set:html={card.spark} />}
     </section>
-    {attacks.length > 0 && (
+    {card.attacks.length > 0 && (
       <section>
-        <h2>Linked attacks</h2>
-        <ul class="attack-list">
-          {attacks.map((attack) => (
-            <li>
+        <h2>Timeline</h2>
+        <ol class="actor-timeline">
+          {card.attacks.map((attack: { id: string; name: string; date_reported: string; ai_role: string }) => (
+            <li style={`--dot:${roles[attack.ai_role]?.color || "var(--accent)"}`}>
+              <time datetime={attack.date_reported}>{formatDate(attack.date_reported, true)}</time>
+              {" "}
               <a href={href(`attacks/${attack.id}/`)}>{attack.name}</a>
+              <span class="actor-count"> · {roles[attack.ai_role]?.short || attack.ai_role}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+    {toolIds.length > 0 && (
+      <section>
+        <h2>Tools and frameworks</h2>
+        <ul class="actor-tech-list">
+          {toolIds.map((id) => (
+            <li>
+              <a class="framework-badge" href={href(`tools/${id}/`)}>
+                {toolNames[id] || id}
+              </a>
             </li>
           ))}
         </ul>
       </section>
     )}
-    <section id="sources" class="entry-sources">
-      <div class="section-title">
-        <h2>Sources</h2>
-        <span>
-          {actor.sources.length}{" "}
-          {actor.sources.length === 1 ? "source" : "sources"}
-        </span>
-      </div>
-      <ol class="source-list">
-        {actor.sources.map((source: any, i: number) => (
-          <li id={`source-${i + 1}`}>
-            <a href={source.url} target="_blank" rel="noopener noreferrer">
-              {source.title ||
-                new URL(source.url).hostname.replace(/^www\./, "")}{" "}
-              {source.title && (
-                <span class="source-host">
-                  {new URL(source.url).hostname}
-                </span>
-              )}
-            </a>
-          </li>
-        ))}
-      </ol>
+    <section>
+      <h2>Techniques</h2>
+      <h3>MITRE ATLAS</h3>
+      {techniques.atlas.length > 0 ? (
+        <ul class="actor-tech-list">
+          {techniques.atlas.map((item) => (
+            <li>
+              <a href={atlasNames[item.id]?.url || "https://atlas.mitre.org/"} target="_blank" rel="noopener noreferrer">
+                <span class="mono">{item.id}</span>
+                {atlasNames[item.id]?.name ? ` ${atlasNames[item.id].name}` : ""}
+              </a>
+              <span class="actor-count">
+                {" "}
+                · {item.count} {item.count === 1 ? "entry" : "entries"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="actor-meta">No ATLAS techniques are mapped on these entries.</p>
+      )}
+      <h3>MITRE ATT&CK</h3>
+      {techniques.attck.length > 0 ? (
+        <ul class="actor-tech-list">
+          {techniques.attck.map((item) => (
+            <li>
+              <a href={attckURL(item.id)} target="_blank" rel="noopener noreferrer">
+                <span class="mono">{item.id}</span>
+              </a>
+              <span class="actor-count">
+                {" "}
+                · {item.count} {item.count === 1 ? "entry" : "entries"}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="actor-meta">
+          No ATT&CK technique ids are written on these entries.
+        </p>
+      )}
     </section>
+    {related.length > 0 && (
+      <section>
+        <h2>Related actors</h2>
+        <ul class="actor-related">
+          {related.map((other) => (
+            <li>
+              <a class="actor-chip" href={href(`actors/${other.id}/`)}>{other.name}</a>
+              <span class="actor-count">{other.reasons.join("; ")}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {actor.sources?.length > 0 && (
+      <section id="sources" class="entry-sources">
+        <div class="section-title">
+          <h2>Sources</h2>
+          <span>
+            {actor.sources.length}{" "}
+            {actor.sources.length === 1 ? "source" : "sources"}
+          </span>
+        </div>
+        <ol class="source-list">
+          {actor.sources.map((source: { url: string; title?: string }, i: number) => (
+            <li id={`source-${i + 1}`}>
+              <a href={source.url} target="_blank" rel="noopener noreferrer">
+                {source.title || new URL(source.url).hostname.replace(/^www\./, "")}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
     <details class="entry-record">
       <summary>Record & downloads</summary>
       <dl class="technical-facts">
@@ -114,25 +233,3 @@ const attacks = (await getAttacks()).filter(
     </details>
   </article>
 </Layout>
-
-<style>
-  .actor-aliases {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    margin-top: -0.5rem;
-  }
-  .attack-list {
-    list-style: none;
-    padding: 0;
-  }
-  .attack-list li {
-    margin-bottom: 0.5rem;
-  }
-  .attack-list a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .attack-list a:hover {
-    text-decoration: underline;
-  }
-</style>

@@ -76,6 +76,17 @@ export function monthKey(date) {
   return String(date || "").slice(0, 7);
 }
 
+export function yearKey(date) {
+  return String(date || "").slice(0, 4);
+}
+
+/** Years that contain at least one entry, oldest first. */
+export function yearKeys(dates) {
+  return [
+    ...new Set([...dates].map(yearKey).filter((key) => /^\d{4}$/.test(key))),
+  ].sort();
+}
+
 export function monthLabel(key) {
   const month = Number(String(key).slice(5, 7));
   return MONTH_NAMES[month - 1] || String(key);
@@ -119,8 +130,9 @@ export function dimensionTitle(dimension) {
   );
 }
 
-export function chartTitle(dimension, summary) {
-  return `Catalog entries by report month, colored by ${dimensionTitle(dimension)}. ${summary}. Each dot opens one catalog entry.`;
+export function chartTitle(dimension, summary, groupedBy = "year") {
+  const unit = groupedBy === "month" ? "month" : "year";
+  return `Catalog entries by report ${unit}, colored by ${dimensionTitle(dimension)}. ${summary}. Each dot opens one catalog entry.`;
 }
 
 /** Value stored on the dot for one color dimension. */

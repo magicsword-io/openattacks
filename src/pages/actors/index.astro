@@ -1,21 +1,78 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { getAttacks, href } from "../../lib/catalog";
-import { actorSlug } from "../../lib/attribution.mjs";
+import { getAttacks, href, roles, formatDate } from "../../lib/catalog";
+import {
+  actorSlug,
+  NATIONS,
+  CATEGORY_TAGS,
+  categoryLabel,
+  tierBadge,
+} from "../../lib/attribution.mjs";
+import { emblemSVG } from "../../lib/actor-emblem.mjs";
+import { actorCard } from "../../lib/actor-profile.mjs";
+import "../../styles/actors.css";
 
-const actors = (await getCollection("actors")).sort((a, b) =>
-  a.data.name.localeCompare(b.data.name),
-);
+const records = (await getCollection("actors")).map((actor) => ({
+  id: actor.id,
+  ...actor.data,
+}));
 const attacks = await getAttacks();
-const pageIds = new Set(actors.map((actor) => actor.id));
-const attackCount = (id: string) =>
-  attacks.filter(
-    (attack) =>
-      attack.linked_actors?.includes(id) ||
-      attack.attribution?.actor_id === id ||
-      attack.attribution?.actors?.some((actor) => actor.id === id),
-  ).length;
+const pageIds = new Set(records.map((actor) => actor.id));
+const cards = records.map((actor) => actorCard(actor, attacks));
+const byCount = [...cards].sort(
+  (a, b) => b.count - a.count || a.name.localeCompare(b.name),
+);
+const top = byCount.slice(0, 10);
+const maxCount = Math.max(1, ...top.map((card) => card.count));
+
+const FLAGS: Record<string, string> = {
+  China: "🇨🇳",
+  "North Korea": "🇰🇵",
+  Russia: "🇷🇺",
+  Iran: "🇮🇷",
+};
+const MOTIVATION: Record<string, string> = {
+  "nation-state": "Nation-state",
+  cybercrime: "Cybercrime",
+  "financially-motivated": "Financially motivated",
+  hacktivism: "Hacktivism",
+  unknown: "Unknown",
+};
+const headline = [
+  "attacker_uses_ai_as_operator",
+  "ai_agent_or_mcp_as_target",
+];
+const nations = NATIONS.filter((nation) =>
+  cards.some((card) => card.nation === nation),
+);
+const roleColumns = Object.keys(roles).filter(
+  (id) => headline.includes(id) || cards.some((card) => card.roles.includes(id)),
+);
+const heat = (nation: string, role: string) =>
+  cards
+    .filter((card) => card.nation === nation)
+    .reduce(
+      (sum, card) =>
+        sum +
+        card.attacks.filter(
+          (attack: { ai_role: string }) => attack.ai_role === role,
+        ).length,
+      0,
+    );
+const motivations = [
+  ...new Set(cards.map((card) => card.motivation).filter(Boolean)),
+];
+const roleOptions = [
+  ...new Set([...headline, ...cards.flatMap((card) => card.roles)]),
+].filter((id) => roles[id]);
+const tierOptions = [
+  ...new Set(cards.flatMap((card) => card.tiers)),
+].sort();
+const categoryOptions = Object.keys(CATEGORY_TAGS).filter((tag) =>
+  cards.some((card) => card.categories.includes(tag)),
+);
+
 const named = new Map<
   string,
   { key: string; name: string; nation?: string | null; count: number }
@@ -46,53 +103,206 @@ const namedActors = [...named.values()].sort(
   description="Threat actors documented in the OpenAttacks catalog"
   active="actors"
 >
-  <div class="container">
+  <div class="container" data-actor-grid>
     <header class="page-header">
       <h1>Threat Actors</h1>
       <p>
-        Adversary groups with a profile, plus every normalized actor named on an
-        attack. {actors.length} profiles. {namedActors.length} other names across
-        the catalog.
+        {cards.length} profiles with a page. Emblems are generated from the actor
+        id. {namedActors.length} other names are listed below and do not have a page.
       </p>
     </header>
-    <div class="actors-grid">
-      {actors.map((actor) => (
-        <article class="actor-card">
-          <h2>
-            <a href={href(`actors/${actor.id}/`)}>{actor.data.name}</a>
-          </h2>
-          {actor.data.aliases && actor.data.aliases.length > 0 && (
-            <p class="actor-aliases">
-              {actor.data.aliases.slice(0, 2).join(", ")}
-              {actor.data.aliases.length > 2 && `, +${actor.data.aliases.length - 2} more`}
-            </p>
-          )}
-          <dl class="actor-metadata">
-            {actor.data.nation && (
-              <>
-                <dt>Nation:</dt>
-                <dd>{actor.data.nation}</dd>
-              </>
+    <div class="actor-overview">
+      <section class="actor-panel">
+        <h2>Nation and AI role</h2>
+        <div class="actor-heat-scroll" tabindex="0" aria-label="Nation by AI role heatmap. Scroll horizontally if needed.">
+          <table class="actor-heatmap">
+            <caption class="sr-only">
+              Attack counts by the actor's nation and the AI role on each linked attack.
+              Choose a cell to filter the grid by that nation and role.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Nation</th>
+                {roleColumns.map((role) => (
+                  <th scope="col">{roles[role].short}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {nations.map((nation) => (
+                <tr>
+                  <th scope="row">
+                    {FLAGS[nation] ? `${FLAGS[nation]} ` : ""}
+                    {nation}
+                  </th>
+                  {roleColumns.map((role) => {
+                    const count = heat(nation, role);
+                    return (
+                      <td>
+                        <button
+                          type="button"
+                          class="actor-heat"
+                          data-heat-nation={nation}
+                          data-heat-role={role}
+                          data-hot={count > 0 ? "true" : "false"}
+                          aria-label={`${nation}, ${roles[role].label}, ${count} ${count === 1 ? "attack" : "attacks"}`}
+                        >
+                          {count}
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="actor-panel">
+        <h2>Most reported</h2>
+        <ol class="actor-bars" aria-label="Actors with the most linked attacks">
+          {top.map((card) => (
+            <li>
+              <a href={href(`actors/${card.id}/`)}>
+                <span>{card.name}</span>
+                <span
+                  class="actor-bar"
+                  style={`width:${Math.max(8, Math.round((card.count / maxCount) * 100))}%`}
+                />
+                <span class="actor-bar-count">{card.count}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+    <div class="actor-toolbar">
+      <input
+        class="actor-search"
+        type="search"
+        data-actor-search
+        placeholder="Search name or alias"
+        aria-label="Search actors by name or alias"
+      />
+      <label>
+        Nation
+        <select class="filter-select" name="nation" data-actor-filter aria-label="Filter by nation">
+          <option value="">Any nation</option>
+          {nations.map((nation) => (
+            <option value={nation}>{nation}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Motivation
+        <select class="filter-select" name="motivation" data-actor-filter aria-label="Filter by motivation">
+          <option value="">Any motivation</option>
+          {motivations.map((id) => (
+            <option value={id}>{MOTIVATION[id] || id}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        AI role
+        <select class="filter-select" name="role" data-actor-filter aria-label="Filter by AI role">
+          <option value="">Any AI role</option>
+          {roleOptions.map((id) => (
+            <option value={id}>{roles[id]?.label || id}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Source tier
+        <select class="filter-select" name="tier" data-actor-filter aria-label="Filter by source tier">
+          <option value="">Any source tier</option>
+          {tierOptions.map((tier) => (
+            <option value={tier}>{tierBadge(Number(tier))}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Category
+        <select class="filter-select" name="category" data-actor-filter aria-label="Filter by category">
+          <option value="">Any category</option>
+          {categoryOptions.map((tag) => (
+            <option value={tag}>{categoryLabel(tag)}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Sort
+        <select class="filter-select" data-actor-sort aria-label="Sort actors">
+          <option value="attacks">Most attacks</option>
+          <option value="recent">Most recent</option>
+          <option value="name">A–Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="active-filter-chips" data-actor-chips></div>
+    <p data-actor-count>{cards.length} profiles</p>
+    <div class="actors-grid" data-actor-list>
+      {cards.map((card) => (
+        <article
+          class="actor-card"
+          data-actor-card
+          data-actor-id={card.id}
+          data-name={card.name}
+          data-aliases={JSON.stringify(card.aliases)}
+          data-nation={card.nation}
+          data-motivation={card.motivation}
+          data-roles={JSON.stringify(card.roles)}
+          data-tiers={JSON.stringify(card.tiers)}
+          data-categories={JSON.stringify(card.categories)}
+          data-count={card.count}
+          data-last={card.last}
+        >
+          <div class="actor-card-head">
+            <div
+              class="actor-emblem"
+              set:html={emblemSVG(card.id, card.name, card.nation)}
+            />
+            <div>
+              <h2>
+                <a href={href(`actors/${card.id}/`)}>{card.name}</a>
+              </h2>
+              {card.aliases.length > 0 && (
+                <p class="actor-aliases">
+                  {card.aliases.slice(0, 3).join(", ")}
+                  {card.aliases.length > 3 && `, +${card.aliases.length - 3}`}
+                </p>
+              )}
+            </div>
+          </div>
+          <div class="actor-facts">
+            <span class="evidence-badge nation-badge">
+              {FLAGS[card.nation] ? `${FLAGS[card.nation]} ` : ""}
+              {card.nation}
+            </span>
+            {card.hints.map((hint) => (
+              <span class="evidence-badge">{hint}</span>
+            ))}
+            {card.motivation && (
+              <span class="evidence-badge">
+                {MOTIVATION[card.motivation] || card.motivation}
+              </span>
             )}
-            {actor.data.country && (
-              <>
-                <dt>Country:</dt>
-                <dd>{actor.data.country}</dd>
-              </>
-            )}
-            <dt>Attacks:</dt>
-            <dd>{attackCount(actor.id)}</dd>
-            {actor.data.motivation && (
-              <>
-                <dt>Motivation:</dt>
-                <dd>{actor.data.motivation}</dd>
-              </>
-            )}
-          </dl>
-          <p class="actor-description">{actor.data.description.slice(0, 200)}...</p>
+            {card.publishers.map((publisher) => (
+              <span class="evidence-badge">
+                {publisher.name}
+                {publisher.badge ? ` · ${publisher.badge}` : ""}
+              </span>
+            ))}
+          </div>
+          <p class="actor-meta">
+            {card.count} {card.count === 1 ? "attack" : "attacks"}
+            {card.first && ` · ${formatDate(card.first)}`}
+            {card.last && card.last !== card.first && ` – ${formatDate(card.last)}`}
+          </p>
+          {card.spark && <div set:html={card.spark} />}
         </article>
       ))}
     </div>
+    <p data-actor-empty hidden>No actors match these filters.</p>
     {namedActors.length > 0 && (
       <section class="named-actors">
         <h2>Also named on attacks</h2>
@@ -126,58 +336,13 @@ const namedActors = [...named.values()].sort(
     )}
   </div>
 </Layout>
+<script>
+  import "../../lib/actors-client.ts";
+</script>
 
 <style>
   .page-header {
-    margin-bottom: 2rem;
-  }
-  .actors-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
-    margin-top: 2rem;
-  }
-  .actor-card {
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1.5rem;
-    background: var(--surface);
-  }
-  .actor-card h2 {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.25rem;
-  }
-  .actor-card h2 a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-  .actor-card h2 a:hover {
-    text-decoration: underline;
-  }
-  .actor-aliases {
-    color: var(--text-secondary);
-    font-size: 0.875rem;
-    margin: 0 0 1rem 0;
-  }
-  .actor-metadata {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.25rem 0.5rem;
-    font-size: 0.875rem;
-    margin-bottom: 1rem;
-  }
-  .actor-metadata dt {
-    color: var(--text-secondary);
-    font-weight: 500;
-  }
-  .actor-metadata dd {
-    margin: 0;
-  }
-  .actor-description {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    line-height: 1.5;
-    margin: 0;
+    margin-bottom: 1.5rem;
   }
   .named-actors {
     margin-top: 3rem;
@@ -191,6 +356,7 @@ const namedActors = [...named.values()].sort(
   .named-actors td {
     text-align: left;
     padding: 0.4rem 0.6rem;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
   }
 </style>

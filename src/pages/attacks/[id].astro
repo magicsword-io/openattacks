@@ -298,7 +298,9 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
                     {namedActors.map((actor) => (
                       <li>
                         {actor.id ? (
-                          <a href={href(`actors/${actor.id}/`)}>{actor.name}</a>
+                          <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
+                            {actor.name}
+                          </a>
                         ) : (
                           actor.name
                         )}
@@ -415,7 +417,9 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
               <ul class="linked-list">
                 {linkedActors.map((actor) => actor && (
                   <li>
-                    <a href={href(`actors/${actor.id}/`)}>{actor.data.name}</a>
+                    <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
+                      {actor.data.name}
+                    </a>
                     {actor.data.country && ` — ${actor.data.country}`}
                   </li>
                 ))}

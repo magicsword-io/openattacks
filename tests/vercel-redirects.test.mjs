@@ -109,6 +109,12 @@ test("PR 60 response headers and asset redirects stay in place", () => {
     "*",
   );
 
+  for (const source of ["/patterns", "/patterns/"]) {
+    const rule = config.redirects.find((entry) => entry.source === source);
+    assert.equal(rule?.destination, "/catalog/");
+    assert.equal(rule?.permanent, true);
+  }
+
   for (const source of [
     "/ai-attacks-share.png",
     "/og.png",

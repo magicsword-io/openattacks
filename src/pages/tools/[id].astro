@@ -16,14 +16,25 @@ const { tool } = Astro.props;
 const attacks = (await getAttacks()).filter((attack) =>
   attack.frameworks?.includes(tool.id),
 );
-const actors = tool.linked_actors
-  ? await Promise.all(
-      tool.linked_actors.map(async (id: string) => {
-        const allActors = await getCollection("actors");
-        return allActors.find((a) => a.id === id);
-      }),
-    ).then((actors) => actors.filter(Boolean))
-  : [];
+const knownActors = new Map(
+  (await getCollection("actors")).map((actor) => [actor.id, actor.data.name]),
+);
+const actors: { id: string; name: string }[] = [];
+const seenActors = new Set<string>();
+const addActor = (id: string | undefined, name: string | undefined) => {
+  const label = (id && knownActors.get(id)) || name;
+  const key = (id && knownActors.has(id) ? id : "") || label;
+  if (!label || !key || seenActors.has(key)) return;
+  seenActors.add(key);
+  actors.push({ id: id && knownActors.has(id) ? id : "", name: label });
+};
+for (const id of tool.linked_actors || []) addActor(id, knownActors.get(id));
+for (const attack of attacks) {
+  for (const actor of attack.attribution?.actors || [])
+    addActor(actor.id, actor.name);
+  for (const id of attack.linked_actors || [])
+    addActor(id, knownActors.get(id));
+}
 ---
 
 <Layout title={`${tool.name} — OpenAttacks Tools`} description={tool.description}>
@@ -71,7 +82,13 @@ const actors = tool.linked_actors
         <ul class="linked-list">
           {actors.map((actor) => (
             <li>
-              <a href={href(`actors/${actor.id}/`)}>{actor.data.name}</a>
+              {actor.id ? (
+                <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
+                  {actor.name}
+                </a>
+              ) : (
+                actor.name
+              )}
             </li>
           ))}
         </ul>

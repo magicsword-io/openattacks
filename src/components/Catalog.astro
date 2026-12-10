@@ -117,9 +117,9 @@ attacks.slice(0, 10).forEach((attack) => {
       <select
         class="filter-select"
         name="role"
-        aria-label="Filter by attack pattern"
+        aria-label="Filter by AI role"
       >
-        <option value="">Any pattern</option>
+        <option value="">Any AI role</option>
         {Object.entries(roles).map(([id, role]) => (
           <option value={id}>{role.short}</option>
         ))}
@@ -445,6 +445,15 @@ attacks.slice(0, 10).forEach((attack) => {
                   <span class="evidence-badge">
                     {tierBadge(sourceTier(attack)!.tier)}
                   </span>
+                )}
+                {(attack.attribution?.actors || []).map((actor) =>
+                  actor.id ? (
+                    <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
+                      {actor.name}
+                    </a>
+                  ) : (
+                    <span>{actor.name}</span>
+                  ),
                 )}
                 <FrameworkBadges ids={attack.frameworks} names={toolNames} />
                 {simulationPreview(attack.id) && (

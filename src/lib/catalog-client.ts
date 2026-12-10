@@ -32,12 +32,13 @@ if (root) {
     const url = new URL(location.href);
     url.search = "";
     // The dot chart owns these. Catalog filters must not drop them.
-    for (const key of ["color", "rings"]) {
+    for (const key of ["color", "rings", "group"]) {
       const value = previous.searchParams.get(key);
       if (!value) continue;
       if (key === "color" && !["nation", "tier", "category"].includes(value))
         continue;
       if (key === "rings" && value !== "1") continue;
+      if (key === "group" && value !== "month") continue;
       url.searchParams.set(key, value);
     }
     if (search.value.trim()) url.searchParams.set("q", search.value.trim());

@@ -105,7 +105,10 @@
 .home-timeline .dot-chart-scroll {
   margin-bottom: 8px;
 }
-.home-timeline .dot-chart-scroll > .dot-chart {
+.home-timeline .dot-chart-scroll[data-group="year"] > .dot-chart {
+  max-height: 300px;
+}
+.home-timeline .dot-chart-scroll[data-group="month"] > .dot-chart {
   max-height: none;
 }
 .catalog-controls {

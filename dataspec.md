@@ -15,8 +15,6 @@ There is **no database and no runtime backend**. Everything is plain files in gi
 | Stack relevance    | `src/data/applicability.json`                                                           | JSON keyed by attack ID              | Reviewed "does this affect my stack" rules                               | No (the default is `not_assessed`)          |
 | ATLAS reference    | `src/data/atlas-techniques.json`                                                        | JSON                                 | Official MITRE ATLAS technique names and URLs (v5.6.0)                   | Only when new ATLAS IDs are needed          |
 | Simulations        | `simulations/definitions/*.yaml` + `simulations/fixtures/` → `simulations/catalog.json` | YAML in, generated JSON out          | Lab exercises linked to attack stages                                    | No (closed set; see §6)                     |
-| Editorial patterns | `src/pages/patterns.md`                                                                 | Markdown                             | Cross-entry observations                                                 | No                                          |
-
 Current coverage: 111 attack files. All 111 have a curated `attack_flow` and explicit stage-detection mappings; 66 have curated presentation and applicability annotations, and 95 have `atlas_techniques`.
 
 ### Load and validation pipeline

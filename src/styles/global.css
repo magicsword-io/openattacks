@@ -1102,8 +1102,8 @@ p {
   max-width: 900px;
   margin-bottom: 30px;
 }
-.timeline-chart-large .dot-chart-scroll > .dot-chart {
-  max-height: none;
+.timeline-chart-large .dot-chart-scroll[data-group="year"] > .dot-chart {
+  max-height: 370px;
 }
 .timeline-chart-large .chart-header .eyebrow,
 .timeline-chart-large .chart-period {
@@ -2324,16 +2324,25 @@ p {
   margin: 0;
 }
 .dot-chart-scroll {
-  overflow-x: auto;
+  overflow-x: hidden;
   overflow-y: hidden;
   max-width: 100%;
   margin: 10px 0 12px;
+}
+.dot-chart-scroll[data-group="month"] {
+  overflow-x: auto;
 }
 .dot-chart-scroll:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.dot-chart-scroll > .dot-chart {
+.dot-chart-scroll[data-group="year"] > .dot-chart {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 345px;
+}
+.dot-chart-scroll[data-group="month"] > .dot-chart {
   width: auto;
   max-width: none;
   max-height: none;
@@ -2353,13 +2362,21 @@ p {
   font-size: 12px;
   opacity: 1;
 }
-/* The chart keeps its own pixel size and scrolls sideways, so phone labels
-   stay at the same size instead of scaling with a squashed viewBox. */
+/* Year columns scale with the card. Month columns keep their own pixel size
+   and scroll sideways, so those labels stay at 11px. */
+.dot-chart[data-group-view="year"] .chart-year,
+.dot-chart[data-group-view="year"] .chart-count {
+  font-size: 16px;
+}
 @media (max-width: 580px) {
   .interactive-timeline .chart-year,
   .interactive-timeline .chart-month,
   .interactive-timeline .chart-count {
     font-size: 11px;
+  }
+  .dot-chart[data-group-view="year"] .chart-year,
+  .dot-chart[data-group-view="year"] .chart-count {
+    font-size: 28px;
   }
 }
 .chart-header-actions {
@@ -2419,61 +2436,56 @@ p {
 .interactive-timeline[data-paused="true"] .attack-dot {
   animation-play-state: paused;
 }
-.chart-color-by {
+.chart-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin: 2px 0 0;
-  border: 0;
-  padding: 0;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin: 8px 0 0;
 }
-.chart-color-by legend {
-  padding: 0;
-  margin-right: 2px;
-  font-size: 12px;
+.chart-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+  font-size: 11px;
   color: var(--muted);
 }
-.chart-color-by label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 12px;
-  color: var(--muted);
-  cursor: pointer;
-}
-.chart-color-by label:has(input:checked) {
-  color: var(--text);
-  border-color: var(--accent);
-  background: var(--accent-bg);
-}
-.chart-color-by label:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-.chart-color-by input {
-  margin: 0;
-  accent-color: var(--accent);
+.chart-controls .filter-select {
+  height: 43px;
+  width: 100%;
+  min-width: 140px;
+  max-width: 220px;
+  flex: none;
+  font-size: 11px;
 }
 .chart-rings-toggle {
   display: inline-flex;
   align-items: center;
-  min-height: 32px;
-  padding: 4px 10px;
-  background: none;
+  height: 43px;
+  padding: 0 12px;
+  background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 5px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 .chart-rings-toggle[aria-pressed="true"] {
   color: var(--text);
   border-color: var(--accent);
   background: var(--accent-bg);
+}
+@media (max-width: 580px) {
+  .chart-controls {
+    align-items: stretch;
+  }
+  .chart-controls label,
+  .chart-controls .filter-select,
+  .chart-controls .chart-rings-toggle {
+    flex: 1 1 140px;
+    max-width: none;
+    min-width: 0;
+  }
 }
 [data-dot-chart][data-rings="false"] .framework-ring {
   display: none;
@@ -4743,6 +4755,27 @@ p {
 }
 .attribution-actors li + li {
   margin-top: 0.25rem;
+}
+.actor-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin: 1px 4px 1px 0;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.actor-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.catalog-entry-meta .actor-chip {
+  margin-right: 0;
 }
 .attribution-tags {
   display: flex;

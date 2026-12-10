@@ -76,7 +76,6 @@ test("index, bundles, and JSON cover every attack exactly once", () => {
   assert.ok(guide.includes("## Optional\n"));
   for (const path of [
     "/api/attacks.json",
-    "/patterns/",
     "/actors/",
     "/skills/openattacks/SKILL.md",
     "/downloads/openattacks-skill.zip",

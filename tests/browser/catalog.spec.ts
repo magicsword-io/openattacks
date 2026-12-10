@@ -44,7 +44,7 @@ test("role and year filters survive reload and reset pagination", async ({
     `Showing 11–20 of ${attacks.length} entries`,
   );
   await page
-    .getByRole("combobox", { name: "Filter by attack pattern", exact: true })
+    .getByRole("combobox", { name: "Filter by AI role", exact: true })
     .selectOption("ai_tool_as_lure");
   await page.getByRole("button", { name: "More filters" }).click();
   await page
@@ -249,7 +249,6 @@ for (const theme of ["dark", "light"]) {
       "/catalog/",
       "/timeline/",
       "/regions/",
-      "/patterns/",
       "/about/",
       "/attacks/cairn-norforge-2026-10/",
       "/attacks/ghostaction-ai-creds-2026-10/",
@@ -302,9 +301,12 @@ test("dot timeline supports highlighting, pausing and reduced motion", async ({
   );
 });
 
-test("dot chart colors by the URL and a legend click filters the catalog", async ({
+test("year view legend click filters the catalog and month keeps that filter", async ({
   page,
 }) => {
+  const years = [
+    ...new Set(attacks.map((attack) => attack.date_reported.slice(0, 4))),
+  ].sort();
   const keys = attacks.map((attack) => attack.date_reported.slice(0, 7)).sort();
   const start = keys[0];
   const end = keys[keys.length - 1];
@@ -321,19 +323,28 @@ test("dot chart colors by the URL and a legend click filters the catalog", async
       year += 1;
     }
   }
+  const fits = (selector: string) =>
+    page.locator(selector).evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
   await page.goto("/?color=nation");
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-group",
+    "year",
+  );
   await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
     "data-color",
     "nation",
   );
-  await expect(page.locator("[data-chart-month-count]")).toHaveCount(span);
+  await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue(
+    "year",
+  );
+  await expect(page.getByRole("combobox", { name: "Color by" })).toHaveValue(
+    "nation",
+  );
+  await expect(page.locator("[data-chart-year-count]")).toHaveCount(years.length);
+  await expect.poll(() => fits(".dot-chart-scroll")).toBe(true);
   await expect
-    .poll(() => page.locator("#home-overview-title").textContent())
-    .toContain("report month");
-  await expect
-    .poll(() => page.locator("#home-overview-title").textContent())
-    .toContain("nation");
-  await expect(page.getByRole("radio", { name: "Nation" })).toBeChecked();
+    .poll(() => page.locator(".dot-chart-scroll > svg > title").textContent())
+    .toContain("report year");
   const china = attacks.filter(
     (attack) => (attack.attribution?.nation || "Unattributed") === "China",
   );
@@ -341,6 +352,7 @@ test("dot chart colors by the URL and a legend click filters the catalog", async
   await page.locator('.legend-button[data-highlight="China"]').click();
   await expect(page).toHaveURL(/color=nation/);
   await expect(page).toHaveURL(/nation=China/);
+  await expect(page).not.toHaveURL(/group=/);
   await expect(
     page.getByRole("combobox", { name: "Filter by nation" }),
   ).toHaveValue("China");
@@ -350,14 +362,28 @@ test("dot chart colors by the URL and a legend click filters the catalog", async
   await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
     china.length,
   );
-  await page.locator('.legend-button[data-highlight=""]').click();
-  await expect(
-    page.getByRole("combobox", { name: "Filter by nation" }),
-  ).toHaveValue("");
-  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
-    attacks.length,
+  await page.getByRole("combobox", { name: "Group by" }).selectOption("month");
+  await expect(page).toHaveURL(/group=month/);
+  await expect(page).toHaveURL(/color=nation/);
+  await expect(page).toHaveURL(/nation=China/);
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-group",
+    "month",
   );
-  await expect(page).not.toHaveURL(/nation=/);
+  await expect(page.locator("[data-chart-month-count]")).toHaveCount(span);
+  await expect
+    .poll(() =>
+      page
+        .locator(".dot-chart-scroll")
+        .evaluate((el) => el.scrollWidth > el.clientWidth + 1),
+    )
+    .toBe(true);
+  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
+    china.length,
+  );
+  await expect
+    .poll(() => page.locator(".dot-chart-scroll > svg > title").textContent())
+    .toContain("report month");
   await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
     "data-rings",
     "false",
@@ -368,7 +394,18 @@ test("dot chart colors by the URL and a legend click filters the catalog", async
     "true",
   );
   await expect(page).toHaveURL(/rings=1/);
+  await expect(page).toHaveURL(/nation=China/);
+  await page.getByRole("combobox", { name: "Group by" }).selectOption("year");
+  await expect(page).not.toHaveURL(/group=/);
   await expect(page).toHaveURL(/color=nation/);
+  await expect(page).toHaveURL(/nation=China/);
+  await expect(page).toHaveURL(/rings=1/);
+  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
+    china.length,
+  );
+  await expect(
+    page.getByRole("combobox", { name: "Filter by nation" }),
+  ).toHaveValue("China");
 });
 
 test("map markers lead to normalized region filters", async ({ page }) => {

@@ -15,6 +15,7 @@ import {
   monthLabel,
   monthRange,
   showYearLabel,
+  yearKeys,
 } from "../src/lib/timeline-chart.mjs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
@@ -195,6 +196,10 @@ test("dot chart months keep gaps and category color follows tag order", () => {
   assert.equal(showYearLabel("2024-10", 0), true);
   assert.equal(showYearLabel("2024-10", 3), false);
   assert.equal(showYearLabel("2025-01", 4), true);
+  assert.deepEqual(yearKeys(["2024-11-02", "2024-01-01", "2023-08-09"]), [
+    "2023",
+    "2024",
+  ]);
   assert.equal(
     primaryCategory(["notion-import", "recon-osint", "agentic-operations"]),
     "agentic-operations",

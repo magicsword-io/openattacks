@@ -24,6 +24,16 @@
       "permanent": true
     },
     {
+      "source": "/patterns",
+      "destination": "/catalog/",
+      "permanent": true
+    },
+    {
+      "source": "/patterns/",
+      "destination": "/catalog/",
+      "permanent": true
+    },
+    {
       "source": "/ai-attacks-share.png",
       "destination": "/openattacks-share-v2.png",
       "permanent": true

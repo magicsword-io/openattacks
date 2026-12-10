@@ -470,7 +470,6 @@ export function buildOutputs(attacks = loadAttacks()) {
     "",
     "## Catalog",
     `- [JSON API](${SITE}/api/attacks.json): public attack records as a JSON array.`,
-    `- [Patterns](${SITE}/patterns/): recurring patterns in the reported attacks.`,
     `- [Actors](${SITE}/actors/): threat actors documented in the catalog.`,
     `- [Attack pages](${SITE}/): human-readable catalog. One page per attack at ${SITE}/attacks/<id>/.`,
     `- [Agent skill](${SITE}/skills/openattacks/SKILL.md): how an agent should look up this catalog.`,
