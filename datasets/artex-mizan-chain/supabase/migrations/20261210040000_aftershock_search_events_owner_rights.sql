@@ -1,0 +1,13 @@
+-- The web reader's searches go through search_events. Under row-level security
+-- the planner does not use column statistics for operators that are not
+-- leakproof, such as LIKE. It then guessed that every substring is rare and
+-- sent common words (powershell, system32, user=SYSTEM) through the trigram
+-- index, which matched millions of rows and hit the 4.5 s search limit even
+-- in a 10-minute window. Running this view with its owner's rights gives the
+-- planner those statistics, so common words walk the time index and rare ones
+-- use the trigram index.
+--
+-- The reader sees the same rows as before: its policy on these tables is
+-- USING (true). The tables keep forced row-level security, and no other role
+-- has a grant on the view or the tables.
+alter view aftershock_curated.search_events set (security_invoker = false);
