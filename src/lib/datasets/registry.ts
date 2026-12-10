@@ -83,7 +83,7 @@ export const datasets: readonly DatasetConfig[] = [
       from: "2026-12-06T18:42:00.000Z",
       to: "2026-12-07T00:06:00.000Z",
     },
-    stats: { events: 34_799_926, streams: 137, asOf: "2026-12-10" },
+    stats: { events: 38_746_306, streams: 169, asOf: "2026-12-10" },
     database: {
       supabaseUrl: "https://axqjdbtykqllidooqbzg.supabase.co",
       readerRole: "aftershock_vercel_reader",
