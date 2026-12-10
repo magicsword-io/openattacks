@@ -188,3 +188,173 @@ test("Defender AdditionalFields follow the event kind", () => {
     "other",
   );
 });
+
+type NetworkSample = RawEvent & { id: number; ts: string };
+const networkSamples = JSON.parse(
+  readFileSync(
+    new URL("./fixtures/network-events.json", import.meta.url),
+    "utf8",
+  ),
+) as NetworkSample[];
+const networkSample = (name: string) => {
+  const row = networkSamples.find((sample) => sample.name === name)!;
+  return row.doc;
+};
+const typeOf: Record<string, string> = {
+  "zeek-conn": "network",
+  "zeek-dns": "dns",
+  "zeek-http": "web",
+  "zeek-ssl": "tls",
+  "zeek-files": "file",
+  "zeek-kerberos-user": "kerberos",
+  "zeek-ntlm-user": "sign-in",
+  "zeek-notice": "alert",
+  "zeek-known-hosts": "network-inventory",
+  "zeek-stats": "metrics",
+  "eve-alert-lab": "alert",
+  "eve-dns": "dns",
+  "eve-http": "web",
+  "eve-tls": "tls",
+  "eve-flow": "network",
+  "eve-krb5": "kerberos",
+  "suricata-fast": "alert",
+};
+const sensor = (name: string) =>
+  parseEventDocument(
+    networkSample(name),
+    typeOf[name] ?? "",
+    "network-sensors",
+  );
+
+test("every populated Zeek and Suricata field is shown exactly once", () => {
+  for (const { name, doc } of networkSamples) {
+    const parsed = parseEventDocument(
+      doc,
+      typeOf[name] ?? "",
+      "network-sensors",
+    );
+    const paths = [
+      ...parsed.blocks.map((block) => block.path),
+      ...parsed.sections.flatMap((section) =>
+        section.fields.map((item) => item.path),
+      ),
+    ];
+    assert.equal(new Set(paths).size, paths.length, name);
+    assert.equal(paths.length, parsed.fieldCount, name);
+    assert.ok(parsed.fieldCount >= 1, name);
+  }
+});
+
+test("a Zeek connection groups addresses, ports and counters under Network", () => {
+  const parsed = sensor("zeek-conn");
+  const origin = field(parsed, "id.orig_h");
+  assert.deepEqual(
+    [origin?.section, origin?.label, origin?.kind, origin?.value],
+    ["network", "Originator IP", "ip", "10.10.1.30"],
+  );
+  assert.equal(field(parsed, "id.resp_p")?.label, "Responder port");
+  assert.equal(field(parsed, "conn_state")?.section, "network");
+  assert.equal(field(parsed, "orig_bytes")?.section, "network");
+  assert.equal(field(parsed, "uid")?.section, "event");
+  assert.equal(field(parsed, "uid")?.label, "Connection UID");
+  assert.equal(
+    field(parsed, "ts")?.hint,
+    "2026-12-06T20:35:06.611Z",
+    "epoch seconds get a UTC hint",
+  );
+});
+
+test("Zeek DNS, HTTP and TLS fields land in their own sections", () => {
+  const dns = sensor("zeek-dns");
+  assert.deepEqual(
+    [field(dns, "query")?.section, field(dns, "query")?.label],
+    ["dns", "Query name"],
+  );
+  assert.equal(field(dns, "rcode_name")?.section, "dns");
+  assert.equal(field(dns, "id.resp_h")?.section, "network");
+  const http = sensor("zeek-http");
+  assert.deepEqual(
+    [field(http, "host")?.section, field(http, "host")?.label],
+    ["http", "Host header"],
+  );
+  assert.equal(field(http, "uri")?.section, "http");
+  assert.equal(field(http, "status_code")?.section, "http");
+  const tls = sensor("zeek-ssl");
+  assert.deepEqual(
+    [field(tls, "server_name")?.section, field(tls, "server_name")?.label],
+    ["tls", "Server name (SNI)"],
+  );
+  assert.equal(field(tls, "validation_status")?.section, "tls");
+  assert.equal(field(tls, "cert_chain_fps")?.kind, "list");
+});
+
+test("a Zeek host field is an address outside http.log", () => {
+  const known = sensor("zeek-known-hosts");
+  assert.equal(field(known, "host")?.section, "network");
+  assert.equal(field(known, "host")?.label, "Host");
+});
+
+test("Zeek identity, file and notice fields", () => {
+  const kerberos = sensor("zeek-kerberos-user");
+  assert.equal(field(kerberos, "client")?.section, "user");
+  assert.equal(field(kerberos, "error_msg")?.section, "protocol");
+  assert.equal(field(kerberos, "service")?.section, "network");
+  const ntlm = sensor("zeek-ntlm-user");
+  assert.equal(field(ntlm, "username")?.section, "user");
+  assert.equal(field(ntlm, "domainname")?.section, "user");
+  const file = sensor("zeek-files");
+  assert.equal(field(file, "sha256")?.section, "file");
+  assert.equal(field(file, "sha256")?.kind, "hash");
+  assert.equal(field(file, "mime_type")?.section, "file");
+  const notice = sensor("zeek-notice");
+  assert.equal(field(notice, "note")?.section, "alert");
+  assert.equal(field(notice, "msg")?.section, "alert");
+  assert.equal(field(sensor("zeek-stats"), "pkts_proc")?.section, "sensor");
+});
+
+test("Suricata EVE nests alert, DNS, HTTP and TLS objects", () => {
+  const alert = sensor("eve-alert-lab");
+  assert.deepEqual(
+    [
+      field(alert, "alert.signature")?.section,
+      field(alert, "alert.signature")?.label,
+    ],
+    ["alert", "Signature"],
+  );
+  assert.equal(field(alert, "alert.signature_id")?.label, "Signature ID");
+  assert.equal(field(alert, "src_ip")?.kind, "ip");
+  assert.equal(field(alert, "src_ip")?.section, "network");
+  assert.equal(field(alert, "flow_id")?.section, "event");
+  const dns = sensor("eve-dns");
+  assert.equal(field(dns, "dns.answers[0].rdata")?.section, "dns");
+  assert.equal(field(dns, "dns.answers[0].rdata")?.label, "Answer data");
+  assert.equal(field(dns, "dns.queries[0].rrname")?.label, "Query name");
+  const http = sensor("eve-http");
+  assert.equal(field(http, "http.url")?.section, "http");
+  assert.equal(field(http, "http.http_method")?.label, "Method");
+  const tls = sensor("eve-tls");
+  assert.equal(field(tls, "tls.sni")?.section, "tls");
+  assert.equal(field(tls, "tls.ja3.hash")?.label, "JA3 hash");
+  assert.equal(field(sensor("eve-flow"), "flow.state")?.section, "network");
+  assert.equal(field(sensor("eve-krb5"), "krb5.sname")?.section, "protocol");
+});
+
+test("fast.log keeps its line as the message block", () => {
+  const parsed = sensor("suricata-fast");
+  assert.deepEqual(
+    parsed.blocks.map((block) => [block.id, block.path, block.title]),
+    [["message", "line", "Log line"]],
+  );
+  assert.equal(parsed.fieldCount, 1);
+});
+
+test("without the sensor family a Zeek document renders as before", () => {
+  const plain = parseEventDocument(networkSample("zeek-conn"), "network");
+  assert.equal(field(plain, "id.orig_h")?.section, "other");
+  assert.equal(field(plain, "id.orig_h")?.label, "ID orig h");
+  assert.equal(field(plain, "ts")?.hint, undefined);
+  for (const { name, doc } of samples) {
+    const withFamily = parseEventDocument(doc, "", "windows-security");
+    assert.deepEqual(withFamily, parseEventDocument(doc), name);
+  }
+});

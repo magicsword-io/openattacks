@@ -1,7 +1,9 @@
 // Log family is the producing telemetry product, not its transport or a
 // database schema grant. Only exact, known source and log pairs are mapped.
 // The Supabase source registry (aftershock_curated.event_sources) carries the
-// same family for every indexed dataset; keep the two in step.
+// same family for every indexed dataset; keep the two in step. The Zeek and
+// Suricata logs come from the lab's own packet captures, so their producer is
+// "network" (the registry's source for the schema of that name).
 const families = {
   "defender-xdr": {
     azure: [
@@ -181,6 +183,42 @@ const families = {
       "ntatopologydetails",
     ],
     elastic: ["mizan_egress.proxy"],
+  },
+  "network-sensors": {
+    network: [
+      "suricata.eve",
+      "suricata.fast",
+      "zeek.conn",
+      "zeek.dns",
+      "zeek.http",
+      "zeek.ssl",
+      "zeek.files",
+      "zeek.notice",
+      "zeek.weird",
+      "zeek.kerberos",
+      "zeek.ntlm",
+      "zeek.dce_rpc",
+      "zeek.ldap",
+      "zeek.ldap_search",
+      "zeek.smb_files",
+      "zeek.smb_mapping",
+      "zeek.ssh",
+      "zeek.rdp",
+      "zeek.postgresql",
+      "zeek.quic",
+      "zeek.ntp",
+      "zeek.ocsp",
+      "zeek.x509",
+      "zeek.pe",
+      "zeek.analyzer",
+      "zeek.software",
+      "zeek.known_hosts",
+      "zeek.known_services",
+      "zeek.packet_filter",
+      "zeek.stats",
+      "zeek.capture_loss",
+      "suricata.engine",
+    ],
   },
   web: {
     azure: ["w3ciislog", "mizaniis_cl", "mizanupload_cl", "httperr_cl"],

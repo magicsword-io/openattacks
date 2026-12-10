@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { logFamily } from "../../src/lib/datasets/log-family.ts";
+import { starterQueries } from "../../src/lib/datasets/starter-queries.ts";
 import {
   compilePostgresQuery,
   InputError,
@@ -146,7 +147,7 @@ test("every source and log pair belongs to exactly one log family", () => {
       family = header[1]!;
       continue;
     }
-    const producer = /^ {4}(azure|elastic): \[/.exec(line);
+    const producer = /^ {4}(azure|elastic|network): \[/.exec(line);
     if (producer) source = producer[1]!;
     const values = producer ? line.slice(producer[0].length) : line;
     for (const [, dataset] of values.matchAll(/["']([^"']+)["']/g)) {
@@ -167,4 +168,54 @@ test("every source and log pair belongs to exactly one log family", () => {
   assert.equal(logFamily("AZURE", "SigninLogs"), "entra");
   assert.equal(logFamily("elastic", "unknown.stream"), "other");
   assert.equal(logFamily(null, undefined), "other");
+  // The Zeek and Suricata datasets are exactly the registry's network sources.
+  assert.equal(logFamily("network", "zeek.conn"), "network-sensors");
+  assert.equal(logFamily("NETWORK", "Suricata.EVE"), "network-sensors");
+  assert.equal(logFamily("azure", "zeek.conn"), "other");
+  assert.equal(logFamily("network", "zeek.loaded_scripts"), "other");
+  assert.equal(logFamily("network", "suricata.stats"), "other");
+});
+
+test("the network sensor family lists exactly the registered Zeek and Suricata datasets", () => {
+  const migration = readFileSync(
+    new URL(
+      "../../datasets/artex-mizan-chain/supabase/migrations/20261210180000_aftershock_network_sources.sql",
+      import.meta.url,
+    ),
+    "utf8",
+  );
+  const registered = [
+    ...migration.matchAll(
+      /\(\d+, 'network', '\w+', 'network', '([\w.]+)', 'network-sensors'/g,
+    ),
+  ].map((match) => match[1]!);
+  assert.equal(registered.length, 32);
+  for (const dataset of registered)
+    assert.equal(logFamily("network", dataset), "network-sensors", dataset);
+});
+
+test("starter queries compile, and the case study adds the network sensor ones", () => {
+  const all = starterQueries("artex-mizan-chain");
+  for (const starter of all) {
+    assert.doesNotThrow(
+      () => compilePostgresQuery(starter.query),
+      starter.label,
+    );
+    if (starter.window)
+      assert.ok(
+        Date.parse(starter.window.from) < Date.parse(starter.window.to),
+        starter.label,
+      );
+  }
+  const byLabel = new Map(all.map((starter) => [starter.label, starter]));
+  assert.equal(
+    byLabel.get("Suricata alerts")?.query,
+    "dataset=suricata.eve type=alert",
+  );
+  assert.equal(byLabel.get("Zeek DNS lookups")?.query, "dataset=zeek.dns");
+  assert.equal(
+    byLabel.get("TLS server names")?.query,
+    "type=tls exists:message",
+  );
+  assert.equal(starterQueries("another-case").length, all.length - 5);
 });

@@ -22,9 +22,10 @@ OpenAttacks normalizes fields for search. The inspector shows each original reco
 - **34,799,926 events** from 137 of the 149 registered log streams. The other 12 have no dated records.
 - **First event** 2026-11-30 00:01:39 UTC, **last event** 2026-12-07 23:00 UTC. Search opens on the incident window, 2026-12-06 18:42 to 2026-12-07 00:06 UTC.
 - **548 raw rows without a timestamp are not indexed.** Most are configuration snapshots: Azure resource state, Entra `state_*` tables and Exchange mailboxes. 27 Exchange message-trace rows carry `Received` in the document but were loaded without a timestamp.
-- Packet captures, Zeek and Suricata output, triage collections, memory dumps and disk images are not indexed.
+- **Zeek and Suricata network logs** from the lab's packet captures are indexed as the `network-sensors` family: 32 more log streams, 3,946,380 events, with source `network`. Totals above count the Azure and Elastic exports; update them and `stats` in `src/lib/datasets/registry.ts` once the network backfill has drained. Four capture-metadata tables with no event time are not indexed: Zeek loaded scripts, Suricata stats, capinfos and session-to-blob (12,364, 2,608, 20 and 19 untimed rows).
+- Packet captures, triage collections, memory dumps and disk images are not indexed.
 
-The streams come from the dataset's Elastic and Azure exports: Windows Security, Sysmon and PowerShell, Defender XDR, Entra, Azure activity and diagnostics, Microsoft 365, IIS and Application Gateway, DNS and proxy, Linux, Kubernetes and agent telemetry. Each record keeps one index row with normalized columns (time, host, user, process, parent, command line, process IDs, IP addresses, event type, Event ID, action and the first 2,048 characters of the message) and a pointer to the stored document. Opening a record parses the whole document. Every populated field is shown, labeled and grouped, and fields without a known label appear under "Other fields".
+The streams come from the dataset's Elastic and Azure exports: Windows Security, Sysmon and PowerShell, Defender XDR, Entra, Azure activity and diagnostics, Microsoft 365, IIS and Application Gateway, DNS and proxy, Linux, Kubernetes and agent telemetry, and the Zeek and Suricata output of every capture. Zeek and Suricata records are filed under the lab host that owns their originating address (for example `host=dc01 family=network-sensors`), so `dstip` and bare host names find the other end. Each record keeps one index row with normalized columns (time, host, user, process, parent, command line, process IDs, IP addresses, event type, Event ID, action and the first 2,048 characters of the message) and a pointer to the stored document. Opening a record parses the whole document. Every populated field is shown, labeled and grouped, and fields without a known label appear under "Other fields".
 
 ## Search
 
@@ -40,28 +41,30 @@ The streams come from the dataset's Elastic and Azure exports: Windows Security,
 | `family=defender-xdr AND type=network`                     | Defender XDR network events                                            |
 | `dataset=defender-device-process AND NOT user:system`      | Defender process events, excluding users that contain `system`         |
 | `dataset:iis AND host:web01`                               | IIS logs from the web server                                           |
+| `dataset=suricata.eve AND type=alert`                      | Suricata alerts, with signature and category in the message            |
+| `dataset=zeek.dns AND code=NXDOMAIN`                       | Zeek DNS lookups that failed                                           |
 | `"Invoke-WebRequest" OR code=4625`                         | A quoted term in any event field, or an exact Event ID                 |
 
 `:` matches a substring and `=` matches the whole value, both case-insensitive. Whitespace means `AND`. `NOT` binds first, then `AND`, then `OR`. Use parentheses to group and double quotes for values with spaces; inside quotes, `\"` and `\\` are the only escapes. `exists:<field>` matches events where the field is not empty. There is no SQL or regex.
 
 Bare words and quoted phrases search the event fields, not log names. Use `dataset:` or `source:` to match a log. A query is limited to 2,048 characters, 80 terms and operators, 512 characters per term and 10 levels of nesting.
 
-| Field                          | Matches                                                                                                                                                                                |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `host`                         | Host name                                                                                                                                                                              |
-| `process`, `parent`            | Process and parent process name                                                                                                                                                        |
-| `command` (also `commandline`) | Command line                                                                                                                                                                           |
-| `user`                         | Account                                                                                                                                                                                |
-| `pid`, `ppid`                  | Process and parent process ID                                                                                                                                                          |
-| `srcip`, `dstip`               | Source and destination IP address                                                                                                                                                      |
-| `trace`                        | Correlation or request ID, where the source has one                                                                                                                                    |
-| `message`                      | The first 2,048 characters of the message                                                                                                                                              |
-| `type`                         | Event type, such as `process-start`, `sign-in`, `network`, `dns`, `file`, `registry` or `web`                                                                                          |
-| `code` (also `eventid`)        | Event ID or source-specific code                                                                                                                                                       |
-| `action`                       | Action or operation name                                                                                                                                                               |
-| `dataset`                      | Log name, such as `windows-security`, `windows-sysmon`, `defender-device-process` or `iis.access`                                                                                      |
-| `source`                       | `azure` or `elastic`                                                                                                                                                                   |
-| `family`                       | Log family: `windows-security`, `sysmon`, `powershell`, `defender-xdr`, `detections`, `windows`, `entra`, `azure`, `microsoft-365`, `network`, `web`, `linux`, `kubernetes` or `agent` |
+| Field                          | Matches                                                                                                                                                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `host`                         | Host name                                                                                                                                                                                                 |
+| `process`, `parent`            | Process and parent process name                                                                                                                                                                           |
+| `command` (also `commandline`) | Command line                                                                                                                                                                                              |
+| `user`                         | Account                                                                                                                                                                                                   |
+| `pid`, `ppid`                  | Process and parent process ID                                                                                                                                                                             |
+| `srcip`, `dstip`               | Source and destination IP address                                                                                                                                                                         |
+| `trace`                        | Correlation or request ID, where the source has one                                                                                                                                                       |
+| `message`                      | The first 2,048 characters of the message                                                                                                                                                                 |
+| `type`                         | Event type, such as `process-start`, `sign-in`, `network`, `dns`, `file`, `registry` or `web`                                                                                                             |
+| `code` (also `eventid`)        | Event ID or source-specific code                                                                                                                                                                          |
+| `action`                       | Action or operation name                                                                                                                                                                                  |
+| `dataset`                      | Log name, such as `windows-security`, `windows-sysmon`, `defender-device-process` or `iis.access`                                                                                                         |
+| `source`                       | `azure`, `elastic` or `network`                                                                                                                                                                           |
+| `family`                       | Log family: `windows-security`, `sysmon`, `powershell`, `defender-xdr`, `detections`, `windows`, `entra`, `azure`, `microsoft-365`, `network`, `network-sensors`, `web`, `linux`, `kubernetes` or `agent` |
 
 Times are UTC. `from` is inclusive and `to` is exclusive, and a window can span up to 31 days.
 

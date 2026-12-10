@@ -54,7 +54,7 @@ export async function readInspectorDetails(
   const { document, ...event } = row;
   return {
     event,
-    record: parseEventDocument(document, event.eventType),
+    record: parseEventDocument(document, event.eventType, event.logFamily),
     document,
   };
 }

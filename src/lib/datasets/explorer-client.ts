@@ -21,6 +21,7 @@ const familyLabels: Record<string, string> = {
   azure: "Azure",
   "microsoft-365": "Microsoft 365",
   network: "Network & DNS",
+  "network-sensors": "Network sensors (Zeek, Suricata)",
   web: "Web & applications",
   linux: "Linux",
   kubernetes: "Kubernetes",

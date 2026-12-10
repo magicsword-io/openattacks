@@ -27,6 +27,12 @@ const defenderWindow = {
   to: "2026-12-08T00:00:00.000Z",
 };
 
+// The Zeek and Suricata captures start at 18:48 UTC on December 6.
+const sensorWindow = {
+  from: "2026-12-06T18:48:00.000Z",
+  to: "2026-12-07T00:00:00.000Z",
+};
+
 const extras: Record<string, StarterQuery[]> = {
   "artex-mizan-chain": [
     {
@@ -38,6 +44,21 @@ const extras: Record<string, StarterQuery[]> = {
       label: "Defender network inventory",
       query: "dataset=defender-device-network-info",
       window: defenderWindow,
+    },
+    {
+      label: "Suricata alerts",
+      query: "dataset=suricata.eve type=alert",
+      window: sensorWindow,
+    },
+    {
+      label: "Zeek DNS lookups",
+      query: "dataset=zeek.dns",
+      window: sensorWindow,
+    },
+    {
+      label: "TLS server names",
+      query: "type=tls exists:message",
+      window: sensorWindow,
     },
   ],
 };

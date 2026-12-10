@@ -230,12 +230,15 @@ test(
         EXECUTE format('CREATE SCHEMA IF NOT EXISTS %I', s.raw_schema);
         EXECUTE format('CREATE TABLE IF NOT EXISTS %I.%I (id bigint PRIMARY KEY, ts timestamptz, doc jsonb)', s.raw_schema, s.raw_table);
       END LOOP; END $$`);
-      const samples = JSON.parse(
-        readFileSync(
-          new URL("./fixtures/raw-events.json", import.meta.url),
-          "utf8",
-        ),
-      ) as RawEvent[];
+      const samples = [
+        "./fixtures/raw-events.json",
+        "./fixtures/network-events.json",
+      ].flatMap(
+        (file) =>
+          JSON.parse(
+            readFileSync(new URL(file, import.meta.url), "utf8"),
+          ) as RawEvent[],
+      );
       for (const sample of samples) {
         const [schema, table] = sample.table.split(".");
         await admin.query(
@@ -365,6 +368,54 @@ test(
             section.id === "user" &&
             section.fields.some((field) => field.path === "SubjectUserName"),
         ),
+      );
+      // Zeek and Suricata records search like any other and open with their own sections.
+      const sensorTotal = samples.filter((sample) =>
+        sample.table.startsWith("network."),
+      ).length;
+      const sensors = await searchSupabase(
+        dataset,
+        input({ ...all, q: "family:network-sensors", limit: "5" }),
+      );
+      assert.equal(sensors.total, sensorTotal);
+      assert.ok(
+        sensors.events.every((event) => event.logFamily === "network-sensors"),
+      );
+      const kerberos = await searchSupabase(
+        dataset,
+        input({ ...all, q: "dataset=zeek.kerberos user=adm.r.cruz" }),
+      );
+      assert.deepEqual(
+        kerberos.events.map((event) => [
+          event.host,
+          event.eventType,
+          event.source,
+        ]),
+        [["web01", "kerberos", "network"]],
+      );
+      const byAddress = await searchSupabase(
+        dataset,
+        input({
+          ...all,
+          q: "dstip=10.10.1.10 type=dns family=network-sensors",
+        }),
+      );
+      assert.deepEqual(byAddress.events.map((event) => event.dataset).sort(), [
+        "zeek.dns",
+        "zeek.dns",
+      ]);
+      const conn = await searchSupabase(
+        dataset,
+        input({ ...all, q: "dataset=zeek.conn" }),
+      );
+      const flow = await readInspectorDetails(dataset, conn.events[0]!.id);
+      assert.equal(flow?.event.logFamily, "network-sensors");
+      const origin = flow?.record.sections
+        .find((section) => section.id === "network")
+        ?.fields.find((field) => field.path === "id.orig_h");
+      assert.deepEqual(
+        [origin?.label, origin?.kind, origin?.value],
+        ["Originator IP", "ip", "10.10.1.30"],
       );
       assert.equal(await readInspectorDetails(dataset, "149-999999"), null);
       await assert.rejects(readInspectorDetails(dataset, "raw"), {

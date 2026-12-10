@@ -26,6 +26,10 @@ export type SectionId =
   | "user"
   | "network"
   | "dns"
+  | "http"
+  | "tls"
+  | "protocol"
+  | "alert"
   | "file"
   | "module"
   | "registry"
@@ -33,6 +37,7 @@ export type SectionId =
   | "message"
   | "event"
   | "host"
+  | "sensor"
   | "other";
 export type FieldSection = {
   id: SectionId;
@@ -63,6 +68,10 @@ const sectionTitles: Record<SectionId, string> = {
   user: "User & logon",
   network: "Network",
   dns: "DNS",
+  http: "HTTP",
+  tls: "TLS & certificates",
+  protocol: "Protocol details",
+  alert: "Alert & anomaly",
   file: "File",
   module: "Loaded module",
   registry: "Registry",
@@ -70,6 +79,7 @@ const sectionTitles: Record<SectionId, string> = {
   message: "Message",
   event: "Event",
   host: "Host & collector",
+  sensor: "Sensor",
   other: "Other fields",
 };
 const sectionOrder = Object.keys(sectionTitles) as SectionId[];
@@ -481,7 +491,7 @@ function kindOf(path: string, value: Leaf): FieldKind {
     return "hash";
   if (
     (ipv4Pattern.test(value) || ipv6Pattern.test(value)) &&
-    /(ip|address|addr)/.test(lower)
+    /(ip|address|addr|orig_h|resp_h)/.test(lower)
   )
     return "ip";
   if (timePattern.test(value)) return "time";
@@ -505,6 +515,175 @@ const additionalFieldSections: Record<string, SectionId> = {
   "process-observation": "process",
   "sign-in": "user",
 };
+
+// Zeek and Suricata documents (log family "network-sensors") use their own
+// flat and nested names: id.orig_h, query, status_code, alert.signature. They
+// get their own sections and labels, chosen by log type where one name means
+// different things (host is the HTTP Host header in http.log and an address in
+// known_hosts.log). Other sources never reach this code.
+export const sensorFamily = "network-sensors";
+const sensorNetwork =
+  /^(id\.(orig|resp)_[hp]|src_ip|dest_ip|src_port|dest_port|src|dst|p|proto|ip_proto|ip_v|service|conn_state|history|duration|local_orig|local_resp|missed_bytes|(orig|resp)_(ip_)?(bytes|pkts)|app_proto(_tc|_ts)?|direction|community_id|tx_id|pkt_src|pcap_cnt|vlan|inner_vlan|port_num|port_proto)$/;
+const sensorEvent =
+  /^(ts|uid|id|fuid|flow_id|peer|node|event_type|timestamp|rtt|proxied|tags|notice)$/;
+const sensorDns =
+  /^(query|qtype|qtype_name|qclass|qclass_name|rcode|rcode_name|opcode|opcode_name|answers|ttls|trans_id|rejected|aa|ra|rd|tc|z)$/;
+const sensorHttp =
+  /^(method|uri|host|status_code|status_msg|info_code|info_msg|user_agent|referrer|origin|version|trans_depth|request_body_len|response_body_len|orig_mime_types|resp_mime_types|orig_fuids|resp_fuids)$/;
+const sensorAlert =
+  /^(note|msg|sub|actions|suppress_for|email_dest|name|addl|analyzer_kind|analyzer_name|failure_reason)$/;
+const sensorUser =
+  /^(username|domainname|user|client|cookie|cname|success|error_msg|status)$/;
+const sensorPrefixes: [string, SectionId][] = [
+  ["alert.", "alert"],
+  ["anomaly.", "alert"],
+  ["dns.", "dns"],
+  ["http.", "http"],
+  ["tls.", "tls"],
+  ["certificate.", "tls"],
+  ["san.", "tls"],
+  ["basic_constraints.", "tls"],
+  ["fileinfo.", "file"],
+  ["flow.", "network"],
+  ["tcp.", "network"],
+  ["udp.", "network"],
+  ["krb5.cname", "user"],
+  ["krb5.", "protocol"],
+  ["smb.", "protocol"],
+  ["dcerpc.", "protocol"],
+  ["ldap.", "protocol"],
+  ["ssh.", "protocol"],
+  ["rdp.", "protocol"],
+  ["pgsql.", "protocol"],
+  ["quic.", "tls"],
+  ["metadata.", "event"],
+];
+const protocolTypes = new Set([
+  "kerberos",
+  "directory",
+  "rpc",
+  "smb",
+  "remote-access",
+  "database",
+  "sign-in",
+  "network",
+  "network-inventory",
+]);
+
+function sensorSection(path: string, eventType: string): SectionId | undefined {
+  const lower = path.toLowerCase().replace(/\[\d+\]/g, "");
+  for (const [prefix, section] of sensorPrefixes)
+    if (lower.startsWith(prefix)) return section;
+  if (lower.includes(".") && !/^(id|times)\./.test(lower)) return undefined;
+  if (lower === "host") return eventType === "web" ? "http" : "network";
+  if (sensorNetwork.test(lower)) return "network";
+  if (eventType === "dns" && sensorDns.test(lower)) return "dns";
+  if (eventType === "web" && sensorHttp.test(lower)) return "http";
+  if (sensorEvent.test(lower)) return "event";
+  if (eventType === "alert" || eventType === "anomaly")
+    return sensorAlert.test(lower) ? "alert" : undefined;
+  if (eventType === "file") return "file";
+  if (eventType === "tls" || eventType === "certificate") return "tls";
+  if (eventType === "metrics" || eventType === "sensor") return "sensor";
+  if (lower === "client" && eventType === "kerberos") return "user";
+  if (
+    lower !== "client" &&
+    sensorUser.test(lower) &&
+    protocolTypes.has(eventType)
+  )
+    return lower === "success" || lower === "status" || lower === "error_msg"
+      ? "protocol"
+      : "user";
+  if (protocolTypes.has(eventType)) return "protocol";
+  return undefined;
+}
+
+const sensorLabels: Record<string, string> = {
+  "id.orig_h": "Originator IP",
+  "id.orig_p": "Originator port",
+  "id.resp_h": "Responder IP",
+  "id.resp_p": "Responder port",
+  uid: "Connection UID",
+  fuid: "File UID",
+  src_ip: "Source IP",
+  dest_ip: "Destination IP",
+  src_port: "Source port",
+  dest_port: "Destination port",
+  flow_id: "Flow ID",
+  conn_state: "Connection state",
+  orig_bytes: "Originator payload bytes",
+  resp_bytes: "Responder payload bytes",
+  orig_pkts: "Originator packets",
+  resp_pkts: "Responder packets",
+  orig_ip_bytes: "Originator IP bytes",
+  resp_ip_bytes: "Responder IP bytes",
+  local_orig: "Originator is local",
+  local_resp: "Responder is local",
+  query: "Query name",
+  qtype_name: "Query type",
+  rcode_name: "Response code",
+  answers: "Answers",
+  ttls: "TTLs",
+  uri: "URI",
+  status_code: "Status code",
+  status_msg: "Status message",
+  user_agent: "User agent",
+  request_body_len: "Request body bytes",
+  response_body_len: "Response body bytes",
+  server_name: "Server name (SNI)",
+  validation_status: "Certificate validation",
+  cert_chain_fps: "Certificate chain fingerprints",
+  mime_type: "MIME type",
+  seen_bytes: "Bytes seen",
+  request_type: "Request type",
+  error_msg: "Error",
+  "alert.signature": "Signature",
+  "alert.signature_id": "Signature ID",
+  "alert.category": "Category",
+  "alert.severity": "Severity",
+  "alert.action": "Action",
+  "anomaly.event": "Anomaly",
+  "anomaly.type": "Anomaly type",
+  "dns.queries.rrname": "Query name",
+  "dns.queries.rrtype": "Query type",
+  "dns.answers.rrname": "Answer name",
+  "dns.answers.rrtype": "Answer type",
+  "dns.answers.rdata": "Answer data",
+  "dns.answers.ttl": "Answer TTL",
+  "dns.rcode": "Response code",
+  "http.hostname": "Host",
+  "http.url": "URL",
+  "http.http_method": "Method",
+  "http.http_user_agent": "User agent",
+  "http.http_content_type": "Content type",
+  "http.status": "Status code",
+  "tls.sni": "Server name (SNI)",
+  "tls.ja3.hash": "JA3 hash",
+  "tls.ja3s.hash": "JA3S hash",
+  "tls.ja4": "JA4",
+  "krb5.cname": "Client name",
+  "krb5.sname": "Service name",
+  "krb5.msg_type": "Message type",
+  "fileinfo.filename": "File name",
+  "smb.command": "Command",
+  "smb.status": "Status",
+};
+
+function sensorLabel(path: string, eventType: string) {
+  const lower = path.toLowerCase().replace(/\[\d+\]/g, "");
+  if (lower === "host" && eventType === "web") return "Host header";
+  return sensorLabels[lower];
+}
+
+// Zeek writes times as epoch seconds. The recorded number stays; the hint
+// beside it is the UTC time.
+const sensorEpoch =
+  /(^|\.)(ts|\w*_time|nextupdate|thisupdate|compile_ts|till|not_valid_(before|after)|created|changed|accessed|modified)$/i;
+function epochHint(path: string, value: Leaf) {
+  if (typeof value !== "number" || !sensorEpoch.test(path)) return undefined;
+  if (value < 1e9 || value > 4.3e9) return undefined;
+  return new Date(value * 1000).toISOString();
+}
 
 function sectionFor(path: string, eventType: string): SectionId {
   const lower = path.toLowerCase();
@@ -537,7 +716,9 @@ function sectionFor(path: string, eventType: string): SectionId {
 export function parseEventDocument(
   document: unknown,
   eventType = "",
+  logFamily = "",
 ): ParsedEvent {
+  const sensor = logFamily === sensorFamily;
   const root =
     document &&
     typeof document === "object" &&
@@ -568,6 +749,18 @@ export function parseEventDocument(
     }
   }
 
+  // fast.log and Suricata's engine log are one line of text.
+  const line = leaves.get("line");
+  if (sensor && typeof line === "string" && line.trim() && !used.has("line")) {
+    blocks.push({
+      id: "message",
+      title: "Log line",
+      path: "line",
+      value: line,
+    });
+    used.add("line");
+  }
+
   // In process creation (4688) the record's ProcessId is the creator's.
   const code = String(
     leaves.get("EventID") ??
@@ -593,12 +786,18 @@ export function parseEventDocument(
       leaf === "processid" &&
       !path.startsWith("process.") &&
       !path.startsWith("winlog.process");
-    const section = creator ? "parent" : sectionFor(path, eventType);
+    const section = creator
+      ? "parent"
+      : (sensor && sensorSection(path, eventType)) ||
+        sectionFor(path, eventType);
     const fields = grouped.get(section) ?? [];
-    const hint = valueHint(leaf, value);
+    const hint =
+      valueHint(leaf, value) ?? (sensor ? epochHint(path, value) : undefined);
     fields.push({
       path,
-      label: creator ? "Creator process ID" : label(path),
+      label: creator
+        ? "Creator process ID"
+        : (sensor && sensorLabel(path, eventType)) || label(path),
       value: display(value),
       kind: kindOf(path, value),
       ...(hint ? { hint } : {}),
