@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
 import { getAttacks, href, repo } from "../../lib/catalog";
+import { caseStudyLabel, datasets } from "../../lib/datasets/registry";
 
 export async function getStaticPaths() {
   const tools = await getCollection("tools");
@@ -15,6 +16,10 @@ const { tool } = Astro.props;
 // frameworks on each attack is the source of truth. linked_attacks is checked to match it.
 const attacks = (await getAttacks()).filter((attack) =>
   attack.frameworks?.includes(tool.id),
+);
+// Case-study datasets that recorded this tool in action.
+const toolDatasets = datasets.filter((dataset) =>
+  dataset.tools.includes(tool.id),
 );
 const actors = tool.linked_actors
   ? await Promise.all(
@@ -89,6 +94,21 @@ const actors = tool.linked_actors
         </ul>
       </section>
     )}
+    {toolDatasets.length > 0 && (
+      <section>
+        <h2>Datasets</h2>
+        <ul class="linked-list">
+          {toolDatasets.map((dataset) => (
+            <li>
+              <a href={href(`datasets/${dataset.id}/`)}>{dataset.name}</a>
+              <span class="dataset-label">
+                {caseStudyLabel(dataset)} · searchable lab telemetry
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
     <section id="sources" class="entry-sources">
       <div class="section-title">
         <h2>Sources</h2>
@@ -152,5 +172,12 @@ const actors = tool.linked_actors
   }
   .linked-list a:hover {
     text-decoration: underline;
+  }
+  /* On its own line, so the link is not inline in text (axe link-in-text-block). */
+  .dataset-label {
+    display: block;
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.8rem;
   }
 </style>

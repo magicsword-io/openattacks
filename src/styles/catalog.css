@@ -486,3 +486,11 @@
     font-size: 11px;
   }
 }
+/* Six main links fit a 320px screen: spread them across the row with a
+   smaller minimum gap. */
+@media (max-width: 400px) {
+  .site-header .header-inner nav {
+    justify-content: space-between;
+    gap: 6px;
+  }
+}

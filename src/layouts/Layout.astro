@@ -9,6 +9,7 @@ import { href, repo, formatDate } from "../lib/catalog";
 import { siteUpdated } from "../lib/site-updated";
 import { preventionURL } from "../lib/site-links";
 import { magicswordURL } from "../lib/magicsword-links.mjs";
+import { featuredDataset } from "../lib/datasets/registry";
 interface Props {
   title?: string;
   description?: string;
@@ -173,6 +174,12 @@ const imageAlt =
         </a>
         <nav aria-label="Main navigation">
           <a
+            class:list={{ active: active === "datasets" }}
+            href={href(`datasets/${featuredDataset.id}/`)}
+          >
+            Datasets
+          </a>
+          <a
             class:list={{ active: active === "patterns" }}
             href={href("patterns/")}
           >
@@ -242,6 +249,7 @@ const imageAlt =
         </p>
         <div class="footer-links">
           <a href={href("stack/")}>Find my stack</a>
+          <a href={href("datasets/")}>Datasets</a>
           <a href={href("about/")}>About the project</a>
           <a href={href("suggest/")}>Suggest an update</a>
           <a

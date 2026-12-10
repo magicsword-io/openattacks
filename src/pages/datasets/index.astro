@@ -1,0 +1,50 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import DatasetCard from "../../components/datasets/DatasetCard.astro";
+import DatasetCardPlaceholder from "../../components/datasets/DatasetCardPlaceholder.astro";
+import { datasets } from "../../lib/datasets/registry";
+import "../../styles/datasets.css";
+---
+
+<Layout
+  title="Datasets — OpenAttacks"
+  description="Search the recorded telemetry of documented AI attacks. Each case study publishes a lab dataset, credited to its researchers, with every event searchable and exportable."
+  active="datasets"
+>
+  <div class="container dataset-page">
+    <header class="page-heading dataset-hub-heading">
+      <span class="eyebrow">CASE STUDIES</span>
+      <h1>Datasets</h1>
+      <p>
+        Search the telemetry behind documented AI attacks. Each case study is a
+        lab dataset published by the researchers who recorded it, indexed so you
+        can query every event, open its full record and export what you find.
+      </p>
+    </header>
+    <section class="dataset-grid" aria-label="Case studies">
+      {datasets.map((dataset) => (
+        <DatasetCard dataset={dataset} />
+      ))}
+      <DatasetCardPlaceholder />
+    </section>
+    <section class="dataset-explainer" aria-labelledby="dataset-how-title">
+      <h2 id="dataset-how-title">How the case studies work</h2>
+      <ul>
+        <li>
+          <strong>Every record is searchable.</strong>
+          Filter endpoint, identity, cloud and network logs by field, then open
+          any event to see every field its source logged.
+        </li>
+        <li>
+          <strong>Credit stays with the source.</strong>
+          Each dataset names its author, license and write-up. Use and cite it
+          under those terms.
+        </li>
+        <li>
+          <strong>Results are reproducible.</strong>
+          Every search has a read-only API URL and exports to CSV or JSONL.
+        </li>
+      </ul>
+    </section>
+  </div>
+</Layout>

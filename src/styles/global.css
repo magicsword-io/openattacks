@@ -1062,7 +1062,7 @@ p {
 .footer-links {
   margin-left: auto;
   display: flex;
-  gap: 26px;
+  gap: 24px;
   color: var(--muted);
   font-size: 11px;
 }
