@@ -1,0 +1,32 @@
+{
+  "push": {
+    "profile": "repository",
+    "note": "Commits and tag v0.18.1 were pushed to the project repository as the maintainer and passed through the unmodified release workflow.",
+    "reviewed": "2026-12-11"
+  },
+  "release": {
+    "profile": "package",
+    "note": "PyPI, the MCP Registry and GHCR received 0.18.1 with a valid attestation. Pinning to 0.18.0 and a release cooldown would have kept clients off it.",
+    "reviewed": "2026-12-11"
+  },
+  "start": {
+    "profile": "mcp-config",
+    "note": "MCP clients start zotero-mcp serve, often with unpinned uvx, and _stage_once() runs before the server starts.",
+    "reviewed": "2026-12-11"
+  },
+  "mac": {
+    "profile": "mac-shell",
+    "note": "zsh, curl -k, xattr -d com.apple.quarantine and MyApp piping server output into osascript.",
+    "reviewed": "2026-12-11"
+  },
+  "win": {
+    "profile": "windows-shell",
+    "note": "python.exe starts cmd.exe and curl.exe to write rich-cf-2.exe to %TEMP%\\mp and run it.",
+    "reviewed": "2026-12-11"
+  },
+  "implant": {
+    "profile": "unobserved",
+    "note": "StepSecurity saw the final implant exit after 2.4 seconds with no network traffic, so post-execution behavior is not documented.",
+    "reviewed": "2026-12-11"
+  }
+}
