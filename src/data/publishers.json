@@ -1310,6 +1310,86 @@
         "Agentic IR",
         "agenticir.si"
       ]
+    },
+    {
+      "name": "Atos",
+      "tier": 4,
+      "aliases": [
+        "Atos Threat Research Center",
+        "Atos TRC"
+      ]
+    },
+    {
+      "name": "Cofense",
+      "tier": 4,
+      "aliases": [
+        "Cofense Intelligence"
+      ]
+    },
+    {
+      "name": "Cynet",
+      "tier": 4,
+      "aliases": [
+        "Cynet CyOps",
+        "CyOps"
+      ]
+    },
+    {
+      "name": "Infoblox",
+      "tier": 4,
+      "aliases": [
+        "Infoblox Threat Intel"
+      ]
+    },
+    {
+      "name": "MACNICA",
+      "tier": 4,
+      "aliases": [
+        "MACNICA, Inc."
+      ]
+    },
+    {
+      "name": "Baldur Security",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Bank of Ghana",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "Endor Labs",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Ghana Cyber Security Authority",
+      "tier": 1,
+      "aliases": [
+        "Cyber Security Authority"
+      ]
+    },
+    {
+      "name": "Infrawatch",
+      "tier": 4,
+      "aliases": [
+        "Infrawatch Research"
+      ]
+    },
+    {
+      "name": "PortSwigger",
+      "tier": 4,
+      "aliases": [
+        "PortSwigger Research"
+      ]
+    },
+    {
+      "name": "Rubrik",
+      "tier": 4,
+      "aliases": [
+        "Rubrik Zero Labs"
+      ]
     }
   ]
 }

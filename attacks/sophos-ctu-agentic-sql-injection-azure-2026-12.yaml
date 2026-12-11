@@ -1,0 +1,189 @@
+id: sophos-ctu-agentic-sql-injection-azure-2026-12
+name: "Sophos CTU: agentic tooling in an Azure SQL injection intrusion"
+date_reported: "2026-12-08"
+date_activity_start: "2026-09"
+date_activity_end: "2026-09"
+researcher: Sophos Counter Threat Unit Research Team
+org: Sophos
+sources:
+  - url: https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+    title: Agentic AI framework drives web application attack
+    publisher: Sophos
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "Sophos says agentic AI tooling likely orchestrated portions of the activity, based on attack tempo, system artifacts, and services exposed on the source host. The post does not include a recovered agent transcript or a task database. ai_involvement_confidence is vendor-asserted for that reason."
+technique_summary: "Sophos Counter Threat Unit (8 December 2026) describes a September 2026 intrusion at a U.S.-based organization. The actor scanned internet-facing services and found a SQL injection flaw in an Azure App Service application. Exploitation reached an internal SQL Server through an Azure worker process that used a legitimate database identity. The actor granted that identity permission to execute xp_cmdshell and a stored procedure, which enabled Windows command execution through the SQL Server process. Discovery used system and network commands, privilege enumeration, and filesystem and service discovery. Out-of-band application security testing (OAST) callbacks were used to identify vulnerabilities. The actor probed Azure Instance Metadata Service (IMDS) and managed identity endpoints, which Sophos reads as an attempt to pivot into the Azure control plane. Lateral movement enumerated linked SQL servers and security contexts, used existing SQL identities and sqlcmd locally, and used xp_cmdshell on downstream systems. The actor attempted to deploy ASPX web shells such as favicon_.aspx, created scheduled tasks for SYSTEM-level execution, probed remote shares, and reconnoitered additional internal web applications. Persistence came from scheduled tasks and malicious SQL Agent jobs. PowerShell retrieved GodPotato (https://github.com/BeichenDream/GodPotato) and PrintSpoofer (https://github.com/itm4n/PrintSpoofer). Endpoint controls blocked several disk-based executions. GodPotato was loaded and executed in memory at least once. Both tools abuse SeImpersonatePrivilege. The intrusion was fast and noisy, triggering hundreds of behavioral detections over a three-hour period. Artifacts bearing the agent_ prefix were found on compromised hosts. The source IP 204[.]194[.]55[.]189 hosted Acunetix on TCP 7880, CyberStrikeAI on TCP 8080, and Cairn (https://github.com/oritera/Cairn) on TCP 8000, according to Censys data cited by Sophos. Sophos does not name an actor or a country. Three additional Sophos customer incidents were linked to the same infrastructure. Each involved exploitation of internet-facing web applications vulnerable to SQL injection or arbitrary file upload. https://github.com/AIPentest/CyberStrikeAI returned HTTP 404 on 9 December 2026."
+initial_access: "SQL injection in an internet-facing Azure App Service application, after scanning the organization's internet-facing services."
+ai_tooling_and_models:
+  - "Cairn, reported by Sophos from Censys on TCP 8000 of 204[.]194[.]55[.]189"
+  - "CyberStrikeAI, reported by Sophos from Censys on TCP 8080 of the same address"
+other_tooling:
+  - "Acunetix on TCP 7880, reported by Sophos from Censys"
+  - "GodPotato"
+  - "PrintSpoofer"
+  - "xp_cmdshell and sqlcmd"
+  - "ASPX web shell favicon_.aspx"
+  - "Windows scheduled tasks and SQL Agent jobs"
+  - "PowerShell download of GodPotato and PrintSpoofer"
+victims_and_sectors: "A U.S.-based organization running an Azure App Service application, plus three additional Sophos customers whose sectors are not named. Those three incidents also started from internet-facing web applications vulnerable to SQL injection or arbitrary file upload."
+regions:
+  - United States
+region_notes: "Sophos identifies the primary organization as U.S.-based. It does not give a country for the three additional customer incidents. 204[.]194[.]55[.]189 is source infrastructure, not a victim location. Sophos does not attribute the actor to a country. The conclusion mentions other published Cairn reporting, including a Chinese-nexus case, as separate context."
+attribution_or_cluster: "Unattributed. Sophos Counter Threat Unit reported the incident and did not name an actor."
+scale_and_metrics: "One described organization plus three additional Sophos customer incidents on the same infrastructure. Hundreds of behavioral detections over a three-hour period in September 2026. Sophos does not publish a host or record count."
+prevention_angle: "Patch SQL injection in internet-facing applications. Remove xp_cmdshell and unnecessary SQL Agent job rights from application identities. Alert on sqlcmd and a SQL Server process spawning a shell, on new ASPX files such as favicon_.aspx, on scheduled tasks created for SYSTEM, and on reads of Azure IMDS and managed identity endpoints from a SQL worker. Treat agent_ filenames and a burst of hundreds of detections in a few hours as a lead, not as proof of a model."
+related_magicsword_projects: []
+source_notes: "Facts, the September 2026 window, and the Censys port map are from the Sophos CTU post of 8 December 2026. This entry did not query Censys. Sophos says tooling likely orchestrated portions of the activity and does not publish an agent transcript. Catalog entry unit42-agentic-ai-attack-campaigns-2026-11 documents 204[.]194[.]54[.]240 as a CyberStrikeAI host. That address is not 204[.]194[.]55[.]189, and Sophos does not say the two are the same server. https://github.com/oritera/Cairn, https://github.com/BeichenDream/GodPotato, and https://github.com/itm4n/PrintSpoofer returned HTTP 200 on 9 December 2026. https://github.com/AIPentest/CyberStrikeAI returned HTTP 404 the same day. Sophos Taegis countermeasures are not public Sigma, Splunk, or Elastic rules. Names and GUIDs from the post: Suspicious MSSQL Server Command via XP_CMDSHELL 5f857f20-58f6-4866-b019-206af7d1046e; Out of Band Data Extraction 4 74bfa60e-1115-455e-837d-15c560c0a037; Searching for Files Containing Passwords 76463fd2-96fc-4566-a297-07fc536415de; Certutil Interacting with Unusual Files e8d98fe5-8b94-42dc-b12b-96bf851ffae5; Task Scheduled to Execute Content from Public Directory 29f40169-d5ca-4d0f-a393-79950e8d076c; Decoding Web Shell on Microsoft Internet Information Server 22f1ccac-8959-4ca3-992a-f699f93e682a; PowerShell .NET Payload Execution 25f5a16c-2b65-4584-a3eb-9e8d547d1580; PowerShell DownloadData Command 3d7307a5-21b9-4696-9dea-8fa74b754285; PowerShell Launching Persistent Content 2 459b8c57-caa3-43c2-ac78-1afd4e5d1c26; Decode files using certutil 6a1c88d7-10e9-4036-b1e1-4277e7a1fbfc; Scheduled Task Creation or Modification via schtasks.exe a6928135-ab82-4b78-9331-e2945ec0e4e7; Portable Executable Header Base64 Encoded in Commandline c0a9ce04-e1cf-49dc-b81a-63df448bb695; PowerShell Commandline Containing HTTP Download e6e081f3-02f1-4a86-a0fe-30a62be779c9; Enumeration of Domain Admins Group f74136ae-3a9f-4d72-840c-ad18aa878d4b."
+last_reviewed: "2026-12-09"
+confidence: medium
+iocs:
+  domains: []
+  ips:
+    - 204[.]194[.]55[.]189
+  hashes: []
+  urls:
+    - https://github.com/oritera/Cairn
+    - https://github.com/BeichenDream/GodPotato
+    - https://github.com/itm4n/PrintSpoofer
+atlas_techniques:
+  - id: AML.T0049
+    rationale: "Initial access was SQL injection in an internet-facing Azure App Service application."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+  - id: AML.T0050
+    rationale: "Windows commands ran through xp_cmdshell, sqlcmd, PowerShell, scheduled tasks, and ASPX web shells."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+  - id: AML.T0053
+    rationale: "Sophos says Cairn and CyberStrikeAI automate an intrusion from a high-level goal. The post does not show a tool-call transcript from this incident."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+  - id: AML.T0103
+    rationale: "Censys, as cited by Sophos, showed Cairn on TCP 8000 and CyberStrikeAI on TCP 8080 of the source host. Sophos treats that as agentic tooling that likely orchestrated portions of the activity."
+    source_urls:
+      - https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+attack_flow:
+  nodes:
+    - id: scan
+      title: SQL injection in Azure App Service
+      description: "In September 2026 the actor scanned internet-facing services of a U.S.-based organization and exploited SQL injection in an Azure App Service application."
+      kind: access
+      source_urls: &sophos
+        - https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+    - id: xp
+      title: Command execution through SQL Server
+      description: "An Azure worker process using a legitimate database identity reached an internal SQL Server. The actor granted xp_cmdshell and a stored procedure, then ran Windows commands, sqlcmd, and discovery. OAST callbacks identified vulnerabilities."
+      kind: execution
+      source_urls: *sophos
+    - id: cloud
+      title: IMDS and managed identity probes
+      description: "The actor probed Azure IMDS and managed identity endpoints. Sophos says this was likely an attempt to pivot into the Azure control plane."
+      kind: execution
+      source_urls: *sophos
+    - id: persist
+      title: Shells, tasks, and SQL Agent jobs
+      description: "The actor tried ASPX web shells such as favicon_.aspx, scheduled tasks for SYSTEM, remote-share probes, and internal web recon. Persistence was scheduled tasks and malicious SQL Agent jobs. PowerShell retrieved GodPotato and PrintSpoofer. GodPotato ran in memory at least once after disk executions were blocked."
+      kind: impact
+      source_urls: *sophos
+    - id: agent
+      title: Source host exposed agent frameworks
+      description: "204[.]194[.]55[.]189 hosted Acunetix on TCP 7880, CyberStrikeAI on TCP 8080, and Cairn on TCP 8000, according to Censys as cited by Sophos. Hosts had agent_ artifacts. Sophos says agentic tooling likely orchestrated portions of the activity. No agent transcript was published."
+      kind: ai
+      source_urls: *sophos
+  edges:
+    - source: scan
+      target: xp
+    - source: xp
+      target: cloud
+    - source: xp
+      target: persist
+    - source: scan
+      target: agent
+      label: vendor assessment
+category: adversary-use-of-ai
+frameworks:
+  - cairn
+  - cyberstrikeai
+attribution:
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Sophos
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: SQL Injection Strings In URI
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/web/webserver_generic/web_sql_injection_in_access_logs.yml
+    notes: "Web access logs. SQL fragments in the URI. Sophos records SQL injection in an Azure App Service application. A blind probe that does not put those strings in the URI does not match."
+  - name: Web Server Potential SQL Injection Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/persistence_web_server_potential_sql_injection.toml
+    notes: "Nginx, Apache, Tomcat, IIS, Traefik, or Zeek access logs. SQL patterns in the URL. Azure App Service is covered when its access log is one of those sources. A blind probe without those strings does not match."
+  - name: MSSQL XPCmdshell Suspicious Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/application/mssqlserver/win_mssql_xp_cmdshell_audit_log.yml
+    notes: "Windows SQL Server audit. xp_cmdshell execution. Sophos says the actor granted that right and ran Windows commands through the SQL Server process. The audit log has to be collected."
+  - name: Suspicious Child Process Of SQL Server
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_mssql_susp_child_process.yml
+    notes: "Windows process creation. sqlservr.exe spawning cmd.exe, PowerShell, or another listed shell. This is the process side of xp_cmdshell when SQL audit is not on."
+  - name: Windows Sqlservr Spawning Shell
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_sqlservr_spawning_shell.yml
+    notes: "Windows. sqlservr.exe spawning a shell. Same process side of xp_cmdshell."
+  - name: Execution via MSSQL xp_cmdshell Stored Procedure
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/persistence_via_xp_cmdshell_mssql_stored_procedure.toml
+    notes: "Windows. xp_cmdshell stored-procedure execution. Sophos also says a stored procedure was granted. The rule is the xp_cmdshell procedure, not an unnamed procedure."
+  - name: Windows SQLCMD Execution
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_sqlcmd_execution.yml
+    notes: "Windows. sqlcmd.exe with suspicious parameter combinations such as a query, output redirection, or input file. Sophos says sqlcmd ran locally. A bare sqlcmd without those patterns does not match."
+  - name: Scheduled Task Creation Via Schtasks.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_creation.yml
+    notes: "Windows. schtasks.exe with /create, excluding a system user. Sophos says scheduled tasks were created for SYSTEM. A task created through the Task Scheduler API, without schtasks.exe, does not match. The Taegis name Scheduled Task Creation or Modification via schtasks.exe is not this file."
+  - name: Suspicious Schtasks Schedule Type With High Privileges
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_schedule_type_system.yml
+    notes: "Windows. schtasks.exe with ONLOGON, ONSTART, ONCE, or ONIDLE, and NT AUTHORITY, SYSTEM, or HIGHEST. Fits a SYSTEM scheduled task only when the command line has one of those schedule words."
+  - name: File Decoded From Base64/Hex Via Certutil.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_certutil_decode.yml
+    notes: "Windows. certutil.exe with -decode or -decodehex. The narrative does not quote a certutil command. Sophos lists Taegis countermeasures named Decode files using certutil and Certutil Interacting with Unusual Files. A certutil command without those flags does not match."
+  - name: PowerShell Download Pattern
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_download_patterns.yml
+    notes: "Windows. powershell.exe, pwsh.exe, or powershell_ise.exe whose command line contains new-object, net.webclient)., download, and string( or file(. Sophos says PowerShell retrieved GodPotato and PrintSpoofer and does not publish the script. A different download style does not match."
+  - name: Windows Potato Privilege Escalation Tool Execution
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_potato_privilege_escalation_tool_execution.yml
+    notes: "Windows. Process name or command line containing GodPotato, among other potato tool names. Disk execution of a file named GodPotato matches. PrintSpoofer is not in the rule. An in-memory load that does not put GodPotato on the command line does not match. Sophos says endpoint controls blocked several disk executions and GodPotato ran in memory at least once."
+  - name: Cloud Instance Metadata Credential Path HTTP Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/credential_access_cloud_imds_credential_http_request.toml
+    notes: "Network traffic. HTTP GET to 169[.]254[.]169[.]254 port 80 whose path includes an IAM or OAuth token path, including Azure metadata/identity/oauth2/token. Sophos says the actor probed Azure IMDS and managed identity endpoints and does not publish the paths. A probe of a different path, or traffic that never appears as a decoded HTTP GET, does not match."
+  - name: ASPX shells, SQL Agent jobs, PrintSpoofer, and agent markers
+    format: guidance
+    notes: "security-detections-mcp searches on 9 December 2026 for aspx, favicon, sql agent, PrintSpoofer, and GodPotato did not return a Sigma, Splunk, or Elastic rule for favicon_.aspx, a SQL Agent job, or PrintSpoofer. The ASPX hits were Exchange, SharePoint, and MOVEit paths. The only GodPotato hit is the potato-name rule above. Hunt favicon_.aspx under the web root, new SQL Agent jobs, PrintSpoofer on a command line, agent_ filenames, and OAST callbacks. Sophos Taegis GUIDs in the source note are not public rule URLs."
+timeline:
+  first_seen: "2026-09"
+  last_updated: "2026-12-08"
+  updates:
+    - date: "2026-09"
+      source: Sophos CTU
+      summary: "Sophos dates the intrusion to September 2026. The post does not give a day."
+    - date: "2026-12-08"
+      source: Sophos CTU
+      summary: "Sophos publishes the intrusion, the Censys port map, and the assessment that agentic tooling likely orchestrated portions of the activity. No actor is named."
+linked_tools:
+  - cairn
+  - cyberstrikeai

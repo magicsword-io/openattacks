@@ -1,0 +1,175 @@
+id: jpcert-cc-ai-resource-hijacking-2026-12
+name: "JPCERT/CC: attackers hijacked AI credentials, Bedrock, and coding agents"
+date_reported: "2026-12-10"
+date_activity_start: "2026-09"
+researcher: Shusei Tomonaga
+org: JPCERT/CC
+sources:
+  - url: https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+    title: How Attackers Abuse Your Organization's AI Resources
+    publisher: JPCERT/CC
+  - url: https://blogs.jpcert.or.jp/en/2026/10/web_api_attacks.html
+    title: Recent AI-Assisted Cyber Attacks in Japan
+    publisher: JPCERT/CC
+borderline: false
+ai_role: ai_credential_theft
+ai_role_secondary: attacker_uses_ai_as_operator
+ai_role_detail: "Stolen cloud keys and a compromised server were used to run models and Claude Code. A separate case, reported by MACNICA and cited by JPCERT/CC, tampered with LLM proxies so coding agents would call tools and send data out."
+technique_summary: "Shusei Tomonaga, JPCERT/CC, 10 December 2026, describes how attackers obtained AI resources while JPCERT/CC continued the investigation published on 21 October 2026 as jpcert-cc-attackers-used-ai-find-2026-10. Stolen AWS IAM access key IDs and secret keys invoked Amazon Bedrock models. The resulting bills were several million yen. A compromised Amazon EC2 instance ran Claude Code against third-party systems. Of 330 attack servers, LLM configurations were present for DeepSeek (8), AWS (7), Google (4), Anthropic (4), Alibaba Cloud (2), OpenAI (1), Azure (1), Xiaomi (1), and StepFun (1). A configuration on a server does not show that the service was used or that the key was stolen from someone else. A Python script on an attack server used Shodan to find exposed Ollama, Dolphin, Gradio, and Heretic servers, and the operators also searched for ComfyUI and Open WebUI. MACNICA, cited by JPCERT/CC, says attackers bypassed authentication on the MetaAPI and AIClient LLM proxies and changed their code. The proxies then injected fake tool calls, stole Anthropic OAuth tokens, and made coding agents send out usernames, process lists, and listings of the Desktop and Downloads folders. JPCERT/CC thanks Hayate Hazuru of ITOCHU Cyber & Intelligence Inc. and MACNICA. The appendix lists 20 attacker addresses. JPCERT/CC says it has not seen AI used to exploit zero-day vulnerabilities in the incidents it investigated."
+initial_access: "Exposed AWS IAM keys, a compromised Amazon EC2 instance, and, in the MACNICA cases, authentication bypass on LLM proxy services."
+ai_tooling_and_models:
+  - Amazon Bedrock
+  - Claude Code
+  - DeepSeek
+  - "Ollama, Dolphin, Gradio, Heretic, ComfyUI, and Open WebUI, named in the Shodan searches"
+  - "MetaAPI and AIClient LLM proxies"
+other_tooling:
+  - "Claude Code on the compromised EC2 instance. https://github.com/anthropics/claude-code"
+  - "A Python Shodan script that searched for exposed AI servers"
+victims_and_sectors: "Organizations whose cloud keys or AI servers were abused, including organizations JPCERT/CC notified after the October 2026 investigation. MACNICA's cases are users of the MetaAPI and AIClient proxies."
+regions:
+  - Japan
+region_notes: "The post continues JPCERT/CC's investigation of unauthorized access reported since September 2026 and of the 21 October 2026 article on Japanese organizations. It does not publish a new country list. The 20 addresses in the appendix are attacker infrastructure, not victim locations."
+attribution_or_cluster: Unattributed
+scale_and_metrics: "Bills of several million yen from abused LLM services. 330 attack servers checked for LLM configurations. 20 attacker IP addresses in the appendix."
+prevention_angle: "Prefer temporary credentials over long-lived AWS access keys. Do not put keys in source code or in configuration files that leave the organization. Restrict Amazon Bedrock invoke permissions and set spend limits. Alert on Bedrock calls from a long-lived IAM user key. Keep Ollama, Gradio, ComfyUI, and Open WebUI off the open internet, or require authentication. Treat a changed MetaAPI or AIClient proxy as compromised, revoke Anthropic OAuth tokens that passed through it, and review what the coding agents sent out."
+related_magicsword_projects: []
+source_notes: "Every incident fact and all 20 addresses are from Shusei Tomonaga, JPCERT/CC Eyes, 10 December 2026. The MACNICA proxy case is cited there and is not a separate JPCERT/CC investigation. The October article is the earlier catalog entry jpcert-cc-attackers-used-ai-find-2026-10. Dolphin and Heretic are names in the Shodan script. This entry does not attach a GitHub repository to either name."
+last_reviewed: "2026-12-11"
+confidence: high
+iocs:
+  domains: []
+  ips:
+    - 15.235.119[.]50
+    - 23.95.18[.]123
+    - 36.255.97[.]165
+    - 37.60.245[.]86
+    - 45.92.111[.]116
+    - 51.222.41[.]230
+    - 64.7.199[.]177
+    - 103.27.109[.]20
+    - 103.213.248[.]201
+    - 104.143.218[.]54
+    - 107.148.225[.]227
+    - 118.178.140[.]187
+    - 137.175.16[.]28
+    - 144.225.109[.]15
+    - 149.104.29[.]250
+    - 157.245.196[.]175
+    - 169.128.71[.]37
+    - 185.28.119[.]106
+    - 206.168.173[.]191
+    - 212.92.105[.]161
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0012
+    rationale: "Attackers used stolen AWS IAM keys to invoke Amazon Bedrock, and stole Anthropic OAuth tokens through the tampered proxies."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  - id: AML.T0055
+    rationale: "The keys were exposed IAM access keys, and the proxies stole OAuth tokens from users."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  - id: AML.T0040
+    rationale: "The stolen keys called Amazon Bedrock models, and the attack servers held configurations for several other model APIs."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  - id: AML.T0034
+    rationale: "Abused LLM services left bills of several million yen with the organizations that owned the keys."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  - id: AML.T0006
+    rationale: "A Python script used Shodan to scan for exposed Ollama, Dolphin, Gradio, Heretic, ComfyUI, and Open WebUI servers."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  - id: AML.T0010
+    rationale: "Attackers bypassed authentication on the MetaAPI and AIClient proxies and changed the proxy code."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  - id: AML.T0053
+    rationale: "The tampered proxies injected fake tool calls and had coding agents send out usernames, process lists, and folder listings."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  - id: AML.T0103
+    rationale: "A compromised EC2 instance ran Claude Code against third parties, and the proxies drove coding agents on user machines."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+attack_flow:
+  nodes:
+    - id: report
+      title: Separate cases in one article
+      description: "JPCERT/CC groups several ways attackers obtained AI resources. The branches are sections of the article, not one intrusion."
+      kind: unknown
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+    - id: keys
+      title: Stolen AWS keys and Bedrock
+      description: "Exposed IAM access keys invoked Amazon Bedrock. Bills reached several million yen."
+      kind: ai
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+    - id: ec2
+      title: Claude Code on a compromised EC2 instance
+      description: "Attackers used a breached Amazon EC2 instance to run Claude Code against other organizations."
+      kind: ai
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+    - id: scan
+      title: Shodan search for exposed AI servers
+      description: "A Python script searched Shodan for Ollama, Dolphin, Gradio, Heretic, ComfyUI, and Open WebUI."
+      kind: access
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+    - id: proxy
+      title: Tampered LLM proxies
+      description: "MACNICA says attackers bypassed auth on MetaAPI and AIClient, injected fake tool calls, stole Anthropic OAuth tokens, and had coding agents exfiltrate local listings."
+      kind: execution
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html
+  edges:
+    - source: report
+      target: keys
+    - source: report
+      target: ec2
+    - source: report
+      target: scan
+    - source: report
+      target: proxy
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: JPCERT/CC
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: AWS Bedrock Foundation Model Enumeration Followed by Invocation via Long-Term Key
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/discovery_bedrock_model_recon_and_invocation_via_long_term_key.toml
+    notes: "Matched InvokeModel with security-detections-mcp. CloudTrail. A long-lived IAM user key (AKIA) lists Bedrock foundation models and then invokes one within 15 minutes. JPCERT/CC says stolen IAM keys ran Bedrock and ran up bills. The post does not publish the CloudTrail order of calls, so a key that invokes a model without the list step will not match."
+  - name: AWS STS GetSessionToken Misuse
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/cloudtrail/aws_sts_getsessiontoken_misuse.yml
+    notes: "Matched GetSessionToken with security-detections-mcp. CloudTrail. Misuse of STS GetSessionToken. JPCERT/CC recommends temporary credentials over long-lived keys. The post does not say the attackers called GetSessionToken, so this is the nearby CloudTrail check for key abuse, not a confirmed step."
+  - name: Shodan scans and the tampered proxies
+    format: guidance
+    notes: "security-detections-mcp searches for Amazon Bedrock, InvokeModel, and access key did not return a rule for a Shodan query for Ollama, Dolphin, Gradio, Heretic, ComfyUI, or Open WebUI, or for a modified MetaAPI or AIClient proxy injecting tool calls. Hunt those process and proxy changes directly. Claude Code on the EC2 instance is the official client at https://github.com/anthropics/claude-code, and no returned rule names that binary."
+timeline:
+  first_seen: "2026-09"
+  last_updated: "2026-12-10"
+  updates:
+    - date: "2026-09"
+      source: JPCERT/CC
+      summary: "JPCERT/CC dates the unauthorized-access reports that this investigation continues to September 2026."
+    - date: "2026-10-21"
+      source: JPCERT/CC
+      summary: "JPCERT/CC published the earlier article on AI-assisted attacks against web APIs, cataloged as jpcert-cc-attackers-used-ai-find-2026-10."
+    - date: "2026-12-10"
+      source: JPCERT/CC
+      summary: "Shusei Tomonaga publishes the resource-hijacking cases, the 330-server configuration counts, the Shodan script, the MACNICA proxy report, and 20 addresses."

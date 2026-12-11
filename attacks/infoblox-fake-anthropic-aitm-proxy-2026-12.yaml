@@ -1,0 +1,142 @@
+id: infoblox-fake-anthropic-aitm-proxy-2026-12
+name: "Infoblox: a live AiTM proxy behind fake Anthropic AI preview invites"
+date_reported: "2026-12-10"
+date_activity_start: "2026-09"
+date_activity_end: "2026-10"
+researcher: "Infoblox Threat Intel; Jacob Malimban and the Cofense Intelligence Team"
+org: Infoblox
+sources:
+  - url: https://www.infoblox.com/blog/threat-intelligence/2026/12/trusted-until-the-last-click-the-live-proxy-behind-a-fake-ai-invite
+    title: "Trusted Until the Last Click: The Live Proxy Behind a Fake AI Invite"
+    publisher: Infoblox
+  - url: https://www.cofense.com/blog/would-your-employees-join-a-fake-anthropic-ai-preview
+    title: Would Your Employees Join a Fake Anthropic AI Preview?
+    publisher: Cofense
+borderline: false
+ai_role: ai_tool_as_lure
+ai_role_detail: "Anthropic is the bait on the invitation and on a fake AWS re:Invent page. The attack does not call a model. Infoblox tracks the infrastructure separately from Morphing Meerkat."
+technique_summary: "Infoblox Threat Intel, 10 December 2026, describes phishing that started in mid-October 2026 and overlaps domains Cofense documented on 29 October 2026. Cofense says that since September 2026 the lures offered a private Anthropic AI preview, arrived through GoTo Webinar, and used Zapier short links at zpr[.]io plus a CAPTCHA. Infoblox followed the links. Zapier and Google short links, and some viewer links, land on a screening page hosted on a sales-enablement platform. The page reads the target email from the URL fragment, or from an email or login_hint query if the fragment is empty, then checks MX and TXT records over DNS-over-HTTPS at Google and Cloudflare. Bots, security scanners, cloud and anonymizing networks, and links with no target email go to a harmless corporate page. Visitors who pass reach a live adversary-in-the-middle proxy of the real Microsoft or Google sign-in. The proxy can relay a password, a one-time code, or a push approval and keep the session. Builds 1 and 2 of the screening page, released 13 and 14 October, sent visitor profiles to a Telegram bot and left the bot token in the page. Build 3 sent the profile to 23.27.120[.]151 over HTTP and kept the token on that server. On 22 October an actor domain hosted a fake Anthropic AWS re:Invent page at anthropic[.]rsvpconnect-events[.]com. Infoblox says the DNS step resembles Morphing Meerkat and that the infrastructure and the live proxy are different, so this activity is tracked separately. AI is the lure only."
+initial_access: "Phishing email that leads through a short link and a screening page to a live Microsoft or Google sign-in proxy."
+ai_tooling_and_models:
+  - "Fake Anthropic AI preview invitation and a fake Anthropic AWS re:Invent page. No model is called."
+other_tooling:
+  - "Zapier short links and Google short links"
+  - "A screening page on a sales-enablement platform"
+  - "Telegram bot for visitor profiles in builds 1 and 2"
+victims_and_sectors: "Banking, semiconductor manufacturing, telecommunications, software, entertainment, biotechnology, food and beverage, aviation, pharmaceuticals, retail, utilities, higher education, and government. Infoblox says no single industry dominated."
+regions:
+  - unknown
+region_notes: "Infoblox lists sectors and does not name victim countries. The relay address and the phishing domains are attacker infrastructure."
+attribution_or_cluster: "Unattributed. Infoblox says this is separate from Morphing Meerkat."
+scale_and_metrics: "Activity from September 2026 in the Cofense report through October 2026 in the Infoblox report. Three screening-page builds on 13 and 14 October. One fake Anthropic conference page on 22 October."
+prevention_angle: "Phishing-resistant MFA, such as a FIDO2 security key or a passkey bound to the real Microsoft or Google origin, stops the proxy from replaying the sign-in. Treat a sales-enablement page that reads an email from the URL fragment and queries MX and TXT over public DNS-over-HTTPS as a screening stage. Block the domains and 23.27.120[.]151 below."
+related_magicsword_projects: []
+source_notes: "The redirect chain, the DoH checks, the three builds, the Telegram token exposure, the relay address, the Anthropic conference hostname, and the domain list are from Infoblox Threat Intel, 10 December 2026. The September emails, GoTo Webinar, zpr[.]io, and the Anthropic preview wording are from Jacob Malimban and the Cofense Intelligence Team, 29 October 2026. ATT&CK tags from the reported behavior are T1566.002, T1557, and T1539. Infoblox does not publish those IDs."
+last_reviewed: "2026-12-11"
+iocs:
+  domains:
+    - anthropic[.]rsvpconnect-events[.]com
+    - auth-officecareers[.]com
+    - com-access-sharepoint[.]app
+    - com-access-sharepoint[.]com
+    - gfmzrsj[.]icu
+    - ggheshzr[.]icu
+    - ggioawk[.]icu
+    - ggkjisle[.]icu
+    - ggoadlp[.]icu
+    - ggoawls[.]icu
+    - ggolshhk[.]icu
+    - gle-access-eventregister[.]icu
+    - moleskine[.]mom
+    - offcevent-auth[.]com
+    - promiseroastco[.]mom
+    - rspvsigninapp[.]icu
+    - rsvpconnect-events[.]com
+    - rsvpevents-connect[.]com
+    - sharefilepoint[.]com
+    - shifts[.]icu
+    - ulitllu[.]icu
+    - us968web-zoom[.]us
+    - wbdssologin[.]app
+    - work-meta[.]com
+    - workforibm[.]com
+    - zpr[.]io
+  ips:
+    - 23.27.120[.]151
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0052
+    rationale: "The emails and the fake Anthropic preview page are phishing. The pages then proxy a real Microsoft or Google sign-in."
+    source_urls:
+      - https://www.infoblox.com/blog/threat-intelligence/2026/12/trusted-until-the-last-click-the-live-proxy-behind-a-fake-ai-invite
+      - https://www.cofense.com/blog/would-your-employees-join-a-fake-anthropic-ai-preview
+attack_flow:
+  nodes:
+    - id: lure
+      title: Fake Anthropic invite
+      description: "Emails since September 2026 offer a private Anthropic AI preview. Cofense saw GoTo Webinar delivery and Zapier short links."
+      kind: access
+      source_urls:
+        - https://www.cofense.com/blog/would-your-employees-join-a-fake-anthropic-ai-preview
+        - https://www.infoblox.com/blog/threat-intelligence/2026/12/trusted-until-the-last-click-the-live-proxy-behind-a-fake-ai-invite
+    - id: screen
+      title: Screening page
+      description: "A page on a sales-enablement platform reads the email from the URL fragment and sends bots and empty links to a harmless page."
+      kind: execution
+      source_urls:
+        - https://www.infoblox.com/blog/threat-intelligence/2026/12/trusted-until-the-last-click-the-live-proxy-behind-a-fake-ai-invite
+    - id: doh
+      title: MX and TXT over DoH
+      description: "The page queries MX and TXT at Google and Cloudflare DNS-over-HTTPS and chooses a Microsoft or Google proxy. Unknown results default to Microsoft."
+      kind: execution
+      source_urls:
+        - https://www.infoblox.com/blog/threat-intelligence/2026/12/trusted-until-the-last-click-the-live-proxy-behind-a-fake-ai-invite
+    - id: proxy
+      title: Live sign-in proxy
+      description: "The accepted target reaches a live AiTM proxy. Builds 1 and 2 exposed a Telegram bot token. Build 3 relayed profiles through 23.27.120[.]151."
+      kind: impact
+      source_urls:
+        - https://www.infoblox.com/blog/threat-intelligence/2026/12/trusted-until-the-last-click-the-live-proxy-behind-a-fake-ai-invite
+  edges:
+    - source: lure
+      target: screen
+    - source: screen
+      target: doh
+    - source: doh
+      target: proxy
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Infoblox
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: No public rule matches this proxy chain
+    format: guidance
+    notes: "security-detections-mcp searches for AiTM, evilginx, phishing, T1566.002, T1557, and T1539 did not return a Sigma, Splunk, or Elastic rule for a sales-enablement page that reads an email from the URL fragment, queries MX and TXT over DNS-over-HTTPS, or relays a live Microsoft or Google sign-in. The AiTM hits require a Tycoon2FA Node.js user agent or an Okta session cookie. The T1557 hits are Cisco and Kubernetes DNS changes. The T1539 hits are Anthropic console sessions and a browser spawned from an unusual parent, not this proxy. Block the defanged domains and 23.27.120[.]151, and alert on the DoH lookups from that page."
+timeline:
+  first_seen: "2026-09"
+  last_updated: "2026-12-10"
+  updates:
+    - date: "2026-09"
+      source: Cofense
+      summary: "Cofense dates the fake Anthropic preview emails to September 2026."
+    - date: "2026-10-13"
+      source: Infoblox
+      summary: "The screening page appears. Builds 1 and 2 send visitor profiles straight to Telegram and expose the bot token."
+    - date: "2026-10-22"
+      source: Infoblox
+      summary: "anthropic[.]rsvpconnect-events[.]com hosts a fake Anthropic AWS re:Invent page."
+    - date: "2026-10-29"
+      source: Cofense
+      summary: "Cofense publishes the invitation-email view of the campaign."
+    - date: "2026-12-10"
+      source: Infoblox
+      summary: "Infoblox publishes the screening page, the DoH logic, build 3's relay at 23.27.120[.]151, and the domain list, and separates the activity from Morphing Meerkat."

@@ -1,0 +1,27 @@
+{
+  "locker": {
+    "profile": "windows-shell",
+    "note": "The user runs Winlock.bat. How the batch was first distributed is unknown.",
+    "reviewed": "2026-12-08"
+  },
+  "stage": {
+    "profile": "windows-shell",
+    "note": "mshta.exe shows the fake update HTA while Base64 PowerShell runs. The HTA path is not published.",
+    "reviewed": "2026-12-08"
+  },
+  "rat": {
+    "profile": "payload",
+    "note": "d.ps1 drops RegistryHost.exe. Mutex Local\\WHTNS_REGISTRYHOST_SINGLETON and user agent WHTNS-RAT-Host/1.0 have no public Sigma, Splunk, or Elastic rule.",
+    "reviewed": "2026-12-08"
+  },
+  "agents": {
+    "profile": "agent-tools",
+    "note": "codex exec and agentapi.bat are the local agent interfaces. The sample does not use Codex approval-bypass flags.",
+    "reviewed": "2026-12-08"
+  },
+  "collect": {
+    "profile": "credentials",
+    "note": "The steal command collects credential-related data. Screen, webcam, and input commands are separate operator actions.",
+    "reviewed": "2026-12-08"
+  }
+}

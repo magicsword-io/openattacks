@@ -1,0 +1,14 @@
+{
+  "hide": {
+    "profile": "web",
+    "note": "Hidden HTML on public pages. This is not a web-server exploit. Off-screen CSS is not a host process event."
+  },
+  "read": {
+    "profile": "agent-input",
+    "note": "An agent that reads page HTML would ingest the sentences. Unit 42 does not publish that read."
+  },
+  "recommend": {
+    "profile": "unobserved",
+    "note": "The sentences could be repeated as a casino recommendation. Unit 42 does not show an agent doing so."
+  }
+}

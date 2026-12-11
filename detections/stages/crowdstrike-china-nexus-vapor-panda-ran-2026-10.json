@@ -1,11 +1,18 @@
 {
-  "entry": {
-    "profile": "unassessed"
+  "prompts": {
+    "profile": "unassessed",
+    "note": "The Chinese prompts and the no-restrictions order sit in recovered ARTEX transcripts. They are not a victim-host event."
   },
-  "activity": {
-    "profile": "unassessed"
+  "workers": {
+    "profile": "unassessed",
+    "note": "Planner and DeepSeek worker sessions are operator-side. Victim telemetry sees the scripts and webshells they write, not the model calls."
   },
-  "ai": {
-    "profile": "unassessed"
+  "tradecraft": {
+    "profile": "identity",
+    "note": "Device-code sign-in, a golden ticket, and SAML responses taken from SSO debug logs. The device-code rule matches the phishing flow. The golden ticket and the debug-log theft do not have a fitting public rule."
+  },
+  "malware": {
+    "profile": "windows-dll-sideload",
+    "note": "Unsigned DLL beside jcef_helper.exe, edge.exe, or a renamed Nitro Pro executable. Pressgang is a Linux process posing as systemd --user and is outside this Windows profile."
   }
 }

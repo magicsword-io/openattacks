@@ -24,6 +24,7 @@ linked_attacks:
   - bossai-12-agent-attack-mesh-2026-11
   - cert-in-crafty-falcon-bfsi-2026-11
   - elastic-cyberstrikeai-aws-cloudtrail-2026-11
+  - infrawatch-autonomy-autonomous-intrusions-2026-11
   - kaspersky-cyberstrikeai-schools-2026
   - profero-ultra-operator-artex-2026-10
   - trendai-chinese-language-operators-used-cyberstrikeais-2026-10
@@ -33,4 +34,6 @@ linked_attacks:
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
   - cisa-agentic-offensive-frameworks-advisory-2026-11
   - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
+  - sophos-ctu-agentic-sql-injection-azure-2026-12
+  - silent-push-cyberstrikeai-consoles-2026-12
 linked_actors: []

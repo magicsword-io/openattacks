@@ -23,5 +23,20 @@
     "profile": "credentials",
     "note": "MopsStealer pulls a stealer module over TCP 406/408 and stolen GitHub tokens are reused to push the kit and a CI secret exfiltration workflow.",
     "reviewed": "2026-11-28"
+  },
+  "ghpages": {
+    "profile": "phishing",
+    "note": "Socket's separate campaign. GitHub Pages sites decode hidden XOR text and offer a password-protected ZIP. The two local AI tool repositories returned HTTP 404 on 8 December 2026.",
+    "reviewed": "2026-12-08"
+  },
+  "ruststub": {
+    "profile": "windows-install",
+    "note": "New Rust stub, not the GUP.exe and libcurl.dll chain. It runs from C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe and adds two ProgramData Defender exclusions.",
+    "reviewed": "2026-12-08"
+  },
+  "plugin": {
+    "profile": "credentials",
+    "note": "Stealer v1.0.2 is injected into a hidden suspended cmd.exe and copies .claude, .codex and .gemini. Plugins are stored under HKCU\\Software\\WinRAR\\Libs, which has no public rule.",
+    "reviewed": "2026-12-08"
   }
 }
