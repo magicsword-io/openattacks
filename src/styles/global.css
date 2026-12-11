@@ -412,6 +412,16 @@ p {
 .chart-bottom a {
   color: var(--text);
 }
+.chart-inspector-group {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.chart-bottom .chart-jump {
+  color: var(--accent);
+}
+.chart-bottom .chart-jump[hidden] {
+  display: none;
+}
 .legend-dot {
   width: 4px;
   height: 4px;

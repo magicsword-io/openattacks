@@ -591,7 +591,12 @@ const yearPoint = (index: number, dotIndex: number) => {
     </div>
   )}
   <div class="chart-bottom">
-    <span class="chart-inspector" data-chart-inspector></span>
+    <span class="chart-inspector-group">
+      <span class="chart-inspector" data-chart-inspector></span>
+      <a class="chart-jump" href="#catalog" data-chart-jump hidden>
+        See them in the timeline below ↓
+      </a>
+    </span>
     <span class="chart-bottom-links">
       {!large && (
         <a
@@ -650,6 +655,7 @@ const yearPoint = (index: number, dotIndex: number) => {
       const inspector = chart.querySelector<HTMLElement>(
         "[data-chart-inspector]",
       )!;
+      const jump = chart.querySelector<HTMLAnchorElement>("[data-chart-jump]");
       const legend = chart.querySelector<HTMLElement>(".chart-legend")!;
       const ringButton = chart.querySelector<HTMLButtonElement>(
         ".chart-rings-toggle",
@@ -812,6 +818,11 @@ const yearPoint = (index: number, dotIndex: number) => {
         inspector.textContent = defaultMessage();
         chart.querySelector("[data-chart-status]")!.textContent =
           defaultMessage();
+        // The catalog below follows the highlight, so point readers at it.
+        if (jump)
+          jump.hidden =
+            !document.querySelector("[data-catalog]") ||
+            !(value || activeFramework);
         if (sync) syncFilter(value);
       }
       function syncFilter(value: string) {
@@ -868,8 +879,19 @@ const yearPoint = (index: number, dotIndex: number) => {
           frameworkSelect.value = id;
         highlight(activeValue);
       };
+      // On the homepage the catalog has its own framework filter. Keep the
+      // two menus in step so a chart pick filters the list and vice versa.
+      const catalogFramework = () =>
+        document.querySelector<HTMLSelectElement>(
+          '[data-catalog] select[name="framework"]',
+        );
       frameworkSelect?.addEventListener("change", () => {
         applyFramework(frameworkSelect.value);
+        const listSelect = catalogFramework();
+        if (listSelect && listSelect.value !== frameworkSelect.value) {
+          listSelect.value = frameworkSelect.value;
+          listSelect.dispatchEvent(new Event("change", { bubbles: true }));
+        }
         document.dispatchEvent(
           new CustomEvent("openattacks:framework", {
             detail: { id: frameworkSelect.value, source: chartSource },
@@ -976,6 +998,10 @@ const yearPoint = (index: number, dotIndex: number) => {
         const target = event.target;
         if (!(target instanceof HTMLSelectElement)) return;
         if (target === frameworkSelect) return;
+        if (target === catalogFramework()) {
+          if (target.value !== activeFramework) applyFramework(target.value);
+          return;
+        }
         const select = filterSelect(colorBy);
         if (target !== select || target.value === activeValue) return;
         highlight(target.value, false);
@@ -1022,6 +1048,10 @@ const yearPoint = (index: number, dotIndex: number) => {
         rebuildLegend();
         applyColors();
         updateTitle();
+        if (catalogFramework()) {
+          activeFramework = params.get("framework") || "";
+          if (frameworkSelect) frameworkSelect.value = activeFramework;
+        }
         highlight(params.get(colorBy) || "", false);
       };
       window.addEventListener("popstate", applyFromURL);

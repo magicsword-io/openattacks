@@ -816,3 +816,35 @@ test("nation and actor URL filters limit the catalog", async ({ page }) => {
     matching.length,
   );
 });
+
+test("chart framework and legend picks filter the catalog list and point to it", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const chartMenu = page.locator("[data-framework-filter]");
+  const listMenu = page.locator('[data-catalog] select[name="framework"]');
+  const jump = page.getByRole("link", { name: /See them in the timeline below/ });
+  await expect(jump).toBeHidden();
+  const framework = await chartMenu
+    .locator("option")
+    .nth(1)
+    .getAttribute("value");
+  const expected = attacks.filter((attack) =>
+    attack.frameworks?.includes(framework!),
+  );
+  await chartMenu.selectOption(framework!);
+  await expect(listMenu).toHaveValue(framework!);
+  await expect(page.locator("[data-results-count]")).toHaveText(
+    `Found ${expected.length} ${expected.length === 1 ? "entry" : "entries"} of ${attacks.length}`,
+  );
+  await expect(jump).toBeVisible();
+  await listMenu.selectOption("");
+  await expect(chartMenu).toHaveValue("");
+  await expect(jump).toBeHidden();
+  await page.locator("[data-color-by]").selectOption("nation");
+  await page.locator('.legend-button[data-highlight="Language hint"]').click();
+  await expect(
+    page.locator("[data-attack-row]:visible").first(),
+  ).toHaveAttribute("data-nation", "Language hint");
+  await expect(jump).toBeVisible();
+});
