@@ -73,4 +73,6 @@ linked_attacks:
   - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
   - fbi-psa-super-intelligence-agentic-attacks-2026-12
   - sophos-ctu-artex-financial-campaign-2026-11
+  - bitdefender-cynet-nemesiis-artex-fleet-2026-12
+  - atos-artex-latin-america-2026-12
 linked_actors: []

@@ -1,0 +1,170 @@
+id: bitdefender-cynet-nemesiis-artex-fleet-2026-12
+name: "NemesIIS: ARTEX-style agents followed CVE-2026-142748 within hours"
+date_reported: "2026-12-10"
+date_activity_start: "2026-12-09"
+researcher: "Martin Zugec; Joseph Bryant and the CyOps Threat Research Team; Cristian Poenaru, Ben Bernstein, and Lindsey O'Donnell-Welch; Johannes Ullrich"
+org: Bitdefender
+sources:
+  - url: https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours
+    title: "NemesIIS: AI Agents Joined the Edge Exploitation Playbook in Four Hours"
+    publisher: Bitdefender
+  - url: https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748
+    title: "Technical Advisory: NemesIIS Pre-Authentication RCE in IIS and ASP.NET Framework (CVE-2026-142748)"
+    publisher: Bitdefender
+  - url: https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/
+    title: "Beyond Recon: What Cynet Telemetry Reveals About NemesIIS, ARTEX-FLEET, and Active Post-Exploitation"
+    publisher: Cynet
+  - url: https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+    title: Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET
+    publisher: Huntress
+  - url: https://isc.sans.edu/diary/33600
+    title: "NemesIIS Update: What are our honeypots seeing so far (CVE-2026-142748)"
+    publisher: SANS Internet Storm Center
+  - url: https://github.com/bitdefender/malware-ioc/blob/master/2026_12-nemesiis-iocs.csv
+    title: Bitdefender NemesIIS IOC CSV
+    publisher: Bitdefender
+  - url: https://github.com/sophoslabs/IoCs/blob/master/NemesIIS_IOCs_Dec2026.csv
+    title: SophosLabs NemesIIS IOC CSV
+    publisher: Sophos
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Bitdefender calls the fast follow-on kit ARTEX-style. Cynet calls the scripts ARTEX-FLEET and the implant v8agent. Bitdefender says the public ARTEX markers, hosts, and tooling were absent on these servers. The link to ARTEX is the vendors' name for that kit."
+technique_summary: "CVE-2026-142748, named NemesIIS, is an unauthenticated remote code execution flaw in classic ASP.NET on IIS. Microsoft patched it on 8 December 2026. Public proof-of-concept code followed on 9 December, and CISA added the CVE to the Known Exploited Vulnerabilities catalog. Bitdefender counts the first exploitation at 08:44 UTC on 9 December. Hands-on activity started at 12:00 UTC, 3 hours 16 minutes later. The first ARTEX-style deployment, an AV killer and v8agent, started at 13:09 UTC, 4 hours 25 minutes later. Of 655 organizations in 62 countries scored through 07:38 UTC on 10 December, Bitdefender rated 96 high-confidence agentic, 4 medium, and 555 low. On one server a single script installed the AV killer and v8agent, made 6 persistence entries, and reported to C2 in 87 seconds. One agent spent about twelve hours on a ShadowPad launch: the payload first ran after almost four hours, and the agent kept relaunching it for another eight. Bitdefender does not attribute that case to a named group. A separate conventional wave, the 555 organizations of scripted fetch-and-run activity, is where Bitdefender's 9 December advisory places attempted Mallox ransomware running as SYSTEM. Cynet describes the agentic path: w3wp.exe launches PowerShell that prints ARTEX-FLEET-DL, ARTEX-FLEET-PROC, ARTEX-FLEET-NET, and ARTEX-FLEET-REUSE status lines, downloads v8agent.exe (SHA-256 958313A5D79F9746DFC993F86B27F14A5B1AFDE8828C4CE6B1A250317EB2A93E) from hxxps://179.43.175[.]22.nip[.]io/dl/v8agent.exe to %TEMP%\\svchost.exe or svchost2.exe, then waits 12 to 15 seconds and checks whether the file, the process, and a connection to 179.43.175[.]22 are still there. Huntress reports _vti_<6hex>.aspx webshells, machineKey theft on RD Web Access, XMRig, GodPotato fetched as GodPotato-NET4.exe, an EtherHiding Python backdoor whose C2 address comes from an Ethereum contract, and w3wp.exe spawning vbc.exe. SANS honeypots on 10 December saw about 400 scanning sources an hour and did not see a worm. No vendor names an actor for the agentic kit."
+initial_access: "Unauthenticated code execution on internet-facing IIS servers running classic ASP.NET, tracked as CVE-2026-142748."
+ai_tooling_and_models:
+  - "ARTEX-style deployment Bitdefender scores as agentic, tracked by Cynet as ARTEX-FLEET"
+  - "v8agent.exe, described by Cynet as the FleetAgent V8 remote access tool"
+other_tooling:
+  - "GodPotato, including GodPotato-NET4.exe saved as C:\\Windows\\Temp\\gp.exe and an on-disk copy named grs.exe. https://github.com/BeichenDream/GodPotato"
+  - "XMRig, delivered by a Rust dropper and by batch scripts. https://github.com/xmrig/xmrig"
+  - "Mallox ransomware in the conventional wave"
+  - "ShadowPad, relaunched for about twelve hours on one host"
+victims_and_sectors: "Organizations running internet-facing IIS with classic ASP.NET, including RD Web Access. Bitdefender scored 655 organizations. Huntress, as of 10 December at 21:16 UTC, counted 3,247 servers in about 2,945 organizations."
+regions:
+  - Brazil
+  - Europe
+  - France
+  - Italy
+  - Netherlands
+  - United Kingdom
+  - United States
+  - Multiple regions
+region_notes: "Bitdefender says the 655 organizations span 62 countries. Europe held about half of the agentic victims. The countries named for a share of suspected agentic activity are the Netherlands, Italy, France, and the United Kingdom. The United States and Brazil are named as large conventional-wave countries. Huntress does not publish a country list."
+attribution_or_cluster: "Unattributed. Bitdefender and Cynet describe the agentic kit and a separate conventional wave. Neither names an actor. Bitdefender says the ShadowPad session is not attributed to the China-nexus groups that share that backdoor."
+scale_and_metrics: "Bitdefender: 655 organizations, 96 high-confidence agentic, 4 medium, 555 conventional, 66 organizations reached by the ARTEX-style kit, one chain finished in 87 seconds. Huntress: 3,247 servers in about 2,945 organizations as of 10 December 2026 at 21:16 UTC. SANS: about 400 scanning sources an hour."
+prevention_angle: "Install the 8 December 2026 .NET Framework update and the 10 December 2026 Windows out-of-band update, then restart the server. A pending reboot leaves the old runtime loaded. After a suspected compromise, isolate the host before the reboot, keep the IIS logs, and regenerate ASP.NET machine keys. Hunt for w3wp.exe spawning PowerShell, cmd.exe, certutil.exe, or vbc.exe, for svchost.exe and svchost2.exe under the temp directory, for new .aspx files, and for the ARTEX-FLEET status lines."
+related_magicsword_projects: []
+source_notes: "Timing, the 96 of 655 high-confidence rating, the 87-second chain, and the ShadowPad session are from Martin Zugec, Bitdefender, 10 December 2026. Mallox running as SYSTEM is from the Bitdefender advisory of 9 December 2026, which places attempted ransomware in the mass automated campaign. The ARTEX-FLEET status lines, the v8agent hash, and the 179.43.175[.]22 download are from Joseph Bryant and CyOps, Cynet, 10 December 2026. The _vti_ webshells, RD Web Access machineKey theft, XMRig, GodPotato, EtherHiding, and vbc.exe are from Huntress. Johannes Ullrich, SANS Internet Storm Center diary 33600, 10 December 2026, is the honeypot count. The two GitHub CSVs are the vendors' indicator lists. This entry does not repeat exploit request lines."
+last_reviewed: "2026-12-11"
+confidence: medium
+iocs:
+  domains:
+    - 179.43.175[.]22.nip[.]io
+    - foxxdentalpbx[.]mtechli[.]com
+  ips:
+    - 179.43.175[.]22
+    - 38.33.137[.]165
+    - 2.57.122[.]129
+    - 45.248.9[.]172
+    - 149.104.111[.]71
+  hashes:
+    - 958313a5d79f9746dfc993f86b27f14a5b1afde8828c4ce6b1a250317eb2a93e
+    - 27b17a1ebe7ce651ece0cb3a4992c8e696e0d83703613adb97f9b1446bd65768
+  urls:
+    - hxxps://179.43.175[.]22.nip[.]io/dl/v8agent.exe
+    - hxxp://38.33.137[.]165:30858/Wmdrb
+    - hxxps://filebin[.]net/nemesiis2026/p-03.ps1?download=1
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Bitdefender and Cynet describe an ARTEX-style agent, ARTEX-FLEET, deployed onto compromised IIS servers within hours of the first exploit."
+    source_urls:
+      - https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours
+      - https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/
+  - id: AML.T0053
+    rationale: "The deployment scripts print machine-readable ARTEX-FLEET status lines, retry the download, and check whether the implant is still running."
+    source_urls:
+      - https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/
+attack_flow:
+  nodes:
+    - id: exploit
+      title: NemesIIS on IIS
+      description: "From 9 December 2026, unauthenticated requests ran code on unpatched classic ASP.NET servers. w3wp.exe spawned the follow-on commands and, in Huntress data, vbc.exe."
+      kind: access
+      source_urls:
+        - https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748
+        - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+    - id: fleet
+      title: ARTEX-FLEET and v8agent
+      description: "PowerShell printed ARTEX-FLEET-DL, PROC, NET, and REUSE lines, downloaded v8agent.exe to a temp svchost name, and waited 12 to 15 seconds to see if security software removed it."
+      kind: ai
+      source_urls:
+        - https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/
+    - id: hands
+      title: Webshells, keys, and GodPotato
+      description: "Huntress saw _vti_ aspx webshells, machineKey theft on RD Web Access, XMRig, GodPotato, and an EtherHiding Python backdoor."
+      kind: execution
+      source_urls:
+        - https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
+        - https://www.cynet.com/blog/beyond-recon-what-cynet-telemetry-reveals-about-nemesiis-cve-2026-142748-ransomware-staging-artex-fleet-and-active-post-exploitation/
+    - id: mallox
+      title: Conventional Mallox wave
+      description: "Bitdefender separates 555 organizations of rigid fetch-and-run automation from the agentic set, and the 9 December advisory says that mass campaign attempted to run Mallox as SYSTEM."
+      kind: impact
+      source_urls:
+        - https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours
+        - https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748
+  edges:
+    - source: exploit
+      target: fleet
+    - source: exploit
+      target: hands
+    - source: exploit
+      target: mallox
+category: adversary-use-of-ai
+frameworks:
+  - artex
+attribution:
+  actor_name: Unattributed
+  country: Unknown
+  motivation: unknown
+  attributed_by: Bitdefender and Cynet
+  confidence: low
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Potential IIS Web Shell File Creation
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/persistence_web_shell_aspx_write.toml
+    notes: "Matched aspx with security-detections-mcp. Windows file creation of an aspx, ashx, or asmx file by w3wp.exe, cmd.exe, powershell.exe, or certutil.exe. Fits the _vti_ aspx webshells and nxw3b.aspx. It does not match the ARTEX-FLEET status lines."
+  - name: Suspicious PowerShell Download and Execute Pattern
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_susp_download_patterns.yml
+    notes: "Matched suspicious powershell download with security-detections-mcp. Windows process creation. PowerShell download-and-execute command lines. Fits w3wp.exe launching PowerShell that downloads v8agent.exe. A download that does not use those command-line patterns will not match."
+  - name: Suspicious Download Via Certutil.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_certutil_download.yml
+    notes: "Matched certutil with security-detections-mcp. Cynet's fallback downloads v8agent.exe with certutil.exe when Invoke-WebRequest fails. Huntress also saw certutil fetch GodPotato-NET4.exe."
+  - name: Windows Potato Privilege Escalation Tool Execution
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_potato_privilege_escalation_tool_execution.yml
+    notes: "Matched GodPotato with security-detections-mcp. Windows. Potato privilege-escalation tool names and command lines, including GodPotato. A reflective load that never puts the tool name on a command line can miss."
+  - name: vbc.exe, ARTEX-FLEET lines, XMRig, EtherHiding, and Mallox
+    format: guidance
+    notes: "security-detections-mcp searches for vbc.exe, xmrig, webshell, and w3wp returned no Sigma, Splunk, or Elastic rule for the VB compiler spawned by w3wp.exe, the ARTEX-FLEET-DL, PROC, NET, and REUSE lines, an EtherHiding Python backdoor, or Mallox. The xmrig hits were a miner user agent and an unrelated driver path. The Chopper webshell rule requires command lines such as &whoami&echo under w3wp.exe, which these reports do not show. Hunt the status lines, the v8agent hash, and 179.43.175[.]22 directly."
+timeline:
+  first_seen: "2026-12-08"
+  last_updated: "2026-12-11"
+  updates:
+    - date: "2026-12-02"
+      source: Huntress
+      summary: "Adam Kues of Searchlight Cyber reported CVE-2026-142748 to Microsoft."
+    - date: "2026-12-08"
+      source: Microsoft
+      summary: "Microsoft shipped the .NET Framework security update for NemesIIS."
+    - date: "2026-12-09"
+      source: Bitdefender
+      summary: "Public proof-of-concept code circulated. Bitdefender's first exploitation was 08:44 UTC. Hands-on activity started at 12:00 UTC and the first ARTEX-style deployment at 13:09 UTC. CISA added the CVE to the KEV catalog. Bitdefender's advisory records attempted Mallox deployment."
+    - date: "2026-12-10"
+      source: Bitdefender
+      summary: "Bitdefender published the four-hour timing study. Cynet published the ARTEX-FLEET telemetry. Huntress and SANS published exploitation updates. Microsoft shipped an out-of-band update for the separate IIS flaw CVE-2026-105519."
+linked_tools:
+  - artex

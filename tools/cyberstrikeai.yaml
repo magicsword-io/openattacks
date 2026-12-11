@@ -34,4 +34,5 @@ linked_attacks:
   - cisa-agentic-offensive-frameworks-advisory-2026-11
   - microsoft-cyberstrikeai-isp-linux-intrusion-2026-12
   - sophos-ctu-agentic-sql-injection-azure-2026-12
+  - silent-push-cyberstrikeai-consoles-2026-12
 linked_actors: []

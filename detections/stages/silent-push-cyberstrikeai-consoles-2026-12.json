@@ -1,0 +1,14 @@
+{
+  "lease": {
+    "profile": "unassessed",
+    "note": "Leased console servers are attacker infrastructure. Silent Push does not publish the addresses."
+  },
+  "task": {
+    "profile": "unassessed",
+    "note": "Tasking AI agents from the console is operator-side. The post does not publish a host command."
+  },
+  "channel": {
+    "profile": "unobserved",
+    "note": "HTTPS, WebSocket, and raw TCP callbacks are described without a process name, port number, or URI. No public rule in the index matches that description."
+  }
+}

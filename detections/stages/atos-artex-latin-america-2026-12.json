@@ -1,0 +1,18 @@
+{
+  "console": {
+    "profile": "unassessed",
+    "note": "The ARTEX console and task directories are on the operator host. Atos publishes the layout and not a victim-side query for it."
+  },
+  "entry": {
+    "profile": "web",
+    "note": "SQL injection in web logs and PostgreSQL COPY TO PROGRAM. A blind probe without SQL syntax in the URI misses the web rule."
+  },
+  "creds": {
+    "profile": "credentials",
+    "note": "Database and file searches for cloud keys, plus metadata probes. The post does not publish the SQL text."
+  },
+  "privesc": {
+    "profile": "windows-shell",
+    "note": "GodPotato, PrintSpoofer, EfsPotato, xp_cmdshell, and Inveigh on Windows. Atos says the potato attempts it could see did not reach SYSTEM."
+  }
+}

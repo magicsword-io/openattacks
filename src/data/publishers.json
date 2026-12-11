@@ -1,0 +1,34 @@
+{
+  "publishers": [
+    {
+      "name": "Atos",
+      "tier": 4,
+      "aliases": ["Atos Threat Research Center", "Atos TRC"]
+    },
+    {
+      "name": "Cofense",
+      "tier": 4,
+      "aliases": ["Cofense Intelligence"]
+    },
+    {
+      "name": "Cynet",
+      "tier": 4,
+      "aliases": ["Cynet CyOps", "CyOps"]
+    },
+    {
+      "name": "Infoblox",
+      "tier": 4,
+      "aliases": ["Infoblox Threat Intel"]
+    },
+    {
+      "name": "MACNICA",
+      "tier": 4,
+      "aliases": ["MACNICA, Inc."]
+    },
+    {
+      "name": "Silent Push",
+      "tier": 4,
+      "aliases": []
+    }
+  ]
+}

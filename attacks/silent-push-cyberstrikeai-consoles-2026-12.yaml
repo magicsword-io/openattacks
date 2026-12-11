@@ -1,0 +1,91 @@
+id: silent-push-cyberstrikeai-consoles-2026-12
+name: "Silent Push: CyberStrikeAI consoles on disposable servers"
+date_reported: "2026-12-08"
+date_activity_start: "2026-08"
+date_activity_end: "2026-12"
+researcher: Charlotte Mackie Pawson
+org: Silent Push
+sources:
+  - url: https://www.silentpush.com/blog/tracking-cyberstrikeai-consoles/
+    title: Tracking CyberStrikeAI Consoles Across Disposable Infrastructure
+    publisher: Silent Push
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Silent Push describes CyberStrikeAI as a Chinese-language platform sold as AI penetration testing. Operators register targets and task AI agents. The platform builds its own implants."
+technique_summary: "Charlotte Mackie Pawson, Silent Push, 8 December 2026, says CyberStrikeAI functions as command and control. Silent Push tracked deployments from August through December 2026. Every deployment it describes ran on a low-cost server the operator replaces. An operator registers domains, ports, protocols, and services, then tasks AI agents to run penetration-testing procedures and reads the results in a dashboard. The platform builds the implants. The operator picks the targets. The AI probes for access and runs commands on compromised hosts. Silent Push maps what it saw on the infrastructure itself: leased cloud and VPS servers with self-signed and free certificates (T1583.003, T1588.004); HTTPS beacons and WebSocket channels on non-standard ports, plus raw TCP reverse shells back to the console (T1071.001, T1571, T1095); remote shells (T1059); probing of the registered asset list (T1595.002); and port and service enumeration (T1046). It says host-side activity has also been documented by Kaspersky, Microsoft, and Elastic Security Labs, and it does not restate those incidents. A public Web Scan query for a TLS subject common name of CyberStrikeAI returned 802 results when the post was written. Some operators put other brand names in the certificate, so that query misses them. Silent Push keeps the rest of the fingerprint values for Enterprise customers and does not publish an IP or domain list. The open-source project is CyberStrikeAI."
+initial_access: "Silent Push does not describe a single initial-access method. It says the agents probe the assets the operator registered in the console."
+ai_tooling_and_models:
+  - "CyberStrikeAI, used as the operator console and as the agent that probes and runs commands"
+other_tooling:
+  - "Self-signed and free TLS certificates on leased cloud and VPS servers"
+  - "Implants built by the platform, with HTTPS, WebSocket, and raw TCP channels back to the console"
+victims_and_sectors: unknown
+regions:
+  - unknown
+region_notes: "The post describes operator servers and consoles. It does not name victim countries or sectors. Hosting location is not a victim region."
+attribution_or_cluster: Unattributed
+scale_and_metrics: "Deployments tracked from August through December 2026. One public certificate query returned 802 Web Scan results. Silent Push says operators keep standing up new servers."
+prevention_angle: "A block list of console addresses goes stale when the operator moves. Look for the combination Silent Push describes: a TLS certificate whose subject common name is CyberStrikeAI, console web content, and services on non-standard ports. The common name alone misses builds that use another brand. Treat a new server with that combination as a console even before a victim report."
+related_magicsword_projects: []
+source_notes: "All of the facts above are from Charlotte Mackie Pawson, Silent Push, 8 December 2026. The post does not publish IP addresses, domains, or hashes. The 802 figure is the result of one Web Scan query, not a count of confirmed intrusions. Silent Push names Kaspersky, Microsoft, and Elastic Security Labs for host-side activity and does not describe those cases here, so this entry does not merge them."
+last_reviewed: "2026-12-11"
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Operators deploy CyberStrikeAI consoles and task the platform's AI agents against registered assets."
+    source_urls:
+      - https://www.silentpush.com/blog/tracking-cyberstrikeai-consoles/
+  - id: AML.T0053
+    rationale: "Silent Push says the AI probes for a way in and runs commands on compromised hosts. The operator reviews the results in the dashboard."
+    source_urls:
+      - https://www.silentpush.com/blog/tracking-cyberstrikeai-consoles/
+attack_flow:
+  nodes:
+    - id: lease
+      title: Disposable server
+      description: "The operator leases a cloud or VPS server and installs a console with a self-signed or free certificate."
+      kind: access
+      source_urls:
+        - https://www.silentpush.com/blog/tracking-cyberstrikeai-consoles/
+    - id: task
+      title: Registered targets and AI agents
+      description: "The operator enters domains, ports, protocols, and services. AI agents run the testing procedures. The platform builds the implants."
+      kind: ai
+      source_urls:
+        - https://www.silentpush.com/blog/tracking-cyberstrikeai-consoles/
+    - id: channel
+      title: Beacons and reverse shells
+      description: "Compromised hosts call back with HTTPS and WebSocket on non-standard ports, or with a raw TCP reverse shell."
+      kind: execution
+      source_urls:
+        - https://www.silentpush.com/blog/tracking-cyberstrikeai-consoles/
+  edges:
+    - source: lease
+      target: task
+    - source: task
+      target: channel
+category: adversary-use-of-ai
+frameworks:
+  - cyberstrikeai
+attribution:
+  actor_name: Unattributed
+  country: Unknown
+  motivation: unknown
+  attributed_by: Silent Push
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: CyberStrikeAI consoles have no fitting public host rule
+    format: guidance
+    notes: "security-detections-mcp searches for reverse shell, websocket, non-standard port, and T1071.001 did not return a Sigma, Splunk, or Elastic rule for a CyberStrikeAI console, a TLS subject common name of CyberStrikeAI, or the WebSocket and raw TCP channels Silent Push describes. The reverse-shell hits are xterm, a Python PTY socket, an ESXi pattern, and PSAsyncShell. The WebSocket hits are a Kubernetes kubelet proxy and a DLL masquerade. Silent Push did not name those programs. Hunt the certificate common name and the console content. The post publishes no IP or domain to attach to a rule."
+timeline:
+  first_seen: "2026-08"
+  last_updated: "2026-12-08"
+  updates:
+    - date: "2026-08"
+      source: Silent Push
+      summary: "Silent Push dates the start of the deployments it tracked to August 2026."
+    - date: "2026-12-08"
+      source: Silent Push
+      summary: "Charlotte Mackie Pawson publishes the console-tracking post, the 802-result certificate query, and the statement that specific fingerprint values stay in Enterprise reporting."
+linked_tools:
+  - cyberstrikeai

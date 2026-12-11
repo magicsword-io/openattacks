@@ -1,0 +1,22 @@
+{
+  "report": {
+    "profile": "unassessed",
+    "note": "The article collects separate cases. This node is the index, not a procedure."
+  },
+  "keys": {
+    "profile": "cloud",
+    "note": "Stolen long-lived AWS IAM keys invoking Amazon Bedrock. The cited rule also requires a model-list call in the same 15 minutes."
+  },
+  "ec2": {
+    "profile": "unassessed",
+    "note": "Claude Code on a compromised EC2 instance is attacker use of a legitimate client. The post does not publish the command line."
+  },
+  "scan": {
+    "profile": "unassessed",
+    "note": "The Shodan script runs on the attacker's server. It is not a victim-host event."
+  },
+  "proxy": {
+    "profile": "agent-tools",
+    "note": "Fake tool calls injected by a tampered MetaAPI or AIClient proxy. The catalog profile is a draft for unexpected tool calls. It does not name those two proxies."
+  }
+}

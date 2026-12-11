@@ -1,5 +1,5 @@
 {
-  "reviewed_on": "2026-12-09",
+  "reviewed_on": "2026-12-11",
   "projects": [
     {
       "name": "AdaptixC2",
@@ -30,6 +30,15 @@
       "name": "Amazon Q CLI",
       "url": "https://github.com/aws/amazon-q-developer-cli",
       "aliases": ["Amazon Q CLI"]
+    },
+    {
+      "name": "AntSword",
+      "url": "https://github.com/AntSwordProject/antSword",
+      "aliases": ["AntSword"],
+      "source_urls": [
+        "https://github.com/AntSwordProject/antSword",
+        "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+      ]
     },
     {
       "name": "AntiFox",
@@ -496,6 +505,60 @@
       "name": "webhook.site",
       "url": "https://github.com/webhooksite/webhook.site",
       "aliases": ["webhook.site"]
+    },
+    {
+      "name": "ComfyUI",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "aliases": ["ComfyUI"],
+      "source_urls": [
+        "https://github.com/comfyanonymous/ComfyUI",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
+    },
+    {
+      "name": "EfsPotato",
+      "url": "https://github.com/zcgonvh/EfsPotato",
+      "aliases": ["EfsPotato"],
+      "source_urls": [
+        "https://github.com/zcgonvh/EfsPotato",
+        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
+      ]
+    },
+    {
+      "name": "Gradio",
+      "url": "https://github.com/gradio-app/gradio",
+      "aliases": ["Gradio"],
+      "source_urls": [
+        "https://github.com/gradio-app/gradio",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
+    },
+    {
+      "name": "Inveigh",
+      "url": "https://github.com/Kevin-Robertson/Inveigh",
+      "aliases": ["Inveigh"],
+      "source_urls": [
+        "https://github.com/Kevin-Robertson/Inveigh",
+        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
+      ]
+    },
+    {
+      "name": "Open WebUI",
+      "url": "https://github.com/open-webui/open-webui",
+      "aliases": ["Open WebUI"],
+      "source_urls": [
+        "https://github.com/open-webui/open-webui",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
+    },
+    {
+      "name": "XMRig",
+      "url": "https://github.com/xmrig/xmrig",
+      "aliases": ["XMRig"],
+      "source_urls": [
+        "https://github.com/xmrig/xmrig",
+        "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+      ]
     },
     {
       "name": "weex-mcp",

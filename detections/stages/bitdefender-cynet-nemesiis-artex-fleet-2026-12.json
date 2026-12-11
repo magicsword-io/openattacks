@@ -1,0 +1,18 @@
+{
+  "exploit": {
+    "profile": "windows-shell",
+    "note": "w3wp.exe spawning PowerShell, cmd.exe, certutil.exe, or vbc.exe after CVE-2026-142748. The public rules cover the download and the aspx write. They do not name vbc.exe."
+  },
+  "fleet": {
+    "profile": "unassessed",
+    "note": "ARTEX-FLEET status lines and the 12 to 15 second process check are operator script output. No public rule encodes those strings."
+  },
+  "hands": {
+    "profile": "windows-shell",
+    "note": "GodPotato, certutil downloads, and aspx webshells. XMRig and the EtherHiding Python backdoor are a separate file and script hunt."
+  },
+  "mallox": {
+    "profile": "impact",
+    "note": "Bitdefender says the conventional wave attempted Mallox as SYSTEM. No public rule in the index names that ransomware from this wave."
+  }
+}
