@@ -1,0 +1,139 @@
+id: exatrack-coba-llm-generated-implant-ukraine-2026-12
+name: "ExaTrack: COBA WebSocket implant against Ukraine bears marks of LLM generation"
+date_reported: "2026-12-10"
+date_activity_start: "2026-09-01"
+date_activity_end: null
+researcher: ExaTrack
+org: ExaTrack
+sources:
+  - url: https://exatrack.com/publications/coba-autumn-campaign.html
+    title: "COBA autumn campaign against Ukraine"
+    publisher: ExaTrack
+magicsword_coverage: []
+borderline: true
+borderline_note: "AI involvement rests on ExaTrack's code-style assessment (Russian explanatory comments, LLM-style titled blocks, very verbose logging, an LLM-looking operator panel). No model, prompt or vendor account is identified."
+ai_role: llm_generated_malware
+ai_role_secondary: null
+ai_role_detail: "ExaTrack says the code bears many marks of LLM generation: PowerShell versions keep Russian decoder comments and split the code into titled blocks in typical LLM fashion, the native implant writes an extremely verbose plaintext log, and the BSF RAT CONSOLE ACCESS login page on port 3000 has the typical look of an LLM-generated interface. ExaTrack also notes one build per wave, with a December kit compiled four seconds before its GitHub release, which suggests automated generation and packaging."
+technique_summary: "ExaTrack (10 December 2026) describes a campaign seen between September and December 2026 against Ukrainian defense and government administration. Phishing emails in Ukrainian, themed on SSSCIP comments and a technical committee vote, link to a RAR on Google Drive or a fake file-sharing page. The RAR holds a decoy PDF and a VBS script that checks RAM and disk model, downloads a ZIP with curl from Cloudflare Workers or Netlify on a path that imitates a .NET runtime release, extracts it with tar into %LOCALAPPDATA%\\Microsoft\\Office\\16.0\\DeviceMetadata, and starts it. The ZIP holds a genuine Microsoft-signed WinWord.exe renamed, for example, to OfficeClickToRun.exe, a malicious WWLIB.dll that WinWord loads, and a Microsoft-signed vcruntime140.dll whose certificate directory was enlarged to carry the payload after the PKCS#7 blob. WWLIB.dll decrypts that blob with AES-256-CBC and loads the COBA implant in memory, which connects over WinHTTP WebSocket to vcred-lb[.]club, vcre-labs[.]club or serviceupd[.]club and runs cmd or PowerShell commands. WWLIB copies itself and the container into OneDrive\\setup and Adobe\\ARM folders, adds the Run value NVIDIADisplayDriverTask that starts WWLIB.dll with rundll32, and timestomps its files to kernel32.dll. It also hides and timestomps ardrv.sys, wsftprm.sys and btr.dat if another stage dropped them; ExaTrack notes wsftprm.sys is the name of a driver reported abused to disable EDR. When MsMpEng.exe is not running, a stealth persistence drops fake version.dll files next to the Discord, OneDrive, Signal, Teams and Slack executables in %LOCALAPPDATA%. Earlier waves used scheduled tasks, PPID spoofing to explorer.exe and a PowerShell COBA build; a PowerShell browser stealer and AlwaysInstallElevated abuse with fake Microsoft MSI packages are related activity. ExaTrack has strong confidence the actor is Russian but cannot link it to a documented group."
+initial_access: "Phishing emails in Ukrainian linking to a RAR archive with a decoy PDF and a VBS downloader."
+ai_tooling_and_models:
+  - "Unnamed LLM, assessed by ExaTrack from code style, comments, logging and the operator panel"
+other_tooling:
+  - "VBS downloader, curl and tar"
+  - "Renamed Microsoft-signed WinWord.exe sideloading WWLIB.dll"
+  - "Microsoft-signed vcruntime140.dll with the payload in an enlarged certificate directory"
+  - "Fake version.dll for Discord, OneDrive, Signal, Teams and Slack"
+  - "rundll32 Run key persistence, PowerShell, scheduled tasks"
+  - "BSF RAT operator panel on port 3000"
+victims_and_sectors: "Ukrainian defense and government administration organizations; one archive circulated the same day in Kyiv, Dnipro, Zhytomyr and Chernivtsi."
+regions:
+  - Ukraine
+region_notes: "All observed waves target Ukrainian organizations."
+attribution_or_cluster: "Unnamed Russian actor (ExaTrack, strong confidence on nationality) using the COBA implant and a panel named BSF RAT; not linked to a documented group. Probable earlier activity from April to July 2026 shares infrastructure."
+scale_and_metrics: "Three phishing waves described between November and December 2026 plus September to October activity; four tool generations; 14 dated server IPs and seven backend IPs listed."
+prevention_angle: "Prevent renamed Office binaries from running outside Program Files, and alert when WinWord.exe or OfficeClickToRun.exe loads a WWLIB.dll from a user profile folder. Prevent wscript and cscript from running VBS from archives, and flag curl and tar run by a script into Office folders. Check Microsoft-signed vcruntime140.dll files whose certificate directory is much larger than the PKCS#7 structure. Hunt for version.dll next to the Discord, Signal, Slack, Teams and OneDrive executables in %LOCALAPPDATA%, and for Run values that start rundll32 with WWLIB.dll,DllRegisterServer. Prevent known vulnerable drivers such as wsftprm.sys from loading with app control."
+related_magicsword_projects:
+  - HijackLibs
+  - LOLBAS
+  - LOLDrivers
+source_notes: "All facts and indicators are from ExaTrack's 10 December 2026 post. The AI angle is ExaTrack's assessment from code style and is marked borderline. HijackLibs had no wwlib.dll entry and no version.dll entries for these updater paths when this entry was written."
+last_reviewed: "2026-12-11"
+category: adversary-use-of-ai
+attribution:
+  actor_name: null
+  country: Russia
+  motivation: nation-state
+  attributed_by: ExaTrack
+  confidence: medium
+ai_involvement_confidence: vendor-asserted
+confidence: medium
+iocs:
+  domains:
+    - vcred-lb[.]club
+    - vcre-labs[.]club
+    - serviceupd[.]club
+    - servicedg8[.]club
+    - serv-upd8[.]club
+    - implantsity[.]pro
+    - authgatemeforever[.]xyz
+    - authencatengd[.]xyz
+    - docfilebox[.]com
+    - avangardsecurity[.]site
+    - klichkogov[.]pro
+  ips:
+    - 144.31.221[.]72
+    - 144.31.25[.]101
+    - 176.124.199[.]25
+    - 45.151.180[.]182
+    - 45.91.52[.]17
+  hashes:
+    - 90cd26e84a61082dac579377ac9bb5c5da91316453241bc3e4cb2b41e89c5d85
+    - 7440629e02bf05b43adb2f979a97f34622a968cf062579f5542b33ac84757ea0
+    - e50f4e17242dd0e25b83cc30e9be43bcbbfcf7ad4c3caf28d6ce11e1ba374815
+    - 9f30e07c4b1b199c5d249cb40cd1772eb70ae77ec0aa204fba0147fb1a64398d
+    - 6e5c1bdbbd9819d90f9603455e528fee4a2d7529de5580fc029fc555da421320
+    - fb27f64601efae76283dceb57f065b08a5d673fc19cc5b2570490eeaea51d04b
+    - e2df0448ecde1c356e1ffe882482007c41a7d96c8b176c6511961f11bf36e926
+    - 03539e0ecf58cd3e8081d315681ff52f7adfed778d016122a6a50c9810bf8d10
+  urls:
+    - hxxps://github[.]com/dotnet-runtime-libs/
+attack_flow:
+  nodes:
+    - id: phish
+      title: Ukrainian-language phishing with RAR
+      description: "Emails themed on SSSCIP comments and a technical committee vote link to a RAR holding a decoy PDF and a VBS script."
+      kind: access
+      source_urls: &coba
+        - https://exatrack.com/publications/coba-autumn-campaign.html
+    - id: vbs
+      title: VBS uses curl and tar to stage the kit
+      description: "After RAM and disk checks the VBS downloads a ZIP from Cloudflare Workers or Netlify with curl, extracts it with tar into an Office folder and starts the renamed WinWord.exe."
+      kind: execution
+      source_urls: *coba
+    - id: sideload
+      title: Renamed WinWord.exe sideloads WWLIB.dll
+      description: "WWLIB.dll reads the blob after the PKCS#7 data in a Microsoft-signed vcruntime140.dll, decrypts it with AES-256-CBC and loads COBA in memory."
+      kind: execution
+      source_urls: *coba
+    - id: persist
+      title: rundll32 Run key and fake version.dll
+      description: "Run value NVIDIADisplayDriverTask starts WWLIB.dll with rundll32; without Defender running, fake version.dll files are placed next to Discord, OneDrive, Signal, Teams and Slack executables."
+      kind: execution
+      source_urls: *coba
+    - id: llm
+      title: LLM-style code and BSF RAT panel
+      description: "ExaTrack assesses LLM generation from Russian explanatory comments, titled code blocks, verbose logs and a BSF RAT login page on port 3000."
+      kind: ai
+      source_urls: *coba
+    - id: c2
+      title: WebSocket C2 runs cmd and PowerShell
+      description: "COBA sends a JSON beacon over wss to vcred-lb[.]club, vcre-labs[.]club or serviceupd[.]club and runs received cmd or PowerShell commands."
+      kind: impact
+      source_urls: *coba
+  edges:
+    - source: phish
+      target: vbs
+    - source: vbs
+      target: sideload
+    - source: sideload
+      target: persist
+    - source: sideload
+      target: c2
+    - source: llm
+      target: c2
+detections:
+  - name: COBA host detection opportunities
+    format: guidance
+    notes: "From ExaTrack: Microsoft-signed vcruntime140.dll whose IMAGE_DIRECTORY_ENTRY_SECURITY size exceeds the WIN_CERTIFICATE dwLength; WinWord.exe or a renamed signed Office binary run outside Program Files loading a local WWLIB.dll; Run values with rundll32 WWLIB.dll,DllRegisterServer; MinGW version.dll in Discord, signal-desktop, slack, Teams and OneDrive folders under %LOCALAPPDATA%; hidden WdiHubClient and WdiHubWatch scripts; AlwaysInstallElevated=1 with unsigned MSIs imitating KB5034441 or Edge WebView2."
+timeline:
+  first_seen: "2026-09-01"
+  last_updated: "2026-12-10"
+  updates:
+    - date: "2026-12-04"
+      source: ExaTrack
+      summary: "New kit release on GitHub dotnet-runtime-libs/vcredist-packages, compiled four seconds before publication."
+    - date: "2026-12-10"
+      source: ExaTrack
+      summary: "ExaTrack publishes the COBA campaign analysis."
+linked_tools: []

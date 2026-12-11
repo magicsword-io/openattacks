@@ -1,0 +1,32 @@
+{
+  "tokens": {
+    "profile": "identity",
+    "note": "Stolen GitHub tokens push commits and workflow changes across every repository they can reach.",
+    "reviewed": "2026-12-11"
+  },
+  "plant": {
+    "profile": "repository",
+    "note": "Agent settings, a Cursor rule, a VS Code task and a large .github/setup.js are committed with reused messages and dates.",
+    "reviewed": "2026-12-11"
+  },
+  "action": {
+    "profile": "repository",
+    "note": "A deploy-pipeline-action repository is created in the victim account and injected into workflows requesting OPS_GITHUB_TOKEN and DEPLOY_PAT.",
+    "reviewed": "2026-12-11"
+  },
+  "open": {
+    "profile": "mcp-config",
+    "note": "Claude Code and Gemini CLI SessionStart hooks, an alwaysApply Cursor rule and a folder-open VS Code task run node .github/setup.js after the workspace is trusted.",
+    "reviewed": "2026-12-11"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Bun in ~/.cheopis/bun collects GitHub, cloud, registry, SSH, browser, wallet and Claude Code secrets.",
+    "reviewed": "2026-12-11"
+  },
+  "report": {
+    "profile": "exfil",
+    "note": "Data goes to api.abra-cadabra[.]cfd and an Abra Teams Live repository; the token is committed after DontRevokeOrItGoesBoom:.",
+    "reviewed": "2026-12-11"
+  }
+}
