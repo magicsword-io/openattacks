@@ -1,0 +1,32 @@
+{
+  "phish": {
+    "profile": "phishing",
+    "note": "Ukrainian-language emails link to RAR archives with a decoy PDF and VBS.",
+    "reviewed": "2026-12-11"
+  },
+  "vbs": {
+    "profile": "windows-shell",
+    "note": "A VBS script runs curl and tar to stage the kit into an Office folder.",
+    "reviewed": "2026-12-11"
+  },
+  "sideload": {
+    "profile": "windows-dll-sideload",
+    "note": "A renamed signed WinWord.exe loads WWLIB.dll from the same folder; the payload sits in the certificate directory of a signed vcruntime140.dll.",
+    "reviewed": "2026-12-11"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "Run value with rundll32 WWLIB.dll,DllRegisterServer and fake version.dll next to user-profile updaters.",
+    "reviewed": "2026-12-11"
+  },
+  "llm": {
+    "profile": "unassessed",
+    "note": "LLM generation is ExaTrack's assessment from code style; there is no observable AI step on the victim host.",
+    "reviewed": "2026-12-11"
+  },
+  "c2": {
+    "profile": "windows-shell",
+    "note": "COBA runs received cmd and PowerShell commands over a WebSocket channel.",
+    "reviewed": "2026-12-11"
+  }
+}

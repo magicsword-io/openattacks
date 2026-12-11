@@ -1,0 +1,135 @@
+id: anyrun-hermes-bot-matrix-agent-hospitality-2026-11
+name: "ANY.RUN: Hermes Bot turns the open-source Hermes Agent into a Matrix-controlled implant that writes MSBuild loaders when Defender quarantines payloads"
+date_reported: "2026-12-03"
+date_activity_start: 2026-05
+date_activity_end: 2026-11
+researcher: ANY.RUN Cyber Attack Analysis team
+org: ANY.RUN
+sources:
+  - url: https://x.com/anyrun_app/status/2128459399333023788
+    title: "AI-assisted attacks can turn a blocked payload into a renewed compromise attempt (Hermes Bot)"
+    publisher: ANY.RUN on X
+  - url: https://intelligence.any.run/reports/11-26-hermes-bot/
+    title: "Hermes Bot. From ClickFix Initial-Access Waves to Weaponized Matrix AI C2 in Hospitality Operations (Premium TI report)"
+    publisher: ANY.RUN Threat Intelligence
+  - url: https://app.any.run/tasks/10d4658f-c144-4181-b4c8-d1ac23a43085/
+    title: ANY.RUN sandbox analysis of Hermes Bot
+    publisher: ANY.RUN
+  - url: https://any.run/cybersecurity-blog/release-notes-november-2026/
+    title: "Release Notes: Making Every SOC Investigation Count with ANY.RUN Teamspace and 1,590+ Threat Coverage Updates"
+    publisher: ANY.RUN
+  - url: https://hermes-agent.nousresearch.com/docs/user-guide/messaging/matrix
+    title: Matrix | Hermes Agent
+    publisher: Nous Research
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: llm_generated_malware
+ai_role_detail: "Hermes Bot is a post-exploitation implant built on the open-source Nous Research Hermes Agent. Operators send plain-text tasks over a private Matrix server and the agent carries them out without confirmation. When Windows Defender quarantined on-disk payloads, the agent generated new inline C# MSBuild loaders on its own to keep the intrusion going."
+technique_summary: "ANY.RUN (3 December 2026 public post; Premium TI report dated November 2026) describes a Russian-speaking threat actor that ran four ClickFix and phishing waves between May and November 2026 against hospitality and enterprise targets. Initial access came from ClickFix lures, phishing emails and lightweight Python polling implants. Selected footholds were escalated to Hermes Bot, a Matrix-controlled post-exploitation implant built on the open-source Nous Research Hermes Agent. A Go installer drops a portable Python runtime and a set of offensive agent skills. Operators then send text tasks through Matrix and the agent executes them without asking for confirmation. When Windows Defender quarantined on-disk payloads, the agent wrote inline C# MSBuild project files that patch AMSI, decrypt payloads in memory, load .NET assemblies and run code inside legitimate Windows processes, so a blocked file became a new in-memory attempt. The skills capture disconnected RDP sessions, harvest Oracle property management system (PMS) data and Active Directory and LSASS data, and steal browser sessions. An ANY.RUN screenshot of watchdog_install.py ('Hermes gateway watchdog installer v1') shows user-level persistence: it writes %LOCALAPPDATA%\\hermes\\gateway-service\\Hermes_Watchdog.vbs, registers the scheduled task Hermes_Gateway_Watchdog with schtasks /XML at LeastPrivilege, checks the gateway process every five minutes, relaunches it through a hidden Hermes_Gateway.vbs launcher with a crash-loop guard of five restarts per hour, and confirms installation back to the bot's Matrix room. ANY.RUN's Premium report lists 132 IOCs that are not public."
+initial_access: "ClickFix paste-and-run lures, phishing emails and lightweight Python polling implants, then a Go installer for Hermes Bot on selected hosts."
+ai_tooling_and_models:
+  - "Nous Research Hermes Agent (open source), repurposed as the Hermes Bot implant"
+  - "Hermes Agent Matrix gateway used as C2 through a private Matrix homeserver"
+  - "Offensive agent skills shipped by the installer: RDP session capture, Oracle PMS harvesting, AD and LSASS collection, browser session theft"
+other_tooling:
+  - "Go installer that deploys a portable Python runtime"
+  - "Inline C# MSBuild project files used as in-memory loaders with an AMSI patch"
+  - "Hermes_Watchdog.vbs and Hermes_Gateway.vbs launchers run through Windows Script Host"
+  - "schtasks /XML task Hermes_Gateway_Watchdog (every five minutes, LeastPrivilege)"
+  - "Python polling implants used for initial footholds"
+victims_and_sectors: "Hospitality operators (property management systems) and other enterprises. No victim names or counts are public."
+regions:
+  - unknown
+region_notes: "ANY.RUN describes the actor as Russian-speaking and does not list victim countries in the public post."
+attribution_or_cluster: "Unnamed Russian-speaking threat actor tracked by ANY.RUN as the operator of Hermes Bot."
+scale_and_metrics: "Four ClickFix and phishing waves from May to November 2026. 132 IOCs, 18 TI Lookup queries and 8 sandbox sessions in the Premium report. No victim count is public."
+prevention_angle: "Prevent ClickFix by blocking the Run dialog paste path for standard users and restricting PowerShell. Block MSBuild.exe, wscript.exe and cscript.exe for users who do not need them, since the agent's fallback loaders and watchdog both rely on them. Do not allow portable Python runtimes to run from user profile folders. Treat Matrix traffic from servers and hospitality workstations as unexpected."
+related_magicsword_projects:
+  - LOLBAS
+  - LOLSkills
+source_notes: "All details are from ANY.RUN's 3 December 2026 X post, the public summary of its Premium Hermes Bot report and the November 2026 release notes. The watchdog details come from the screenshot attached to the X post. The Premium report and its IOCs were not reviewed."
+last_reviewed: "2026-12-03"
+confidence: medium
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+attack_flow:
+  nodes:
+    - id: clickfix
+      title: ClickFix and phishing waves
+      description: "ClickFix lures, phishing emails and Python polling implants give the actor footholds in hospitality and enterprise networks."
+      kind: access
+      source_urls:
+        - https://intelligence.any.run/reports/11-26-hermes-bot/
+        - https://any.run/cybersecurity-blog/release-notes-november-2026/
+    - id: install
+      title: Go installer drops Hermes Bot and skills
+      description: "A Go installer deploys portable Python, the Hermes Agent based implant and offensive skills, plus a VBS and scheduled task watchdog."
+      kind: execution
+      source_urls:
+        - https://x.com/anyrun_app/status/2128459399333023788
+    - id: matrix
+      title: Operators task the agent over Matrix
+      description: "Operators send plain-text tasks through a private Matrix server and the agent runs them without confirmation."
+      kind: ai
+      source_urls:
+        - https://x.com/anyrun_app/status/2128459399333023788
+        - https://intelligence.any.run/reports/11-26-hermes-bot/
+    - id: msbuild
+      title: Agent writes MSBuild loaders after quarantine
+      description: "When Defender quarantines a payload, the agent generates inline C# MSBuild loaders that patch AMSI and run payloads in memory inside legitimate processes."
+      kind: ai
+      source_urls:
+        - https://x.com/anyrun_app/status/2128459399333023788
+    - id: loot
+      title: RDP, PMS, AD and browser theft
+      description: "Skills capture disconnected RDP sessions and harvest Oracle PMS, AD and LSASS data and browser sessions."
+      kind: impact
+      source_urls:
+        - https://x.com/anyrun_app/status/2128459399333023788
+        - https://intelligence.any.run/reports/11-26-hermes-bot/
+  edges:
+    - source: clickfix
+      target: install
+    - source: install
+      target: matrix
+    - source: matrix
+      target: msbuild
+    - source: matrix
+      target: loot
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unnamed Russian-speaking Hermes Bot operator
+  country: null
+  motivation: cybercrime
+  attributed_by: ANY.RUN
+  confidence: low
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: MSBuild
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Msbuild/
+    notes: "LOLBAS entry for MSBuild inline task execution, the fallback loader path the agent generated."
+  - name: Wscript
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Wscript/
+    notes: "LOLBAS entry for Windows Script Host, used by the Hermes_Watchdog.vbs and Hermes_Gateway.vbs launchers."
+  - name: Schtasks
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Schtasks/
+    notes: "LOLBAS entry for schtasks, used to register the Hermes_Gateway_Watchdog task."
+timeline:
+  first_seen: 2026-05
+  last_updated: "2026-12-03"
+  updates:
+    - date: 2026-11
+      source: ANY.RUN
+      summary: "Premium TI report on Hermes Bot published."
+    - date: "2026-12-03"
+      source: ANY.RUN
+      summary: "Public post on the MSBuild loader fallback after Defender quarantine."
+linked_tools: []
