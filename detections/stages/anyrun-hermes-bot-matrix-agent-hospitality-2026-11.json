@@ -1,0 +1,27 @@
+{
+  "clickfix": {
+    "profile": "phishing",
+    "note": "ClickFix lures and phishing emails.",
+    "reviewed": "2026-12-03"
+  },
+  "install": {
+    "profile": "windows-install",
+    "note": "Go installer drops portable Python, the agent and a VBS plus scheduled task watchdog.",
+    "reviewed": "2026-12-03"
+  },
+  "matrix": {
+    "profile": "agent-tools",
+    "note": "Agent runs operator tasks from Matrix without confirmation.",
+    "reviewed": "2026-12-03"
+  },
+  "msbuild": {
+    "profile": "windows-shell",
+    "note": "Inline C# MSBuild loaders patch AMSI and run payloads in memory.",
+    "reviewed": "2026-12-03"
+  },
+  "loot": {
+    "profile": "credentials",
+    "note": "RDP sessions, AD and LSASS data and browser sessions are collected.",
+    "reviewed": "2026-12-03"
+  }
+}
