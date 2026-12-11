@@ -1,0 +1,17 @@
+{
+  "rat": {
+    "profile": "persistence",
+    "note": "Run value, scheduled tasks, service and Startup copies named SystemHelper.",
+    "reviewed": "2026-12-03"
+  },
+  "autopilot": {
+    "profile": "model-network",
+    "note": "Host state sent to OpenRouter and the returned plan executed.",
+    "reviewed": "2026-12-03"
+  },
+  "impact": {
+    "profile": "impact",
+    "note": "Encryption, credential theft, Defender tampering, DDoS and mining.",
+    "reviewed": "2026-12-03"
+  }
+}

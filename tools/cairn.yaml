@@ -31,5 +31,6 @@ linked_attacks:
   - unit42-cairn-cl-sta-1238-2026-11
   - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
   - cisa-agentic-offensive-frameworks-advisory-2026-11
+  - perplexity-cairn-bedrock-credential-hunt-2026-11
 linked_actors:
   - norforge-aia0001
