@@ -40,7 +40,8 @@ last_reviewed: "2026-12-11"
 category: attacks-on-ai
 attribution:
   actor_name: AI Hulud
-  country: Unknown
+  country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: AIR Security
   confidence: low

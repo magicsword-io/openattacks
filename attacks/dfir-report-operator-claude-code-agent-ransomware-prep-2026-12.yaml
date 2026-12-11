@@ -142,7 +142,8 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unattributed
-  country: Unknown
+  country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: The DFIR Report
   confidence: low
