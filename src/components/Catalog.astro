@@ -11,6 +11,7 @@ import {
   platformGroups,
   sectorGroups,
   usedFrameworks,
+  formatShortDate,
 } from "../lib/catalog";
 import {
   actorKeys,
@@ -155,21 +156,6 @@ attacks.slice(0, 10).forEach((attack) => {
       >
         <Icon name="filter" size={14} /> More filters
       </button>
-      <details class="export-menu">
-        <summary class="button">
-          <Icon name="download" size={14} /> Export{" "}
-          <Icon name="down" size={12} />
-        </summary>
-        <div class="export-options">
-          <a href={href("api/attacks.json")} download="openattacks.json">
-            Complete JSON
-          </a>
-          <a href={href("api/attacks.csv")} download="openattacks.csv">
-            CSV
-          </a>
-          <a href={href("api/catalog.json")}>Browse index</a>
-        </div>
-      </details>
     </div>
     <div class="catalog-list-toolbar">
       <ViewTabs compact />
@@ -187,6 +173,22 @@ attacks.slice(0, 10).forEach((attack) => {
             ↓
           </span>
         </button>
+        <details class="export-menu">
+          <summary>
+            <Icon name="download" size={14} />
+            <span>Export</span>
+            <Icon name="down" size={12} />
+          </summary>
+          <div class="export-options">
+            <a href={href("api/attacks.json")} download="openattacks.json">
+              Complete JSON
+            </a>
+            <a href={href("api/attacks.csv")} download="openattacks.csv">
+              CSV
+            </a>
+            <a href={href("api/catalog.json")}>Browse index</a>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -327,7 +329,7 @@ attacks.slice(0, 10).forEach((attack) => {
       Clear filters <Icon name="close" size={11} />
     </button>
   </div>
-  <ol class="catalog-entry-list" aria-label="AI attack catalog" data-entry-list>
+  <ol class="catalog-entry-list timeline-rail" aria-label="AI attack catalog" data-entry-list>
     {attacks.map((attack, i) => {
       const display = present(attack);
       const month = attack.date_reported.slice(0, 7);
@@ -407,63 +409,69 @@ attacks.slice(0, 10).forEach((attack) => {
               .join(" ")
               .toLowerCase()}
             hidden={i >= 10}
+            style={`--role-color:${roles[attack.ai_role].color}`}
           >
-            <article class="catalog-entry">
-              <time datetime={attack.date_reported}>
-                {formatDate(attack.date_reported)} · Reported
+            <article class="catalog-entry rail-entry">
+              <time class="entry-when" datetime={attack.date_reported}>
+                <span>{formatShortDate(attack.date_reported)}</span>
+                <span>{attack.date_reported.slice(0, 4)}</span>
+                <span class="sr-only"> · Reported</span>
               </time>
-              <h3>
-                <a class="incident-link" href={href(`attacks/${attack.id}/`)}>
-                  {display.title}
-                </a>
-              </h3>
-              <p class="incident-summary">{display.summary}</p>
-              <div class="catalog-entry-meta">
-                <span class={`evidence-badge evidence-${display.evidence}`}>
-                  {evidenceTypes[display.evidence]}
-                </span>
-                {display.environments.filter((id) => id !== "unspecified")
-                  .length > 0 && (
-                  <span>
-                    {display.environments
-                      .filter((id) => id !== "unspecified")
-                      .map((id) => environments[id])
-                      .join(" · ")}
-                  </span>
-                )}
-                <span>{roles[attack.ai_role].short}</span>
-                {attack.attribution?.nation && (
-                  <span class="evidence-badge">
-                    {attack.attribution.nation}
-                    {attack.attribution.nation === "Language hint" &&
-                    attack.attribution.nation_hint
-                      ? ` · ${attack.attribution.nation_hint}`
-                      : ""}
-                  </span>
-                )}
-                {sourceTier(attack) && (
-                  <span class="evidence-badge">
-                    {tierBadge(sourceTier(attack)!.tier)}
-                  </span>
-                )}
-                {(attack.attribution?.actors || []).map((actor) =>
-                  actor.id ? (
-                    <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
-                      {actor.name}
-                    </a>
-                  ) : (
-                    <span>{actor.name}</span>
-                  ),
-                )}
-                <FrameworkBadges ids={attack.frameworks} names={toolNames} />
-                {simulationPreview(attack.id) && (
-                  <a
-                    class="simulation-available simulation-catalog-badge"
-                    href={href(`attacks/${attack.id}/#simulation`)}
-                  >
-                    <Icon name="terminal" size={11} /> Simulation available
+              <span class="entry-node" aria-hidden="true"></span>
+              <div class="entry-body">
+                <h3>
+                  <a class="incident-link" href={href(`attacks/${attack.id}/`)}>
+                    {display.title}
                   </a>
-                )}
+                </h3>
+                <p class="incident-summary">{display.summary}</p>
+                <div class="catalog-entry-meta">
+                  <span class={`evidence-badge evidence-${display.evidence}`}>
+                    {evidenceTypes[display.evidence]}
+                  </span>
+                  {display.environments.filter((id) => id !== "unspecified")
+                    .length > 0 && (
+                    <span>
+                      {display.environments
+                        .filter((id) => id !== "unspecified")
+                        .map((id) => environments[id])
+                        .join(" · ")}
+                    </span>
+                  )}
+                  <span>{roles[attack.ai_role].short}</span>
+                  {attack.attribution?.nation && (
+                    <span class="evidence-badge">
+                      {attack.attribution.nation}
+                      {attack.attribution.nation === "Language hint" &&
+                      attack.attribution.nation_hint
+                        ? ` · ${attack.attribution.nation_hint}`
+                        : ""}
+                    </span>
+                  )}
+                  {sourceTier(attack) && (
+                    <span class="evidence-badge">
+                      {tierBadge(sourceTier(attack)!.tier)}
+                    </span>
+                  )}
+                  {(attack.attribution?.actors || []).map((actor) =>
+                    actor.id ? (
+                      <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
+                        {actor.name}
+                      </a>
+                    ) : (
+                      <span>{actor.name}</span>
+                    ),
+                  )}
+                  <FrameworkBadges ids={attack.frameworks} names={toolNames} />
+                  {simulationPreview(attack.id) && (
+                    <a
+                      class="simulation-available simulation-catalog-badge"
+                      href={href(`attacks/${attack.id}/#simulation`)}
+                    >
+                      <Icon name="terminal" size={11} /> Simulation available
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           </li>

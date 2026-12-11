@@ -272,7 +272,7 @@ for (const theme of ["dark", "light"]) {
   });
 }
 
-test("dot timeline supports highlighting, pausing and reduced motion", async ({
+test("dot timeline supports highlighting and reduced motion", async ({
   page,
 }) => {
   await page.goto("/");
@@ -288,11 +288,9 @@ test("dot timeline supports highlighting, pausing and reduced motion", async ({
   await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
     count,
   );
-  await page.getByRole("button", { name: "Pause timeline animation" }).click();
-  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
-    "data-paused",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: /timeline animation/ }),
+  ).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/timeline/");
   await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
@@ -388,7 +386,7 @@ test("year view legend click filters the catalog and month keeps that filter", a
     "data-rings",
     "false",
   );
-  await page.getByRole("button", { name: "Show framework use" }).click();
+  await page.getByRole("button", { name: "Show AOF use" }).click();
   await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
     "data-rings",
     "true",

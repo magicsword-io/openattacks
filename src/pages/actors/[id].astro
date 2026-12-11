@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { getCollection } from "astro:content";
-import { getAttacks, href, repo, roles, formatDate } from "../../lib/catalog";
+import { getAttacks, href, repo, roles, formatDate, formatShortDate } from "../../lib/catalog";
 import { emblemSVG } from "../../lib/actor-emblem.mjs";
 import {
   actorCard,
@@ -51,10 +51,10 @@ const MOTIVATION: Record<string, string> = {
 };
 ---
 
-<Layout title={`${actor.name} — OpenAttacks Actors`} description={actor.description}>
+<Layout title={`${actor.name} — OpenAttacks Threat Actors`} description={actor.description}>
   <article class="container entry-focused">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href={href("actors/")}>Actors</a>
+      <a href={href("actors/")}>Threat actors</a>
       <span aria-hidden="true">/</span>
       <span>{actor.name}</span>
     </nav>
@@ -118,15 +118,29 @@ const MOTIVATION: Record<string, string> = {
     {card.attacks.length > 0 && (
       <section>
         <h2>Timeline</h2>
-        <ol class="actor-timeline">
-          {card.attacks.map((attack: { id: string; name: string; date_reported: string; ai_role: string }) => (
-            <li style={`--dot:${roles[attack.ai_role]?.color || "var(--accent)"}`}>
-              <time datetime={attack.date_reported}>{formatDate(attack.date_reported, true)}</time>
-              {" "}
-              <a href={href(`attacks/${attack.id}/`)}>{attack.name}</a>
-              <span class="actor-count"> · {roles[attack.ai_role]?.short || attack.ai_role}</span>
-            </li>
-          ))}
+        <ol class="actor-timeline timeline-rail" data-actor-timeline>
+          {card.attacks
+            .slice()
+            .reverse()
+            .map((attack: { id: string; name: string; date_reported: string; ai_role: string }) => (
+              <li style={`--role-color:${roles[attack.ai_role]?.color || "var(--accent)"}`}>
+                <article class="rail-entry">
+                  <time class="entry-when" datetime={attack.date_reported}>
+                    <span>{formatShortDate(attack.date_reported)}</span>
+                    <span>{attack.date_reported.slice(0, 4)}</span>
+                  </time>
+                  <span class="entry-node" aria-hidden="true"></span>
+                  <div class="entry-body">
+                    <a class="actor-timeline-link" href={href(`attacks/${attack.id}/`)}>
+                      {attack.name}
+                    </a>
+                    <span class="actor-timeline-role">
+                      {roles[attack.ai_role]?.short || attack.ai_role}
+                    </span>
+                  </div>
+                </article>
+              </li>
+            ))}
         </ol>
       </section>
     )}
@@ -236,4 +250,9 @@ const MOTIVATION: Record<string, string> = {
       </div>
     </details>
   </article>
+  <script>
+    import { mountRail } from "../../lib/timeline-rail";
+    const timeline = document.querySelector<HTMLElement>("[data-actor-timeline]");
+    if (timeline) mountRail(timeline);
+  </script>
 </Layout>

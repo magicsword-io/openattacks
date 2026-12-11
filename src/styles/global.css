@@ -687,6 +687,68 @@ p {
   color: var(--text);
   background: var(--panel);
 }
+/* Browsers with customizable selects get a menu that matches the site.
+   Others keep the native menu. */
+@supports (appearance: base-select) {
+  .filter-select,
+  .filter-select::picker(select) {
+    appearance: base-select;
+  }
+  .filter-select {
+    display: inline-flex;
+    align-items: center;
+  }
+  .filter-select::picker-icon {
+    display: none;
+  }
+  .filter-select:open {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .filter-select::picker(select) {
+    margin-top: 6px;
+    padding: 5px;
+    max-height: min(340px, 60vh);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.16s ease-out,
+      translate 0.16s ease-out,
+      overlay 0.16s allow-discrete,
+      display 0.16s allow-discrete;
+  }
+  @starting-style {
+    .filter-select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+  .filter-select option {
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .filter-select option:hover,
+  .filter-select option:focus-visible {
+    background: var(--panel-hover);
+    color: var(--text);
+    outline: none;
+  }
+  .filter-select option:checked {
+    color: var(--text);
+  }
+  .filter-select option::checkmark {
+    color: var(--accent);
+  }
+}
 .more-filters {
   padding-inline: 12px;
   font-weight: 400;
@@ -2347,6 +2409,94 @@ p {
   max-width: none;
   max-height: none;
 }
+/* Month columns scroll sideways. Faded edges, a hint chip and a one-time peek
+   make that scroll visible instead of hiding it behind a thin scrollbar. */
+.dot-chart-frame {
+  position: relative;
+}
+.dot-chart-frame .dot-chart-scroll {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent 100%
+  );
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.dot-chart-frame[data-fade-start="true"] .dot-chart-scroll {
+  --fade-start: 48px;
+}
+.dot-chart-frame[data-fade-end="true"] .dot-chart-scroll {
+  --fade-end: 96px;
+}
+.chart-peek > .dot-chart {
+  animation: chart-peek 1.4s cubic-bezier(0.45, 0, 0.2, 1) 0.35s both;
+}
+@keyframes chart-peek {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(-72px);
+  }
+}
+.chart-scroll-hint {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 11px;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translateY(-50%);
+  animation:
+    scroll-hint-in 0.4s ease-out both,
+    scroll-hint-glow 2.4s ease-out 0.4s 2;
+}
+.chart-scroll-hint[hidden] {
+  display: none;
+}
+.chart-scroll-hint:hover {
+  background: var(--accent-bg);
+}
+.chart-scroll-arrow {
+  color: var(--accent);
+  animation: scroll-hint-nudge 1.2s ease-in-out 4;
+}
+@keyframes scroll-hint-in {
+  from {
+    opacity: 0;
+    transform: translate(12px, -50%);
+  }
+}
+@keyframes scroll-hint-glow {
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+@keyframes scroll-hint-nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
+.interactive-timeline[data-paused="true"] .chart-scroll-hint,
+.interactive-timeline[data-paused="true"] .chart-scroll-arrow,
+.interactive-timeline[data-paused="true"] .chart-peek > .dot-chart {
+  animation: none;
+}
 .interactive-timeline .chart-header .eyebrow {
   font-size: 11px;
 }
@@ -2384,21 +2534,6 @@ p {
   align-items: center;
   gap: 18px;
 }
-.chart-motion-toggle {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 7px;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.chart-motion-toggle:hover {
-  color: var(--text);
-  border-color: var(--muted);
-}
 .chart-entry {
   transition: opacity 0.22s;
 }
@@ -2427,7 +2562,7 @@ p {
     both;
 }
 .interactive-timeline .attack-dot {
-  animation: dot-shimmer 8s ease-in-out var(--pulse-delay) infinite;
+  animation: dot-shimmer 8s ease-in-out var(--pulse-delay) 2;
   transition: r 0.15s;
 }
 .interactive-timeline[data-paused="true"] .dot-arrival {
@@ -2496,6 +2631,7 @@ p {
   justify-content: space-between;
   gap: 8px 20px;
   flex-wrap: wrap;
+  margin-top: 22px;
   padding-top: 20px;
   border-top: 1px solid var(--line-soft);
 }
@@ -3754,9 +3890,6 @@ p {
   }
   .interactive-timeline .chart-header {
     flex-wrap: nowrap;
-  }
-  .chart-motion-toggle {
-    font-size: 11px;
   }
   .chart-inspector {
     font-size: 11px;

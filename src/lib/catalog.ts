@@ -237,6 +237,13 @@ export const href = (path = "") =>
 // A partial date sorts at the start of its month; precision is preserved everywhere displayed.
 export const dateKey = (date: string) =>
   date.length === 7 ? `${date}-01` : date;
+// Month-only report dates show just the month, e.g. in a timeline gutter.
+export const formatShortDate = (date: string) =>
+  new Intl.DateTimeFormat("en", {
+    month: "short",
+    ...(date.length > 7 ? { day: "numeric" as const } : {}),
+    timeZone: "UTC",
+  }).format(new Date(`${dateKey(date)}T00:00:00Z`));
 export const formatDate = (date: string, long = false) =>
   new Intl.DateTimeFormat("en-US", {
     month: long ? "long" : "short",

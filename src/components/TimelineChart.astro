@@ -16,7 +16,6 @@ import {
   showYearLabel,
   yearKeys,
 } from "../lib/timeline-chart.mjs";
-import Icon from "./Icon.astro";
 import { present } from "../lib/presentation";
 const { attacks, large = false } = Astro.props as {
   attacks: Attack[];
@@ -211,153 +210,150 @@ const yearPoint = (index: number, dotIndex: number) => {
       <span class="chart-period mono">
         {period}
       </span>
-      <button
-        class="chart-motion-toggle"
-        type="button"
-        aria-pressed="false"
-        aria-label="Pause timeline animation"
-      >
-        <Icon name="clock" size={13} />
-        <span>Pause</span>
-      </button>
     </div>
   </div>
-  <div
-    class="dot-chart-scroll"
-    data-group="year"
-    tabindex="0"
-    aria-label="Attack chart by year."
-  >
-    <svg
-      class="dot-chart"
-      data-group-view="year"
-      viewBox={`0 0 ${yearChartWidth} ${yearChartHeight}`}
-      role="group"
-      aria-labelledby={`${chartID}-title`}
+  <div class="dot-chart-frame" data-scroll-frame>
+    <div
+      class="dot-chart-scroll"
+      data-group="year"
+      tabindex="0"
+      aria-label="Attack chart by year."
     >
-      <title id={`${chartID}-title`}>{title}</title>
-      <defs>
-        <pattern
-          id={`${chartID}-year-grid`}
-          width="16"
-          height="16"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle cx="2" cy="2" r=".65" fill="currentColor" opacity=".16" />
-        </pattern>
-      </defs>
-      <rect
-        x={yearInset}
-        y="10"
-        width={yearPlot}
-        height={yearBaseline - 10}
-        fill={`url(#${chartID}-year-grid)`}
-      />
-      {yearGroups.map((_, index) => (
-        <line
-          x1={yearInset + index * yearWidth}
-          y1="10"
-          x2={yearInset + index * yearWidth}
-          y2={yearBaseline + 6}
-          stroke="currentColor"
-          opacity=".1"
+      <svg
+        class="dot-chart"
+        data-group-view="year"
+        viewBox={`0 0 ${yearChartWidth} ${yearChartHeight}`}
+        role="group"
+        aria-labelledby={`${chartID}-title`}
+      >
+        <title id={`${chartID}-title`}>{title}</title>
+        <defs>
+          <pattern
+            id={`${chartID}-year-grid`}
+            width="16"
+            height="16"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="2" cy="2" r=".65" fill="currentColor" opacity=".16" />
+          </pattern>
+        </defs>
+        <rect
+          x={yearInset}
+          y="10"
+          width={yearPlot}
+          height={yearBaseline - 10}
+          fill={`url(#${chartID}-year-grid)`}
         />
-      ))}
-      <line
-        x1={yearInset}
-        y1={yearBaseline + 7}
-        x2={yearChartWidth - yearInset}
-        y2={yearBaseline + 7}
-        stroke="currentColor"
-        opacity=".2"
-      />
-      {yearGroups.map((group, index) => {
-        const center = yearInset + (index + 0.5) * yearWidth;
-        return (
-          <g data-year-column={group.year}>
-            {group.entries.map((entry, j) => {
-              const point = yearPoint(index, j);
-              return (
-                <a
-                  class="chart-entry"
-                  data-attack-id={entry.id}
-                  href={href(`attacks/${entry.id}/`)}
-                  aria-label={`${present(entry).title}, ${formatDate(entry.date_reported)}${frameworkLabel(entry) ? `, used ${frameworkLabel(entry)}` : ""}`}
-                  data-role={entry.ai_role}
-                  data-nation={chartValue(entry, "nation")}
-                  data-tier={chartValue(entry, "tier")}
-                  data-category={chartValue(entry, "category")}
-                  data-frameworks={JSON.stringify(entry.frameworks || [])}
-                  data-bucket={group.year}
-                  data-year={group.year}
-                  data-name={present(entry).title}
-                  data-date={formatDate(entry.date_reported)}
-                  style={`--dot-delay:${index * 80 + j * 12}ms;--pulse-delay:${3 + ((j * 7 + index) % 17) / 3}s`}
-                >
-                  <rect
-                    class="chart-hit"
-                    x={point.cx - 9}
-                    y={point.cy - 9}
-                    width="18"
-                    height="18"
-                  />
-                  <g class="dot-arrival">
-                    <circle
-                      class="attack-dot"
-                      cx={point.cx}
-                      cy={point.cy}
-                      r="5.5"
-                      fill={rolePalette[entry.ai_role] || CHART_NEUTRAL}
-                    >
-                      <title>
-                        {entry.name} · {roles[entry.ai_role].label}{frameworkLabel(
-                          entry,
-                        )
-                          ? ` · ${frameworkLabel(entry)}`
-                          : ""}
-                      </title>
-                    </circle>
-                    {entry.frameworks?.length ? (
+        {yearGroups.map((_, index) => (
+          <line
+            x1={yearInset + index * yearWidth}
+            y1="10"
+            x2={yearInset + index * yearWidth}
+            y2={yearBaseline + 6}
+            stroke="currentColor"
+            opacity=".1"
+          />
+        ))}
+        <line
+          x1={yearInset}
+          y1={yearBaseline + 7}
+          x2={yearChartWidth - yearInset}
+          y2={yearBaseline + 7}
+          stroke="currentColor"
+          opacity=".2"
+        />
+        {yearGroups.map((group, index) => {
+          const center = yearInset + (index + 0.5) * yearWidth;
+          return (
+            <g data-year-column={group.year}>
+              {group.entries.map((entry, j) => {
+                const point = yearPoint(index, j);
+                return (
+                  <a
+                    class="chart-entry"
+                    data-attack-id={entry.id}
+                    href={href(`attacks/${entry.id}/`)}
+                    aria-label={`${present(entry).title}, ${formatDate(entry.date_reported)}${frameworkLabel(entry) ? `, used ${frameworkLabel(entry)}` : ""}`}
+                    data-role={entry.ai_role}
+                    data-nation={chartValue(entry, "nation")}
+                    data-tier={chartValue(entry, "tier")}
+                    data-category={chartValue(entry, "category")}
+                    data-frameworks={JSON.stringify(entry.frameworks || [])}
+                    data-bucket={group.year}
+                    data-year={group.year}
+                    data-name={present(entry).title}
+                    data-date={formatDate(entry.date_reported)}
+                    style={`--dot-delay:${index * 80 + j * 12}ms;--pulse-delay:${3 + ((j * 7 + index) % 17) / 3}s`}
+                  >
+                    <rect
+                      class="chart-hit"
+                      x={point.cx - 9}
+                      y={point.cy - 9}
+                      width="18"
+                      height="18"
+                    />
+                    <g class="dot-arrival">
                       <circle
-                        class="framework-ring"
+                        class="attack-dot"
                         cx={point.cx}
                         cy={point.cy}
-                        r="7.7"
-                      />
-                    ) : null}
-                  </g>
-                </a>
-              );
-            })}
-            <text
-              x={center}
-              y={yearBaseline + 34}
-              fill="currentColor"
-              text-anchor="middle"
-              class="chart-year"
-            >
-              {group.year}
-            </text>
-            <text
-              x={center}
-              y={
-                yearBaseline -
-                40 -
-                Math.floor((group.entries.length - 1) / yearColumns) *
-                  yearRowHeight
-              }
-              fill="currentColor"
-              text-anchor="middle"
-              class="chart-count"
-              data-bucket-count={group.year}
-              data-chart-year-count={group.year}
-            >
-              {countLabel(group.entries.length)}
-            </text>
-          </g>
-        );
-      })}
-    </svg>
+                        r="5.5"
+                        fill={rolePalette[entry.ai_role] || CHART_NEUTRAL}
+                      >
+                        <title>
+                          {entry.name} · {roles[entry.ai_role].label}{frameworkLabel(
+                            entry,
+                          )
+                            ? ` · ${frameworkLabel(entry)}`
+                            : ""}
+                        </title>
+                      </circle>
+                      {entry.frameworks?.length ? (
+                        <circle
+                          class="framework-ring"
+                          cx={point.cx}
+                          cy={point.cy}
+                          r="7.7"
+                        />
+                      ) : null}
+                    </g>
+                  </a>
+                );
+              })}
+              <text
+                x={center}
+                y={yearBaseline + 34}
+                fill="currentColor"
+                text-anchor="middle"
+                class="chart-year"
+              >
+                {group.year}
+              </text>
+              <text
+                x={center}
+                y={
+                  yearBaseline -
+                  40 -
+                  Math.floor((group.entries.length - 1) / yearColumns) *
+                    yearRowHeight
+                }
+                fill="currentColor"
+                text-anchor="middle"
+                class="chart-count"
+                data-bucket-count={group.year}
+                data-chart-year-count={group.year}
+              >
+                {countLabel(group.entries.length)}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+    <button class="chart-scroll-hint" type="button" data-scroll-hint hidden>
+      <span>Scroll for more months</span>
+      <span class="chart-scroll-arrow" aria-hidden="true">→</span>
+    </button>
   </div>
   <template data-month-chart>
     <svg
@@ -531,8 +527,13 @@ const yearPoint = (index: number, dotIndex: number) => {
       </label>
     )}
     {frameworkOptions.length > 0 && (
-      <button class="chart-rings-toggle" type="button" aria-pressed="false">
-        Show framework use
+      <button
+        class="chart-rings-toggle"
+        type="button"
+        aria-pressed="false"
+        title="Ring the attacks that used an agentic offensive framework (AOF)"
+      >
+        Show AOF use
       </button>
     )}
   </div>
@@ -583,7 +584,7 @@ const yearPoint = (index: number, dotIndex: number) => {
             stroke="var(--accent)"
             stroke-width="1.6"></circle>
         </svg>
-        A ring marks an attack that used an offensive AI framework. Rings stay
+        A ring marks an attack that used an agentic offensive framework (AOF). Rings stay
         off until you turn them on, so the columns stay readable. The menu
         still filters dots.
       </p>
@@ -926,7 +927,35 @@ const yearPoint = (index: number, dotIndex: number) => {
             ? "Attack chart by month. Scroll horizontally for more months."
             : "Attack chart by year.",
         );
+        updateScrollCue();
+        if (next === "month" && chart.dataset.paused !== "true") {
+          // A short peek shows the months slide, so the scroll is discoverable.
+          stage.classList.remove("chart-peek");
+          void stage.offsetWidth;
+          stage.classList.add("chart-peek");
+        }
       }
+      const frame = chart.querySelector<HTMLElement>("[data-scroll-frame]")!;
+      const scrollHint = chart.querySelector<HTMLButtonElement>(
+        "[data-scroll-hint]",
+      )!;
+      function updateScrollCue() {
+        const room = stage.scrollWidth - stage.clientWidth;
+        const scrollable = groupBy === "month" && room > 4;
+        frame.dataset.fadeStart = String(scrollable && stage.scrollLeft > 4);
+        frame.dataset.fadeEnd = String(
+          scrollable && stage.scrollLeft < room - 4,
+        );
+        scrollHint.hidden = !scrollable || stage.scrollLeft > 24;
+      }
+      stage.addEventListener("scroll", updateScrollCue, { passive: true });
+      stage.addEventListener("animationend", () =>
+        stage.classList.remove("chart-peek"),
+      );
+      new ResizeObserver(updateScrollCue).observe(stage);
+      scrollHint.addEventListener("click", () =>
+        stage.scrollBy({ left: stage.clientWidth * 0.7, behavior: "smooth" }),
+      );
       function setGroup(next: string, write: boolean) {
         if (next !== "year" && next !== "month") return;
         // Grouping only changes the axis. Color, rings, and catalog filters stay.
@@ -968,25 +997,14 @@ const yearPoint = (index: number, dotIndex: number) => {
       };
       bindHover(entries);
       bindHover(dotsIn(monthSvg));
-      const toggle = chart.querySelector<HTMLButtonElement>(
-        ".chart-motion-toggle",
-      )!;
+      // Motion follows the reader's reduced-motion setting. The looping
+      // animations stop on their own, so the chart needs no pause button.
       const preference = matchMedia("(prefers-reduced-motion: reduce)");
-      function setPaused(paused: boolean) {
-        chart.dataset.paused = String(paused);
-        toggle.setAttribute("aria-pressed", String(paused));
-        toggle.setAttribute(
-          "aria-label",
-          `${paused ? "Play" : "Pause"} timeline animation`,
-        );
-        toggle.querySelector("span")!.textContent = paused ? "Play" : "Pause";
-      }
+      const setPaused = (paused: boolean) =>
+        (chart.dataset.paused = String(paused));
       setPaused(preference.matches);
       preference.addEventListener("change", (event) =>
         setPaused(event.matches),
-      );
-      toggle.addEventListener("click", () =>
-        setPaused(chart.dataset.paused !== "true"),
       );
       const applyFromURL = () => {
         const params = new URLSearchParams(location.search);

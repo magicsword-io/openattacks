@@ -1,3 +1,5 @@
+import { mountRail } from "./timeline-rail";
+
 const root = document.querySelector<HTMLElement>("[data-catalog]");
 if (root) {
   const rows = Array.from(
@@ -180,6 +182,7 @@ if (root) {
       }
     }
     if (update) updateURL();
+    requestRail();
     const sortButton = root!.querySelector<HTMLButtonElement>(".sort-button")!;
     sortButton.setAttribute(
       "aria-label",
@@ -264,6 +267,7 @@ if (root) {
       search.focus();
     }
   });
+  const requestRail = mountRail(list, "[data-attack-row]");
   window.addEventListener("popstate", readURL);
   readURL();
 }
