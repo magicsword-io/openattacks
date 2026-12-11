@@ -28,6 +28,8 @@ export interface DatasetConfig {
   sources: DatasetLink[];
   /** OpenAttacks tool ids (tools/*.yaml) that the dataset exercises. */
   tools: string[];
+  /** Catalog entries (attacks/*.yaml) for the exercise this dataset records. */
+  attacks: string[];
   /** First and last indexed event, ISO 8601 UTC. */
   period: { start: string; end: string };
   /** The window the search opens on, ISO 8601 UTC. */
@@ -78,6 +80,7 @@ export const datasets: readonly DatasetConfig[] = [
       },
     ],
     tools: ["artex"],
+    attacks: ["agenticir-artex-vs-mizan-chain-2026-12"],
     period: { start: "2026-11-30T00:01:39Z", end: "2026-12-07T23:00:00Z" },
     defaultWindow: {
       from: "2026-12-06T18:42:00.000Z",
@@ -97,6 +100,10 @@ export const featuredDataset: DatasetConfig = datasets[0]!;
 
 export function getDataset(id: string): DatasetConfig | undefined {
   return datasets.find((dataset) => dataset.id === id);
+}
+
+export function datasetsForAttack(id: string): DatasetConfig[] {
+  return datasets.filter((dataset) => dataset.attacks.includes(id));
 }
 
 export function caseStudyLabel(dataset: Pick<DatasetConfig, "caseStudy">) {

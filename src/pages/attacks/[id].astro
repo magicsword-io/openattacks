@@ -6,6 +6,11 @@ import { attackFlow } from "../../lib/attack-flow";
 import { stageGuidance } from "../../lib/stage-guidance";
 import { incidentReportAction } from "../../lib/incident-report";
 import { simulationsFor } from "../../lib/simulation-preview.mjs";
+import {
+  caseStudyLabel,
+  datasetsForAttack,
+} from "../../lib/datasets/registry";
+import { datasetStats } from "../../lib/datasets/dataset-format";
 import Icon from "../../components/Icon.astro";
 import FrameworkBadges from "../../components/FrameworkBadges.astro";
 import ToolingList from "../../components/ToolingList.astro";
@@ -70,6 +75,7 @@ const linkedTools = attack.linked_tools
   : [];
 const display = present(attack);
 const simulations = simulationsFor(attack.id);
+const datasets = datasetsForAttack(attack.id);
 const hasDetections = attackFlow(attack).nodes.some(
   (node) => stageGuidance(attack, node).queries,
 );
@@ -102,6 +108,12 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
         {hasDetections && (
           <a class="detection-available" href="#detections">
             <Icon name="search" size={13} /> Detection queries{" "}
+            <Icon name="down" size={11} />
+          </a>
+        )}
+        {datasets.length > 0 && (
+          <a class="simulation-available" href="#dataset">
+            <Icon name="layers" size={13} /> Telemetry dataset{" "}
             <Icon name="down" size={11} />
           </a>
         )}
@@ -176,6 +188,38 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
         ))}
       </div>
     </section>
+    {datasets.map((dataset) => (
+      <section
+        class="entry-dataset"
+        id="dataset"
+        aria-labelledby={`dataset-${dataset.id}`}
+      >
+        <p class="entry-dataset-eyebrow mono">
+          <span class="live-dot" aria-hidden="true"></span>
+          {caseStudyLabel(dataset)} · {dataset.datasetId}
+        </p>
+        <h2 id={`dataset-${dataset.id}`}>Search the telemetry from this attack</h2>
+        <p>
+          {dataset.name}: {dataset.summary} Every indexed record opens with
+          every field its source logged.
+        </p>
+        <ul class="entry-dataset-stats" aria-label="Dataset size and period">
+          {datasetStats(dataset).map((stat) => (
+            <li title={stat.title}>
+              <strong>{stat.value}</strong> {stat.label}
+            </li>
+          ))}
+        </ul>
+        <div class="entry-dataset-actions">
+          <a class="button button-primary" href={href(`datasets/${dataset.id}/`)}>
+            Search the telemetry <Icon name="right" size={14} />
+          </a>
+          <a class="button" href={href(`datasets/${dataset.id}/case/`)}>
+            Case notes
+          </a>
+        </div>
+      </section>
+    ))}
     <AttackFlowSection
       attack={attack}
       simulation={

@@ -503,6 +503,54 @@
   font-size: 13px;
   color: var(--accent);
 }
+/* Attacks with a published dataset link to its searchable telemetry. */
+.entry-dataset {
+  max-width: 940px;
+  margin: 0 0 38px;
+  padding: 22px 24px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 10px;
+  background: linear-gradient(140deg, var(--accent-bg), var(--panel) 60%);
+}
+.entry-dataset-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.entry-dataset h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.entry-dataset p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.entry-dataset-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+.entry-dataset-stats strong {
+  color: var(--text);
+  font-size: 16px;
+}
+.entry-dataset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .stack-page .breadcrumb {
   margin-bottom: 24px;
 }

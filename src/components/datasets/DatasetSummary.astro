@@ -49,5 +49,11 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
       Case notes
       <Icon name="right" size={12} />
     </a>
+    {dataset.attacks.map((id) => (
+      <a class="dataset-credit-case" href={href(`attacks/${id}/`)}>
+        Catalog entry
+        <Icon name="right" size={12} />
+      </a>
+    ))}
   </p>
 </header>

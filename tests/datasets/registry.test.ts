@@ -74,6 +74,12 @@ test("registry metadata is public and well formed", () => {
         `tools/${tool}.yaml`,
       );
     }
+    for (const attack of dataset.attacks) {
+      assert.ok(
+        existsSync(new URL(`attacks/${attack}.yaml`, root)),
+        `attacks/${attack}.yaml`,
+      );
+    }
     const { supabaseUrl, readerRole, urlEnv, caEnv } = dataset.database;
     assert.match(supabaseUrl, /^https:\/\/[a-z0-9]{20}\.supabase\.co$/);
     assert.match(readerRole, /^[a-z_][a-z0-9_]*$/);

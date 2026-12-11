@@ -1302,6 +1302,14 @@
         "Cyera Research"
       ],
       "review": true
+    },
+    {
+      "name": "Agentic Incident Response",
+      "tier": 5,
+      "aliases": [
+        "Agentic IR",
+        "agenticir.si"
+      ]
     }
   ]
 }
