@@ -60,6 +60,34 @@ const heat = (nation: string, role: string) =>
         ).length,
       0,
     );
+// Named nations sort by total so the most active one leads. The catch-all
+// buckets (Other, Language hint, Unattributed) stay at the bottom.
+const BUCKETS = new Set(["Other", "Language hint", "Unattributed"]);
+const heatRows = nations
+  .map((nation) => {
+    const counts = roleColumns.map((role) => heat(nation, role));
+    return {
+      nation,
+      counts,
+      total: counts.reduce((sum, count) => sum + count, 0),
+    };
+  })
+  .sort(
+    (a, b) =>
+      Number(BUCKETS.has(a.nation)) - Number(BUCKETS.has(b.nation)) ||
+      (BUCKETS.has(a.nation)
+        ? nations.indexOf(a.nation) - nations.indexOf(b.nation)
+        : b.total - a.total),
+  );
+const columnTotals = roleColumns.map((_, index) =>
+  heatRows.reduce((sum, row) => sum + row.counts[index], 0),
+);
+const grandTotal = columnTotals.reduce((sum, count) => sum + count, 0);
+const maxCell = Math.max(1, ...heatRows.flatMap((row) => row.counts));
+const maxTotal = Math.max(1, ...heatRows.map((row) => row.total));
+// Five shades: 0 is empty, 1-4 scale with the largest value in the group.
+const heatLevel = (count: number, max: number) =>
+  count ? Math.max(1, Math.ceil((count / max) * 4)) : 0;
 const motivations = [
   ...new Set(cards.map((card) => card.motivation).filter(Boolean)),
 ];
@@ -115,7 +143,9 @@ const namedActors = [...named.values()].sort(
       <section class="actor-panel">
         <h2>Nation and AI role</h2>
         <p class="actor-meta">
-          Profiles with no nation on the record are not in this table.
+          Attacks by nation and AI role. Darker cells hold more attacks; nations
+          are sorted by total. Profiles with no nation on the record are not in
+          this table.
         </p>
         <div class="actor-heat-scroll" tabindex="0" aria-label="Nation by AI role heatmap. Scroll horizontally if needed.">
           <table class="actor-heatmap">
@@ -129,35 +159,74 @@ const namedActors = [...named.values()].sort(
                 {roleColumns.map((role) => (
                   <th scope="col">{roles[role].short}</th>
                 ))}
+                <th scope="col" class="actor-heat-total-cell">Total</th>
               </tr>
             </thead>
             <tbody>
-              {nations.map((nation) => (
+              {heatRows.map((row) => (
                 <tr>
                   <th scope="row">
-                    {FLAGS[nation] ? `${FLAGS[nation]} ` : ""}
-                    {nation}
+                    {FLAGS[row.nation] ? `${FLAGS[row.nation]} ` : ""}
+                    {row.nation}
                   </th>
-                  {roleColumns.map((role) => {
-                    const count = heat(nation, role);
+                  {roleColumns.map((role, index) => {
+                    const count = row.counts[index];
                     return (
                       <td>
                         <button
                           type="button"
                           class="actor-heat"
-                          data-heat-nation={nation}
+                          data-heat-nation={row.nation}
                           data-heat-role={role}
                           data-hot={count > 0 ? "true" : "false"}
-                          aria-label={`${nation}, ${roles[role].label}, ${count} ${count === 1 ? "attack" : "attacks"}`}
+                          data-level={heatLevel(count, maxCell)}
+                          aria-label={`${row.nation}, ${roles[role].label}, ${count} ${count === 1 ? "attack" : "attacks"}`}
                         >
                           {count}
                         </button>
                       </td>
                     );
                   })}
+                  <td class="actor-heat-total-cell">
+                    <button
+                      type="button"
+                      class="actor-heat actor-heat-total"
+                      data-heat-nation={row.nation}
+                      data-heat-role=""
+                      aria-label={`${row.nation}, all AI roles, ${row.total} ${row.total === 1 ? "attack" : "attacks"}`}
+                    >
+                      <span
+                        class="actor-heat-bar"
+                        style={`width:${Math.round((row.total / maxTotal) * 100)}%`}
+                        aria-hidden="true"
+                      ></span>
+                      <span>{row.total}</span>
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Total</th>
+                {roleColumns.map((role, index) => (
+                  <td>
+                    <button
+                      type="button"
+                      class="actor-heat actor-heat-sum"
+                      data-heat-nation=""
+                      data-heat-role={role}
+                      aria-label={`All nations, ${roles[role].label}, ${columnTotals[index]} ${columnTotals[index] === 1 ? "attack" : "attacks"}`}
+                    >
+                      {columnTotals[index]}
+                    </button>
+                  </td>
+                ))}
+                <td class="actor-heat-total-cell">
+                  <span class="actor-heat-grand">{grandTotal}</span>
+                </td>
+              </tr>
+            </tfoot>
           </table>
         </div>
       </section>

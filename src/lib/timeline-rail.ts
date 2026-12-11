@@ -23,9 +23,13 @@ export function mountRail(list: HTMLElement, rowSelector = ":scope > li") {
     frame = 0;
     const box = list.getBoundingClientRect();
     const line = innerHeight * 0.45;
+    // Wide screens zoom the body, so measured boxes are larger than CSS
+    // pixels. Convert back before writing a length.
+    const height = list.offsetHeight;
+    const scale = box.height / height || 1;
     list.style.setProperty(
       "--rail-progress",
-      `${Math.max(0, Math.min(box.height, line - box.top))}px`,
+      `${Math.max(0, Math.min(height, (line - box.top) / scale))}px`,
     );
     // Rows are read in DOM order because the catalog re-sorts them in place.
     let current: HTMLElement | undefined;

@@ -82,7 +82,7 @@ test("home and the legacy catalog expose working entries without JavaScript and 
       "href",
       "https://openattacks.ai/",
     );
-    await expect(page.locator("[data-attack-row]:visible")).toHaveCount(10);
+    await expect(page.locator("[data-attack-row]:visible")).toHaveCount(25);
     await expect(
       page.locator("noscript").getByRole("link", { name: "JSON export" }),
     ).toBeVisible();

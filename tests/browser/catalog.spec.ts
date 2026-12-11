@@ -25,14 +25,32 @@ test("search, empty state, clear and keyboard shortcut work", async ({
     `Found ${cairn.length} entries of ${attacks.length}`,
   );
   await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
-    Math.min(10, cairn.length),
+    Math.min(25, cairn.length),
   );
   await page.getByRole("searchbox").fill("nonexistent-attack-xyz");
   await expect(
     page.getByRole("heading", { name: "No matching attacks" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear all filters" }).click();
-  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(10);
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(25);
+});
+
+test("page size menu shows more entries per page and survives reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const menu = page.getByRole("combobox", { name: "Entries per page" });
+  await expect(menu).toHaveValue("25");
+  await menu.selectOption("50");
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
+    Math.min(50, attacks.length),
+  );
+  await expect(page).toHaveURL(/[?&]per=50/);
+  await page.reload();
+  await expect(menu).toHaveValue("50");
+  await expect(page.locator("[data-page-status]")).toHaveText(
+    `Showing 1–${Math.min(50, attacks.length)} of ${attacks.length} entries`,
+  );
 });
 
 test("role and year filters survive reload and reset pagination", async ({
@@ -41,7 +59,7 @@ test("role and year filters survive reload and reset pagination", async ({
   await page.goto("/catalog/");
   await page.getByRole("button", { name: "Next page" }).click();
   await expect(page.locator("[data-page-status]")).toHaveText(
-    `Showing 11–20 of ${attacks.length} entries`,
+    `Showing 26–50 of ${attacks.length} entries`,
   );
   await page
     .getByRole("combobox", { name: "Filter by AI role", exact: true })
@@ -75,7 +93,7 @@ test("environment and evidence filters use the browse index and can be removed s
       a.environments.includes("windows") && a.evidence === "campaign",
   );
   await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
-    Math.min(10, expected.length),
+    Math.min(25, expected.length),
   );
   const ids = await page
     .locator("[data-attack-row]:visible")
@@ -169,7 +187,7 @@ test("platform and sector groups match descriptions across different source labe
     ),
   ).length;
   await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
-    Math.min(10, governmentCount),
+    Math.min(25, governmentCount),
   );
   await page.getByRole("combobox", { name: /^Sector/ }).selectOption("");
   await page
@@ -700,7 +718,7 @@ test("homepage shows the dot timeline above the searchable catalog and offers op
   await expect(page.locator("[data-dot-chart]")).toBeVisible();
   await expect(page.locator(".chart-entry")).toHaveCount(attacks.length);
   await expect(page.locator("[data-stack-explorer]")).toHaveCount(0);
-  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(10);
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(25);
   const timeline = await page.locator(".home-timeline").boundingBox();
   const catalog = await page.locator("[data-catalog]").boundingBox();
   expect(timeline!.y + timeline!.height).toBeLessThanOrEqual(catalog!.y);
@@ -779,7 +797,7 @@ test("nation and actor URL filters limit the catalog", async ({ page }) => {
     `Found ${china.length} entries of ${attacks.length}`,
   );
   await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
-    Math.min(10, china.length),
+    Math.min(25, china.length),
   );
   const actor = "vapor-panda";
   const matching = attacks.filter((attack) =>

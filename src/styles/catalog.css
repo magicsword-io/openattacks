@@ -88,7 +88,7 @@
 }
 .catalog-stat {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   margin: 0;
 }
@@ -471,6 +471,18 @@
 }
 .catalog-ledger .pagination,
 .catalog-ledger .catalog-note {
+  font-size: 12px;
+}
+.pagination-status {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.catalog-ledger .page-size {
+  width: auto;
+  height: 32px;
+  min-width: 0;
   font-size: 12px;
 }
 .entry-story {

@@ -46,19 +46,84 @@
   padding-right: 8px;
 }
 .actor-heat {
-  min-width: 36px;
-  min-height: 28px;
-  border: 1px solid var(--line);
+  min-width: 40px;
+  min-height: 30px;
+  border: 1px solid transparent;
   border-radius: 4px;
-  background: var(--bg);
+  background: color-mix(in srgb, var(--accent) var(--heat, 0%), var(--bg));
   color: var(--text);
   font: inherit;
-  font-size: 11px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
 }
-.actor-heat[data-hot="true"] {
-  background: var(--accent-bg);
-  border-color: var(--accent);
+.actor-heat:hover {
+  border-color: var(--text);
+  transform: scale(1.06);
+}
+.actor-heat[data-level="0"] {
+  border-color: var(--line-soft);
+  background: transparent;
+  color: var(--subtle);
+}
+.actor-heat[data-level="1"] {
+  --heat: 18%;
+}
+.actor-heat[data-level="2"] {
+  --heat: 38%;
+}
+.actor-heat[data-level="3"] {
+  --heat: 62%;
+}
+.actor-heat[data-level="4"] {
+  --heat: 88%;
+  color: var(--on-accent);
+  font-weight: 600;
+}
+/* Totals read as a ranked bar, set apart from the heat cells. */
+.actor-heatmap .actor-heat-total-cell {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+.actor-heat-total {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 72px;
+  padding: 0 8px;
+  overflow: hidden;
+  background: transparent;
+  border-color: var(--line);
+  font-weight: 600;
+}
+.actor-heat-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.actor-heat-total > span:last-child {
+  position: relative;
+}
+.actor-heatmap tfoot th,
+.actor-heatmap tfoot td {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.actor-heat-sum {
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+}
+.actor-heat-grand {
+  display: inline-block;
+  padding: 0 8px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 12px;
 }
 .actor-heat:focus-visible {
   outline: 2px solid var(--accent);
@@ -196,7 +261,7 @@
 }
 .actor-timeline {
   --when: 70px;
-  margin: 0;
+  margin: 0 0 28px;
   padding: 4px 0;
 }
 /* The whole row opens the attack, so the date and dot are clickable too. */

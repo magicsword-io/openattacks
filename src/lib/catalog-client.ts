@@ -7,9 +7,15 @@ if (root) {
   );
   const list = root.querySelector<HTMLOListElement>("[data-entry-list]")!;
   const search = root.querySelector<HTMLInputElement>("input[name=q]")!;
+  // The page-size menu is not a filter, so it stays out of `selects`.
   const selects = Array.from(
-    root.querySelectorAll<HTMLSelectElement>("select"),
+    root.querySelectorAll<HTMLSelectElement>("select:not([data-page-size])"),
   );
+  const sizeSelect = root.querySelector<HTMLSelectElement>("[data-page-size]");
+  const defaultSize = Number(sizeSelect?.dataset.default) || 25;
+  const sizes = sizeSelect
+    ? Array.from(sizeSelect.options, (option) => Number(option.value))
+    : [defaultSize];
   const moreButton = root.querySelector<HTMLButtonElement>(".more-filters")!;
   const advanced = root.querySelector<HTMLElement>(".advanced-filters")!;
   const clearButton = root.querySelector<HTMLButtonElement>(".reset-filters")!;
@@ -17,7 +23,7 @@ if (root) {
   const next = root.querySelector<HTMLButtonElement>("[data-next]");
   let page = 1;
   let ascending = false;
-  const size = 10;
+  let size = defaultSize;
   const arrayFields: Record<string, string> = {
     environment: "environments",
     region: "regions",
@@ -47,6 +53,7 @@ if (root) {
     for (const select of selects)
       if (select.value) url.searchParams.set(select.name, select.value);
     if (ascending) url.searchParams.set("sort", "oldest");
+    if (size !== defaultSize) url.searchParams.set("per", String(size));
     if (page > 1) url.searchParams.set("page", String(page));
     history.replaceState(null, "", url);
   }
@@ -207,6 +214,9 @@ if (root) {
       ? Math.max(1, Math.floor(requestedPage))
       : 1;
     ascending = params.get("sort") === "oldest";
+    const requestedSize = Number(params.get("per"));
+    size = sizes.includes(requestedSize) ? requestedSize : defaultSize;
+    if (sizeSelect) sizeSelect.value = String(size);
     const hasAdvanced = selects.some(
       (select) => advanced.contains(select) && select.value,
     );
@@ -237,6 +247,11 @@ if (root) {
       render();
     }),
   );
+  sizeSelect?.addEventListener("change", () => {
+    size = Number(sizeSelect.value) || defaultSize;
+    page = 1;
+    render();
+  });
   moreButton.addEventListener("click", () => {
     advanced.hidden = !advanced.hidden;
     moreButton.setAttribute("aria-expanded", String(!advanced.hidden));

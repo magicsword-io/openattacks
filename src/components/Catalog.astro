@@ -77,8 +77,10 @@ const monthLabel = (month: string) =>
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(`${month}-01T00:00:00Z`));
+const pageSizes = [10, 25, 50, 100];
+const pageSize = 25;
 const firstPageCounts = new Map<string, number>();
-attacks.slice(0, 10).forEach((attack) => {
+attacks.slice(0, pageSize).forEach((attack) => {
   const month = attack.date_reported.slice(0, 7);
   firstPageCounts.set(month, (firstPageCounts.get(month) || 0) + 1);
 });
@@ -336,7 +338,7 @@ attacks.slice(0, 10).forEach((attack) => {
       const count = firstPageCounts.get(month) || 0;
       return (
         <>
-          {i < 10 &&
+          {i < pageSize &&
             (i === 0 || attacks[i - 1].date_reported.slice(0, 7) !== month) && (
               <li class="catalog-month" data-month-heading>
                 <h2>
@@ -408,7 +410,7 @@ attacks.slice(0, 10).forEach((attack) => {
             ]
               .join(" ")
               .toLowerCase()}
-            hidden={i >= 10}
+            hidden={i >= pageSize}
             style={`--role-color:${roles[attack.ai_role].color}`}
           >
             <article class="catalog-entry rail-entry">
@@ -488,9 +490,23 @@ attacks.slice(0, 10).forEach((attack) => {
     </button>
   </div>
   <div class="pagination">
-    <span data-page-status>
-      Showing 1–{Math.min(10, attacks.length)} of {attacks.length} entries
-    </span>
+    <div class="pagination-status">
+      <span data-page-status>
+        Showing 1–{Math.min(pageSize, attacks.length)} of {attacks.length} entries
+      </span>
+      <select
+        class="filter-select page-size"
+        data-page-size
+        data-default={pageSize}
+        aria-label="Entries per page"
+      >
+        {pageSizes.map((size) => (
+          <option value={size} selected={size === pageSize}>
+            {size} per page
+          </option>
+        ))}
+      </select>
+    </div>
     <nav class="pagination-actions" aria-label="Catalog pagination">
       <button class="page-button" data-prev aria-label="Previous page" disabled>
         ←
