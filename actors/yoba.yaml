@@ -1,0 +1,9 @@
+id: yoba
+name: Yoba
+nation: Language hint
+description: "Yoba is named by Check Point Research in \"Tricks from the Past deployed via signed ChatGPT and Claude binaries\"."
+sources:
+  - url: "https://research.checkpoint.com/2026/tricks-from-the-past-deployed-via-signed-chatgpt-and-claude-binaries/"
+    title: Tricks from the Past deployed via signed ChatGPT and Claude binaries
+linked_attacks:
+  - checkpoint-yoba-fake-ai-2026-10

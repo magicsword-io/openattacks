@@ -163,13 +163,16 @@ attack_flow:
       label: same server
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed operators"
+  actor_name: Unnamed operators
   aliases:
     - ARTEX-Harvester
-  country: Unknown
+  actors:
+    - name: Unnamed operators
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Wiz Research
+  attributed_by: Wiz
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Kubernetes Privileged Pod Created
@@ -233,3 +236,5 @@ timeline:
 linked_tools:
   - artex
   - cyberstrikeai
+tags:
+  - agentic-operations

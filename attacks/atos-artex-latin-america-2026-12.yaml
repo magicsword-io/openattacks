@@ -1,0 +1,169 @@
+id: atos-artex-latin-america-2026-12
+name: "Atos: an ARTEX cluster against organizations in Paraguay, Brazil, and Argentina"
+date_reported: "2026-12-07"
+date_activity_start: "2026-10"
+date_activity_end: "2026-11"
+researcher: Poonam Dongare
+org: Atos
+sources:
+  - url: https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america
+    title: "ARTEX operational exposure: A multi-target campaign across Latin America"
+    publisher: Atos
+  - url: https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+    title: "ARTEX Operational Exposure: A Multi-Target Campaign Across Latin America"
+    publisher: Atos
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Atos recovered ARTEX task directories, worker ids, and the framework's intents, facts, findings, and goals. Worker agents carried out the playbook. A recurring goal was AWS keys that can call Amazon Bedrock. Atos says that goal was not met in the environments it examined."
+technique_summary: "Poonam Dongare, Atos Threat Research Center, 7 December 2026, reports one ARTEX cluster on AS154177, registered to LIGHT NODE LIMITED, during October and November 2026. Three operation nodes are named. 130.94.42[.]156 was used against a national oversight body and a legislature in Paraguay. 130.94.40[.]86 was used against a Brazilian federal government entity. 130.94.108[.]151 ran three victims at once: a real-estate data platform and a funeral service in Brazil, and a telephony platform in Argentina. That host also exposed the ARTEX console on port 8787, titled in Chinese as an autonomous penetration-testing console, and Python http.server instances for task files. Atos found at least ten operation endpoints on it and tasks 4, 5, and 14 at the same time. The playbook after the foothold is database enumeration, credential discovery, privilege-escalation attempts, internal reconnaissance, and data collection. Entry varied. Atos describes unauthenticated SQL injection that reached a shell through PostgreSQL dblink and COPY TO PROGRAM, a stolen LDAP password into GitLab, a SOAP method that wrote an ASPX webshell, a file-upload check that was only probed, and an unauthenticated service that returned password hashes. On the telephony platform the operator reached a local Microsoft SQL Server on Windows and xp_cmdshell, stayed at NETWORK SERVICE, and staged GodPotato, PrintSpoofer, and EfsPotato. Atos says those attempts did not reach SYSTEM. Inveigh was staged for LLMNR, NBNS, mDNS, and SMB poisoning on a helpdesk operation that Atos describes as prepared rather than shown to have captured credentials. The operator searched database columns for credentials, tokens, AWS keys, and LLM keys, and tried the instance metadata service at 169.254.169[.]254 and metadata.google.internal. Atos says no AWS key with Amazon Bedrock permission was recovered. Other secrets were, including a Firebase service-account key and an AWS key pair from a production configuration. Atos confirms ARTEX and the shared infrastructure and says it cannot tell whether one person controlled every node, so it treats the activity as one campaign and names no actor."
+initial_access: "Public web applications: SQL injection, a SOAP file-write method, stolen GitLab credentials, and an unauthenticated user-record service. A JSP upload was probed and not confirmed."
+ai_tooling_and_models:
+  - "ARTEX, with worker agents under /root/artex/data/tasks and a console on port 8787"
+  - "Amazon Bedrock, the credential the operator searched for and did not obtain"
+other_tooling:
+  - "GodPotato, PrintSpoofer, and EfsPotato on Windows. https://github.com/BeichenDream/GodPotato https://github.com/itm4n/PrintSpoofer https://github.com/zcgonvh/EfsPotato"
+  - "Inveigh for LLMNR, NBNS, mDNS, and SMB poisoning, staged as Inveigh.ps1. https://github.com/Kevin-Robertson/Inveigh"
+  - "Python http.server on the operation nodes, and webshell-backed SQL clients named runsql.py, runsql2.py, and scanfile.py"
+victims_and_sectors: "A national oversight body and a legislature in Paraguay, a Brazilian federal government entity, a Brazilian real-estate platform, a Brazilian funeral service, an Argentine telephony platform, a federal training institution's GitLab, a Brazilian privacy SaaS, and a consumer-goods helpdesk where the toolkit was staged without captured command output."
+regions:
+  - Argentina
+  - Brazil
+  - Paraguay
+  - Multiple regions
+region_notes: "Atos places the confirmed activity in Paraguay, Brazil, and Argentina. It does not name the victims. The three 130.94 addresses are operator infrastructure on AS154177, not victim addresses."
+attribution_or_cluster: "Unattributed. Atos says the nodes share ARTEX and the infrastructure and that it cannot show one operator controlled all of them."
+scale_and_metrics: "Three operation nodes. One node ran three victims at once. At least ten endpoints on 130.94.108[.]151. Tasks 4, 5, and 14 ran together. Activity in October and November 2026."
+prevention_angle: "Alert on PostgreSQL COPY TO PROGRAM and on xp_cmdshell from an application account. Watch for new aspx and jsp files, for GodPotato, PrintSpoofer, EfsPotato, and Inveigh, and for application servers requesting 169.254.169[.]254. An exposed console on port 8787 with the ARTEX title, plus Python http.server on high ports, is operator infrastructure. Atos says the Bedrock keys were not in the data it recovered. Rotate any cloud key that was in the stolen configuration anyway."
+related_magicsword_projects: []
+source_notes: "The summary and the indicators are from the 7 December 2026 blog and the research PDF it links. This entry does not repeat the SQL statement or the MFA-ticket script. The cluster is not sophos-ctu-artex-financial-campaign-2026-11, which used 85.202.161[.]25 against financial firms in Southeast Asia. It is not the Group-IB CyberSuperMan report of 10 December 2026, which describes a South American non-bank lender, CyberStrikeAI as well as ARTEX, and a Razor template-injection foothold on a PDF-rendering pod. Atos does not use those names, those entry methods, or those addresses."
+last_reviewed: "2026-12-11"
+confidence: high
+iocs:
+  domains: []
+  ips:
+    - 130.94.42[.]156
+    - 130.94.40[.]86
+    - 130.94.108[.]151
+  hashes:
+    - a41ba6108d0c777eb865b7a6cc19599925d623d0b5ec0606336317149e93a97a
+    - e87d23ec9244eec191545e10a919a3c1e6bd626ab4495554be8e3981c501486b
+    - df59df1861d77dd7b7a0b6ae2ad0244da1fb6e0c35a995891429ddc2c744e502
+    - cc7dd1d68dc3cc41f385afd000a516145cee2284b2526ee79dfd5e72278e2a23
+    - a9e8a8b7e665e1125002cf1f098bcfef80dbb16d102ffbb3ec11a8af1c58a23f
+    - "140398579b38ab8d63d98d77538d8fdc7964751a90dcb4cb34e42597af901126"
+    - 1a45fba23ce19e74be80fbfe213f2b646812cb46ef884d7f5494e8cabe544d61
+    - bf216f2f9ccac09d0127b417d930ee4d637c1a3f312ee891651f89680a15454e
+    - 56957f38346e6732459b3d0ff2dd4010a0e37d728fc067f7cd9219ec6564f168
+    - 99fca9aba57e6650e619405e8c3b600c1227ff1a7170a6383094a65faf0edf93
+    - e8ab0c82b422a937aec2de8eba9da728cf34621b8a50a84e210bf30f091341b3
+    - 8f143ab4da11cdd19a3586022cda67fb39aa4f3995375290f5109b7f33114e1b
+    - a38270d0855d1c0f59450cdff8a7c5b81c6399196cea627856daefaa23842202
+    - b03f219e88f80637219f478468e9d68a46d2d7b1873af5e5f08f0975d21c6485
+    - 6f8552e2b576e4efcb9e4a608b9f1f53a849e2f6ed83afbd65a7ceece8e60d3b
+    - 71fb8952f61dec15e8766ea5716f9b3b173148d848996fb23d24046699e0d98d
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Atos recovered ARTEX task directories, worker heartbeats, and the console on port 8787."
+    source_urls:
+      - https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america
+      - https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+  - id: AML.T0053
+    rationale: "Worker agents ran the SQL clients, the webshells, and the privilege-escalation tools and wrote cmd-output files."
+    source_urls:
+      - https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+  - id: AML.T0055
+    rationale: "The agents searched databases and config files for credentials, tokens, and cloud keys, and recovered a Firebase service-account key and an AWS key pair."
+    source_urls:
+      - https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+  - id: AML.T0040
+    rationale: "A recurring objective was an AWS key with permission to call Amazon Bedrock. Atos says that key was not in the data it recovered."
+    source_urls:
+      - https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america
+attack_flow:
+  nodes:
+    - id: console
+      title: ARTEX on AS154177
+      description: "130.94.108[.]151 exposed the ARTEX console on port 8787 and task files for more than one victim at a time."
+      kind: ai
+      source_urls:
+        - https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+    - id: entry
+      title: Web entry
+      description: "SQL injection through PostgreSQL COPY TO PROGRAM, a SOAP file write, stolen GitLab credentials, and an open user-record service."
+      kind: access
+      source_urls:
+        - https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+    - id: creds
+      title: Credential and Bedrock search
+      description: "Agents enumerated databases for tokens and cloud keys and probed instance metadata. Bedrock permissions were not recovered."
+      kind: execution
+      source_urls:
+        - https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america
+        - https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+    - id: privesc
+      title: Privilege tools
+      description: "GodPotato, PrintSpoofer, and EfsPotato were staged. Atos says the attempts it could see stayed below SYSTEM. Inveigh was staged against a helpdesk."
+      kind: impact
+      source_urls:
+        - https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf
+  edges:
+    - source: console
+      target: entry
+    - source: entry
+      target: creds
+    - source: creds
+      target: privesc
+category: adversary-use-of-ai
+frameworks:
+  - artex
+attribution:
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Atos
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: SQL Injection Strings In URI
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/web/webserver_generic/web_sql_injection_in_access_logs.yml
+    notes: "Matched sql injection with security-detections-mcp. Web access logs. SQL fragments in the URI. Atos records SQL injection, including a blind probe. A blind probe that does not put those strings in the URI will not match."
+  - name: PostgreSQL COPY PROGRAM Command Execution
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/execution_postgresql_copy_program_command.toml
+    notes: "Matched COPY PROGRAM with security-detections-mcp. PostgreSQL network traffic. COPY TO PROGRAM or COPY FROM PROGRAM. Atos says the Paraguay entry used COPY TO PROGRAM after dblink."
+  - name: MSSQL XPCmdshell Suspicious Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/application/mssqlserver/win_mssql_xp_cmdshell_audit_log.yml
+    notes: "Matched xp_cmdshell with security-detections-mcp. Windows SQL Server audit. xp_cmdshell execution. Atos records xp_cmdshell on the telephony platform's SQL Server."
+  - name: HackTool - Inveigh Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_inveigh.yml
+    notes: "Matched Inveigh with security-detections-mcp. Windows process creation for Inveigh. Atos says Inveigh.ps1 was staged for a helpdesk operation and that the capture had no command output."
+  - name: Windows Potato Privilege Escalation Tool Execution
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_potato_privilege_escalation_tool_execution.yml
+    notes: "Matched Potato with security-detections-mcp. Windows. Potato tool names, including GodPotato. Atos also staged PrintSpoofer and EfsPotato. A staged file that is never executed will not match a process rule."
+  - name: ARTEX task paths and the Bedrock search
+    format: guidance
+    notes: "security-detections-mcp searches for dblink, Inveigh, and sql injection did not return a rule for /root/artex/data/tasks, the console title, port 8787, or a SQL query that looks for Bedrock keys. dblink had no hit. Hunt those paths and the three defanged addresses directly."
+timeline:
+  first_seen: "2026-10"
+  last_updated: "2026-12-07"
+  updates:
+    - date: "2026-10"
+      source: Atos Threat Research Center
+      summary: "Atos dates the cluster to October and November 2026 and does not publish a first day."
+    - date: "2026-11"
+      source: Atos Threat Research Center
+      summary: "A console snippet was captured in mid-November and later went offline."
+    - date: "2026-12-07"
+      source: Atos Threat Research Center
+      summary: "Poonam Dongare publishes the blog and the research PDF, names no actor, and lists the three nodes and the file hashes."
+linked_tools:
+  - artex

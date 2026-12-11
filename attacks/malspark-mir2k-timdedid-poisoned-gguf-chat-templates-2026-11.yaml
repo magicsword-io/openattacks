@@ -54,11 +54,14 @@ source_notes: "Model behavior, the 27 November counts, hashes and technoarteng[.
 last_reviewed: "2026-11-30"
 category: attacks-on-ai
 attribution:
-  actor_name: "Unattributed Hugging Face accounts Mir2k and timdedid"
-  country: Unknown
+  actor_name: Unattributed Hugging Face accounts Mir2k and timdedid
+  actors:
+    - name: Unattributed Hugging Face accounts Mir2k and timdedid
+  nation: Unattributed
   motivation: cybercrime
   attributed_by: Malspark
   confidence: low
+  basis: named-actor
 ai_involvement_confidence: confirmed
 confidence: high
 detections:

@@ -36,10 +36,11 @@ source_notes: "Two GitHub Security Advisories (GHSA-7w94-79vh-5mr2 for <1.9.0, G
 category: attacks-on-ai
 attribution:
   actor_name: Multiple opportunistic attackers
-  country: Multiple (27 countries)
+  nation: Other
   motivation: financially-motivated
-  attributed_by: Previdian, VulnCheck
+  attributed_by: Previdian; VulnCheck
   confidence: high
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Monitor MCP server API endpoints
@@ -105,3 +106,5 @@ attack_flow:
       target: trigger
     - source: trigger
       target: rce
+tags:
+  - vuln-discovery-exploit

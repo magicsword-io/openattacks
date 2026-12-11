@@ -31,3 +31,13 @@ tags:
   - recon-osint
 category: adversary-use-of-ai
 ai_involvement_confidence: confirmed
+attribution:
+  actor_name: TAT26-12
+  actors:
+    - name: TAT26-12
+      id: tat26-12
+  nation: Language hint
+  nation_hint: Spanish-language
+  attributed_by: Dragos
+  confidence: low
+  basis: named-actor

@@ -69,6 +69,12 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: ScopeCreep (OpenAI designation)
+  actors:
+    - name: ScopeCreep (OpenAI designation)
+      id: scopecreep
+  nation: Unattributed
+  attributed_by: OpenAI
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators

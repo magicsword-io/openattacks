@@ -123,10 +123,14 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: FakeGit
-  country: Unknown
+  actors:
+    - name: FakeGit
+      id: fakegit
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: Island
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential Browser Data Stealing
@@ -149,3 +153,5 @@ timeline:
     - date: "2026-10-30"
       source: Island
       summary: Initial discovery and analysis
+tags:
+  - ai-supply-chain

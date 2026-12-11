@@ -30,6 +30,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: DPRK IT workers
+  actors:
+    - name: DPRK IT workers
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: Republic of Korea Ministry of Foreign Affairs
+  basis: named-actor
 ai_involvement_confidence: confirmed

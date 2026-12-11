@@ -1,0 +1,9 @@
+id: storm-2077
+name: Storm-2077
+description: Storm-2077 is named by Microsoft Threat Intelligence.
+sources:
+  - url: "https://microsoft.com/en-us/security/blog/2024/11/22/microsoft-shares-latest-intelligence-on-north-korean-and-chinese-threat-actors-at-cyberwarcon"
+    publisher: Microsoft Threat Intelligence
+  - url: "https://thehackernews.com/2024/11/north-korean-hackers-steal-10m-with-ai.html"
+linked_attacks:
+  - microsoft-north-korean-it-workers-use-2024-11

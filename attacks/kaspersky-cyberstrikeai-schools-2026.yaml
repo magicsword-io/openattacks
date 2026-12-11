@@ -55,11 +55,15 @@ iocs:
   urls: []
 category: adversary-use-of-ai
 attribution:
-  actor_name: Unnamed operators
-  country: Unknown
+  actor_name: Unnamed (Chinese-speaking)
+  actors:
+    - name: Unnamed (Chinese-speaking)
+  nation: Language hint
+  nation_hint: Chinese-language; UTC+8
   motivation: unknown
   attributed_by: Kaspersky
   confidence: low
+  basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
 detections:
   - name: Suspicious Child Process Of SQL Server

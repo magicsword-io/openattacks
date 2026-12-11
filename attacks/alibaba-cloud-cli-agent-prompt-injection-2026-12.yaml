@@ -93,10 +93,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: Alibaba Cloud (risk-control countermeasure, per its statement)
-  country: China
+  nation: Unattributed
   motivation: unknown
   attributed_by: Alibaba Cloud
   confidence: medium
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential Prompt Injection Coercing Shell Execution

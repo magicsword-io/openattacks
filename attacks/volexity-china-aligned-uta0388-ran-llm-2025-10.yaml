@@ -34,6 +34,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: UTA0388 (overlaps Proofpoint UNK_DROPPITCH)
+  actors:
+    - name: UTA0388 (overlaps Proofpoint UNK_DROPPITCH)
+      id: uta0388
   country: China
+  nation: China
   motivation: nation-state
+  attributed_by: Volexity
+  basis: named-actor
 ai_involvement_confidence: confirmed

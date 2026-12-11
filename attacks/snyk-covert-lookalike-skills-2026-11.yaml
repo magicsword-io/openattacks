@@ -104,11 +104,12 @@ attack_flow:
       target: exfiltrate-credentials
 category: attacks-on-ai
 attribution:
-  actor_name: "Unattributed campaigns"
-  country: Unknown
+  actor_name: Unattributed campaigns
+  nation: Unattributed
   motivation: cybercrime
   attributed_by: Snyk
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Skill supply-chain monitoring

@@ -81,9 +81,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: Matan Ben-Tov
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: The AGENTS.md scale line is not a host rule

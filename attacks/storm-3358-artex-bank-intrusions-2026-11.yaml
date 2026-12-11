@@ -124,10 +124,15 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-3358
+  actors:
+    - name: Storm-3358
+      id: storm-3358
   country: Cambodia
+  nation: Other
   motivation: financially-motivated
   attributed_by: Microsoft Threat Intelligence
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Linux Webshell Indicators

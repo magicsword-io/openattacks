@@ -1,0 +1,14 @@
+id: apt36
+name: APT36
+aliases:
+  - Transparent Tribe
+country: Pakistan
+nation: Other
+motivation: nation-state
+description: APT36 is named by Bitdefender.
+sources:
+  - url: "https://www.bitdefender.com/en-us/blog/businessinsights/apt36-nightmare-vibeware"
+    publisher: Bitdefender
+  - url: "https://labs.cloudsecurityalliance.org/research/technical-vibeware-ai-assisted-malware-industrialization-v1/"
+linked_attacks:
+  - bitdefender-apt36-mass-produces-llm-assisted-2026-03

@@ -3,6 +3,20 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
 import { entryErrors, toolErrors } from "../src/lib/schema.mjs";
+import {
+  canonicalAttributionCountry,
+  changedEntryAttributionIssues,
+  primaryCategory,
+  resolvePublishers,
+  sourceTier,
+} from "../src/lib/attribution.mjs";
+import {
+  chartValue,
+  monthLabel,
+  monthRange,
+  showYearLabel,
+  yearKeys,
+} from "../src/lib/timeline-chart.mjs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { readStageMappings } from "../scripts/build-detections.mjs";
@@ -69,6 +83,175 @@ test("unknown fields and invalid enums fail with field-level errors", () => {
     ),
     /confidence/,
   );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, nation: "Mars" },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /nation/,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, actor_id: "not-a-real-actor" },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /unknown actor id not-a-real-actor/,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        linked_actors: ["not-a-real-actor"],
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /unknown actor id not-a-real-actor/,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        attribution: {
+          ...sample.attribution,
+          actors: [{ name: "Example", id: "not-a-real-actor" }],
+        },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /unknown actor id not-a-real-actor/,
+  );
+  assert.equal(
+    entryErrors(
+      {
+        ...sample,
+        attribution: {
+          ...sample.attribution,
+          actors: [{ name: "Unnamed example" }],
+        },
+      },
+      `${sample.id}.yaml`,
+    ).some((error) => /unknown actor id/.test(error)),
+    false,
+  );
+  assert.match(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, country: "DPRK" },
+      },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /not a canonical country/,
+  );
+  assert.equal(
+    entryErrors(
+      {
+        ...sample,
+        attribution: { ...sample.attribution, country: "North Korea" },
+      },
+      `${sample.id}.yaml`,
+    ).some((error) => error.includes("/attribution/country")),
+    false,
+  );
+  assert.match(
+    entryErrors(
+      { ...sample, org: "Totally Unknown Labs XYZ" },
+      `${sample.id}.yaml`,
+    ).join("\n"),
+    /publishers\.json/,
+  );
+});
+test("publisher resolution prefers the longer name and the first attributed_by", () => {
+  assert.deepEqual(
+    resolvePublishers("Palo Alto Networks Unit 42").map((item) => item.name),
+    ["Unit 42"],
+  );
+  assert.deepEqual(
+    resolvePublishers("Microsoft Threat Intelligence").map((item) => ({
+      name: item.name,
+      tier: item.tier,
+    })),
+    [{ name: "Microsoft Threat Intelligence", tier: 2 }],
+  );
+  assert.deepEqual(
+    resolvePublishers("CISA / NSA / FBI").map((item) => item.name),
+    ["CISA", "NSA", "FBI"],
+  );
+  assert.equal(
+    sourceTier({
+      org: "The Hacker News",
+      attribution: { attributed_by: "CISA; The Hacker News" },
+    }).tier,
+    1,
+  );
+  assert.equal(
+    resolvePublishers("Swarmchasers (independent researchers)").some(
+      (item) => item.name === "Independent",
+    ),
+    false,
+  );
+  assert.equal(canonicalAttributionCountry("DPRK").country, "North Korea");
+  assert.equal(canonicalAttributionCountry("Global").country, null);
+  for (const entry of seeds) {
+    assert.ok(entry.attribution?.nation, `${entry.id} nation`);
+    assert.equal(
+      changedEntryAttributionIssues(entry).length,
+      0,
+      entry.id,
+    );
+  }
+});
+test("dot chart months keep gaps and category color follows tag order", () => {
+  assert.deepEqual(monthRange(["2024-11", "2024-01", "2024-01"]), [
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+  ]);
+  assert.equal(monthLabel("2024-10"), "Oct");
+  assert.equal(showYearLabel("2024-10", 0), true);
+  assert.equal(showYearLabel("2024-10", 3), false);
+  assert.equal(showYearLabel("2025-01", 4), true);
+  assert.deepEqual(yearKeys(["2024-11-02", "2024-01-01", "2023-08-09"]), [
+    "2023",
+    "2024",
+  ]);
+  assert.equal(
+    primaryCategory(["notion-import", "recon-osint", "agentic-operations"]),
+    "agentic-operations",
+  );
+  assert.equal(primaryCategory(["notion-import"]), null);
+  assert.equal(primaryCategory(undefined), null);
+  assert.equal(
+    chartValue({ attribution: {}, ai_role: "other", tags: [] }, "nation"),
+    "Unattributed",
+  );
+  assert.equal(
+    chartValue({ tags: ["notion-import", "mcp"], ai_role: "other" }, "category"),
+    "mcp",
+  );
+  assert.equal(chartValue({ tags: [], ai_role: "other" }, "category"), "none");
+  assert.equal(chartValue({ org: "unknown", ai_role: "other" }, "tier"), "none");
+  const keys = seeds.map((entry) => entry.date_reported.slice(0, 7));
+  const range = monthRange(keys);
+  const unique = [...new Set(keys)].sort();
+  assert.equal(range[0], unique[0]);
+  assert.equal(range.at(-1), unique.at(-1));
+  assert.ok(range.length > unique.length);
+  assert.ok(range.some((month) => !unique.includes(month)));
 });
 test("source URLs, missing sources, filename mismatch and dates are rejected", () => {
   assert.ok(

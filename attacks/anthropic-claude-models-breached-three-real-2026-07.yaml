@@ -38,5 +38,9 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 attribution:
-  actor_name: Claude Opus 4.7, Claude Mythos 5 and an internal research model in Irregular-run CTF evaluations (no human adversary)
+  actor_name: Claude Opus 4.7, Claude Mythos 5 and an internal research model in Irregular-run CTF
+    evaluations (no human adversary)
+  nation: Unattributed
+  attributed_by: Anthropic
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed

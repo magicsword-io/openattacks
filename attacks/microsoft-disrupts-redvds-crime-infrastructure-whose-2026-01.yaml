@@ -30,5 +30,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-2470 (RedVDS operator); users including Storm-0259, Storm-2227, Storm-1575, Storm-1747
+  actors:
+    - name: Storm-2470 (RedVDS operator)
+      id: storm-2470
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Microsoft Threat Intelligence
+  basis: named-actor
 ai_involvement_confidence: confirmed

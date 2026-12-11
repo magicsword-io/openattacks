@@ -123,10 +123,17 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: UNC6993, Jet Night operators, D1337-KAIROS
-  country: Global
+  actors:
+    - name: UNC6993
+      id: unc6993
+    - name: Jet Night operators
+    - name: D1337-KAIROS
+      id: d1337-kairos
+  nation: Other
   motivation: financially-motivated
-  attributed_by: Google Threat Intelligence Group, Fireworks AI
+  attributed_by: Google Threat Intelligence Group; Fireworks AI
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Cloud LLM resource abuse monitoring
@@ -187,3 +194,5 @@ timeline:
     - date: "2026-11-18"
       source: CISA
       summary: "CISA adds CVE-2026-40217 to the KEV catalog. The catalog, NVD, and GHSA-wxxx-gvqv-xp7p describe the /guardrails/test_custom_code sandbox escape. GTIG's 2 November post had labeled the /key/regenerate rebind with this CVE. That rebind is pull request 27793."
+tags:
+  - vuln-discovery-exploit

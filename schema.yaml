@@ -411,7 +411,43 @@ properties:
         type: array
         items:
           type: string
+      actors:
+        type: array
+        items:
+          type: object
+          required:
+            - name
+          additionalProperties: false
+          properties:
+            name:
+              type: string
+              minLength: 1
+            id:
+              type: string
+              pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+            aliases:
+              type: array
+              items:
+                type: string
+                minLength: 1
       country:
+        type:
+          - string
+          - "null"
+      nation:
+        type:
+          - string
+          - "null"
+        enum:
+          - China
+          - North Korea
+          - Russia
+          - Iran
+          - Other
+          - Language hint
+          - Unattributed
+          - null
+      nation_hint:
         type:
           - string
           - "null"
@@ -438,6 +474,17 @@ properties:
           - high
           - medium
           - low
+          - null
+      basis:
+        type:
+          - string
+          - "null"
+        enum:
+          - named-actor
+          - cluster
+          - language-or-timezone-hint
+          - no-attribution
+          - no-human-adversary
           - null
   ai_involvement_confidence:
     type:

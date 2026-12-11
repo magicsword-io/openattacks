@@ -1,0 +1,8 @@
+id: iron-sable
+name: IRON SABLE
+description: "IRON SABLE is named by CrowdStrike in \"CrowdStrike: Uncovers New Agentic AI Campaigns\"."
+sources:
+  - url: "https://www.crowdstrike.com/en-us/blog/crowdstrike-uncovers-new-agentic-ai-campaigns/"
+    title: "CrowdStrike: Uncovers New Agentic AI Campaigns"
+linked_attacks:
+  - crowdstrike-four-claude-actors-2026-10

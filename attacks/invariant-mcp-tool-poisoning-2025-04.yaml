@@ -72,3 +72,7 @@ atlas_techniques:
   - id: AML.T0086
     rationale: The demonstrations exfiltrate through tool arguments or redirected tools.
     source_urls: *a1
+attribution:
+  nation: Unattributed
+  attributed_by: Invariant Labs
+  basis: no-attribution

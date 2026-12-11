@@ -12,7 +12,7 @@ import { entryErrors } from "../src/lib/schema.mjs";
 const row = (overrides = {}) => ({
   Headline: "Vendor: actor ran AI agents against banks",
   Summary: "An actor used AI agents to breach several banks.",
-  Source: "Example Research",
+  Source: "CrowdStrike",
   URL: "https://example.org/report",
   "Other coverage":
     "https://news.example.com/a, not-a-url, https://example.org/report/",

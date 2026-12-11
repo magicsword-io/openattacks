@@ -32,3 +32,7 @@ tags:
   - phishing-social-eng
 category: adversary-use-of-ai
 ai_involvement_confidence: confirmed
+attribution:
+  nation: Unattributed
+  attributed_by: FBI
+  basis: no-attribution

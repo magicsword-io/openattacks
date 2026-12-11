@@ -1,0 +1,20 @@
+id: ref8801
+name: REF8801
+nation: Unattributed
+motivation: unknown
+description: "REF8801 is named by Elastic Security Labs in \"Auditing the auditor, unmasking Apex Accelerator\"."
+sources:
+  - url: "https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages"
+    title: Auditing the auditor, unmasking Apex Accelerator
+    publisher: Elastic Security Labs
+  - url: "https://corgea.com/research/apex-accelerator-ref8801-npm-ai-agent-hijack-october-2026"
+    title: "Apex Accelerator's npm tools rerouted AI agent traffic and dropped CloudSyncD and a Telegram stealer (REF8801)"
+    publisher: Corgea
+  - url: "https://github.com/advisories/GHSA-pg98-9cmp-wcf5"
+    title: "Malware in @apexacc/cli"
+    publisher: GitHub Advisory Database
+  - url: "https://github.com/advisories/GHSA-r68v-jq2f-qcf8"
+    title: "Malware in @apexscore/cli"
+    publisher: GitHub Advisory Database
+linked_attacks:
+  - apex-accelerator-ref8801-2026-10

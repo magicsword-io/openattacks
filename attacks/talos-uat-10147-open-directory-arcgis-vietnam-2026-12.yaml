@@ -1,0 +1,95 @@
+id: talos-uat-10147-open-directory-arcgis-vietnam-2026-12
+name: "Talos: UAT-10147 open directory shows AI-assisted scanning of 650,000 systems and an ArcGIS attack on a Vietnamese government server"
+date_reported: "2026-12-03"
+date_activity_start: null
+date_activity_end: null
+researcher: Joey Chen
+org: Cisco Talos
+sources:
+  - url: https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/
+    title: "Countering AI with AI: Reconstructing UAT-10147's observed operational attack chain"
+    publisher: Cisco Talos
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: llm_generated_malware
+ai_role_detail: "Talos assessed 209 of 6,360 files on the actor's exposed server as AI-created, including exploit scripts, and found the actor used AI to generate 13 rate-limit evasion strategies against a CAPTCHA-protected OAuth endpoint. Four ArcGIS attack scripts were created within 15 minutes with target-specific changes, consistent with AI-assisted development."
+technique_summary: "Cisco Talos (Joey Chen, 3 December 2026) analyzed 6,360 files (about 15 GB) from an exposed UAT-10147 open-directory C2 server, following its August 2026 report on the group's AI-assisted tooling. The files held target lists, exploit scripts, public PoCs, password dictionaries, execution logs, packet captures, web shells and privilege escalation tools covering 656,857 network targets, 20,427 of high interest, mostly in Asia-Pacific. Mass testing covered WordPress, ThinkPHP, Redis, Webmin, CyberPanel, cPanel and WHM, including CVE-2024-51567 against 13,028 IPs and CVE-2024-4577 against 200,000 Masscan results from a Chinese hosting provider. WordPress campaigns hit Japanese e-commerce sites and Vietnamese sites with 12 plugin n-days such as CVE-2024-28000 and CVE-2024-44000. Against a Vietnamese government server, the actor brute-forced an OAuth2 token endpoint with 22 organization-specific passwords across four admin accounts using 13 AI-generated rate-limit strategies, tested JWT secret brute force and alg:none forgery, SMTP reset hijacking, mass assignment, MSSQL xp_cmdshell, Newtonsoft.Json deserialization and XXE against a management API, recovered Angular source maps and tried to upload an ASPX web shell, then ran four ArcGIS scripts (arcgis_attack.py first) for Portal and Server recon, PrintingTools SSRF, Zip Slip uploads and FeatureServer abuse. An RSA key recovery attempt failed. Talos found extensive scanning but limited evidence of successful compromise. Talos used an LLM-assisted forensic workflow to process the data."
+initial_access: "Mass exploitation of internet-facing web applications with n-day exploits, credential attacks and web shell uploads."
+ai_tooling_and_models:
+  - "AI-generated exploit and attack scripts (209 files assessed as AI-created)"
+  - "AI-generated rate-limit and CAPTCHA evasion strategies"
+other_tooling:
+  - "Masscan target lists"
+  - "ASPX web shells"
+  - "arcgis_attack.py and three follow-on ArcGIS scripts"
+  - "cyberpanel_exploit.py, php_cgi_scan.py, exploit_lscache.py"
+victims_and_sectors: "A Vietnamese government organization, Japanese e-commerce WordPress sites, Vietnamese WordPress sites and hosting provider customers."
+regions:
+  - Vietnam
+  - Japan
+  - Asia
+region_notes: "Talos says much of the scanning focused on the Asia-Pacific region."
+attribution_or_cluster: UAT-10147 (Cisco Talos cluster).
+scale_and_metrics: "6,360 files, 209 assessed as AI-created, 656,857 targets, 20,427 high-interest targets, 13,028 IPs tested for CVE-2024-51567, 200,000 for CVE-2024-4577. Limited confirmed compromise."
+prevention_angle: "Patch internet-facing WordPress plugins, CyberPanel, PHP-CGI and ArcGIS Enterprise, lock down ArcGIS upload and PrintingTools endpoints, enforce MFA and lockout on OAuth token endpoints, and block ASPX uploads to web roots."
+related_magicsword_projects: []
+source_notes: "All details are from the Talos post. Related entry: uat-10147-pentestgpt-seo-fraud-2026-08 (Talos, August 2026)."
+last_reviewed: "2026-12-03"
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+attack_flow:
+  nodes:
+    - id: scan
+      title: Mass scanning of 656,857 targets
+      description: "Masscan lists and AI-assisted scripts test n-days across WordPress, CyberPanel, PHP-CGI and more."
+      kind: access
+      source_urls:
+        - https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/
+    - id: portal
+      title: Credential and API attacks on a government portal
+      description: "OAuth brute force with AI-generated rate-limit strategies, JWT forgery, xp_cmdshell and XXE attempts, and an ASPX web shell upload."
+      kind: ai
+      source_urls:
+        - https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/
+    - id: arcgis
+      title: Four ArcGIS scripts in 15 minutes
+      description: "Recon, SSRF, Zip Slip uploads and FeatureServer abuse against ArcGIS, revised quickly between scripts."
+      kind: ai
+      source_urls:
+        - https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/
+  edges:
+    - source: scan
+      target: portal
+    - source: portal
+      target: arcgis
+category: adversary-use-of-ai
+attribution:
+  actor_name: UAT-10147
+  actors:
+    - name: UAT-10147
+      id: uat-10147
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Cisco Talos
+  basis: named-actor
+  confidence: high
+ai_involvement_confidence: vendor-asserted
+detections: []
+timeline:
+  first_seen: null
+  last_updated: "2026-12-03"
+  updates:
+    - date: 2026-08
+      source: Cisco Talos
+      summary: "First Talos report on UAT-10147 AI-assisted tooling."
+    - date: "2026-12-03"
+      source: Cisco Talos
+      summary: "Talos publishes the open-directory reconstruction."
+linked_tools: []

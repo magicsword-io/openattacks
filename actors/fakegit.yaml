@@ -1,0 +1,11 @@
+id: fakegit
+name: FakeGit
+nation: Unattributed
+motivation: financially-motivated
+description: "FakeGit is named by Island in \"Island: FakeGit 'Agentbaiting' Campaign Targets AI Agent Recommendations\"."
+sources:
+  - url: "https://www.island.io/blog/agentbaiting-how-800-fake-ai-skills-and-mcp-servers-delivered-malware"
+    title: "Island: FakeGit 'Agentbaiting' Campaign Targets AI Agent Recommendations"
+    publisher: Island
+linked_attacks:
+  - fakegit-agentbaiting-island-2026-10

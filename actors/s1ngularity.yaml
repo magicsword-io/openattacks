@@ -1,0 +1,15 @@
+id: s1ngularity
+name: s1ngularity
+nation: Unattributed
+description: "s1ngularity is named by Wiz; Nx in \"Wiz: s1ngularity Supply Chain Attack\"."
+sources:
+  - url: "https://www.wiz.io/blog/s1ngularity-supply-chain-attack"
+    title: "Wiz: s1ngularity Supply Chain Attack"
+  - url: "https://www.wiz.io/blog/s1ngularitys-aftermath"
+    title: "Wiz: s1ngularity's Aftermath"
+  - url: "https://nx.dev/blog/s1ngularity-postmortem"
+    title: "Nx: s1ngularity Postmortem"
+  - url: "https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/"
+    title: "Snyk: Weaponizing AI Coding Agents for Malware in Nx"
+linked_attacks:
+  - s1ngularity-nx-ai-cli-2025-08

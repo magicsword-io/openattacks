@@ -1,0 +1,13 @@
+id: godfather-tech
+name: Godfather Tech
+aliases:
+  - "教父科技"
+nation: Language hint
+motivation: financially-motivated
+description: "Chinese-speaking Telegram seller using the name 教父科技 (Godfather Tech)."
+sources:
+  - url: "https://www.cloudsek.com/blog/182-banks-38-crypto-platforms-one-toolkit-the-godfather-tech-android-fraud-arsenal"
+    title: "182 Banks, 38 Crypto Platforms, One Toolkit: The Godfather Tech Android Fraud Arsenal"
+    publisher: CloudSEK
+linked_attacks:
+  - cloudsek-godfather-tech-android-llm-fraud-kit-2026-11

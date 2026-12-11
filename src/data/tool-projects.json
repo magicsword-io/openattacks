@@ -40,6 +40,15 @@
       ]
     },
     {
+      "name": "AntSword",
+      "url": "https://github.com/AntSwordProject/antSword",
+      "aliases": ["AntSword"],
+      "source_urls": [
+        "https://github.com/AntSwordProject/antSword",
+        "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+      ]
+    },
+    {
       "name": "ARTEX",
       "url": "https://github.com/RuoJi6/ARTEX",
       "aliases": ["ARTEX"],
@@ -118,6 +127,15 @@
       "source_urls": ["https://github.com/openai/codex"]
     },
     {
+      "name": "ComfyUI",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "aliases": ["ComfyUI"],
+      "source_urls": [
+        "https://github.com/comfyanonymous/ComfyUI",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
+    },
+    {
       "name": "Cursor",
       "url": "https://cursor.com/",
       "aliases": ["Cursor", "Cursor IDE"]
@@ -126,7 +144,7 @@
       "name": "CyberStrikeAI",
       "url": "https://github.com/AIPentest/CyberStrikeAI",
       "aliases": ["CyberStrikeAI"],
-      "note": "Ed1s0nZ/CyberStrikeAI redirects here. CyberStrikeAI/CyberStrikeAI returned HTTP 404 on 2026-11-23. aipentest/cyberstrikeai is the same repository.",
+      "note": "Ed1s0nZ/CyberStrikeAI, AIPentest/CyberStrikeAI, and aipentest/cyberstrikeai each returned HTTP 404 on 2026-12-09. CyberStrikeAI/CyberStrikeAI returned HTTP 404 on 2026-11-23. ThreatBook said it removed the open-source repository.",
       "source_urls": [
         "https://github.com/AIPentest/CyberStrikeAI",
         "https://github.com/Ed1s0nZ/CyberStrikeAI",
@@ -157,6 +175,15 @@
       "name": "Docker Engine (Moby)",
       "url": "https://github.com/moby/moby",
       "aliases": ["Docker"]
+    },
+    {
+      "name": "EfsPotato",
+      "url": "https://github.com/zcgonvh/EfsPotato",
+      "aliases": ["EfsPotato"],
+      "source_urls": [
+        "https://github.com/zcgonvh/EfsPotato",
+        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
+      ]
     },
     {
       "name": "ffuf",
@@ -223,6 +250,15 @@
       "aliases": ["Go"]
     },
     {
+      "name": "GodPotato",
+      "url": "https://github.com/BeichenDream/GodPotato",
+      "aliases": ["GodPotato"],
+      "source_urls": [
+        "https://github.com/BeichenDream/GodPotato",
+        "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+      ]
+    },
+    {
       "name": "gpt-5-mini",
       "url": "https://platform.openai.com/docs/models/gpt-5-mini",
       "aliases": ["gpt-5-mini"],
@@ -232,6 +268,15 @@
       "name": "gpt-oss",
       "url": "https://github.com/openai/gpt-oss",
       "aliases": ["gpt-oss:20b"]
+    },
+    {
+      "name": "Gradio",
+      "url": "https://github.com/gradio-app/gradio",
+      "aliases": ["Gradio"],
+      "source_urls": [
+        "https://github.com/gradio-app/gradio",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
     },
     {
       "name": "Grok",
@@ -265,6 +310,15 @@
       "name": "Impacket",
       "url": "https://github.com/fortra/impacket",
       "aliases": ["Impacket"]
+    },
+    {
+      "name": "Inveigh",
+      "url": "https://github.com/Kevin-Robertson/Inveigh",
+      "aliases": ["Inveigh"],
+      "source_urls": [
+        "https://github.com/Kevin-Robertson/Inveigh",
+        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
+      ]
     },
     {
       "name": "Kimi K2",
@@ -364,6 +418,15 @@
       "aliases": ["npm open", "npm open@10.1.2", "open()"]
     },
     {
+      "name": "Open WebUI",
+      "url": "https://github.com/open-webui/open-webui",
+      "aliases": ["Open WebUI"],
+      "source_urls": [
+        "https://github.com/open-webui/open-webui",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
+    },
+    {
       "name": "OpenCode",
       "url": "https://github.com/anomalyco/opencode",
       "aliases": ["opencode", "opencode-ai"]
@@ -428,6 +491,15 @@
       "aliases": ["PowerShell"]
     },
     {
+      "name": "PrintSpoofer",
+      "url": "https://github.com/itm4n/PrintSpoofer",
+      "aliases": ["PrintSpoofer"],
+      "source_urls": [
+        "https://github.com/itm4n/PrintSpoofer",
+        "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+      ]
+    },
+    {
       "name": "PyInstaller",
       "url": "https://github.com/pyinstaller/pyinstaller",
       "aliases": ["PyInstaller"]
@@ -485,6 +557,26 @@
       "name": "webhook.site",
       "url": "https://github.com/webhooksite/webhook.site",
       "aliases": ["webhook.site"]
+    },
+    {
+      "name": "weex-mcp",
+      "url": "https://github.com/weex-labs/weex-mcp",
+      "aliases": ["weex-mcp"],
+      "note": "Impersonated project. The PyPI package weex-mcp is not this repository. kam193 describes dependency confusion against a project that was not published to PyPI, and the OSV record references this repository.",
+      "source_urls": [
+        "https://github.com/weex-labs/weex-mcp",
+        "https://osv.dev/vulnerability/MAL-2026-21600",
+        "https://bad-packages.kam193.eu/pypi/package/weex-mcp/"
+      ]
+    },
+    {
+      "name": "XMRig",
+      "url": "https://github.com/xmrig/xmrig",
+      "aliases": ["XMRig"],
+      "source_urls": [
+        "https://github.com/xmrig/xmrig",
+        "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+      ]
     }
   ]
 }

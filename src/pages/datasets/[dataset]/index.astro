@@ -1,0 +1,43 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import DatasetExplorer from "../../../components/datasets/DatasetExplorer.astro";
+import DatasetPills from "../../../components/datasets/DatasetPills.astro";
+import DatasetSummary from "../../../components/datasets/DatasetSummary.astro";
+import { compactCount } from "../../../lib/datasets/dataset-format";
+import { href } from "../../../lib/catalog";
+import {
+  caseStudyLabel,
+  datasets,
+  type DatasetConfig,
+} from "../../../lib/datasets/registry";
+import "../../../styles/datasets.css";
+
+export function getStaticPaths() {
+  return datasets.map((dataset) => ({
+    params: { dataset: dataset.id },
+    props: { dataset },
+  }));
+}
+
+interface Props {
+  dataset: DatasetConfig;
+}
+const { dataset } = Astro.props;
+---
+
+<Layout
+  title={`${dataset.name} — OpenAttacks Datasets`}
+  description={`${caseStudyLabel(dataset)}: search ${compactCount(dataset.stats.events)} events from ${dataset.name}. ${dataset.summary}`}
+  active="datasets"
+>
+  <div class="container dataset-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={href("datasets/")}>Datasets</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{dataset.name}</span>
+    </nav>
+    <DatasetPills active={dataset.id} />
+    <DatasetSummary dataset={dataset} />
+    <DatasetExplorer dataset={dataset} />
+  </div>
+</Layout>

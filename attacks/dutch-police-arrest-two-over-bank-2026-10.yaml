@@ -31,5 +31,11 @@ tags:
   - fraud-it-worker-schemes
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed Dutch fraud group (two suspects arrested)
+  actors:
+    - name: Unnamed Dutch fraud group (two suspects arrested)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Politie
+  basis: cluster
 ai_involvement_confidence: confirmed

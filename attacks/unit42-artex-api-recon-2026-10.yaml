@@ -98,11 +98,14 @@ attack_flow:
       target: data-write
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed ARTEX operators; Microsoft tracks related activity as Storm-0940"
-  country: Unknown
+  actor_name: Unnamed ARTEX operators
+  actors:
+    - name: Unnamed ARTEX operators
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "Unit 42, Microsoft"
+  attributed_by: Unit 42; Microsoft
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: ARTEX API hallmarks

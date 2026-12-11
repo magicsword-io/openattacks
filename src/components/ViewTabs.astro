@@ -3,22 +3,17 @@ import { href, formatDate } from "../lib/catalog";
 import { siteUpdated } from "../lib/site-updated";
 import Icon from "./Icon.astro";
 const { active = "catalog", compact = false } = Astro.props;
+// The catalog list is the timeline now. The chart page at /timeline/ lights
+// the same tab.
+const listActive = active === "catalog" || active === "timeline";
 ---
 
 <div class:list={["catalog-toolbar", { "catalog-toolbar-compact": compact }]}>
   <nav class="view-tabs" aria-label="Catalog views">
     <a
-      class:list={{ active: active === "catalog" }}
+      class:list={{ active: listActive }}
       aria-current={active === "catalog" ? "page" : undefined}
       href={href()}
-    >
-      <Icon name="list" size={14} />
-      List
-    </a>
-    <a
-      class:list={{ active: active === "timeline" }}
-      aria-current={active === "timeline" ? "page" : undefined}
-      href={href("timeline/")}
     >
       <Icon name="chart" size={14} />
       Timeline

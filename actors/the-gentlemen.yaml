@@ -1,0 +1,8 @@
+id: the-gentlemen
+name: The Gentlemen
+description: "The Gentlemen is named by SOCRadar in \"SOCRadar: INC Ransom & The Gentlemen Leverage AI for Ransomware Operations\"."
+sources:
+  - url: "https://socradar.io/blog/inc-gentlemen-ransomware-ai-infrastructure/"
+    title: "SOCRadar: INC Ransom & The Gentlemen Leverage AI for Ransomware Operations"
+linked_attacks:
+  - inc-gentlemen-ransomware-ai-2026-10

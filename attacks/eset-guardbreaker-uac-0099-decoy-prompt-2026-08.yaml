@@ -93,10 +93,15 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: UAC-0099
+  actors:
+    - name: UAC-0099
+      id: uac-0099
   country: Russia
+  nation: Russia
   motivation: nation-state
-  attributed_by: "ESET Research; CERT-UA for the group and its loaders"
+  attributed_by: ESET; CERT-UA
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Cscript/Wscript Uncommon Script Extension Execution

@@ -78,10 +78,15 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Suspected MIDNIGHT NEPTUNE
+  actors:
+    - name: Suspected MIDNIGHT NEPTUNE
+      id: suspected-midnight-neptune
   country: North Korea
+  nation: North Korea
   motivation: nation-state
   attributed_by: Google Threat Intelligence Group
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 confidence: high
 detections:
@@ -106,3 +111,5 @@ timeline:
     - date: "2026-11-16"
       source: Google Threat Intelligence Group
       summary: "GTIG describes suspected MIDNIGHT NEPTUNE intrusions against cryptocurrency organizations in North America and Europe, using SynthID recruiter images, likely LLM-authored ClickFix scripts, a .claude/settings.json change that makes Claude Code download SOMBERMEME, and GitHub PATs named after Microsoft Copilot."
+tags:
+  - phishing-social-eng

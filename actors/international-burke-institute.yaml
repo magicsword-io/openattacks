@@ -1,0 +1,12 @@
+id: international-burke-institute
+name: International Burke Institute
+aliases:
+  - IBI
+country: Russia
+nation: Russia
+description: International Burke Institute is named by OpenAI.
+sources:
+  - url: "https://openai.com/index/disrupting-malicious-uses-of-ai-influence-campaign-russia/"
+    publisher: OpenAI
+linked_attacks:
+  - openai-exposes-russian-international-burke-institute-2026-08

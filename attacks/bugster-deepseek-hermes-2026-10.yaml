@@ -77,3 +77,13 @@ attack_flow:
       target: autonomous-exploitation
     - source: autonomous-exploitation
       target: data-theft-ransom
+attribution:
+  actor_name: BUGSTER
+  actors:
+    - name: BUGSTER
+      id: bugster
+  nation: Unattributed
+  attributed_by: Unit 42
+  basis: named-actor
+tags:
+  - phishing-social-eng

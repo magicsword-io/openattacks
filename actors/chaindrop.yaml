@@ -1,0 +1,12 @@
+id: chaindrop
+name: ChainDrop
+nation: Unattributed
+motivation: financially-motivated
+description: "ChainDrop is named by Socket in \"Socket: AI Sandbox SDK Compromised in Supply Chain Attack\"."
+sources:
+  - url: "https://socket.dev/blog/tensorlake-compromise"
+    title: "Socket: AI Sandbox SDK Compromised in Supply Chain Attack"
+  - url: "https://github.com/tensorzero/tensorzero"
+    title: TensorZero - LLM Gateway for Engineering Teams
+linked_attacks:
+  - tensorlake-shai-hulud-chaindrop-2026-10

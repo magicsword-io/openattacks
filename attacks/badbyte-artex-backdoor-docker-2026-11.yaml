@@ -133,10 +133,13 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: Unknown (tomicdd/congdonglinux Docker Hub operator)
-  country: Unknown
+  actors:
+    - name: Unknown (tomicdd/congdonglinux Docker Hub operator)
+  nation: Unattributed
   motivation: cybercrime
   attributed_by: BadByte
   confidence: low
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Antivirus - Web Shell Detection Signature

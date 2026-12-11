@@ -1,0 +1,8 @@
+id: redkitten
+name: RedKitten
+description: RedKitten is named by Recorded Future Insikt Group.
+sources:
+  - url: "https://www.recordedfuture.com/research/iran-ai-asymmetric-playbook"
+    publisher: Recorded Future Insikt Group
+linked_attacks:
+  - recorded-future-ai-multiplied-irans-information-2026-07

@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-12-03",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "ARTEX, CyberStrikeAI, AntiFox and PentAGI ran on attacker infrastructure. Exposed coding agents and MCP servers are described, but Infrawatch does not name a product version the stack selector can match.",
+  "rules": []
+}

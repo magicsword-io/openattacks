@@ -1,0 +1,16 @@
+id: funksec
+name: FunkSec
+aliases:
+  - DesertStorm
+  - El_Farado
+  - Scorpion
+nation: Unattributed
+motivation: cybercrime
+description: FunkSec is named by Check Point Research.
+sources:
+  - url: "https://research.checkpoint.com/2025/funksec-alleged-top-ransomware-group-powered-by-ai/"
+    publisher: Check Point Research
+  - url: "https://thehackernews.com/2025/01/ai-driven-ransomware-funksec-targets-85.html"
+  - url: "https://securityaffairs.com/173018/cyber-crime/funksec-ransomware-was-developed-using-ai-tools.html"
+linked_attacks:
+  - check-point-funksec-new-ransomware-service-2025-01

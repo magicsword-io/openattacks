@@ -1,0 +1,6 @@
+{
+  "title": "ANY.RUN: Hermes Bot Matrix-controlled agent implant",
+  "summary": "A Russian-speaking actor turned the open-source Hermes Agent into a Matrix-controlled implant that writes MSBuild loaders when Defender quarantines payloads.",
+  "environments": ["windows", "agents"],
+  "evidence": "campaign"
+}

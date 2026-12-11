@@ -1,0 +1,18 @@
+{
+  "lure": {
+    "profile": "phishing",
+    "note": "Email lure for a fake Anthropic preview. The catalog phishing profile is a draft for a user opening a lure. It does not list these domains."
+  },
+  "screen": {
+    "profile": "unassessed",
+    "note": "The screening page runs in the browser on a sales-enablement host. No public rule in the index matches a URL fragment read."
+  },
+  "doh": {
+    "profile": "unassessed",
+    "note": "MX and TXT lookups over public DNS-over-HTTPS are made by the page, not by the organization's resolver."
+  },
+  "proxy": {
+    "profile": "unassessed",
+    "note": "The live Microsoft or Google proxy is actor infrastructure. The AiTM rules that came back are Tycoon2FA and Okta, which do not match this kit."
+  }
+}

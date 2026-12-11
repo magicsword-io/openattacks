@@ -1,0 +1,14 @@
+id: citrus
+name: Citrus
+nation: Language hint
+motivation: financially-motivated
+description: "Citrus is named by Kaspersky in \"Securelist: Citrus Ransomware - VLESS for traffic, Sn00py for encryption, and LLMs lending a hand\"."
+sources:
+  - url: "https://securelist.com/citrus-ransomware/121879/"
+    title: "Securelist: Citrus Ransomware - VLESS for traffic, Sn00py for encryption, and LLMs lending a hand"
+    publisher: Kaspersky
+  - url: "https://www.kaspersky.de/about/press-releases/neue-ransomware-gruppe-kombiniert-ki-generierte-skripte-und-datendiebstahl"
+    title: "Kaspersky press release: Citrus ransomware and AI-generated scripts"
+    publisher: Kaspersky
+linked_attacks:
+  - kaspersky-citrus-ransomware-llm-2026-11

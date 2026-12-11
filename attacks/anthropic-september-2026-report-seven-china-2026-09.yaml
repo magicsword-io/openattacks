@@ -42,6 +42,20 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 attribution:
-  actor_name: GTG-20006 (Midnight Blizzard-aligned); GTG-50014 (ShinyHunters-associated); GTG-10007; GTG-50020; Alibaba, Moonshot AI, DeepSeek, Xiaomi, Zhipu, SenseTime, MiniMax (distillation)
+  actor_name: GTG-20006 (Midnight Blizzard-aligned); GTG-50014 (ShinyHunters-associated); GTG-10007;
+    GTG-50020; Alibaba, Moonshot AI, DeepSeek, Xiaomi, Zhipu, SenseTime, MiniMax (distillation)
+  actors:
+    - name: GTG-20006 (Midnight Blizzard-aligned)
+      id: gtg-20006
+    - name: GTG-50014 (ShinyHunters-associated)
+      id: gtg-50014
+    - name: GTG-10007
+      id: gtg-10007
+    - name: GTG-50020
+      id: gtg-50020
+    - name: Alibaba, Moonshot AI, DeepSeek, Xiaomi, Zhipu, SenseTime, MiniMax (distillation)
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: Anthropic
+  basis: named-actor
 ai_involvement_confidence: confirmed

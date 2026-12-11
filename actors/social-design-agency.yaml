@@ -1,0 +1,16 @@
+id: social-design-agency
+name: Social Design Agency
+aliases:
+  - Operation Undercut
+  - SDA
+country: Russia
+nation: Russia
+motivation: nation-state
+description: Social Design Agency is named by Recorded Future Insikt Group.
+sources:
+  - url: "https://www.recordedfuture.com/research/operation-undercut-shows-multifaceted-nature-sdas-influence-operations"
+    publisher: Recorded Future Insikt Group
+  - url: "https://thehackernews.com/2024/11/ai-powered-fake-news-campaign-targets.html"
+  - url: "https://techcrunch.com/2024/12/10/elevenlabs-ai-voice-generation-very-likely-used-in-a-russian-influence-operation"
+linked_attacks:
+  - recorded-future-russias-sda-ran-operation-2024-11

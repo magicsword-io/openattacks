@@ -1,0 +1,17 @@
+id: nimbus-manticore
+name: Nimbus Manticore
+aliases:
+  - Bohrium
+  - Smoke Sandstorm
+  - TA455
+  - UNC1549
+country: Iran
+nation: Iran
+motivation: nation-state
+description: Nimbus Manticore is named by Check Point Research.
+sources:
+  - url: "https://research.checkpoint.com/2026/fast-and-furious-nimbus-manticore-operations-during-the-iranian-conflict/"
+    publisher: Check Point Research
+  - url: "https://www.securityweek.com/iranian-apt-targets-aviation-software-companies-with-updated-tools/"
+linked_attacks:
+  - check-point-irans-nimbus-manticore-used-2026-05

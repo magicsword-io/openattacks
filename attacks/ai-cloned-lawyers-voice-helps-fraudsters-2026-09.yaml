@@ -33,5 +33,11 @@ tags:
   - fraud-it-worker-schemes
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed fraud group
+  actors:
+    - name: Unnamed fraud group
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Reuters
+  basis: cluster
 ai_involvement_confidence: vendor-asserted

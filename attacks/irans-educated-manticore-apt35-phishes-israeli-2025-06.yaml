@@ -31,6 +31,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Educated Manticore (APT35, Charming Kitten overlap)
+  actors:
+    - name: Educated Manticore (APT35, Charming Kitten overlap)
+      id: educated-manticore
   country: Iran
+  nation: Iran
   motivation: nation-state
+  attributed_by: Check Point Research
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

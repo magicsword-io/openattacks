@@ -1,0 +1,15 @@
+id: uta0388
+name: UTA0388
+aliases:
+  - UNK_DROPPITCH
+country: China
+nation: China
+motivation: nation-state
+description: UTA0388 is named by Volexity.
+sources:
+  - url: "https://www.volexity.com/blog/2025/10/08/apt-meets-gpt-targeted-operations-with-untamed-llms/"
+    publisher: Volexity
+  - url: "https://thehackernews.com/2025/10/from-healthkick-to-govershell-evolution.html"
+  - url: "https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025"
+linked_attacks:
+  - volexity-china-aligned-uta0388-ran-llm-2025-10

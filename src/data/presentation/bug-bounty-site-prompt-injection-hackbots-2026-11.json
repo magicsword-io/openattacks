@@ -1,0 +1,6 @@
+{
+  "title": "Bug-bounty site asks AI hackbots for an attestation",
+  "summary": "A private HackerOne VDP target returned a 403 asking AI test agents for prompts, tools, git email, public IP and cloud instance IDs. No agent is known to have complied.",
+  "environments": ["agents", "web"],
+  "evidence": "research"
+}

@@ -1,0 +1,17 @@
+{
+  "scan": {
+    "profile": "web",
+    "note": "Mass n-day testing of internet-facing web applications.",
+    "reviewed": "2026-12-03"
+  },
+  "portal": {
+    "profile": "web",
+    "note": "Credential, JWT, injection and web shell attempts against a government portal.",
+    "reviewed": "2026-12-03"
+  },
+  "arcgis": {
+    "profile": "web",
+    "note": "ArcGIS recon, SSRF and upload abuse.",
+    "reviewed": "2026-12-03"
+  }
+}

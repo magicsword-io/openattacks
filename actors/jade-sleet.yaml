@@ -1,0 +1,9 @@
+id: jade-sleet
+name: Jade Sleet
+description: Jade Sleet is named by Microsoft Threat Intelligence.
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/"
+    publisher: Microsoft Threat Intelligence
+  - url: "https://research.checkpoint.com/2026/2nd-november-threat-intelligence-report/"
+linked_attacks:
+  - microsoft-rates-eight-north-korean-actors-2026-10

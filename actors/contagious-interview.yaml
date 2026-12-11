@@ -1,0 +1,22 @@
+id: contagious-interview
+name: Contagious Interview
+aliases:
+  - DeceptiveDevelopment
+  - Famous Chollima
+  - WaterPlum
+country: North Korea
+nation: North Korea
+motivation: nation-state
+description: Contagious Interview is named by Silent Push.
+sources:
+  - url: "https://www.eset.com/us/about/newsroom/research/eset-research-deep-dive-deceptivedevelopment-virusbulletin/"
+    publisher: ESET Research
+  - url: "https://www.ic3.gov/CSA/2026/260918.pdf"
+    publisher: "NPA Japan, NCO Japan, FBI, DC3, ASD's ACSC, BND, BfV"
+  - url: "https://www.silentpush.com/blog/contagious-interview-front-companies/"
+    publisher: Silent Push
+  - url: "https://www.theblock.co/amp/post/351960/north-korean-hackers-created-fake-us-companies-to-target-crypto-developers-report"
+linked_attacks:
+  - eset-deceptivedevelopment-fake-interview-malware-dprk-2025-09
+  - seven-agency-advisory-dprk-waterplum-poses-2026-09
+  - silent-push-dprk-contagious-interview-set-2025-04

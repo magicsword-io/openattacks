@@ -106,11 +106,14 @@ attack_flow:
       target: steal
 category: attacks-on-ai
 attribution:
-  actor_name: "Unknown game-cheat lure operator"
-  country: Unknown
+  actor_name: Unknown game-cheat lure operator
+  actors:
+    - name: Unknown game-cheat lure operator
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: JFrog Security Research
   confidence: low
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Suspicious ClickFix/FileFix Execution Pattern
@@ -157,3 +160,5 @@ timeline:
       source: JFrog Security Research
       summary: "JFrog publishes the research. Hugging Face disables the affected Spaces."
 linked_tools: []
+tags:
+  - phishing-social-eng

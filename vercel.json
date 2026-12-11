@@ -4,6 +4,12 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run check && npm run build && npm test",
   "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/datasets/:path(.*)",
+      "destination": "/api/datasets?route=:path"
+    }
+  ],
   "redirects": [
     {
       "source": "/:path(.*)",
@@ -21,6 +27,16 @@
       "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "www.openattacks.ai" }],
       "destination": "https://openattacks.ai/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/patterns",
+      "destination": "/catalog/",
+      "permanent": true
+    },
+    {
+      "source": "/patterns/",
+      "destination": "/catalog/",
       "permanent": true
     },
     {

@@ -38,7 +38,7 @@ const REQUEST_HEADERS = {
 
 // Shared by evidence-link checks and detection-rule checks. Rejects private
 // destinations before a socket is opened.
-function publicRequest(value, method) {
+function publicRequest(value, method, cookie = "") {
   const issue = sourceUrlError(value);
   if (issue) return Promise.reject(unsafe(issue));
   const url = new URL(value);
@@ -49,7 +49,9 @@ function publicRequest(value, method) {
         method,
         lookup: publicLookup,
         signal: AbortSignal.timeout(8000),
-        headers: REQUEST_HEADERS,
+        headers: cookie
+          ? { ...REQUEST_HEADERS, Cookie: cookie }
+          : REQUEST_HEADERS,
       },
       (response) => resolve(response),
     );
@@ -58,11 +60,12 @@ function publicRequest(value, method) {
   });
 }
 
-export function requestStatus(value, method) {
-  return publicRequest(value, method).then((response) => {
+export function requestStatus(value, method, cookie) {
+  return publicRequest(value, method, cookie).then((response) => {
     const result = {
       status: response.statusCode,
       location: response.headers.location,
+      cookies: response.headers["set-cookie"] || [],
     };
     // Only inspect headers; do not download or execute linked content.
     response.destroy();
@@ -81,6 +84,7 @@ export function readCappedResponse(response, maxBytes = 65536) {
       resolve({
         status: response.statusCode,
         location: response.headers.location,
+        cookies: response.headers["set-cookie"] || [],
         body: Buffer.concat(chunks).toString("utf8"),
       });
     };
@@ -100,11 +104,37 @@ export function readCappedResponse(response, maxBytes = 65536) {
 
 export function requestPublic(
   value,
-  { method = "GET", maxBytes = 65536 } = {},
+  { method = "GET", maxBytes = 65536, cookie } = {},
 ) {
-  return publicRequest(value, method).then((response) =>
+  return publicRequest(value, method, cookie).then((response) =>
     readCappedResponse(response, maxBytes),
   );
+}
+
+// Some sites set a cookie and redirect back to the same URL (Kaspersky's blog
+// does). Keep cookies per host while following redirects, and call it a loop
+// only when a URL comes back with the same cookies.
+function redirectJar() {
+  const hosts = new Map();
+  return {
+    header(url) {
+      const jar = hosts.get(new URL(url).host);
+      return jar
+        ? [...jar].map(([name, value]) => `${name}=${value}`).join("; ")
+        : "";
+    },
+    store(url, cookies = []) {
+      const host = new URL(url).host;
+      const jar = hosts.get(host) || new Map();
+      for (const cookie of cookies) {
+        const pair = cookie.split(";")[0];
+        const split = pair.indexOf("=");
+        if (split > 0)
+          jar.set(pair.slice(0, split).trim(), pair.slice(split + 1).trim());
+      }
+      if (jar.size) hosts.set(host, jar);
+    },
+  };
 }
 
 // Follow public redirects and return the final HTTP status plus a capped body.
@@ -114,14 +144,22 @@ export async function fetchPublic(
 ) {
   let current = url;
   const seen = new Set();
+  const jar = redirectJar();
   for (let hop = 0; hop <= 5; hop++) {
     const issue = sourceUrlError(current);
     if (issue) throw unsafe(issue);
     const canonical = new URL(current);
     canonical.hash = "";
-    if (seen.has(canonical.href)) throw unsafe("redirect loop");
-    seen.add(canonical.href);
-    const response = await request(canonical.href, { method: "GET", maxBytes });
+    const cookie = jar.header(canonical.href);
+    const visit = `${canonical.href}\n${cookie}`;
+    if (seen.has(visit)) throw unsafe("redirect loop");
+    seen.add(visit);
+    const response = await request(canonical.href, {
+      method: "GET",
+      maxBytes,
+      cookie,
+    });
+    jar.store(canonical.href, response.cookies);
     if (![301, 302, 303, 307, 308].includes(response.status))
       return {
         status: response.status,
@@ -145,14 +183,18 @@ export async function checkSourceUrl(
   async function follow(method) {
     let current = url;
     const seen = new Set();
+    const jar = redirectJar();
     for (let hop = 0; hop <= 5; hop++) {
       const issue = sourceUrlError(current);
       if (issue) throw unsafe(issue);
       const canonical = new URL(current);
       canonical.hash = "";
-      if (seen.has(canonical.href)) throw unsafe("redirect loop");
-      seen.add(canonical.href);
-      const response = await request(canonical.href, method);
+      const cookie = jar.header(canonical.href);
+      const visit = `${canonical.href}\n${cookie}`;
+      if (seen.has(visit)) throw unsafe("redirect loop");
+      seen.add(visit);
+      const response = await request(canonical.href, method, cookie);
+      jar.store(canonical.href, response.cookies);
       if (![301, 302, 303, 307, 308].includes(response.status))
         return response.status;
       if (!response.location) throw unsafe("redirect has no Location header");

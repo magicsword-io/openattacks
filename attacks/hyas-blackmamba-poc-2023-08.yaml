@@ -74,3 +74,9 @@ detections:
     format: guidance
     notes: Monitor for the techniques described in BlackMamba AI-synthesized
       polymorphic keylogger (PoC). Refer to sources for specific IOCs and TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: HYAS
+  basis: no-attribution
+tags:
+  - malware-tooling-dev

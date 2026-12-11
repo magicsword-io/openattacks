@@ -123,7 +123,7 @@ attack_flow:
       label: when blocked
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon"
+  actor_name: Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon
   aliases:
     - Storm-0940
     - Storm-3358
@@ -131,10 +131,23 @@ attribution:
     - Pearl Sleet
     - Crystal Typhoon
     - Salt Typhoon
-  country: Unknown
-  motivation: null
+  actors:
+    - name: Storm-0940
+      id: storm-0940
+    - name: Storm-3358
+      id: storm-3358
+    - name: Onyx Sleet
+      id: onyx-sleet
+    - name: Pearl Sleet
+      id: pearl-sleet
+    - name: Crystal Typhoon
+      id: crystal-typhoon
+    - name: Salt Typhoon
+      id: salt-typhoon
+  nation: Unattributed
   attributed_by: Microsoft Threat Intelligence
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Suspicious Command Execution via Web Server
@@ -192,3 +205,5 @@ timeline:
       summary: "James Coker reports the same Microsoft actor list."
 linked_tools:
   - artex
+tags:
+  - agentic-operations

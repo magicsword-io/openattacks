@@ -225,11 +225,16 @@ attack_flow:
       target: clickfix
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Sapphire Sleet / BlueNoroff / APT38 / UNC1069"
-  country: "North Korea"
+  actor_name: Sapphire Sleet / BlueNoroff / APT38 / UNC1069
+  actors:
+    - name: Sapphire Sleet / BlueNoroff / APT38 / UNC1069
+      id: sapphire-sleet
+  country: North Korea
+  nation: North Korea
   motivation: financially-motivated
-  attributed_by: "FBI, Arctic Wolf Labs"
+  attributed_by: FBI; Arctic Wolf
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential In-Memory Download And Compile Of Payloads
@@ -256,3 +261,5 @@ timeline:
     - date: "2026-11-12"
       source: Arctic Wolf Labs
       summary: "Arctic Wolf publishes the six-month update, generator provenance for 122 assets, the ClickFix command lines, and the high-confidence domain table."
+tags:
+  - deepfake-voice

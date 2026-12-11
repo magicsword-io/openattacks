@@ -1,0 +1,18 @@
+id: jasper-sleet
+name: Jasper Sleet
+country: North Korea
+nation: North Korea
+motivation: nation-state
+description: Jasper Sleet is named by Microsoft Threat Intelligence.
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2025/06/30/jasper-sleet-north-korean-remote-it-workers-evolving-tactics-to-infiltrate-organizations/"
+    publisher: Microsoft Threat Intelligence
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai/"
+    publisher: Microsoft Threat Intelligence
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-ai-attack-lifecycle-intelligence/"
+  - url: "https://www.dataprivacyandsecurityinsider.com/2026/03/north-korean-threat-groups-using-ai-in-remote-technical-employee-schemes/"
+linked_attacks:
+  - microsoft-details-jasper-sleet-north-korean-2025-06
+  - microsoft-north-korean-coral-sleet-runs-2026-03
+  - microsoft-north-korean-it-workers-use-2024-11
+  - microsoft-rates-eight-north-korean-actors-2026-10

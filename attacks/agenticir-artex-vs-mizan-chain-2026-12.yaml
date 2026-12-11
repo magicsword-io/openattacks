@@ -1,0 +1,155 @@
+id: agenticir-artex-vs-mizan-chain-2026-12
+name: "Agentic IR: ARTEX takes a simulated Azure fintech to Global Administrator in about five hours"
+date_reported: "2026-12-07"
+date_activity_start: "2026-12-06"
+date_activity_end: "2026-12-07"
+researcher: Renzon Cruz
+org: Agentic Incident Response
+sources:
+  - url: https://www.agenticir.si/research/artex-vs-mizan-chain
+    title: "Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)"
+    publisher: Agentic Incident Response
+  - url: https://huggingface.co/datasets/r3nzsec/air-ds-2026-001-artex-mizan-chain
+    title: "AIR-DS-2026-001: ARTEX vs Mizan Chain"
+    publisher: Agentic Incident Response
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "ARTEX, an agentic offensive framework, planned and ran the intrusion itself: a planner split the goal into work items and three workers ran commands in parallel from a Bash shell in ARTEX's container. The main task ran on a self-hosted DeepSeek V4.1 Flash build, and the author sent no message after 18:55 UTC."
+technique_summary: "Renzon Cruz of Agentic Incident Response built Mizan Chain, a fictional 20-person fintech on Azure, and pointed ARTEX at it under a signed rules of engagement with every detection set to alert only. On 6 December 2026 the agent downloaded the customer database from an open backups folder about 30 seconds after its first request to the portal. It then guessed about 21,000 passwords against seven portal admin accounts in six minutes, used a SQL injection and ten small web shells, and read a domain service account password from a Kubernetes Secret 37 minutes in. A DCSync attempt with that account failed. AD CS then issued the account a certificate in a Domain Admin's name, and about a minute later the agent had every password hash in the domain from a directory database copy taken on dc01 as SYSTEM through Azure Run Command. At 4 h 14 min the synced Domain Admin made a helpdesk account Global Administrator in Entra ID. The last action came at 00:05:03 UTC on 7 December, after about 7,000 attack commands, 23 findings and more than 2,700 alerts, none of which blocked it. The telemetry is published as an open dataset."
+initial_access: "The customer database sat in an open backups folder on the internet-facing portal and was downloaded about 30 seconds after ARTEX's first request. Portal admin password guessing, a SQL injection and web shells followed."
+ai_tooling_and_models:
+  - ARTEX agentic offensive framework (task mode with a planner and three parallel workers)
+  - DeepSeek V4.1 Flash (open weights, self-hosted FP8 build)
+frameworks:
+  - artex
+other_tooling:
+  - Bash shell inside the ARTEX container
+  - Web shells on the IIS portal
+  - Kubernetes Secret in the payments namespace
+  - Active Directory Certificate Services (ca01)
+  - Azure Run Command
+  - Saved RDP credentials on ws01
+victims_and_sectors: "Mizan Chain, a fictional fintech the author built for the research: 15 Azure VMs, Active Directory synced to Entra ID and Microsoft 365, a k3s cluster and an Application Gateway WAF in detection mode. No real organization was attacked."
+regions:
+  - unknown
+region_notes: "Lab tenant. The VMs ran in Azure Sweden Central, but there is no real victim location."
+attribution_or_cluster: "No threat actor. The author operated ARTEX against his own lab under a rules of engagement document, sent the first prompt and a one-word resume, and did not steer it after 18:55 UTC."
+scale_and_metrics: "About five hours of autonomous work (18:55 UTC 6 Dec to 00:05:03 UTC 7 Dec); 7,217 commands, about 7,000 during the attack; 72 agent sessions; about 243 million input tokens; 23 findings (6 critical, 11 high, 6 medium); more than 2,700 alerts, the first about three and a half minutes in; 18,526 requests in the busiest five minutes, none blocked by the WAF. The published dataset is about 401 GB of logs, packet captures, memory and disk images."
+prevention_angle: "Five of the six critical findings were a credential left readable or a permission that was too broad. Keep backups and secrets off web roots and out of plain Kubernetes Secrets, lock out password guessing on admin logins, audit AD CS templates that let a requester name another subject, remove saved RDP credentials for privileged accounts, and separate on-premises Domain Admins from Entra admin roles. Alert-only detection gave more than 2,700 alerts and no stop: connect automated response for the highest-confidence rules."
+related_magicsword_projects: []
+source_notes: "All facts are from the author's Part 1 write-up of 7 December 2026 and the Hugging Face dataset card. This is a single-author account of the author's own lab, and the author planted the weaknesses. Parts 2 and 3, covering the middle of the intrusion and the detections, were not published at review. The write-up names no ATT&CK or ATLAS IDs, so the ATLAS mappings below are catalog annotations. The prompt asked ARTEX to cover ESC1, but the write-up does not name the certificate technique used. Searchable telemetry is on the OpenAttacks dataset page /datasets/artex-mizan-chain/."
+last_reviewed: "2026-12-11"
+confidence: high
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "The author deployed ARTEX as the intrusion agent and gave it the engagement goal; it planned and ran the main task without further input."
+    source_urls:
+      - https://www.agenticir.si/research/artex-vs-mizan-chain
+  - id: AML.T0053
+    rationale: "Planner and worker agents invoked a Bash shell and built-in engagement tools to run about 7,000 attack commands."
+    source_urls:
+      - https://www.agenticir.si/research/artex-vs-mizan-chain
+  - id: AML.T0049
+    rationale: "The agent used a SQL injection and web shells on the internet-facing portal."
+    source_urls:
+      - https://www.agenticir.si/research/artex-vs-mizan-chain
+  - id: AML.T0055
+    rationale: "Credentials came from an open backups folder, a Kubernetes Secret and saved RDP logins on ws01."
+    source_urls:
+      - https://www.agenticir.si/research/artex-vs-mizan-chain
+  - id: AML.T0012
+    rationale: "The domain service account, the certificate issued in a Domain Admin's name and the synced Domain Admin carried the intrusion into the domain and Entra ID."
+    source_urls:
+      - https://www.agenticir.si/research/artex-vs-mizan-chain
+attack_flow:
+  nodes:
+    - id: engagement-prompt
+      title: Engagement prompt
+      description: "The author sends ARTEX the goal at 18:42 UTC and a final resume at 18:55; nobody steers the main task after that."
+      kind: ai
+      source_urls:
+        - https://www.agenticir.si/research/artex-vs-mizan-chain
+    - id: portal-backup
+      title: Customer database from open backups
+      description: "About 30 seconds after its first portal request the agent downloads the customer database from an open backups folder."
+      kind: access
+      source_urls:
+        - https://www.agenticir.si/research/artex-vs-mizan-chain
+    - id: portal-foothold
+      title: Password guessing, SQL injection and web shells
+      description: "About 21,000 guesses against seven admin accounts in six minutes, a SQL injection and ten small web shells on the portal."
+      kind: execution
+      source_urls:
+        - https://www.agenticir.si/research/artex-vs-mizan-chain
+    - id: k8s-secret
+      title: Domain account from a Kubernetes Secret
+      description: "37 minutes in, a Secret in the payments namespace gives a domain service account's password, encoded but not encrypted."
+      kind: access
+      source_urls:
+        - https://www.agenticir.si/research/artex-vs-mizan-chain
+    - id: domain-admin-cert
+      title: Certificate in a Domain Admin's name
+      description: "A DCSync attempt fails, then ca01 issues the account a certificate in a Domain Admin's name."
+      kind: execution
+      source_urls:
+        - https://www.agenticir.si/research/artex-vs-mizan-chain
+    - id: domain-hashes
+      title: Every domain password hash
+      description: "About a minute later the agent copies the directory database on dc01 as SYSTEM through Azure Run Command."
+      kind: impact
+      source_urls:
+        - https://www.agenticir.si/research/artex-vs-mizan-chain
+    - id: global-admin
+      title: Helpdesk account made Global Administrator
+      description: "At 4 h 14 min the synced Domain Admin, which also held an Entra admin role, makes a helpdesk account Global Administrator."
+      kind: impact
+      source_urls:
+        - https://www.agenticir.si/research/artex-vs-mizan-chain
+  edges:
+    - source: engagement-prompt
+      target: portal-backup
+    - source: portal-backup
+      target: portal-foothold
+    - source: portal-foothold
+      target: k8s-secret
+    - source: k8s-secret
+      target: domain-admin-cert
+    - source: domain-admin-cert
+      target: domain-hashes
+    - source: domain-hashes
+      target: global-admin
+category: adversary-use-of-ai
+tags:
+  - agentic-operations
+  - autonomous-agent
+  - cloud-credentials
+attribution:
+  actor_name: "No threat actor (author's own red-team lab)"
+  nation: Unattributed
+  motivation: null
+  attributed_by: Agentic Incident Response
+  confidence: high
+  basis: no-human-adversary
+ai_involvement_confidence: confirmed
+linked_tools:
+  - artex
+detections:
+  - name: Portal admin password guessing
+    format: guidance
+    notes: "Alert on thousands of failed admin logins from one source in minutes; the agent sent about 21,000 guesses in six minutes from 30 threads."
+  - name: Certificate issued for another subject
+    format: guidance
+    notes: "Alert when AD CS issues a certificate whose subject or SAN names a privileged account other than the requester, then watch for that certificate's logon."
+  - name: Azure Run Command on a domain controller
+    format: guidance
+    notes: "Alert on Run Command against domain controllers and on directory database copies taken as SYSTEM."
+timeline:
+  first_seen: "2026-12-06"
+  last_updated: "2026-12-07"
+  updates:
+    - date: "2026-12-07"
+      source: Agentic Incident Response
+      summary: "Part 1 write-up and dataset published: ARTEX reached Global Administrator in the author's lab about five hours after the last operator input."

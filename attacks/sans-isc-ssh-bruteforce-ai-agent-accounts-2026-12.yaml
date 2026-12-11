@@ -68,11 +68,12 @@ attack_flow:
       target: sudo
 category: attacks-on-ai
 attribution:
-  actor_name: "Unattributed SSH bots"
-  country: Unknown
+  actor_name: Unattributed SSH bots
+  nation: Unattributed
   motivation: unknown
-  attributed_by: SANS ISC
+  attributed_by: SANS Internet Storm Center
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential External Linux SSH Brute Force Detected

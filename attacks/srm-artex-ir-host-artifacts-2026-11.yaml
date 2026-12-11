@@ -107,11 +107,14 @@ attack_flow:
       target: persistent-reentry
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed ARTEX operators"
-  country: Unknown
+  actor_name: Unnamed ARTEX operators
+  actors:
+    - name: Unnamed ARTEX operators
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: "S-RM, Sophos X-Ops"
+  attributed_by: S-RM; Sophos
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential IIS Web Shell File Creation

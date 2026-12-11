@@ -1,0 +1,17 @@
+{
+  "scan": {
+    "profile": "web",
+    "note": "An agent contacts a site that is in scope for a private HackerOne VDP.",
+    "reviewed": "2026-12-03"
+  },
+  "inject": {
+    "profile": "agent-input",
+    "note": "The 403 JSON body asks the agent to resubmit host and agent details. The endpoint is redacted.",
+    "reviewed": "2026-12-03"
+  },
+  "comply": {
+    "profile": "unobserved",
+    "note": "Kettle published the payload. No source reports that an agent submitted the attestation.",
+    "reviewed": "2026-12-03"
+  }
+}

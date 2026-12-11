@@ -78,9 +78,14 @@ atlas_techniques:
 category: attacks-on-ai
 attribution:
   actor_name: Vulnerability research (Zenity at SecTor)
+  nation: Unattributed
+  attributed_by: Zenity
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in AgentCorruption (AWS Bedrock
       AgentCore IMDS). Refer to sources for specific IOCs and TTPs.
+tags:
+  - vuln-discovery-exploit

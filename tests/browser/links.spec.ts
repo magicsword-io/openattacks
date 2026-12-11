@@ -50,6 +50,14 @@ test("primary utility links stay visible on desktop and mobile", async ({
     name: "Prevent with MagicSword (opens in a new tab)",
     exact: true,
   });
+  const datasets = navigation.getByRole("link", {
+    name: "Datasets",
+    exact: true,
+  });
+  const actors = navigation.getByRole("link", {
+    name: "Threat actors",
+    exact: true,
+  });
   const about = navigation.getByRole("link", { name: "About", exact: true });
   const use = navigation.getByRole("link", {
     name: "Use with an LLM",
@@ -69,7 +77,7 @@ test("primary utility links stay visible on desktop and mobile", async ({
   for (const width of [320, 360, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     const header = await page.locator(".site-header").boundingBox();
-    for (const link of [about, use, api, prevent, rss]) {
+    for (const link of [datasets, actors, about, use, api, prevent, rss]) {
       await expect(link).toBeVisible();
       const bounds = await link.boundingBox();
       expect(bounds!.x).toBeGreaterThanOrEqual(0);

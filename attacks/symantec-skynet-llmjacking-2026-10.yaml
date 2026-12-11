@@ -98,3 +98,7 @@ attack_flow:
     - source: deploy-miner
       target: hunt-endpoints
       loop: true
+attribution:
+  nation: Unattributed
+  attributed_by: Broadcom
+  basis: no-attribution

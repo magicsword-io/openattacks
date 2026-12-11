@@ -10,6 +10,7 @@
 - [Run locally](#run-locally)
 - [Contributing](#contributing)
 - [Use with an LLM and API](#use-with-an-llm-and-api)
+- [Datasets](#datasets)
 - [Validation](#validation)
 - [Simulations](#simulations)
 - [Contributors](#contributors)
@@ -103,7 +104,7 @@ When changing generated detections, simulations, or LLM exports, edit their sour
 
 ## Use with an LLM and API
 
-OpenAttacks publishes chat-sized discovery files, a full Markdown catalog, an installable agent skill, and structured APIs. All formats are generated from the validated catalog; the site is static and does not require an account or runtime API server.
+OpenAttacks publishes chat-sized discovery files, a full Markdown catalog, an installable agent skill, and structured APIs. All formats are generated from the validated catalog as static files and do not require an account or runtime API server.
 
 | Resource              | URL                                                                |
 | --------------------- | ------------------------------------------------------------------ |
@@ -117,6 +118,12 @@ OpenAttacks publishes chat-sized discovery files, a full Markdown catalog, an in
 | RSS feed              | [`/rss.xml`](https://openattacks.ai/rss.xml)                       |
 
 Per-entry JSON and Markdown are available at `/api/attacks/<id>.json`, `/api/attacks/<id>.md`, and `/llms/attacks/<id>.md`. Smaller LLM bundles are grouped under `/llms/by-category/`, `/llms/by-month/`, and `/llms/by-framework/`.
+
+## Datasets
+
+[Datasets](https://openattacks.ai/datasets/) publish searchable attack telemetry as numbered case studies next to the catalog. Case study 01 is [ARTEX vs Mizan Chain](https://openattacks.ai/datasets/artex-mizan-chain/), Renzon Cruz's AIR-DS-2026-001 release (CC BY-NC 4.0): 38.7 million events from a simulated enterprise attacked by the ARTEX agentic framework. Every record opens with every field its source logged. More case studies will follow.
+
+Dataset pages are prerendered like the rest of the site. Live search and exports go through one Vercel function, `api/datasets.ts`, which reads each dataset with a read-only database role. See the [datasets guide](datasets/README.md) for how it works, local development, and how to add a case study.
 
 ## Validation
 

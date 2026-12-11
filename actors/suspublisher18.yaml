@@ -1,0 +1,13 @@
+id: suspublisher18
+name: suspublisher18
+aliases:
+  - aykhanmv
+nation: Unattributed
+motivation: cybercrime
+description: suspublisher18 is named by Secure Annex.
+sources:
+  - url: "https://annex.security/blog/ransomvibe"
+    publisher: Secure Annex
+  - url: "https://thehackernews.com/2025/11/vibe-coded-malicious-vs-code-extension.html"
+linked_attacks:
+  - vibe-coded-ransomware-extension-published-official-2025-11

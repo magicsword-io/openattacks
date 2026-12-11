@@ -34,7 +34,33 @@ tags:
   - recon-osint
 category: adversary-use-of-ai
 attribution:
-  actor_name: IRGC, MOIS, Explosive Media, Storm-2035, APT42, MuddyWater, RedKitten, Ababil of Minab, Handala and others
+  actor_name:
+    IRGC, MOIS, Explosive Media, Storm-2035, APT42, MuddyWater, RedKitten, Ababil of Minab,
+    Handala and others
+  actors:
+    - name: IRGC
+      id: irgc
+    - name: MOIS
+      id: mois
+    - name: Explosive Media
+      id: explosive-media
+    - name: Storm-2035
+      id: storm-2035
+    - name: APT42
+      id: apt42
+    - name: MuddyWater
+      id: temp-zagros
+    - name: RedKitten
+      id: redkitten
+    - name: Ababil of Minab
+      id: ababil-of-minab
+    - name: Handala and others
   country: Iran
+  nation: Iran
   motivation: nation-state
+  attributed_by: Recorded Future
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
+linked_actors:
+  - apt42
+  - temp-zagros

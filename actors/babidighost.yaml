@@ -1,0 +1,22 @@
+id: babidighost
+name: BabidiGhost
+aliases:
+  - "@babidighost"
+nation: Unattributed
+motivation: financially-motivated
+description: "BabidiGhost is named by SOCRadar in \"BabidiGhost: AI-Augmented Cybercrime Against European Banks, Insurers and Town Halls\"."
+sources:
+  - url: "https://socradar.io/blog/babidighost-ai-augmented-cybercrime/"
+    title: "BabidiGhost: AI-Augmented Cybercrime Against European Banks, Insurers and Town Halls"
+    publisher: SOCRadar
+  - url: "https://socradar.io/blog/babidighost-metabase-takeovers/"
+    title: "BabidiGhost Metabase Takeovers: Inside the Actor's Second Server"
+    publisher: SOCRadar
+  - url: "https://x.com/TheDFIRReport/status/2127145989723099205"
+    title: "Inside a Hermes-driven attack: the human running it couldn't hack. The AI could."
+    publisher: The DFIR Report
+  - url: "https://socradar.io/blog/blackhatsect0r-dxqrtxx-operation-server/"
+    title: "Discernment Deleted: Inside the Operation Server of BlackHatSect0r && DXQRTXX"
+    publisher: SOCRadar
+linked_attacks:
+  - socradar-babidighost-hermes-2026-11

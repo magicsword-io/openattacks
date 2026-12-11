@@ -1,0 +1,22 @@
+id: kimjen
+name: KimJEN
+aliases:
+  - krrk
+nation: Unattributed
+motivation: unknown
+description: "KimJEN is named by S2W in \"위협 행위자 프로파일링: KimJEN(a.k.a. krrk)의 국내 교육기관 대상 해킹 및 데이터 유출\"."
+sources:
+  - url: "https://www.s2w.inc/ko/resources/1168"
+    title: "위협 행위자 프로파일링: KimJEN(a.k.a. krrk)의 국내 교육기관 대상 해킹 및 데이터 유출"
+    publisher: S2W
+  - url: "https://s2w.inc/en/resources/1168"
+    title: "A Threat Actor Targeting South Korean Education: @KimJEN"
+    publisher: S2W
+  - url: "https://www.boannews.com/news/articleView.html?idxno=147326"
+    title: "28개 대학 연쇄해킹 충격... 아르텍스 활용해 ‘rERP’ 집중 타격했다"
+    publisher: Boannews
+  - url: "https://www.yna.co.kr/view/AKR20261120131200017"
+    title: "국내 대학 연쇄 해킹에 중국 해킹 커뮤니티 연관 AI 도구 흔적"
+    publisher: Yonhap News
+linked_attacks:
+  - kimjen-krrk-artex-korean-universities-2026-11

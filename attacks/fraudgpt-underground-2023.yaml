@@ -55,6 +55,9 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: underground marketplace
+  nation: Unattributed
+  attributed_by: Underground market
+  basis: no-attribution
 ai_involvement_confidence: unverified
 detections:
   - name: Monitor underground marketplace activity
@@ -68,3 +71,5 @@ detections:
       content (unnaturally fluent multi-language text, specific formatting patterns,
       code style markers). Implement email security that flags likely AI-generated
       phishing attempts.
+tags:
+  - phishing-social-eng

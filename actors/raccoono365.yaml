@@ -1,0 +1,12 @@
+id: raccoono365
+name: RaccoonO365
+aliases:
+  - Storm-2246
+nation: Unattributed
+motivation: cybercrime
+description: RaccoonO365 is named by Microsoft Digital Crimes Unit.
+sources:
+  - url: "https://blogs.microsoft.com/on-the-issues/2025/09/16/microsoft-seizes-338-websites-to-disrupt-rapidly-growing-raccoono365-phishing-service/"
+    publisher: Microsoft Digital Crimes Unit
+linked_attacks:
+  - microsoft-cloudflare-seize-338-raccoono365-phishing-2025-09

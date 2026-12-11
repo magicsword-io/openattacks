@@ -1,0 +1,24 @@
+id: silent-lynx
+name: Silent Lynx
+aliases:
+  - TAG-193
+  - UAT-6275
+country: Kazakhstan
+nation: Other
+motivation: unknown
+description: CloudSEK cites the vendor names UAT-6275 (Cisco Talos) and TAG-193 (Recorded Future).
+sources:
+  - url: "https://www.cloudsek.com/blog/off-the-rails-inside-an-exposed-silent-lynx-server"
+    title: "Off the Rails: Inside an Exposed Silent Lynx Server"
+    publisher: CloudSEK
+  - url: "https://therecord.media/kazakhstan-hackers-central-asia"
+    title: Kazakhstan-linked hackers used AI agent to spy on Central Asian governments
+    publisher: The Record
+  - url: "https://github.com/NousResearch/hermes-agent"
+    title: Hermes Agent
+    publisher: Nous Research
+  - url: "https://github.com/nicocha30/ligolo-ng"
+    title: Ligolo-ng
+    publisher: nicocha30
+linked_attacks:
+  - cloudsek-silent-lynx-hermes-strix-2026-11

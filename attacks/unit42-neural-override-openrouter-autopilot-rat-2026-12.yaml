@@ -1,0 +1,101 @@
+id: unit42-neural-override-openrouter-autopilot-rat-2026-12
+name: "Unit 42: Neural Override Python RAT asks a free OpenRouter model what to attack next"
+date_reported: "2026-12-02"
+date_activity_start: "2026-07-08"
+date_activity_end: "2026-08-04"
+researcher: Asher Davila, Chris Navarrete, Doel Santos
+org: Palo Alto Networks Unit 42
+sources:
+  - url: https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+    title: "Neural Override: The Evolution of a Python RAT That Uses AI to Plan Its Own Attacks and Target SCADA Systems"
+    publisher: Unit 42
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: llm_generated_malware
+ai_role_detail: "An autopilot_loop() thread sends host state to OpenRouter's free tier every 300 seconds with a Ukrainian-language prompt asking for 'an optimal action plan for maximum damage/control', then runs the returned JSON plan through the same dispatcher as manual Telegram commands. DialoGPT-medium is a local fallback. An evolve_bot() function asks the model to rewrite the RAT, and the jump from 19 to 61 capabilities in under 24 hours suggests AI-assisted code generation."
+technique_summary: "Unit 42 (2 December 2026) analyzed Neural Override, a Windows Python RAT controlled through the Telegram bot @Skibidi_16_bot and backed by OpenRouter. Pivoting on the shared bot token, Unit 42 found six samples (five builds plus a rollback) between 8 July and 4 August 2026, growing from an eight-command Telegram bot to 61 capabilities and a 214 MB PyInstaller build bundling a Hugging Face inference stack with 92 command tokens. The autopilot collects hostname, OS, IP, processes and disk usage every 300 seconds and asks the model to pick from its attack list, including ransomware (RSA-2048 wrapped AES over home-directory files), DDoS, XMRig mining, Chrome Login Data theft, SMB spread with nmap, USB autorun spread and nine Set-MpPreference commands that disable Defender features. Persistence uses the Run value SystemHelper, scheduled tasks SystemHelper (logon) and SystemHelperPeriodic (every 30 minutes) through schtasks, a SystemHelper service, Startup folder copies and a copy in System32. A scada_attack command calls an external scada_commander.py that has not been found, so the SCADA capability is unverified. About two-thirds of the code are stubs or hand-offs to the LLM. No victims or hard-coded targets are known; the nmap range and C2 placeholders are generic. The operator account is @Xakmee with channel @Vsom_Cheat_Crark_Meln, and the webhook points to manybot[.]io."
+initial_access: "Unknown. Unit 42 recovered samples but no delivery vector or victims."
+ai_tooling_and_models:
+  - "OpenRouter free tier (openrouter/free) as the planning model"
+  - "microsoft/DialoGPT-medium as a local fallback"
+  - "Hugging Face inference stack bundled in the PyInstaller build"
+other_tooling:
+  - "Telegram bot @Skibidi_16_bot with a manybot[.]io webhook"
+  - "schtasks, Set-MpPreference, nmap, XMRig"
+  - "PyInstaller onefile build NeuralOverride.exe"
+victims_and_sectors: "No victims identified. The SCADA module suggests interest in industrial control systems."
+regions:
+  - unknown
+region_notes: "User-facing strings are Ukrainian and the bot display name is Russian. No target region is known."
+attribution_or_cluster: "Single operator behind Telegram account @Xakmee, per Unit 42."
+scale_and_metrics: "Six samples over about one month; capabilities grew from 8 to 61, then 92 command tokens in the PE build. No infection count."
+prevention_angle: "Block unapproved Python runtimes and PyInstaller binaries from user-writable paths, alert on hosts that talk to both api.telegram.org and openrouter.ai, and prevent standard users from running Set-MpPreference or creating scheduled tasks and services."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "All details are from the Unit 42 post. The samples are real malware, but Unit 42 reports no confirmed victims and the SCADA module is missing."
+last_reviewed: "2026-12-03"
+confidence: medium
+iocs:
+  domains:
+    - manybot[.]io
+  ips: []
+  hashes:
+    - 7eb8b6b1b5934a5f1011320c27a25e30d69c76a8a338a42b74eeccb04080e06e
+    - e7c63a717539e2c78a1600dbb69ce0c48d9707832c8a747e9d211a6a711b1cd9
+    - cee0bc699073dbcf97b68e05110a29503b844748bcd2492cbae0f6882a3775e0
+    - fb9abe6285fc0152b35673b36a5fbf1893bf8592fac7e352357ab4bdeccd67f1
+    - bfaa12c5196123fd159b631a08fb126b55cdd1a8236fe6d19f5c66530360367d
+    - 5138f443dfd519c77adcfc1f86821cd1821a558e3e2c5a09b9cc6aab84639657
+  urls: []
+attack_flow:
+  nodes:
+    - id: rat
+      title: Python RAT on Windows with Telegram C2
+      description: "Neural Override installs SystemHelper persistence and polls a Telegram bot for commands."
+      kind: execution
+      source_urls:
+        - https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+    - id: autopilot
+      title: OpenRouter model picks the next attack
+      description: "Every 300 seconds host state goes to OpenRouter and the returned JSON plan is executed without the operator."
+      kind: ai
+      source_urls:
+        - https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+    - id: impact
+      title: Ransomware, theft, DDoS and mining
+      description: "Plans can trigger file encryption, Chrome credential theft, Defender tampering, DDoS, XMRig and SMB or USB spread."
+      kind: impact
+      source_urls:
+        - https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/
+  edges:
+    - source: rat
+      target: autopilot
+    - source: autopilot
+      target: impact
+category: adversary-use-of-ai
+attribution:
+  actor_name: "@Xakmee (Neural Override operator)"
+  actors:
+    - name: "@Xakmee (Neural Override operator)"
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Palo Alto Networks Unit 42
+  basis: named-actor
+  confidence: medium
+ai_involvement_confidence: confirmed
+detections:
+  - name: Schtasks
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Schtasks/
+    notes: "SystemHelper and SystemHelperPeriodic tasks are created with schtasks."
+timeline:
+  first_seen: "2026-07-08"
+  last_updated: "2026-12-03"
+  updates:
+    - date: "2026-12-02"
+      source: Unit 42
+      summary: "Unit 42 publishes the Neural Override analysis."
+linked_tools: []

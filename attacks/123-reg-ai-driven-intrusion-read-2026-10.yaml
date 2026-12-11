@@ -31,5 +31,11 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed (suspected Chinese state-sponsored)
+  actors:
+    - name: Unnamed (suspected Chinese state-sponsored)
   country: China
+  nation: China
+  attributed_by: The Register
+  basis: cluster
 ai_involvement_confidence: vendor-asserted

@@ -1,0 +1,9 @@
+id: cyberxero
+name: CyberXero
+nation: Unattributed
+description: "CyberXero is named by SOCRadar in \"SOCRadar: CyberXero IAB Targets Ukrainian Critical Infrastructure with AI\"."
+sources:
+  - url: "https://socradar.io/blog/cyberxero-ai-iab-ukraine-critical-infrastructure/"
+    title: "SOCRadar: CyberXero IAB Targets Ukrainian Critical Infrastructure with AI"
+linked_attacks:
+  - cyberxero-iab-ukraine-2026-10

@@ -78,3 +78,7 @@ detections:
     notes: Monitor for the techniques described in GitHub MCP indirect prompt
       injection → private repo exfil. Refer to sources for specific IOCs and
       TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: Invariant Labs
+  basis: no-attribution

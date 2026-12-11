@@ -1,0 +1,13 @@
+id: knaithe-knyuan
+name: knaithe/KnYuan
+description: "knaithe/KnYuan is named by Nous Research in \"Hermes Agent\"."
+sources:
+  - url: "https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/"
+    title: "Unit 42: knaithe/KnYuan Using Hermes Agent in 1DayNews Campaign"
+  - url: "https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent"
+    title: "Hunt.io: Thailand Ministry of Finance Intrusion Using Hermes Agent"
+  - url: "https://github.com/NousResearch/hermes-agent"
+    title: Hermes Agent
+    publisher: Nous Research
+linked_attacks:
+  - hermes-operators-campaigns-2026

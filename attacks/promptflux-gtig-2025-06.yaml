@@ -74,7 +74,10 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: unattributed
+  nation: Unattributed
   motivation: financially-motivated
+  attributed_by: Google Threat Intelligence Group
+  basis: no-attribution
 ai_involvement_confidence: unverified
 detections:
   - name: Review attack-specific indicators
@@ -82,3 +85,5 @@ detections:
     notes: Monitor for the techniques described in PROMPTFLUX Gemini API
       self-modifying VBScript dropper. Refer to sources for specific IOCs and
       TTPs.
+tags:
+  - malware-tooling-dev

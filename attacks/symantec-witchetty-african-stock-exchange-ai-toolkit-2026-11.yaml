@@ -131,11 +131,14 @@ attack_flow:
       target: exfil
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed toolkit. Witchetty implants are separate."
-  country: Unknown
+  actor_name: Unnamed toolkit. Witchetty implants are separate.
+  actors:
+    - name: Unnamed toolkit. Witchetty implants are separate.
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Symantec Threat Hunter Team (Broadcom)
+  attributed_by: Broadcom
   confidence: low
+  basis: cluster
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Suspicious Process By Web Server Process
@@ -166,3 +169,5 @@ timeline:
     - date: "2026-11-19"
       source: Symantec Threat Hunter Team
       summary: "SECURITY.COM publishes the write-up. AI authorship is a combined assessment, the model is unidentified, and the toolkit is not attributed to Witchetty."
+tags:
+  - malware-tooling-dev

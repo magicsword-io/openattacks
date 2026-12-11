@@ -29,3 +29,7 @@ tags:
   - recon-osint
 category: adversary-use-of-ai
 ai_involvement_confidence: confirmed
+attribution:
+  nation: Unattributed
+  attributed_by: JPCERT/CC
+  basis: no-attribution
