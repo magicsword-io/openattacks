@@ -173,7 +173,6 @@ const filterSelects = {
   code: required<HTMLSelectElement>("filter-code"),
   catalog: required<HTMLSelectElement>("filter-catalog"),
 };
-const browseDefender = required<HTMLButtonElement>("browse-defender");
 const starterQuery = required<HTMLSelectElement>("starter-query");
 const filterKeys = Object.keys(filterSelects) as Filter[];
 const filterOptions = {
@@ -362,9 +361,6 @@ function renderFilterOptions() {
     select.value = values.some(([key]) => key === previous) ? previous : "";
     select.disabled = !values.length;
   }
-  browseDefender.hidden = !filterOptions.family.has(
-    filterKey({ value: "defender-xdr", count: 0 }),
-  );
 }
 
 function rememberAvailableFilters(result: SearchResult) {
@@ -1626,13 +1622,6 @@ starterQuery.addEventListener("change", () => {
   starterQuery.selectedIndex = 0;
   resetFilters();
   void search();
-});
-browseDefender.addEventListener("click", () => {
-  resetFilters();
-  query.value = "";
-  filterSelects.family.value = filterKey({ value: "defender-xdr", count: 0 });
-  filterSelects.family.focus();
-  filterChanged("family");
 });
 for (const field of filterKeys) {
   filterSelects[field].addEventListener("change", () => filterChanged(field));
