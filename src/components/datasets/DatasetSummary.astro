@@ -33,9 +33,6 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
         dataset.author.name
       )}
     </span>
-    <a href={dataset.license.url} {...external}>
-      {dataset.license.name}
-    </a>
     {dataset.sources.map((source) => (
       <a href={source.url} {...external}>
         {source.label}

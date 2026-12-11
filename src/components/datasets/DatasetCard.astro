@@ -43,9 +43,6 @@ const external = { target: "_blank", rel: "noopener noreferrer" };
         dataset.author.name
       )}
     </span>
-    <a href={dataset.license.url} {...external}>
-      {dataset.license.name}
-    </a>
   </p>
   <div class="dataset-card-actions">
     <a class="button button-primary" href={href(`datasets/${dataset.id}/`)}>

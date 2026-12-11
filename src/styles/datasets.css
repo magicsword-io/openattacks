@@ -139,10 +139,12 @@ a.dataset-pill:hover {
   color: var(--muted);
   font-size: 11px;
 }
+/* 24px rows keep wrapped links tappable on phones (WCAG target size). */
 .dataset-credit a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-height: 24px;
   color: var(--text);
 }
 .dataset-credit a:hover,

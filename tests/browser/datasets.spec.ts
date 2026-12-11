@@ -274,7 +274,7 @@ test("the hub shows case study 01 and the next case study placeholder", async ({
   ).toHaveAttribute("href", dataset.author.url!);
   await expect(
     card.getByRole("link", { name: dataset.license.name }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   const search = card.getByRole("link", { name: "Search the data" });
   await expect(search).toHaveAttribute("href", searchPath);
   await expect(search).toHaveClass(/button-primary/);
