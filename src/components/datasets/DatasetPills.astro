@@ -1,0 +1,46 @@
+---
+// One pill per published case study, then a placeholder for the next one.
+// Adding a dataset to the registry adds its pill and moves the placeholder on.
+import { href } from "../../lib/catalog";
+import { caseStudyLabel, datasets } from "../../lib/datasets/registry";
+import { nextCaseStudyLabel } from "../../lib/datasets/dataset-format";
+
+interface Props {
+  /** Id of the dataset this page shows. */
+  active?: string;
+}
+const { active } = Astro.props;
+---
+
+<nav class="dataset-pills" aria-label="Case studies">
+  <ul>
+    {datasets.map((dataset) => {
+      const current = dataset.id === active;
+      return (
+        <li>
+          <a
+            class:list={["dataset-pill", { active: current }]}
+            href={href(`datasets/${dataset.id}/`)}
+            aria-current={current ? "page" : undefined}
+          >
+            {current && <span class="live-dot" aria-hidden="true" />}
+            <span class="dataset-pill-number">{caseStudyLabel(dataset)}</span>
+            <span class="dataset-pill-sep" aria-hidden="true">
+              ·
+            </span>
+            <span class="dataset-pill-name">{dataset.name}</span>
+          </a>
+        </li>
+      );
+    })}
+    <li>
+      <span class="dataset-pill dataset-pill-soon" aria-disabled="true">
+        <span class="dataset-pill-number">{nextCaseStudyLabel}</span>
+        <span class="dataset-pill-sep" aria-hidden="true">
+          ·
+        </span>
+        <span class="dataset-pill-name">Coming soon</span>
+      </span>
+    </li>
+  </ul>
+</nav>

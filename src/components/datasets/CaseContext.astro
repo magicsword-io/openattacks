@@ -1,0 +1,181 @@
+---
+// Lab milestones and published campaign context for the ARTEX run.
+import Icon from "../Icon.astro";
+import { getAttacks, href } from "../../lib/catalog";
+import { caseSearchHref } from "../../lib/datasets/case-navigation";
+import {
+  correlationCoverage,
+  labMilestones,
+  relatedCampaigns,
+  type LabMilestone,
+} from "../../lib/datasets/correlation";
+import type { DatasetConfig } from "../../lib/datasets/registry";
+
+interface Props {
+  dataset: DatasetConfig;
+}
+const { dataset } = Astro.props;
+const external = { target: "_blank", rel: "noopener noreferrer" };
+const searchPath = href(`datasets/${dataset.id}/`);
+
+const markerDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "UTC",
+});
+const markerDateExact = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  timeZone: "UTC",
+});
+function markerTime(marker: LabMilestone) {
+  const at = new Date(marker.at);
+  const date = (
+    marker.precision === "second" ? markerDateExact : markerDate
+  ).format(at);
+  return (marker.precision === "approximate" ? "Approx. " : "") + date + " UTC";
+}
+function markerSearchHref(marker: LabMilestone) {
+  const at = Date.parse(marker.at);
+  const margin = (marker.precision === "approximate" ? 30 : 15) * 60_000;
+  return caseSearchHref(
+    {
+      from: new Date(at - margin).toISOString(),
+      to: new Date(at + margin).toISOString(),
+    },
+    searchPath,
+  );
+}
+// Report dates, confidence, ATLAS techniques and the source link come from
+// the catalog entries, as on the tool pages.
+const attacks = new Map(
+  (await getAttacks()).map((attack) => [attack.id, attack]),
+);
+const campaigns = relatedCampaigns.map((campaign) => {
+  const attack = attacks.get(campaign.id);
+  if (!attack)
+    throw new Error(`Case context names a missing attack: ${campaign.id}`);
+  return {
+    ...campaign,
+    reportDate: attack.date_reported,
+    confidence: attack.confidence ?? null,
+    aiInvolvementConfidence: attack.ai_involvement_confidence ?? null,
+    atlasTechniqueIds: (attack.atlas_techniques ?? [])
+      .map(({ id }) => id)
+      .sort(),
+    source: attack.sources.find((source) => source.publisher),
+  };
+});
+const label = (value: string) =>
+  value.charAt(0).toUpperCase() + value.slice(1).replace("-", " ");
+---
+
+<section
+  class="ds-panel ds-case-panel"
+  id="case-context"
+  aria-labelledby="context-title"
+>
+  <div class="ds-panel-heading">
+    <div>
+      <span class="eyebrow">
+        <Icon name="layers" size={14} /> CORRELATION CONTEXT
+      </span>
+      <h2 id="context-title">Case context</h2>
+    </div>
+  </div>
+  <p class="ds-case-lead">{correlationCoverage.aggregateMeaning}</p>
+  <div class="ds-context-columns">
+    <div>
+      <h3 class="ds-case-subhead">Lab milestones</h3>
+      <p class="ds-note">
+        Jump to surrounding recorded activity. Nearby events are not attributed
+        to the milestone.
+      </p>
+      <ol class="ds-context-list">
+        {labMilestones.map((marker) => (
+          <li class="ds-context-marker">
+            <time datetime={marker.at}>{markerTime(marker)}</time>
+            <div>
+              <strong>{marker.label}</strong>
+              <a href={marker.sourceUrl} {...external}>
+                Reported by the lab publisher <Icon name="arrow" size={11} />
+              </a>
+            </div>
+            <a
+              class="button ds-small-button"
+              href={markerSearchHref(marker)}
+              aria-label={"View window around " + marker.label}
+            >
+              View window <Icon name="right" size={13} />
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div>
+      <h3 class="ds-case-subhead">Published campaign context</h3>
+      <p class="ds-note">
+        Independent reporting on the same framework. No campaign or actor is
+        assigned to this lab’s events.
+      </p>
+      <ul class="ds-context-list">
+        {campaigns.map((campaign) => (
+          <li class="ds-context-campaign">
+            <div class="ds-context-campaign-meta">
+              <time datetime={campaign.reportDate}>{campaign.reportDate}</time>
+              <span class="ds-chip">{label(campaign.kind)}</span>
+            </div>
+            <h4>
+              <a href={href(`attacks/${campaign.id}/`)}>{campaign.title}</a>
+            </h4>
+            <dl>
+              <div>
+                <dt>Source confidence</dt>
+                <dd>
+                  {campaign.confidence
+                    ? label(campaign.confidence)
+                    : "Not rated"}
+                </dd>
+              </div>
+              <div>
+                <dt>AI involvement</dt>
+                <dd>
+                  {campaign.aiInvolvementConfidence
+                    ? label(campaign.aiInvolvementConfidence)
+                    : "Not rated"}
+                </dd>
+              </div>
+              {!!campaign.atlasTechniqueIds.length && (
+                <div>
+                  <dt>ATLAS context</dt>
+                  <dd>{campaign.atlasTechniqueIds.join(" · ")}</dd>
+                </div>
+              )}
+            </dl>
+            {campaign.source && (
+              <ul class="ds-link-row">
+                <li>
+                  <a href={campaign.source.url} {...external}>
+                    {campaign.source.publisher} <Icon name="arrow" size={11} />
+                  </a>
+                </li>
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="ds-note">
+        Campaign records come from the{" "}
+        <a href={href("tools/artex/")}>ARTEX entries</a> in the OpenAttacks
+        catalog.
+      </p>
+    </div>
+  </div>
+</section>

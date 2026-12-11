@@ -1,0 +1,504 @@
+---
+// The live search for one dataset. Static markup; explorer-client.ts queries
+// api/datasets/<id>/ and renders every event value with DOM text APIs.
+import Icon from "../Icon.astro";
+import { href } from "../../lib/catalog";
+import type { DatasetConfig } from "../../lib/datasets/registry";
+import { starterQueries } from "../../lib/datasets/starter-queries";
+
+interface Props {
+  dataset: DatasetConfig;
+}
+const { dataset } = Astro.props;
+const starters = starterQueries(dataset.id);
+const caseNotes = href(`datasets/${dataset.id}/case/`);
+
+const searchFilters = [
+  ["family", "Log family", "All log families"],
+  ["type", "Event type", "All event types"],
+  ["source", "Source / log", "All sources and logs"],
+  ["code", "Event ID", "All event IDs"],
+  ["catalog", "Catalog", "All catalogs"],
+] as const;
+const stackFields = [
+  ["host", "Host"],
+  ["process", "Process"],
+  ["source", "Source"],
+  ["type", "Type"],
+  ["code", "Event ID"],
+  ["catalog", "Catalog"],
+] as const;
+---
+
+<div
+  class="dataset-explorer"
+  id="dataset-explorer"
+  data-dataset={dataset.id}
+  data-api={href(`api/datasets/${dataset.id}/`)}
+  data-default-from={dataset.defaultWindow.from}
+  data-default-to={dataset.defaultWindow.to}
+>
+  <section class="ds-query" aria-labelledby="query-title">
+    <div class="ds-query-heading">
+      <h2 id="query-title">Search the telemetry</h2>
+      <span class="ds-status" id="connection" data-state="loading">
+        <span class="ds-status-dot" aria-hidden="true"></span>
+        <span id="connection-label">Connecting</span>
+      </span>
+      <div class="ds-query-tools">
+        <button type="button" class="ds-text-button" id="clear-query" hidden>
+          Clear search
+        </button>
+        <button type="button" class="button ds-small-button" id="open-help">
+          <Icon name="help" size={14} />
+          <span>Query guide</span>
+        </button>
+      </div>
+    </div>
+    <form id="search-form" role="search" class="ds-search-form">
+      <label for="query" class="sr-only">
+        Telemetry query
+      </label>
+      <div class="ds-query-input">
+        <Icon name="search" size={16} />
+        <input
+          id="query"
+          name="q"
+          type="text"
+          maxlength="2048"
+          spellcheck="false"
+          autocapitalize="off"
+          autocomplete="off"
+          placeholder="Try command:whoami OR process:powershell"
+        />
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <button type="button" class="button ds-range-button" id="open-range">
+        <Icon name="calendar" size={15} />
+        <span id="range-label">Default window</span>
+        <span class="ds-utc">UTC</span>
+      </button>
+      <button type="submit" class="button button-primary ds-run">
+        Run search <Icon name="right" size={14} />
+      </button>
+    </form>
+    <p id="search-error" class="ds-error" role="alert" hidden></p>
+    <div
+      class="ds-filters"
+      role="group"
+      aria-label="Search filters"
+      aria-describedby="filter-scope"
+    >
+      {searchFilters.map(([key, label, placeholder]) => (
+        <div class="ds-filter">
+          <label for={`filter-${key}`}>{label}</label>
+          <select id={`filter-${key}`} disabled>
+            <option value="">{placeholder}</option>
+          </select>
+        </div>
+      ))}
+      <div class="ds-filter">
+        <label for="starter-query">Starter queries</label>
+        <select id="starter-query">
+          <option value="">Select a starter query</option>
+          {starters.map((starter) => (
+            <option
+              value={starter.query}
+              data-from={starter.window?.from}
+              data-to={starter.window?.to}
+            >
+              {starter.label}
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+    <div class="ds-filter-meta">
+      <p id="filter-scope" class="ds-note">
+        Choose a log family to narrow the source, log and Event ID menus.
+        Catalog matches are tool-name leads, not findings. Open a result to see
+        every field its source logged.
+      </p>
+      <button type="button" class="ds-text-button" id="browse-defender" hidden>
+        Browse Defender XDR <Icon name="right" size={13} />
+      </button>
+    </div>
+  </section>
+
+  <div class="ds-overview">
+    <section class="ds-panel ds-timeline" aria-labelledby="timeline-title">
+      <div class="ds-panel-heading">
+        <div>
+          <span class="eyebrow">
+            <Icon name="activity" size={14} /> ACTIVITY OVER TIME
+          </span>
+          <h2 id="timeline-title">
+            <strong id="event-total">—</strong>
+            <span>matching events</span>
+          </h2>
+        </div>
+        <span class="ds-chip" id="bucket-label">
+          UTC timeline
+        </span>
+      </div>
+      <div class="ds-chart">
+        <div class="ds-chart-scale" aria-hidden="true">
+          <span id="scale-top">—</span>
+          <span id="scale-middle">—</span>
+          <span>0</span>
+        </div>
+        <div class="ds-chart-body">
+          <div class="ds-chart-grid" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+          <div
+            class="ds-chart-bars"
+            id="chart-bars"
+            role="group"
+            aria-label="Events per time bucket"
+          ></div>
+          <p class="ds-chart-empty" id="chart-empty">
+            Loading timeline…
+          </p>
+          <div class="ds-chart-axis" id="chart-axis" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="ds-footnote">
+        <Icon name="clock" size={13} /> UTC · Select a bar to zoom. Arrow keys
+        move between bars.
+      </p>
+    </section>
+    <section class="ds-panel ds-stacks" aria-labelledby="stack-title">
+      <div class="ds-panel-heading">
+        <div>
+          <span class="eyebrow">
+            <Icon name="chart" size={14} /> FREQUENCY STACKS
+          </span>
+          <h2 id="stack-title">Top field values</h2>
+        </div>
+      </div>
+      <div class="ds-segmented" role="group" aria-label="Stack field">
+        {stackFields.map(([key, label], index) => (
+          <button
+            class="ds-stack-tab"
+            type="button"
+            data-stack={key}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div id="stack-values" class="ds-stack-values">
+        <p class="ds-stack-empty">Loading field counts…</p>
+      </div>
+      <p class="ds-footnote">
+        <Icon name="grid" size={13} /> Select a value to narrow the search.
+      </p>
+    </section>
+  </div>
+
+  <section
+    class="ds-panel ds-results"
+    aria-labelledby="events-title"
+    id="event-results"
+  >
+    <div class="ds-results-heading">
+      <div>
+        <span class="eyebrow">
+          <Icon name="layers" size={14} /> EVENT STREAM
+        </span>
+        <h2 id="events-title">Search results</h2>
+      </div>
+      <div class="ds-results-tools">
+        <p class="ds-results-meta" id="results-meta">
+          Waiting for results
+        </p>
+        <div class="ds-view-actions">
+          <button
+            class="button ds-small-button"
+            type="button"
+            id="open-api-query"
+            disabled
+          >
+            <Icon name="code" size={14} />
+            <span>Copy API URL</span>
+          </button>
+          <button
+            class="button ds-small-button"
+            type="button"
+            id="open-export"
+            hidden
+          >
+            <Icon name="download" size={14} />
+            <span>Export</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p id="result-status" class="sr-only" role="status"></p>
+    <div
+      class="ds-table-scroll"
+      id="table-wrap"
+      tabindex="0"
+      role="region"
+      aria-label="Search results table"
+      hidden
+    >
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">
+              Time <span>(UTC)</span>
+            </th>
+            <th scope="col">Source / log</th>
+            <th scope="col">Host</th>
+            <th scope="col">Process</th>
+            <th scope="col">Event type</th>
+            <th scope="col">Event ID</th>
+            <th scope="col">Command / activity</th>
+            <th scope="col">
+              <span class="sr-only">Details</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="ds-empty" id="results-empty">
+      <span class="ds-empty-icon">
+        <Icon name="search" size={20} />
+      </span>
+      <h3 id="empty-title">Connecting to the dataset</h3>
+      <p id="empty-copy">Looking for indexed events in the default window.</p>
+      <a
+        class="button ds-small-button"
+        id="empty-action"
+        href={caseNotes}
+        hidden
+      >
+        Read the case notes <Icon name="right" size={13} />
+      </a>
+    </div>
+    <div class="ds-pagination" id="pagination" hidden>
+      <p id="page-info"></p>
+      <button class="button ds-small-button" type="button" id="load-more">
+        Load more <Icon name="down" size={14} />
+      </button>
+    </div>
+  </section>
+
+  <dialog class="ds-dialog" id="help-dialog" aria-labelledby="help-title">
+    <div class="ds-dialog-header">
+      <div>
+        <p class="eyebrow">SEARCH REFERENCE</p>
+        <h2 id="help-title">Query guide</h2>
+      </div>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Close query guide">
+          <Icon name="close" size={18} />
+        </button>
+      </form>
+    </div>
+    <div class="ds-dialog-content">
+      <p>
+        Search is literal and case-insensitive. Use field filters, quoted
+        phrases and Boolean operators. Adjacent terms are joined with{" "}
+        <code>AND</code>.
+      </p>
+      <dl class="ds-help-list">
+        <div>
+          <dt>Filter a field</dt>
+          <dd>
+            <code>process:powershell</code> for a substring or{" "}
+            <code>host="dc01"</code> for an exact match.
+          </dd>
+        </div>
+        <div>
+          <dt>Require a value</dt>
+          <dd>
+            <code>exists:process</code>
+          </dd>
+        </div>
+        <div>
+          <dt>Combine filters</dt>
+          <dd>
+            <code>type=process-start AND NOT host:ws01</code>
+          </dd>
+        </div>
+        <div>
+          <dt>Use event IDs</dt>
+          <dd>
+            An ID is specific to its source and log. Select an Event ID value to
+            include that scope in your query.
+          </dd>
+        </div>
+        <div>
+          <dt>Search a phrase</dt>
+          <dd>
+            <code>"directory service"</code>
+          </dd>
+        </div>
+        <div>
+          <dt>Free text</dt>
+          <dd>
+            A bare word searches event fields such as host, process, user,
+            command line, addresses and message. Match a log name with{" "}
+            <code>dataset:</code> or <code>source:</code>.
+          </dd>
+        </div>
+        <div>
+          <dt>Available fields</dt>
+          <dd>
+            <code>
+              host process family source dataset type action code command user
+              parent srcip dstip message trace pid ppid
+            </code>
+          </dd>
+        </div>
+        <div>
+          <dt>Counts</dt>
+          <dd>
+            Host, process, source, dataset, type, code and family filters count
+            quickly over any window. Text searches count matches directly; over
+            a long window they may show results without totals.
+          </dd>
+        </div>
+        <div>
+          <dt>Catalog leads</dt>
+          <dd>
+            A catalog match means an observed process name resembles a tool in
+            LOLBAS, GTFOBins or LOLRMM. It does not identify intent or confirm a
+            technique.
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </dialog>
+
+  <dialog
+    class="ds-dialog"
+    id="api-query-dialog"
+    aria-labelledby="api-query-title"
+  >
+    <div class="ds-dialog-header">
+      <div>
+        <p class="eyebrow">REPRODUCIBLE SEARCH</p>
+        <h2 id="api-query-title">API URL</h2>
+      </div>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Close API URL">
+          <Icon name="close" size={18} />
+        </button>
+      </form>
+    </div>
+    <div class="ds-dialog-content ds-dialog-stack">
+      <p>
+        This read-only URL returns the results you see as JSON: the same query,
+        UTC window and catalog filter. It needs no key.
+      </p>
+      <label for="api-query-url">Events API request</label>
+      <input type="text" id="api-query-url" readonly spellcheck="false" />
+      <div class="ds-dialog-actions">
+        <p class="ds-action-note" id="copy-status" role="status"></p>
+        <button class="button button-primary" type="button" id="copy-api-url">
+          <Icon name="copy" size={14} /> Copy URL
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="ds-dialog" id="export-dialog" aria-labelledby="export-title">
+    <div class="ds-dialog-header">
+      <div>
+        <p class="eyebrow">FILTERED EXPORT</p>
+        <h2 id="export-title">Export these results</h2>
+      </div>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Close export">
+          <Icon name="close" size={18} />
+        </button>
+      </form>
+    </div>
+    <div class="ds-dialog-content ds-dialog-stack">
+      <p>
+        The export uses your query, UTC window and catalog filter. Each row
+        carries the indexed fields shown in the results, including command lines
+        and messages, with its source and provenance.
+      </p>
+      <p id="export-limit" class="ds-notice"></p>
+      <p id="export-status" class="ds-action-note" role="status"></p>
+      <div class="ds-dialog-actions">
+        <button type="button" class="button" data-export="csv">
+          <Icon name="download" size={14} /> Download CSV
+        </button>
+        <button type="button" class="button button-primary" data-export="jsonl">
+          <Icon name="download" size={14} /> Download JSONL
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="ds-dialog" id="range-dialog" aria-labelledby="range-title">
+    <div class="ds-dialog-header">
+      <div>
+        <p class="eyebrow">TIME FILTER</p>
+        <h2 id="range-title">Choose a UTC window</h2>
+      </div>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Close time filter">
+          <Icon name="close" size={18} />
+        </button>
+      </form>
+    </div>
+    <form class="ds-dialog-content ds-range-form" id="range-form">
+      <label for="from">
+        From (UTC)
+        <input type="datetime-local" step="1" id="from" required />
+      </label>
+      <label for="to">
+        To (UTC)
+        <input type="datetime-local" step="1" id="to" required />
+      </label>
+      <p class="ds-error" id="range-error" role="alert" hidden></p>
+      <div class="ds-dialog-actions">
+        <button type="button" class="button" id="reset-range">
+          Use default window
+        </button>
+        <button type="submit" class="button button-primary">
+          Apply time range <Icon name="right" size={14} />
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog
+    class="ds-dialog ds-event-dialog"
+    id="event-dialog"
+    aria-labelledby="event-title"
+  >
+    <div class="ds-dialog-header">
+      <div>
+        <p class="eyebrow">EVENT INSPECTOR</p>
+        <h2 id="event-title">Event details</h2>
+        <p id="detail-time" class="ds-detail-time"></p>
+      </div>
+      <form method="dialog">
+        <button class="icon-button" aria-label="Close event inspector">
+          <Icon name="close" size={18} />
+        </button>
+      </form>
+    </div>
+    <div class="ds-dialog-content" id="event-detail"></div>
+  </dialog>
+
+  <noscript>
+    <p class="ds-noscript">
+      Enable JavaScript to search the dataset and open event details.
+    </p>
+  </noscript>
+</div>
+
+<script src="../../lib/datasets/explorer-client.ts"></script>

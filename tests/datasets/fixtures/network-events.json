@@ -1,0 +1,1267 @@
+[
+ {
+  "name": "zeek-conn",
+  "table": "network.zeek_conn",
+  "id": 1001,
+  "ts": "2026-12-06 20:35:06.611984+00",
+  "doc": {
+   "ts": 1796589306.611984,
+   "uid": "CZrswv1h1S2E0qn5K2",
+   "proto": "tcp",
+   "history": "ShADadFfR",
+   "service": "ssl",
+   "duration": 0.009224891662597656,
+   "ip_proto": 6,
+   "id.orig_h": "10.10.1.30",
+   "id.orig_p": 37738,
+   "id.resp_h": "10.10.3.11",
+   "id.resp_p": 10250,
+   "orig_pkts": 15,
+   "resp_pkts": 13,
+   "conn_state": "SF",
+   "local_orig": true,
+   "local_resp": true,
+   "orig_bytes": 740,
+   "resp_bytes": 43611,
+   "missed_bytes": 0,
+   "orig_ip_bytes": 1504,
+   "resp_ip_bytes": 44295
+  }
+ },
+ {
+  "name": "zeek-dns",
+  "table": "network.zeek_dns",
+  "id": 982,
+  "ts": "2026-12-06 18:53:23.881688+00",
+  "doc": {
+   "Z": 0,
+   "AA": false,
+   "RA": false,
+   "RD": true,
+   "TC": false,
+   "ts": 1796583203.881688,
+   "uid": "CuFiXJ2v1Kz6l1S6E8",
+   "proto": "udp",
+   "qtype": 28,
+   "query": "es.agentic-ir.com",
+   "rcode": 0,
+   "opcode": 0,
+   "qclass": 1,
+   "rejected": false,
+   "trans_id": 59178,
+   "id.orig_h": "10.10.3.10",
+   "id.orig_p": 54213,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 53,
+   "qtype_name": "AAAA",
+   "rcode_name": "NOERROR",
+   "opcode_name": "query",
+   "qclass_name": "C_INTERNET"
+  }
+ },
+ {
+  "name": "zeek-dns-answer",
+  "table": "network.zeek_dns",
+  "id": 1000,
+  "ts": "2026-12-06 18:53:33.072429+00",
+  "doc": {
+   "Z": 0,
+   "AA": false,
+   "RA": true,
+   "RD": true,
+   "TC": false,
+   "ts": 1796583213.072429,
+   "rtt": 0.00013899803161621094,
+   "uid": "CoCKX6D1Hvo2DJKjc",
+   "TTLs": [
+    1330.0
+   ],
+   "proto": "udp",
+   "qtype": 1,
+   "query": "array806.prod.do.dsp.mp.microsoft.com",
+   "rcode": 0,
+   "opcode": 0,
+   "qclass": 1,
+   "answers": [
+    "72.154.7.99"
+   ],
+   "rejected": false,
+   "trans_id": 1549,
+   "id.orig_h": "10.10.2.15",
+   "id.orig_p": 59856,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 53,
+   "qtype_name": "A",
+   "rcode_name": "NOERROR",
+   "opcode_name": "query",
+   "qclass_name": "C_INTERNET"
+  }
+ },
+ {
+  "name": "zeek-dns-nxdomain",
+  "table": "network.zeek_dns",
+  "id": 5051,
+  "ts": "2026-12-06 19:13:50.500413+00",
+  "doc": {
+   "Z": 0,
+   "AA": false,
+   "RA": false,
+   "RD": true,
+   "TC": false,
+   "ts": 1796584430.500413,
+   "uid": "CEgORi2HU3YYl0KJ62",
+   "proto": "udp",
+   "qtype": 28,
+   "query": "lnx01.reddog.microsoft.com",
+   "rcode": 3,
+   "opcode": 0,
+   "qclass": 1,
+   "rejected": false,
+   "trans_id": 56771,
+   "id.orig_h": "10.10.1.10",
+   "id.orig_p": 56440,
+   "id.resp_h": "168.63.129.16",
+   "id.resp_p": 53,
+   "qtype_name": "AAAA",
+   "rcode_name": "NXDOMAIN",
+   "opcode_name": "query",
+   "qclass_name": "C_INTERNET"
+  }
+ },
+ {
+  "name": "zeek-ssl",
+  "table": "network.zeek_ssl",
+  "id": 996,
+  "ts": "2026-12-06 21:19:20.204273+00",
+  "doc": {
+   "ts": 1796591960.204273,
+   "uid": "CrqlMY11cabIdYHK2k",
+   "curve": "x25519",
+   "cipher": "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256",
+   "resumed": false,
+   "version": "TLSv12",
+   "id.orig_h": "10.10.2.10",
+   "id.orig_p": 55843,
+   "id.resp_h": "74.243.77.184",
+   "id.resp_p": 443,
+   "established": true,
+   "server_name": "edr-aec0a.aea.endpoint.security.microsoft.com",
+   "ssl_history": "CsxknGIti",
+   "next_protocol": "http/1.1",
+   "cert_chain_fps": [
+    "4f8a4d903b03e17fc41cbfbbfcbdd73f471fdb58c48a218c64ac9054d8b75db4",
+    "97df69f11cf9c1fb91482dba95069283f6a20798df83907b7d51b38f9e80100a",
+    "847df6a78497943f27fc72eb93f9a637320a02b561d0a91b09e87a7807ed7c61"
+   ],
+   "sni_matches_cert": true,
+   "validation_status": "self-signed certificate in certificate chain",
+   "client_cert_chain_fps": []
+  }
+ },
+ {
+  "name": "zeek-http",
+  "table": "network.zeek_http",
+  "id": 992,
+  "ts": "2026-12-06 19:05:34.319363+00",
+  "doc": {
+   "ts": 1796583934.319363,
+   "uid": "C8MM8M3aOOrrAGSSId",
+   "uri": "/api/login",
+   "host": "10.10.1.30",
+   "tags": [],
+   "method": "POST",
+   "proxied": [
+    "X-FORWARDED-FOR -> 37.27.52.19:53460, 10.10.4.4"
+   ],
+   "version": "1.1",
+   "info_msg": "Continue",
+   "id.orig_h": "10.10.1.20",
+   "id.orig_p": 52907,
+   "id.resp_h": "10.10.1.30",
+   "id.resp_p": 80,
+   "info_code": 100,
+   "orig_fuids": [
+    "FOSSLL2fCKd5ZVQC4k"
+   ],
+   "resp_fuids": [
+    "Fw9vdx2fBf8NnIVBT1"
+   ],
+   "status_msg": "UNAUTHORIZED",
+   "status_code": 401,
+   "trans_depth": 117,
+   "orig_mime_types": [
+    "text/plain"
+   ],
+   "resp_mime_types": [
+    "text/json"
+   ],
+   "request_body_len": 16,
+   "response_body_len": 41
+  }
+ },
+ {
+  "name": "zeek-files",
+  "table": "network.zeek_files",
+  "id": 1001,
+  "ts": "2026-12-06 19:02:59.911256+00",
+  "doc": {
+   "ts": 1796583779.911256,
+   "md5": "10016abf7dfd148cee0a033ba3de59e7",
+   "uid": "CQeePF4FQirmPoX6lc",
+   "fuid": "FEuGP71BuF2vtyyEGg",
+   "sha1": "3de3fb01e1fdd5908cc2e1a7d832b8d788df3006",
+   "depth": 0,
+   "sha256": "e3bee9e739f611aeaaa5d33e8f0025805e6e3f47d23df6bf9657a6eca0ee1edc",
+   "source": "HTTP",
+   "is_orig": false,
+   "duration": 0.0,
+   "timedout": false,
+   "analyzers": [
+    "MD5",
+    "SHA1",
+    "SHA256"
+   ],
+   "id.orig_h": "10.10.4.4",
+   "id.orig_p": 24990,
+   "id.resp_h": "10.10.1.20",
+   "id.resp_p": 80,
+   "mime_type": "text/html",
+   "local_orig": true,
+   "seen_bytes": 1081,
+   "total_bytes": 1081,
+   "missing_bytes": 0,
+   "overflow_bytes": 0
+  }
+ },
+ {
+  "name": "zeek-ocsp",
+  "table": "network.zeek_ocsp",
+  "id": 101,
+  "ts": "2026-12-06 18:57:38.075038+00",
+  "doc": {
+   "id": "FgVadNbpftv5Bk1w8",
+   "ts": 1796583458.075038,
+   "certStatus": "good",
+   "nextUpdate": 1796908666.0,
+   "thisUpdate": 1796303866.0,
+   "serialNumber": "490131DF835DF90CE0865093F100000131DF83",
+   "hashAlgorithm": "sha1",
+   "issuerKeyHash": "D04C83D18E712E3D34B1FF9B792C8E74D4E27806",
+   "issuerNameHash": "61C14498D31FCBB8B1C980A74B7E096A03CBE9FB"
+  }
+ },
+ {
+  "name": "zeek-kerberos",
+  "table": "network.zeek_kerberos",
+  "id": 101,
+  "ts": "2026-12-06 18:56:16.231683+00",
+  "doc": {
+   "ts": 1796583376.231683,
+   "uid": "CgiO4B4sLfZGHgkH47",
+   "cipher": "aes256-cts-hmac-sha1-96",
+   "client": "/CORP.MIZANCHAIN.COM",
+   "service": "LDAP/dc01.corp.mizanchain.com/corp.mizanchain.com",
+   "success": true,
+   "id.orig_h": "10.10.2.11",
+   "id.orig_p": 61407,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 389,
+   "request_type": "AP"
+  }
+ },
+ {
+  "name": "zeek-kerberos-user",
+  "table": "network.zeek_kerberos",
+  "id": 234,
+  "ts": "2026-12-06 19:07:04.327499+00",
+  "doc": {
+   "ts": 1796584024.327499,
+   "uid": "CtMSHcqwIe1LkKuTe",
+   "till": 4124486885.0,
+   "client": "adm.r.cruz/MIZAN",
+   "service": "krbtgt/MIZAN",
+   "success": false,
+   "error_msg": "KDC_ERR_PREAUTH_REQUIRED",
+   "id.orig_h": "10.10.1.20",
+   "id.orig_p": 53132,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 88,
+   "renewable": true,
+   "forwardable": true,
+   "request_type": "AS"
+  }
+ },
+ {
+  "name": "zeek-dce-rpc",
+  "table": "network.zeek_dce_rpc",
+  "id": 101,
+  "ts": "2026-12-06 18:55:54.698378+00",
+  "doc": {
+   "ts": 1796583354.698378,
+   "rtt": 0.0002429485321044922,
+   "uid": "CtP3b31gJ0EPvmsKvf",
+   "endpoint": "drsuapi",
+   "id.orig_h": "10.10.2.13",
+   "id.orig_p": 56435,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 49677,
+   "operation": "DRSCrackNames",
+   "named_pipe": "49677"
+  }
+ },
+ {
+  "name": "zeek-weird",
+  "table": "network.zeek_weird",
+  "id": 101,
+  "ts": "2026-12-06 20:36:51.441363+00",
+  "doc": {
+   "ts": 1796589411.441363,
+   "uid": "CVuQft4xANI1TlBVg1",
+   "name": "active_connection_reuse",
+   "peer": "zeek",
+   "notice": false,
+   "source": "TCP",
+   "id.orig_h": "10.10.1.30",
+   "id.orig_p": 51372,
+   "id.resp_h": "10.10.3.11",
+   "id.resp_p": 10250
+  }
+ },
+ {
+  "name": "suricata-fast",
+  "table": "network.suricata_fast",
+  "id": 101,
+  "ts": "2026-12-06 18:58:12.723541+00",
+  "doc": {
+   "line": "12/06/2026-18:58:12.723541  [**] [1:2260001:1] SURICATA Applayer Wrong direction first Data [**] [Classification: Generic Protocol Command Decode] [Priority: 3] {TCP} 10.10.1.20:52646 -> 191.215.36.104:443"
+  }
+ },
+ {
+  "name": "zeek-ldap",
+  "table": "network.zeek_ldap",
+  "id": 51,
+  "ts": "2026-12-06 18:53:53.642892+00",
+  "doc": {
+   "ts": 1796583233.642892,
+   "uid": "Cv8Z4X2vALhWgXpCAg",
+   "opcode": "bind SASL",
+   "result": "success",
+   "version": 3,
+   "argument": "GSS-SPNEGO",
+   "id.orig_h": "10.10.1.15",
+   "id.orig_p": 52412,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 389,
+   "message_id": 7802
+  }
+ },
+ {
+  "name": "zeek-ldap-search",
+  "table": "network.zeek_ldap_search",
+  "id": 51,
+  "ts": "2026-12-06 19:07:27.522239+00",
+  "doc": {
+   "ts": 1796584047.522239,
+   "uid": "CHxbu24bbHvEcaMgtl",
+   "scope": "base",
+   "filter": "(objectclass=*)",
+   "result": "success",
+   "id.orig_h": "10.10.2.12",
+   "id.orig_p": 51307,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 389,
+   "message_id": 1,
+   "result_count": 1,
+   "deref_aliases": "never"
+  }
+ },
+ {
+  "name": "zeek-smb-files",
+  "table": "network.zeek_smb_files",
+  "id": 51,
+  "ts": "2026-12-06 19:35:06.842053+00",
+  "doc": {
+   "ts": 1796585706.842053,
+   "uid": "C9lWlt4Jc4HmLZiLp1",
+   "name": "<share_root>",
+   "size": 4096,
+   "action": "SMB::FILE_OPEN",
+   "id.orig_h": "10.10.2.12",
+   "id.orig_p": 56063,
+   "id.resp_h": "10.10.1.15",
+   "id.resp_p": 445,
+   "times.changed": 1796527877.1155796,
+   "times.created": 1796427284.9833088,
+   "times.accessed": 1796585156.0382633,
+   "times.modified": 1796527877.1155796
+  }
+ },
+ {
+  "name": "zeek-smb-mapping",
+  "table": "network.zeek_smb_mapping",
+  "id": 51,
+  "ts": "2026-12-06 19:12:27.344802+00",
+  "doc": {
+   "ts": 1796584347.344802,
+   "uid": "C5ODEW1b0D3Wav9rL2",
+   "path": "\\\\dc01.corp.mizanchain.com\\IPC$",
+   "id.orig_h": "10.10.2.13",
+   "id.orig_p": 58397,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 445,
+   "share_type": "PIPE"
+  }
+ },
+ {
+  "name": "zeek-postgresql",
+  "table": "network.zeek_postgresql",
+  "id": 51,
+  "ts": "2026-12-06 19:19:00.920887+00",
+  "doc": {
+   "ts": 1796584740.920887,
+   "uid": "C8m9qakXupagEQ2Wh",
+   "rows": 0,
+   "user": "mizanpay_v2",
+   "success": true,
+   "database": "mizanpay_v2",
+   "frontend": "simple_query",
+   "id.orig_h": "10.42.1.46",
+   "id.orig_p": 51572,
+   "id.resp_h": "10.42.0.26",
+   "id.resp_p": 5432,
+   "frontend_arg": "BEGIN"
+  }
+ },
+ {
+  "name": "zeek-notice",
+  "table": "network.zeek_notice",
+  "id": 51,
+  "ts": "2026-12-06 22:27:39.985275+00",
+  "doc": {
+   "p": 443,
+   "ts": 1796596059.985275,
+   "dst": "72.154.7.106",
+   "msg": "SSL certificate validation failed with (unable to get local issuer certificate)",
+   "src": "10.10.0.4",
+   "sub": "CN=*.prod.do.dsp.mp.microsoft.com,OU=DSP,O=Microsoft,L=Redmond,ST=WA,C=US",
+   "uid": "Cjbc724GqThq9FYKFe",
+   "fuid": "F8wsvq1ezmOdMdh5T6",
+   "note": "SSL::Invalid_Server_Cert",
+   "proto": "tcp",
+   "actions": [
+    "Notice::ACTION_LOG"
+   ],
+   "id.orig_h": "10.10.0.4",
+   "id.orig_p": 57070,
+   "id.resp_h": "72.154.7.106",
+   "id.resp_p": 443,
+   "email_dest": [],
+   "suppress_for": 3600.0
+  }
+ },
+ {
+  "name": "zeek-ntlm",
+  "table": "network.zeek_ntlm",
+  "id": 6,
+  "ts": "2026-12-06 20:53:58.665231+00",
+  "doc": {
+   "ts": 1796590438.665231,
+   "uid": "CE2XnN3GBrldf1XbX",
+   "hostname": "ca01",
+   "id.orig_h": "10.10.1.25",
+   "id.orig_p": 57168,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 49677,
+   "server_tree_name": "corp.mizanchain.com",
+   "server_nb_computer_name": "dc01",
+   "server_dns_computer_name": "dc01.corp.mizanchain.com"
+  }
+ },
+ {
+  "name": "zeek-ntlm-user",
+  "table": "network.zeek_ntlm",
+  "id": 2,
+  "ts": "2026-12-06 20:33:57.552787+00",
+  "doc": {
+   "ts": 1796589237.552787,
+   "uid": "Cuo4IBv1bznc4rW0l",
+   "success": true,
+   "hostname": "web01",
+   "username": "web01$",
+   "id.orig_h": "10.10.1.20",
+   "id.orig_p": 59262,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 445,
+   "domainname": "MIZAN",
+   "server_tree_name": "corp.mizanchain.com",
+   "server_nb_computer_name": "dc01",
+   "server_dns_computer_name": "dc01.corp.mizanchain.com"
+  }
+ },
+ {
+  "name": "zeek-ntp",
+  "table": "network.zeek_ntp",
+  "id": 1,
+  "ts": "2026-12-06 23:23:58.210535+00",
+  "doc": {
+   "ts": 1796599438.210535,
+   "uid": "CDi2YC1ZJlOGxFOJS3",
+   "mode": 3,
+   "poll": 1.0,
+   "ref_id": "\\x00\\x00\\x00\\x00",
+   "stratum": 0,
+   "version": 1,
+   "num_exts": 0,
+   "org_time": 0.0,
+   "rec_time": 0.0,
+   "ref_time": 0.0,
+   "xmt_time": 1796599438.2273228,
+   "id.orig_h": "10.10.2.13",
+   "id.orig_p": 62350,
+   "id.resp_h": "10.10.1.10",
+   "id.resp_p": 123,
+   "precision": 1.0,
+   "root_disp": 0.0,
+   "root_delay": 0.0
+  }
+ },
+ {
+  "name": "zeek-quic",
+  "table": "network.zeek_quic",
+  "id": 1,
+  "ts": "2026-12-06 19:52:57.988268+00",
+  "doc": {
+   "ts": 1796586777.988268,
+   "uid": "CCwudX3aSLSrZy1SP4",
+   "history": "IISIIII",
+   "version": "1",
+   "id.orig_h": "10.10.2.10",
+   "id.orig_p": 55133,
+   "id.resp_h": "184.51.252.31",
+   "id.resp_p": 443,
+   "client_scid": "",
+   "server_name": "www.bing.com",
+   "client_protocol": "h3",
+   "client_initial_dcid": "b4c28f7cb263ccb9"
+  }
+ },
+ {
+  "name": "zeek-rdp",
+  "table": "network.zeek_rdp",
+  "id": 1,
+  "ts": "2026-12-06 19:29:36.241328+00",
+  "doc": {
+   "ts": 1796585376.241328,
+   "uid": "CerNaF3hYJCVI1BTR2",
+   "cookie": "",
+   "result": "encrypted",
+   "id.orig_h": "10.10.2.10",
+   "id.orig_p": 64173,
+   "id.resp_h": "10.10.1.20",
+   "id.resp_p": 3389,
+   "cert_count": 0,
+   "security_protocol": "HYBRID_EX"
+  }
+ },
+ {
+  "name": "zeek-ssh",
+  "table": "network.zeek_ssh",
+  "id": 1,
+  "ts": "2026-12-06 23:00:15.204159+00",
+  "doc": {
+   "ts": 1796598015.204159,
+   "uid": "C9iDRVTfuZaOFMNSc",
+   "client": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+   "server": "SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20",
+   "kex_alg": "sntrup761x25519-sha512@openssh.com",
+   "mac_alg": "umac-64-etm@openssh.com",
+   "version": 2,
+   "id.orig_h": "10.10.1.30",
+   "id.orig_p": 37382,
+   "id.resp_h": "10.10.3.11",
+   "id.resp_p": 22,
+   "cipher_alg": "chacha20-poly1305@openssh.com",
+   "host_key_alg": "ssh-ed25519",
+   "auth_attempts": 0,
+   "compression_alg": "none",
+   "host_key_fingerprint": "SHA256:QIQT5tTF0ElmDg3BnEO9tVMkuYZ/8dNK"
+  }
+ },
+ {
+  "name": "zeek-software",
+  "table": "network.zeek_software",
+  "id": 6,
+  "ts": "2026-12-06 18:49:52.099796+00",
+  "doc": {
+   "ts": 1796582992.099796,
+   "host": "10.10.2.10",
+   "name": "Microsoft NCSI",
+   "software_type": "HTTP::BROWSER",
+   "unparsed_version": "Microsoft NCSI"
+  }
+ },
+ {
+  "name": "zeek-x509",
+  "table": "network.zeek_x509",
+  "id": 6,
+  "ts": "2026-12-06 18:50:31.212443+00",
+  "doc": {
+   "ts": 1796583031.212443,
+   "san.dns": [
+    "settings-win.data.microsoft.com"
+   ],
+   "host_cert": true,
+   "client_cert": false,
+   "fingerprint": "591086308a782d6090586b86b0e6039b0355392295677100c3e3c757f5516dd2",
+   "certificate.issuer": "CN=Microsoft Secure Server CA 2026,O=Microsoft Corporation,C=US",
+   "certificate.serial": "330000001AEA315AAFCD37DC2500000000001A",
+   "certificate.key_alg": "rsaEncryption",
+   "certificate.sig_alg": "sha384WithRSAEncryption",
+   "certificate.subject": "CN=settings-win.data.microsoft.com,OU=WSE,O=Microsoft,L=Redmond,ST=WA,C=US",
+   "certificate.version": 3,
+   "basic_constraints.ca": false,
+   "certificate.exponent": "65537",
+   "certificate.key_type": "rsa",
+   "certificate.key_length": 3072,
+   "certificate.not_valid_after": 1822681145.0,
+   "certificate.not_valid_before": 1790885945.0
+  }
+ },
+ {
+  "name": "zeek-pe",
+  "table": "network.zeek_pe",
+  "id": 6,
+  "ts": "2026-12-06 19:45:42.281042+00",
+  "doc": {
+   "id": "FnExbS3KNzLMXc7Iq9",
+   "os": "Windows Vista or Server 2008",
+   "ts": 1796586342.281042,
+   "is_exe": true,
+   "machine": "AMD64",
+   "is_64bit": true,
+   "uses_dep": true,
+   "uses_seh": true,
+   "subsystem": "WINDOWS_CUI",
+   "uses_aslr": true,
+   "compile_ts": 1599759807.0,
+   "section_names": [
+    ".text",
+    ".rdata",
+    ".data",
+    ".pdata",
+    ".rsrc",
+    ".reloc"
+   ],
+   "has_cert_table": false,
+   "has_debug_data": true,
+   "has_export_table": false,
+   "has_import_table": true,
+   "uses_code_integrity": false
+  }
+ },
+ {
+  "name": "zeek-known-hosts",
+  "table": "network.zeek_known_hosts",
+  "id": 6,
+  "ts": "2026-12-06 18:48:45.370421+00",
+  "doc": {
+   "ts": 1796582925.370421,
+   "host": "10.10.1.25"
+  }
+ },
+ {
+  "name": "zeek-known-services",
+  "table": "network.zeek_known_services",
+  "id": 6,
+  "ts": "2026-12-06 19:14:00.303462+00",
+  "doc": {
+   "ts": 1796584440.303462,
+   "host": "10.10.3.11",
+   "service": [
+    "SSL"
+   ],
+   "port_num": 10250,
+   "port_proto": "tcp"
+  }
+ },
+ {
+  "name": "zeek-packet-filter",
+  "table": "network.zeek_packet_filter",
+  "id": 1,
+  "ts": "2026-12-06 04:14:18.522907+00",
+  "doc": {
+   "ts": 1796530458.522907,
+   "init": true,
+   "node": "zeek",
+   "filter": "ip or not ip",
+   "success": true
+  }
+ },
+ {
+  "name": "zeek-stats",
+  "table": "network.zeek_stats",
+  "id": 6,
+  "ts": "2026-12-06 19:13:42.737864+00",
+  "doc": {
+   "ts": 1796584422.737864,
+   "mem": 146,
+   "peer": "zeek",
+   "files": 433,
+   "timers": 8893,
+   "pkts_proc": 13238,
+   "tcp_conns": 805,
+   "udp_conns": 122,
+   "bytes_recv": 4245427,
+   "icmp_conns": 4,
+   "events_proc": 27984,
+   "active_files": 0,
+   "dns_requests": 0,
+   "active_timers": 369,
+   "events_queued": 27987,
+   "active_tcp_conns": 40,
+   "active_udp_conns": 2,
+   "reassem_tcp_size": 39380,
+   "active_icmp_conns": 2,
+   "reassem_file_size": 0,
+   "reassem_frag_size": 0,
+   "active_dns_requests": 0,
+   "reassem_unknown_size": 0
+  }
+ },
+ {
+  "name": "zeek-capture-loss",
+  "table": "network.zeek_capture_loss",
+  "id": 6,
+  "ts": "2026-12-06 20:04:18.048261+00",
+  "doc": {
+   "ts": 1796587458.048261,
+   "acks": 9588,
+   "gaps": 21,
+   "peer": "zeek",
+   "ts_delta": 900.0023419857025,
+   "percent_lost": 0.2190237797246558
+  }
+ },
+ {
+  "name": "zeek-analyzer",
+  "table": "network.zeek_analyzer",
+  "id": 6,
+  "ts": "2026-12-06 23:31:24.836699+00",
+  "doc": {
+   "ts": 1796599884.836699,
+   "uid": "CefdyR2h8xMnkOYzob",
+   "proto": "tcp",
+   "id.orig_h": "10.42.1.0",
+   "id.orig_p": 39063,
+   "id.resp_h": "10.42.0.28",
+   "id.resp_p": 5000,
+   "analyzer_kind": "protocol",
+   "analyzer_name": "SSL",
+   "failure_reason": "Invalid version late in TLS connection. Packet reported version: 21588"
+  }
+ },
+ {
+  "name": "suricata-engine",
+  "table": "network.suricata_engine",
+  "id": 6,
+  "ts": "2026-12-07 06:05:49+00",
+  "doc": {
+   "line": "[1 - Suricata-Main] 2026-12-07 06:05:49 Info: logopenfile: eve-log output device (regular) initialized: eve.json"
+  }
+ },
+ {
+  "name": "eve-alert",
+  "table": "network.suricata_eve",
+  "id": 1000954,
+  "ts": "2026-12-06 19:16:30.558122+00",
+  "doc": {
+   "flow": {
+    "start": "2026-12-06T19:16:30.555270+0000",
+    "src_ip": "10.42.1.0",
+    "dest_ip": "10.42.0.28",
+    "src_port": 26414,
+    "dest_port": 5000,
+    "pkts_toclient": 4,
+    "pkts_toserver": 4,
+    "bytes_toclient": 375,
+    "bytes_toserver": 789
+   },
+   "ip_v": 4,
+   "alert": {
+    "gid": 1,
+    "rev": 1,
+    "action": "allowed",
+    "category": "Generic Protocol Command Decode",
+    "severity": 3,
+    "signature": "SURICATA Applayer Mismatch protocol both directions",
+    "signature_id": 2260000
+   },
+   "proto": "TCP",
+   "src_ip": "10.42.1.0",
+   "dest_ip": "10.42.0.28",
+   "flow_id": 1821920091346743,
+   "pkt_src": "wire/pcap",
+   "metadata": {
+    "flowints": {
+     "applayer.anomaly.count": 1
+    }
+   },
+   "pcap_cnt": 76871,
+   "src_port": 26414,
+   "app_proto": "tls",
+   "dest_port": 5000,
+   "direction": "to_server",
+   "timestamp": "2026-12-06T19:16:30.558122+0000",
+   "event_type": "alert",
+   "app_proto_tc": "http"
+  }
+ },
+ {
+  "name": "eve-alert-lab",
+  "table": "network.suricata_eve",
+  "id": 1001214,
+  "ts": "2026-12-06 19:16:15.938391+00",
+  "doc": {
+   "flow": {
+    "start": "2026-12-06T19:16:15.937269+0000",
+    "src_ip": "10.10.3.10",
+    "dest_ip": "168.63.129.16",
+    "src_port": 39876,
+    "dest_port": 32526,
+    "pkts_toclient": 1,
+    "pkts_toserver": 4,
+    "bytes_toclient": 74,
+    "bytes_toserver": 7951
+   },
+   "ip_v": 4,
+   "alert": {
+    "gid": 1,
+    "rev": 2,
+    "action": "allowed",
+    "category": "Misc activity",
+    "metadata": {
+     "tag": [
+      "Description_Generated_By_Proofpoint_Nexus"
+     ],
+     "confidence": [
+      "Medium"
+     ],
+     "created_at": [
+      "2022_03_16"
+     ],
+     "deployment": [
+      "Perimeter"
+     ],
+     "updated_at": [
+      "2022_03_16"
+     ],
+     "attack_target": [
+      "Client_Endpoint"
+     ],
+     "performance_impact": [
+      "Moderate"
+     ],
+     "signature_severity": [
+      "Informational"
+     ]
+    },
+    "severity": 3,
+    "signature": "ET HUNTING ZIP file exfiltration over raw TCP",
+    "signature_id": 2035478
+   },
+   "proto": "TCP",
+   "src_ip": "10.10.3.10",
+   "dest_ip": "168.63.129.16",
+   "flow_id": 2055216021505428,
+   "pkt_src": "wire/pcap",
+   "pcap_cnt": 72838,
+   "src_port": 39876,
+   "dest_port": 32526,
+   "direction": "to_server",
+   "timestamp": "2026-12-06T19:16:15.938391+0000",
+   "event_type": "alert"
+  }
+ },
+ {
+  "name": "eve-anomaly",
+  "table": "network.suricata_eve",
+  "id": 1000955,
+  "ts": "2026-12-06 19:16:30.558122+00",
+  "doc": {
+   "ip_v": 4,
+   "proto": "TCP",
+   "src_ip": "10.42.1.0",
+   "anomaly": {
+    "type": "applayer",
+    "event": "APPLAYER_MISMATCH_PROTOCOL_BOTH_DIRECTIONS",
+    "layer": "proto_detect",
+    "app_proto": "tls"
+   },
+   "dest_ip": "10.42.0.28",
+   "flow_id": 1821920091346743,
+   "pkt_src": "wire/pcap",
+   "metadata": {
+    "flowints": {
+     "applayer.anomaly.count": 1
+    }
+   },
+   "pcap_cnt": 76871,
+   "src_port": 26414,
+   "dest_port": 5000,
+   "timestamp": "2026-12-06T19:16:30.558122+0000",
+   "event_type": "anomaly"
+  }
+ },
+ {
+  "name": "eve-dns",
+  "table": "network.suricata_eve",
+  "id": 1000004,
+  "ts": "2026-12-06 19:16:21.677774+00",
+  "doc": {
+   "dns": {
+    "id": 55710,
+    "qr": true,
+    "ra": true,
+    "rd": true,
+    "type": "response",
+    "flags": "8180",
+    "rcode": "NOERROR",
+    "tx_id": 1,
+    "opcode": 0,
+    "answers": [
+     {
+      "ttl": 6,
+      "rdata": "40.120.77.181",
+      "rrname": "onedscolprdaen52.uaenorth.cloudapp.azure.com",
+      "rrtype": "A"
+     }
+    ],
+    "grouped": {
+     "A": [
+      "40.120.77.181"
+     ]
+    },
+    "queries": [
+     {
+      "rrname": "onedscolprdaen52.uaenorth.cloudapp.azure.com",
+      "rrtype": "A"
+     }
+    ],
+    "version": 3
+   },
+   "ip_v": 4,
+   "proto": "UDP",
+   "src_ip": "10.10.1.10",
+   "dest_ip": "10.10.3.10",
+   "flow_id": 1499779719493002,
+   "pkt_src": "wire/pcap",
+   "pcap_cnt": 75654,
+   "src_port": 53,
+   "dest_port": 45485,
+   "timestamp": "2026-12-06T19:16:21.677774+0000",
+   "event_type": "dns"
+  }
+ },
+ {
+  "name": "eve-fileinfo",
+  "table": "network.suricata_eve",
+  "id": 1000002,
+  "ts": "2026-12-06 19:16:33.157444+00",
+  "doc": {
+   "http": {
+    "url": "/machine/?comp=goalstate",
+    "length": 2023,
+    "status": 200,
+    "hostname": "168.63.129.16",
+    "protocol": "HTTP/1.1",
+    "http_method": "GET",
+    "http_user_agent": "WALinuxAgent/2.16.0.2",
+    "http_content_type": "text/xml"
+   },
+   "ip_v": 4,
+   "proto": "TCP",
+   "src_ip": "168.63.129.16",
+   "dest_ip": "10.10.3.10",
+   "flow_id": 343537416047112,
+   "pkt_src": "wire/pcap",
+   "fileinfo": {
+    "gaps": false,
+    "size": 2023,
+    "state": "CLOSED",
+    "tx_id": 0,
+    "stored": false,
+    "filename": "/machine/"
+   },
+   "metadata": {
+    "flowbits": [
+     "http.dottedquadhost"
+    ]
+   },
+   "pcap_cnt": 77009,
+   "src_port": 80,
+   "app_proto": "http",
+   "dest_port": 48490,
+   "timestamp": "2026-12-06T19:16:33.157444+0000",
+   "event_type": "fileinfo"
+  }
+ },
+ {
+  "name": "eve-flow",
+  "table": "network.suricata_eve",
+  "id": 1000008,
+  "ts": "2026-12-06 18:48:39.987162+00",
+  "doc": {
+   "tcp": {
+    "ack": true,
+    "fin": true,
+    "psh": true,
+    "syn": true,
+    "state": "closed",
+    "tcp_flags": "1b",
+    "tcp_flags_tc": "1b",
+    "tcp_flags_ts": "1b",
+    "tc_max_regions": 1,
+    "ts_max_regions": 1
+   },
+   "flow": {
+    "age": 0,
+    "end": "2026-12-06T19:11:39.858795+0000",
+    "start": "2026-12-06T19:11:39.857964+0000",
+    "state": "closed",
+    "reason": "timeout",
+    "tx_cnt": 1,
+    "alerted": false,
+    "pkts_toclient": 5,
+    "pkts_toserver": 5,
+    "bytes_toclient": 475,
+    "bytes_toserver": 446
+   },
+   "ip_v": 4,
+   "proto": "TCP",
+   "src_ip": "10.42.0.1",
+   "dest_ip": "10.42.0.25",
+   "flow_id": 870178210845602,
+   "src_port": 39724,
+   "app_proto": "http",
+   "dest_port": 8080,
+   "timestamp": "2026-12-06T18:48:39.987162+0000",
+   "event_type": "flow"
+  }
+ },
+ {
+  "name": "eve-http",
+  "table": "network.suricata_eve",
+  "id": 1000000,
+  "ts": "2026-12-06 19:16:33.157043+00",
+  "doc": {
+   "http": {
+    "url": "/machine/?comp=goalstate",
+    "length": 2023,
+    "status": 200,
+    "hostname": "168.63.129.16",
+    "protocol": "HTTP/1.1",
+    "http_method": "GET",
+    "http_user_agent": "WALinuxAgent/2.16.0.2",
+    "http_content_type": "text/xml"
+   },
+   "ip_v": 4,
+   "proto": "TCP",
+   "tx_id": 0,
+   "src_ip": "10.10.3.10",
+   "dest_ip": "168.63.129.16",
+   "flow_id": 343537416047112,
+   "pkt_src": "wire/pcap",
+   "metadata": {
+    "flowbits": [
+     "http.dottedquadhost"
+    ]
+   },
+   "pcap_cnt": 77007,
+   "src_port": 48490,
+   "dest_port": 80,
+   "timestamp": "2026-12-06T19:16:33.157043+0000",
+   "event_type": "http"
+  }
+ },
+ {
+  "name": "eve-tls",
+  "table": "network.suricata_eve",
+  "id": 1000006,
+  "ts": "2026-12-06 19:15:42.41029+00",
+  "doc": {
+   "tls": {
+    "ja3": {
+     "hash": "9b7dcdf3f997f1fb7b4409c94cb7ef36",
+     "string": "771,49195-49199-49196-49200-52393-52392-49161-49171-49162-49172-4865-4866-4867,0-11-65281-23-18-5-10-13-50-43-51,4588-4587-4589-29-23-24-25,0"
+    },
+    "ja4": "t13d131100_f57a46bbacb6_ab7e3b40a677",
+    "sni": "es.agentic-ir.com",
+    "ja3s": {
+     "hash": "f4febc55ea12b31ae17cfb7e614afda8",
+     "string": "771,4865,43-51"
+    },
+    "version": "TLS 1.3"
+   },
+   "ip_v": 4,
+   "proto": "TCP",
+   "src_ip": "10.10.3.10",
+   "dest_ip": "191.215.36.104",
+   "flow_id": 1710582765333473,
+   "pkt_src": "wire/pcap",
+   "pcap_cnt": 71104,
+   "src_port": 56244,
+   "dest_port": 443,
+   "timestamp": "2026-12-06T19:15:42.410290+0000",
+   "event_type": "tls"
+  }
+ },
+ {
+  "name": "eve-smb",
+  "table": "network.suricata_eve",
+  "id": 2353,
+  "ts": "2026-12-06 18:48:41.980352+00",
+  "doc": {
+   "smb": {
+    "id": 1,
+    "status": "STATUS_SUCCESS",
+    "command": "SMB2_COMMAND_NEGOTIATE_PROTOCOL",
+    "dialect": "3.11",
+    "tree_id": 0,
+    "session_id": 0,
+    "client_guid": "1d5ea9f8-f1a0-11f1-8f9a-1e7c19252252",
+    "server_guid": "b4518635-9734-47c9-ca8a-cfe44d6ada12",
+    "status_code": "0x0",
+    "max_read_size": 8388608,
+    "max_write_size": 8388608,
+    "client_dialects": [
+     "3.11"
+    ]
+   },
+   "ip_v": 4,
+   "proto": "TCP",
+   "tx_id": 0,
+   "src_ip": "10.10.1.25",
+   "dest_ip": "10.10.1.10",
+   "flow_id": 541804209917549,
+   "pkt_src": "wire/pcap",
+   "pcap_cnt": 828,
+   "src_port": 51843,
+   "dest_port": 445,
+   "timestamp": "2026-12-06T18:48:41.980352+0000",
+   "event_type": "smb"
+  }
+ },
+ {
+  "name": "eve-dcerpc",
+  "table": "network.suricata_eve",
+  "id": 9714,
+  "ts": "2026-12-06 18:51:19.606159+00",
+  "doc": {
+   "ip_v": 4,
+   "proto": "TCP",
+   "dcerpc": {
+    "call_id": 2,
+    "request": "BIND",
+    "response": "BINDACK",
+    "interfaces": [
+     {
+      "uuid": "e3514235-4b06-11d1-ab04-00c04fc2dcd2",
+      "version": "4.0",
+      "ack_result": 2
+     },
+     {
+      "uuid": "e3514235-4b06-11d1-ab04-00c04fc2dcd2",
+      "version": "4.0",
+      "ack_result": 0
+     },
+     {
+      "uuid": "e3514235-4b06-11d1-ab04-00c04fc2dcd2",
+      "version": "4.0",
+      "ack_result": 3
+     }
+    ],
+    "rpc_version": "5.0"
+   },
+   "src_ip": "10.10.2.12",
+   "dest_ip": "10.10.1.10",
+   "flow_id": 2001211274643708,
+   "pkt_src": "wire/pcap",
+   "pcap_cnt": 5236,
+   "src_port": 50607,
+   "dest_port": 49677,
+   "timestamp": "2026-12-06T18:51:19.606159+0000",
+   "event_type": "dcerpc"
+  }
+ },
+ {
+  "name": "eve-ldap",
+  "table": "network.suricata_eve",
+  "id": 20564,
+  "ts": "2026-12-06 18:56:58.445503+00",
+  "doc": {
+   "ip_v": 4,
+   "ldap": {
+    "request": {
+     "operation": "bind_request",
+     "message_id": 9,
+     "bind_request": {
+      "name": "",
+      "sasl": {
+       "mechanism": "GSS-SPNEGO",
+       "credentials": "608207f606062b0601050502a08207ea308207e6a030302e06092a864882f712010202"
+      },
+      "version": 3
+     }
+    },
+    "responses": [
+     {
+      "operation": "bind_response",
+      "bind_response": {
+       "message": "",
+       "matched_dn": "",
+       "result_code": "success",
+       "server_sasl_creds": "a181b63081b3a0030a0100a10b06092a864882f712010202a2819e04819b60819806092a864886f7"
+      }
+     }
+    ]
+   },
+   "proto": "TCP",
+   "src_ip": "10.10.2.10",
+   "dest_ip": "10.10.1.10",
+   "flow_id": 741791486556079,
+   "pkt_src": "wire/pcap",
+   "pcap_cnt": 19762,
+   "src_port": 64174,
+   "dest_port": 389,
+   "timestamp": "2026-12-06T18:56:58.445503+0000",
+   "event_type": "ldap"
+  }
+ },
+ {
+  "name": "eve-krb5",
+  "table": "network.suricata_eve",
+  "id": 388747,
+  "ts": "2026-12-06 21:27:03.057096+00",
+  "doc": {
+   "ip_v": 4,
+   "krb5": {
+    "cname": "<empty>",
+    "realm": "CORP.MIZANCHAIN.COM",
+    "sname": "LDAP/dc01.corp.mizanchain.com/corp.mizanchain.com",
+    "msg_type": "KRB_TGS_REQ",
+    "encryption": "<none>",
+    "weak_encryption": false
+   },
+   "proto": "TCP",
+   "src_ip": "10.10.1.10",
+   "dest_ip": "10.10.2.11",
+   "flow_id": 2208936397783616,
+   "pkt_src": "wire/pcap",
+   "pcap_cnt": 364162,
+   "src_port": 88,
+   "dest_port": 63623,
+   "timestamp": "2026-12-06T21:27:03.057096+0000",
+   "event_type": "krb5"
+  }
+ }
+]

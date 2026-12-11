@@ -1,0 +1,53 @@
+---
+// Compact dataset header for the search page: name, scope and credit.
+import Icon from "../Icon.astro";
+import { href } from "../../lib/catalog";
+import type { DatasetConfig } from "../../lib/datasets/registry";
+import { datasetStats } from "../../lib/datasets/dataset-format";
+
+interface Props {
+  dataset: DatasetConfig;
+}
+const { dataset } = Astro.props;
+const external = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<header class="dataset-summary">
+  <h1>{dataset.name}</h1>
+  <p class="dataset-summary-copy">{dataset.summary}</p>
+  <ul class="dataset-stats" aria-label="Dataset size and period">
+    {datasetStats(dataset).map((stat) => (
+      <li title={stat.title}>
+        <strong>{stat.value}</strong> {stat.label}
+      </li>
+    ))}
+    <li>
+      <span class="dataset-id">{dataset.datasetId}</span>
+    </li>
+  </ul>
+  <p class="dataset-credit">
+    <span>
+      Dataset by{" "}
+      {dataset.author.url ? (
+        <a href={dataset.author.url} {...external}>
+          {dataset.author.name}
+        </a>
+      ) : (
+        dataset.author.name
+      )}
+    </span>
+    <a href={dataset.license.url} {...external}>
+      {dataset.license.name}
+    </a>
+    {dataset.sources.map((source) => (
+      <a href={source.url} {...external}>
+        {source.label}
+        <Icon name="arrow" size={11} />
+      </a>
+    ))}
+    <a class="dataset-credit-case" href={href(`datasets/${dataset.id}/case/`)}>
+      Case notes
+      <Icon name="right" size={12} />
+    </a>
+  </p>
+</header>
