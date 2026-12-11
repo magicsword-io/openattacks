@@ -46,6 +46,7 @@ attribution:
   motivation: unknown
   attributed_by: StepSecurity
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 confidence: high
 iocs:

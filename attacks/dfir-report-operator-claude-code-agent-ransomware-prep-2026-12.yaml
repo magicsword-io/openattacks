@@ -147,6 +147,7 @@ attribution:
   motivation: unknown
   attributed_by: The DFIR Report
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Active Directory Replication from Non Machine Account
