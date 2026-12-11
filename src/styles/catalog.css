@@ -704,6 +704,12 @@
     gap: 8px 12px;
   }
 }
+/* Small phones drop the Prevent arrow so the header search fits beside it. */
+@media (max-width: 389px) {
+  .site-header .button-primary svg {
+    display: none;
+  }
+}
 @media (max-width: 359px) {
   .catalog-toolbar-compact .view-tabs,
   .catalog-list-status {
@@ -720,7 +726,7 @@
     gap: 6px;
   }
   .site-header .catalog-wordmark {
-    font-size: 29px;
+    font-size: 26px;
   }
   .site-header .header-inner nav {
     gap: 10px;
