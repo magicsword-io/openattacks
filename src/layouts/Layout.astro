@@ -182,8 +182,10 @@ const imageAlt =
           <a
             class:list={{ active: active === "actors" }}
             href={href("actors/")}
+            aria-label="Threat actors"
           >
-            Threat actors
+            <span class="nav-label-long">Threat actors</span>
+            <span class="nav-label-short">Actors</span>
           </a>
           <a
             class:list={{ active: active === "about" }}

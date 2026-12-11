@@ -729,11 +729,20 @@
     font-size: 11px;
   }
 }
+.site-header .header-inner nav .nav-label-short {
+  display: none;
+}
 /* Six main links fit a 320px screen: spread them across the row with a
-   smaller minimum gap. */
+   smaller minimum gap, and shorten "Threat actors" to "Actors". */
 @media (max-width: 400px) {
   .site-header .header-inner nav {
     justify-content: space-between;
     gap: 6px;
+  }
+  .site-header .header-inner nav .nav-label-long {
+    display: none;
+  }
+  .site-header .header-inner nav .nav-label-short {
+    display: inline;
   }
 }
