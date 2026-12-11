@@ -267,7 +267,7 @@ test("the hub shows case study 01 and the next case study placeholder", async ({
   await expect(card).toContainText(
     `${compact.format(dataset.stats.events)} events`,
   );
-  await expect(card).toContainText(`${dataset.stats.streams} log streams`);
+  await expect(card).not.toContainText("log streams");
   await expect(card).toContainText("Nov 30 – Dec 7, 2026 UTC");
   await expect(
     card.getByRole("link", { name: dataset.author.name }),

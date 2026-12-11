@@ -42,11 +42,6 @@ export function datasetStats(dataset: DatasetConfig) {
       title: `${fullCount(dataset.stats.events)} indexed events`,
     },
     {
-      value: fullCount(dataset.stats.streams),
-      label: "log streams",
-      title: `${fullCount(dataset.stats.streams)} log streams`,
-    },
-    {
       value: periodLabel(dataset.period),
       label: "UTC",
       title: `First and last indexed event, ${dataset.period.start} to ${dataset.period.end}`,

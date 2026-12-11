@@ -34,7 +34,7 @@ export interface DatasetConfig {
   period: { start: string; end: string };
   /** The window the search opens on, ISO 8601 UTC. */
   defaultWindow: { from: string; to: string };
-  stats: { events: number; streams: number; asOf: string };
+  stats: { events: number; asOf: string };
   /**
    * Live search. Names only: the reader's connection URL and CA certificate
    * are server-only Vercel environment variables called `urlEnv` and `caEnv`.
@@ -86,7 +86,7 @@ export const datasets: readonly DatasetConfig[] = [
       from: "2026-12-06T18:42:00.000Z",
       to: "2026-12-07T00:06:00.000Z",
     },
-    stats: { events: 38_746_306, streams: 169, asOf: "2026-12-10" },
+    stats: { events: 38_746_306, asOf: "2026-12-10" },
     database: {
       supabaseUrl: "https://axqjdbtykqllidooqbzg.supabase.co",
       readerRole: "aftershock_vercel_reader",
