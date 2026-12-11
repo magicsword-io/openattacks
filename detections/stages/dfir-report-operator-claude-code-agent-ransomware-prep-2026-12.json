@@ -1,0 +1,52 @@
+{
+  "session": {
+    "profile": "agent-tools",
+    "note": "Recovered Claude Code session running the customized agent OPERATOR with a GLM-5.4 model identifier, on suspected threat actor infrastructure. Two sessions ran at once. This is an attacker-side session, not a victim agent audit.",
+    "reviewed": "2026-12-10"
+  },
+  "memory": {
+    "profile": "agent-tools",
+    "note": "The agent kept a 209,000-character persistent memory file. The post does not name the file. On a suspicious host, collect files such as CLAUDE.md or another persistent agent memory file and treat them as forensic artifacts. The agent-tools query does not match those filenames.",
+    "reviewed": "2026-12-10"
+  },
+  "lsass": {
+    "profile": "windows-credential-dump",
+    "note": "The report says LSASS credential dumping and does not name the tool. This profile's comsvcs MiniDump hunt is one Windows candidate. It does not cover every in-memory dump.",
+    "reviewed": "2026-12-10"
+  },
+  "dcsync": {
+    "profile": "windows-dcsync",
+    "note": "The report says DCSync and does not name the requesting account. The profile looks for directory replication from a non-machine account.",
+    "reviewed": "2026-12-10"
+  },
+  "ntds": {
+    "profile": "credentials",
+    "note": "The report says NTDS extraction and does not name ntdsutil, a shadow copy, or the command. The credentials profile is a stand-in for credential-store access, not a detector for every NTDS copy method.",
+    "reviewed": "2026-12-10"
+  },
+  "access": {
+    "profile": "credentials",
+    "note": "VPN access, 1,200+ WireGuard configurations, Veeam credentials, SQL linked servers, and virtualization infrastructure. The post does not name the virtualization product. The profile covers credential material, not SQL linked-server queries.",
+    "reviewed": "2026-12-10"
+  },
+  "records": {
+    "profile": "unassessed",
+    "note": "Artifacts reference 6,000+ domain credential records, 5.4 million CRM and loyalty records, 5.7 million card records, 47,000+ employee records, multi-gigabyte database exports, a manufacturing domain of 800+ computers, and a potential scope of 2,000+ systems. The post does not name the databases or the export tool, so no query is attached. The counts are not confirmed exfiltration.",
+    "reviewed": "2026-12-10"
+  },
+  "telegram": {
+    "profile": "exfil",
+    "note": "Attempted data transfers to Telegram. The post does not say they completed and publishes no destination. An outbound connection alone is not confirmation.",
+    "reviewed": "2026-12-10"
+  },
+  "ransom": {
+    "profile": "unassessed",
+    "note": "The actor asked about ransomware success, the likelihood of payment, and access to all backups. The post does not describe encryption. Do not apply a ransomware file-burst hunt to this stage. If the questions were retained, they would be in the agent session or the memory file.",
+    "reviewed": "2026-12-10"
+  },
+  "refuse": {
+    "profile": "unobserved",
+    "note": "The actor instructed the agent to deploy an EXE across the network and the AI refused, citing the ransomware conversation. No deployment procedure is established.",
+    "reviewed": "2026-12-10"
+  }
+}

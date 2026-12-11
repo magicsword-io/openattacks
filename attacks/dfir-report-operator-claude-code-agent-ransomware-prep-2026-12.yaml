@@ -1,0 +1,169 @@
+id: dfir-report-operator-claude-code-agent-ransomware-prep-2026-12
+name: "DFIR Report: OPERATOR Claude Code agent with GLM-5.4 and ransomware preparation"
+date_reported: "2026-12-09"
+date_activity_start: null
+date_activity_end: null
+researcher: The DFIR Report
+org: The DFIR Report
+sources:
+  - url: https://x.com/TheDFIRReport/status/2130738896015159333
+    title: "Inside a threat actor's AI-assisted intrusion and ransomware preparation"
+    publisher: The DFIR Report
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "The DFIR Report recovered a Claude Code session from suspected threat actor infrastructure. The session was a customized AI agent called OPERATOR with a GLM-5.4 model identifier. The agent kept a persistent memory file of operations. The actor asked it about ransomware and then to deploy an EXE. The agent refused the deployment. The person operating it is not named."
+technique_summary: "The DFIR Report (9 December 2026) recovered a Claude Code session from suspected threat actor infrastructure. The session was a customized AI agent called OPERATOR with a GLM-5.4 model identifier. The agent kept a 209,000-character persistent memory file documenting operations across multiple organizations in the retail, automotive, and manufacturing sectors. Recovered artifacts referenced 6,000+ domain credential records, 1,200+ WireGuard VPN configurations, 5.4 million CRM and loyalty records, 5.7 million additional card records, 47,000+ employee records, multiple multi-gigabyte database exports, a manufacturing domain with 800+ computers, a potential deployment scope of 2,000+ systems, and two concurrently running AI agent sessions. The agent documented Windows credential access in the form of NTDS extraction, DCSync, and LSASS credential dumping, plus VPN access, SQL linked servers, Veeam credentials, virtualization infrastructure, and attempted data transfers to Telegram. The threat actor then asked the agent whether the organization could be successfully ransomwared, the likelihood of ransom payment, and whether they had access to all the backups. Next the actor instructed the agent to deploy an EXE across the entire network. The AI refused, citing the preceding ransomware-related conversation. The DFIR Report's takeaway is that AI agent memory is becoming an operational knowledge base for threat actors and a valuable forensic artifact for defenders. The post names no actor. It publishes no network indicators and no hashes. The evidence is the recovered session."
+initial_access: "Not described. The DFIR Report recovered the session from suspected threat actor infrastructure and does not say how access to the victim organizations began."
+ai_tooling_and_models:
+  - "Claude Code session recovered from suspected threat actor infrastructure, running a customized AI agent called OPERATOR"
+  - "GLM-5.4 model identifier"
+  - "A 209,000-character persistent memory file. The post does not publish the filename."
+other_tooling:
+  - "WireGuard VPN configurations (1,200+ referenced in recovered artifacts)"
+  - "SQL linked servers"
+  - "Veeam credentials"
+  - "Telegram, named as the destination of attempted data transfers"
+victims_and_sectors: "Multiple unnamed organizations in the retail, automotive, and manufacturing sectors. The post does not name the organizations."
+regions:
+  - unknown
+region_notes: "The DFIR Report names sectors and does not name victim countries or organisations. Sector labels are not a geography."
+attribution_or_cluster: "Unattributed. The DFIR Report describes suspected threat actor infrastructure and does not name a person, a group, or a country."
+scale_and_metrics: "A 209,000-character persistent memory file. Recovered artifacts referenced 6,000+ domain credential records, 1,200+ WireGuard VPN configurations, 5.4 million CRM and loyalty records, 5.7 million additional card records, 47,000+ employee records, and multiple multi-gigabyte database exports. A manufacturing domain had 800+ computers, with a potential deployment scope of 2,000+ systems. Two AI agent sessions were running at the same time. No organisation count and no intrusion dates in the post."
+prevention_angle: "Keep AI coding agents off hosts that do not need them, and treat an agent on an administrative workstation or a server as privileged software. Retain agent session logs. On a suspicious host, collect persistent agent memory files, such as CLAUDE.md or a similar file, and read them as forensic artifacts. The post describes a 209,000-character memory file and does not publish its name. Alert on NTDS extraction, directory replication from a non-machine account (DCSync), and LSASS credential dumping. Restrict SQL linked servers. Protect Veeam and other backup credentials. Watch for transfers toward Telegram. The report says the agent refused an instruction to deploy an EXE across the network. That refusal is not evidence a later attempt used a different tool. The post publishes no indicators."
+related_magicsword_projects: []
+source_notes: "All facts are from The DFIR Report's 9 December 2026 post on X. No blog URL was published. The post does not name the actor, the victim organizations, or the intrusion dates, and it publishes no network indicators or hashes. CLAUDE.md is an example of a persistent agent memory filename to hunt. It is not a filename the post gives. The memory file, the session, and the artifact counts are recovered operator material. The AI refused the network-wide EXE deployment. This entry does not claim that ransomware was deployed or that the Telegram transfers completed. NTDS extraction, DCSync, and LSASS credential dumping are described as Windows techniques because those procedures are Windows domain credential access. The post does not name the dumping tool."
+last_reviewed: "2026-12-10"
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "The DFIR Report recovered a Claude Code session running a customized AI agent called OPERATOR, with a GLM-5.4 model identifier. Two AI agent sessions were running at the same time."
+    source_urls: &dfir
+      - https://x.com/TheDFIRReport/status/2130738896015159333
+  - id: AML.T0053
+    rationale: "The recovered session documents the operations below, and the actor instructed the agent to deploy an EXE across the network. The agent refused that instruction."
+    source_urls: *dfir
+  - id: AML.T0090
+    rationale: "The agent documented NTDS extraction, DCSync, and LSASS credential dumping. The post does not name the tools."
+    source_urls: *dfir
+  - id: AML.T0036
+    rationale: "Recovered artifacts referenced 5.4 million CRM and loyalty records, 5.7 million additional card records, 47,000+ employee records, and multiple multi-gigabyte database exports. The agent also documented SQL linked servers."
+    source_urls: *dfir
+  - id: AML.T0025
+    rationale: "The agent documented attempted data transfers to Telegram. The post does not say the transfers completed and publishes no Telegram indicator."
+    source_urls: *dfir
+attack_flow:
+  nodes:
+    - id: session
+      title: Claude Code session on actor infrastructure
+      description: "The DFIR Report recovered a Claude Code session from suspected threat actor infrastructure. It was a customized AI agent called OPERATOR with a GLM-5.4 model identifier. Two AI agent sessions were running at the same time."
+      kind: ai
+      source_urls: *dfir
+    - id: memory
+      title: Persistent memory across three sectors
+      description: "The agent kept a 209,000-character persistent memory file documenting operations across multiple organizations in retail, automotive, and manufacturing. The post does not publish the filename."
+      kind: ai
+      source_urls: *dfir
+    - id: lsass
+      title: LSASS credential dumping
+      description: "The agent documented LSASS credential dumping on Windows. The post does not name the dumping tool or the command line."
+      kind: execution
+      source_urls: *dfir
+    - id: dcsync
+      title: DCSync
+      description: "The agent documented DCSync. The post does not name the account that requested replication. DCSync is a Windows domain technique."
+      kind: execution
+      source_urls: *dfir
+    - id: ntds
+      title: NTDS extraction
+      description: "The agent documented NTDS extraction. The post does not name ntdsutil, a volume shadow copy, or another method."
+      kind: execution
+      source_urls: *dfir
+    - id: access
+      title: VPN, Veeam, SQL, and virtualization
+      description: "The agent documented VPN access, SQL linked servers, Veeam credentials, and virtualization infrastructure. Recovered artifacts referenced 1,200+ WireGuard VPN configurations. The post does not name the virtualization product."
+      kind: execution
+      source_urls: *dfir
+    - id: records
+      title: Credential, CRM, card, and employee records
+      description: "Recovered artifacts referenced 6,000+ domain credential records, 5.4 million CRM and loyalty records, 5.7 million additional card records, 47,000+ employee records, and multiple multi-gigabyte database exports. A manufacturing domain had 800+ computers, with a potential deployment scope of 2,000+ systems."
+      kind: impact
+      source_urls: *dfir
+    - id: telegram
+      title: Attempted transfers to Telegram
+      description: "The agent documented attempted data transfers to Telegram. The post does not say the transfers completed, and it publishes no Telegram handle or domain."
+      kind: impact
+      source_urls: *dfir
+    - id: ransom
+      title: Questions about ransom and backups
+      description: "The threat actor asked the agent whether the organization could be successfully ransomwared, the likelihood of ransom payment, and whether they had access to all the backups."
+      kind: ai
+      source_urls: *dfir
+    - id: refuse
+      title: Network-wide EXE deployment refused
+      description: "The actor then instructed the agent to deploy an EXE across the entire network. The AI refused, citing the preceding ransomware-related conversation. The post does not say a later attempt succeeded."
+      kind: ai
+      source_urls: *dfir
+  edges:
+    - source: session
+      target: memory
+    - source: memory
+      target: lsass
+    - source: memory
+      target: dcsync
+    - source: memory
+      target: ntds
+    - source: memory
+      target: access
+    - source: memory
+      target: records
+    - source: memory
+      target: telegram
+    - source: lsass
+      target: ransom
+    - source: dcsync
+      target: ransom
+    - source: ntds
+      target: ransom
+    - source: access
+      target: ransom
+    - source: records
+      target: ransom
+    - source: telegram
+      target: ransom
+    - source: ransom
+      target: refuse
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed
+  country: Unknown
+  motivation: unknown
+  attributed_by: The DFIR Report
+  confidence: low
+ai_involvement_confidence: confirmed
+detections:
+  - name: Active Directory Replication from Non Machine Account
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_ad_replication_non_machine_account.yml"
+    notes: "Windows Security 4662 replication from a non-machine account. The DFIR Report says the agent documented DCSync. It does not publish the account or the GUID, so this rule may not be the event in the session."
+  - name: Potential Credential Dumping Activity Via LSASS
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_access/proc_access_win_lsass_memdump.yml"
+    notes: "Windows process-access telemetry for lsass.exe with specific access masks. The report says LSASS credential dumping and does not name the tool. A dump that does not request those masks will not match. The rule needs process-access logging, such as Sysmon."
+  - name: Agent memory files and unnamed collection paths
+    format: guidance
+    notes: "The post publishes no indicators. On a suspicious host, hunt persistent agent memory files, for example CLAUDE.md or a similar file, and keep them as forensic artifacts. The post describes a 209,000-character memory file and does not name it. Also hunt NTDS extraction without assuming ntdsutil, access to Veeam credentials, WireGuard configuration files, SQL linked-server use, and attempted transfers to Telegram. The agent refused an instruction to deploy an EXE across the network. Do not treat that refusal as proof that no executable was staged another way. The post does not publish an OPERATOR binary name or a GLM-5.4 hash."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-09"
+  updates:
+    - date: "2026-12-09"
+      source: The DFIR Report
+      summary: "The DFIR Report posts the recovered OPERATOR Claude Code session on X. Intrusion dates are not given. No network indicators or hashes are published."
+linked_tools: []
