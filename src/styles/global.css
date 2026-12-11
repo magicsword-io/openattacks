@@ -688,24 +688,31 @@ p {
   background: var(--panel);
 }
 /* Browsers with customizable selects get a menu that matches the site.
-   Others keep the native menu. */
+   Others keep the native menu. Catalog filters and the dataset explorer
+   menus share it. */
 @supports (appearance: base-select) {
   .filter-select,
-  .filter-select::picker(select) {
+  .ds-filter select,
+  .filter-select::picker(select),
+  .ds-filter select::picker(select) {
     appearance: base-select;
   }
-  .filter-select {
+  .filter-select,
+  .ds-filter select {
     display: inline-flex;
     align-items: center;
   }
-  .filter-select::picker-icon {
+  .filter-select::picker-icon,
+  .ds-filter select::picker-icon {
     display: none;
   }
-  .filter-select:open {
+  .filter-select:open,
+  .ds-filter select:open {
     border-color: var(--accent);
     color: var(--text);
   }
-  .filter-select::picker(select) {
+  .filter-select::picker(select),
+  .ds-filter select::picker(select) {
     margin-top: 6px;
     padding: 5px;
     max-height: min(340px, 60vh);
@@ -722,12 +729,14 @@ p {
       display 0.16s allow-discrete;
   }
   @starting-style {
-    .filter-select:open::picker(select) {
+    .filter-select:open::picker(select),
+    .ds-filter select:open::picker(select) {
       opacity: 0;
       translate: 0 -4px;
     }
   }
-  .filter-select option {
+  .filter-select option,
+  .ds-filter select option {
     gap: 8px;
     padding: 8px 10px;
     border-radius: 4px;
@@ -737,15 +746,19 @@ p {
     cursor: pointer;
   }
   .filter-select option:hover,
-  .filter-select option:focus-visible {
+  .ds-filter select option:hover,
+  .filter-select option:focus-visible,
+  .ds-filter select option:focus-visible {
     background: var(--panel-hover);
     color: var(--text);
     outline: none;
   }
-  .filter-select option:checked {
+  .filter-select option:checked,
+  .ds-filter select option:checked {
     color: var(--text);
   }
-  .filter-select option::checkmark {
+  .filter-select option::checkmark,
+  .ds-filter select option::checkmark {
     color: var(--accent);
   }
 }

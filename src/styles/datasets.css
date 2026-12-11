@@ -492,7 +492,6 @@ a.dataset-pill:hover {
   min-width: 0;
   height: 38px;
   padding: 0 28px 0 11px;
-  appearance: none;
   border: 1px solid var(--line);
   border-radius: 5px;
   background: var(--panel)
@@ -503,9 +502,15 @@ a.dataset-pill:hover {
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.dataset-page .ds-filter select option {
-  background: var(--panel);
-  color: var(--text);
+/* Native menus only. Customizable selects take the shared menu in global.css. */
+@supports not (appearance: base-select) {
+  .dataset-page .ds-filter select {
+    appearance: none;
+  }
+  .dataset-page .ds-filter select option {
+    background: var(--panel);
+    color: var(--text);
+  }
 }
 .dataset-page .ds-filter select:hover:not(:disabled) {
   border-color: var(--muted);
