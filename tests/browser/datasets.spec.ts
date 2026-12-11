@@ -263,7 +263,7 @@ test("the hub shows case study 01 and the next case study placeholder", async ({
   ).toHaveClass(/active/);
   const card = page.getByRole("article", { name: dataset.name });
   await expect(card).toContainText(/case study 01/i);
-  await expect(card).toContainText(dataset.datasetId);
+  await expect(card).not.toContainText(dataset.datasetId);
   await expect(card).toContainText(
     `${compact.format(dataset.stats.events)} events`,
   );

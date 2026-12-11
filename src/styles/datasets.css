@@ -130,10 +130,6 @@ a.dataset-pill:hover {
   font-weight: 500;
   letter-spacing: -0.01em;
 }
-.dataset-id {
-  color: var(--subtle);
-  font: 11px var(--mono);
-}
 .dataset-credit {
   display: flex;
   flex-wrap: wrap;
@@ -193,10 +189,6 @@ a.dataset-pill:hover {
   font: 11px var(--mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-.dataset-card-id {
-  color: var(--subtle);
-  font: 11px var(--mono);
 }
 .dataset-card h2 {
   margin: 0 0 10px;
