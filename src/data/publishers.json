@@ -204,6 +204,11 @@
       "aliases": []
     },
     {
+      "name": "Perplexity",
+      "tier": 2,
+      "aliases": []
+    },
+    {
       "name": "Google Threat Intelligence Group",
       "tier": 2,
       "aliases": [

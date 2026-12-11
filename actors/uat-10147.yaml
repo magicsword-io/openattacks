@@ -6,4 +6,5 @@ sources:
   - url: "https://blog.talosintelligence.com/uat-10147-chinese-speaking-adversary-integrates-agentic-ai-into-post-compromise-operations/"
     title: "Talos: UAT-10147 Chinese-Speaking Adversary Integrates Agentic AI Into Post-Compromise Operations"
 linked_attacks:
+  - talos-uat-10147-open-directory-arcgis-vietnam-2026-12
   - uat-10147-pentestgpt-seo-fraud-2026-08

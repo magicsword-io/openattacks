@@ -104,9 +104,14 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed Russian-speaking Hermes Bot operator
+  actors:
+    - name: Unnamed Russian-speaking Hermes Bot operator
   country: null
+  nation: Language hint
+  nation_hint: Russian-speaking
   motivation: cybercrime
   attributed_by: ANY.RUN
+  basis: language-or-timezone-hint
   confidence: low
 ai_involvement_confidence: vendor-asserted
 detections:
