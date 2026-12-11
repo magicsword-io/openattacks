@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { parseDocument } from "yaml";
+import { changedEntryAttributionIssues } from "../../src/lib/attribution.mjs";
 import { entryErrors } from "../../src/lib/schema.mjs";
 import { stackSystems } from "../../src/lib/stack-matching.mjs";
 import { fetchPublic } from "./source-links.mjs";
@@ -56,6 +57,7 @@ export function completenessIssues(entry) {
         message: `${field} is missing or empty`,
       });
   }
+  issues.push(...changedEntryAttributionIssues(entry));
   return issues;
 }
 

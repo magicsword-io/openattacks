@@ -50,11 +50,17 @@ confidence: medium
 category: adversary-use-of-ai
 attribution:
   actor_name: KimJEN
-  aliases:
+  aliases: &a1
     - krrk
+  actors:
+    - name: KimJEN
+      id: kimjen
+      aliases: *a1
+  nation: Unattributed
   motivation: unknown
   attributed_by: S2W
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Linux Webshell Indicators

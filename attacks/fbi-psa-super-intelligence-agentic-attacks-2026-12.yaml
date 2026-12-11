@@ -179,11 +179,11 @@ attack_flow:
       target: persist
 category: adversary-use-of-ai
 attribution:
-  actor_name: null
-  country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: FBI
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 timeline:
   first_seen: "2026-10"
@@ -196,3 +196,5 @@ timeline:
       source: FBI IC3
       summary: "PSA I-120526-PSA broadens the warning to SI-enabled frameworks, adds law enforcement and about 100 IPs."
 linked_tools: []
+tags:
+  - agentic-operations

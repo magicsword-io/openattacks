@@ -80,7 +80,13 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: GTG-2002
+  actors:
+    - name: GTG-2002
+      id: gtg-2002
+  nation: Unattributed
   motivation: financially-motivated
+  attributed_by: Anthropic
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators

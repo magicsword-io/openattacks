@@ -1,0 +1,19 @@
+id: storm-1516
+name: Storm-1516
+aliases:
+  - CopyCop
+country: Russia
+nation: Russia
+motivation: nation-state
+description: Storm-1516 is named by CORRECTIV (with NewsGuard and Gnida Project).
+sources:
+  - url: "https://info.alethea.com/research-state-actors-ai-slop-data-center-revolt"
+    publisher: Alethea
+  - url: "https://www.recordedfuture.com/blog/copycop-targets-ai-investment"
+  - url: "https://correctiv.org/en/?p=205959"
+    publisher: CORRECTIV (with NewsGuard and Gnida Project)
+  - url: "https://www.recordedfuture.com/research/stimmen-aus-moskau-russian-influence-operations-target-german-elections"
+linked_attacks:
+  - alethea-russia-china-iran-amplify-us-2026-07
+  - correctiv-newsguard-expose-storm-1516s-100-2025-01
+  - recorded-future-copycop-adds-200-plus-2025-09

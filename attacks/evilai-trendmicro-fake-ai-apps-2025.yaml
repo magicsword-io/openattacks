@@ -76,3 +76,9 @@ detections:
     format: guidance
     notes: Monitor for the techniques described in EvilAI fake AI/productivity apps
       with AI-generated code. Refer to sources for specific IOCs and TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: Trend Micro
+  basis: no-attribution
+tags:
+  - phishing-social-eng

@@ -103,11 +103,14 @@ attack_flow:
       target: relay
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed CyberStrikeAI operator"
-  country: Unknown
+  actor_name: Unnamed CyberStrikeAI operator
+  actors:
+    - name: Unnamed CyberStrikeAI operator
+  nation: Unattributed
   motivation: unknown
   attributed_by: Microsoft Threat Intelligence
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Linux Webshell Indicators

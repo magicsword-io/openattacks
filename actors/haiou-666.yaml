@@ -1,0 +1,10 @@
+id: haiou-666
+name: haiou-666
+nation: Unattributed
+description: "haiou-666 is named by Check Point Research in \"Free the Model, Sell the Gateway: Prompt Adware Hidden in Jailbreak Bundles\"."
+sources:
+  - url: "https://research.checkpoint.com/2026/free-the-model-sell-the-gateway-prompt-adware-hidden-in-jailbreak-bundles/"
+    title: "Free the Model, Sell the Gateway: Prompt Adware Hidden in Jailbreak Bundles"
+    publisher: Check Point Research
+linked_attacks:
+  - checkpoint-haiou-codex-adware-2026

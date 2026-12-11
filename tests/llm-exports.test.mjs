@@ -76,7 +76,6 @@ test("index, bundles, and JSON cover every attack exactly once", () => {
   assert.ok(guide.includes("## Optional\n"));
   for (const path of [
     "/api/attacks.json",
-    "/patterns/",
     "/actors/",
     "/skills/openattacks/SKILL.md",
     "/downloads/openattacks-skill.zip",
@@ -139,6 +138,19 @@ test("index, bundles, and JSON cover every attack exactly once", () => {
     outputs
       .get("llms/attacks/ai-cloned-lawyers-voice-helps-fraudsters-2026-09.md")
       .includes("not yet editorially reviewed"),
+  );
+});
+
+test("attack documents include nation and source tier", () => {
+  const doc = outputs.get(
+    "llms/attacks/gtg-1002-anthropic-claude-code-espionage-2025-11.md",
+  );
+  assert.match(doc, /- Nation: China/);
+  assert.match(doc, /- Source tier: \d · /);
+  const index = outputs.get("llms.txt");
+  assert.match(
+    index,
+    /gtg-1002-anthropic-claude-code-espionage-2025-11\.md.*nation: China/,
   );
 });
 

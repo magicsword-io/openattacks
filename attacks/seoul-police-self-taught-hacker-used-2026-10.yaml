@@ -38,10 +38,13 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed 32-year-old ringleader and six accomplices
-  country: Unknown
+  actors:
+    - name: Unnamed 32-year-old ringleader and six accomplices
+  nation: Unattributed
   motivation: cybercrime
   attributed_by: Seoul Metropolitan Police Agency
   confidence: high
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Website extortion case without a named host technique

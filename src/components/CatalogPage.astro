@@ -23,13 +23,16 @@ const attacks = await getAttacks();
         Understand how attacks work and what to review.
       </p>
       <div class="catalog-intro-meta">
-        <span>
-          <strong>{attacks.length}</strong> sourced entries
-          <span class="meta-separator" aria-hidden="true">
-            ·
+        <div class="catalog-stats">
+          <p class="catalog-stat">
+            <strong data-count-up={attacks.length}>{attacks.length}</strong>
+            <span>sourced entries</span>
+          </p>
+          <span class="catalog-updated">
+            <span class="live-dot" aria-hidden="true"></span>
+            Updated <time datetime={siteUpdated}>{formatDate(siteUpdated)}</time>
           </span>
-          Updated <time datetime={siteUpdated}>{formatDate(siteUpdated)}</time>
-        </span>
+        </div>
         <div class="catalog-intro-links">
           <a class="button" href={href("stack/")}>
             Find attacks for my stack
@@ -66,6 +69,26 @@ const attacks = await getAttacks();
     ) {
       legacyStackURL.pathname = stackURL;
       location.replace(legacyStackURL.href);
+    }
+  </script>
+  <script>
+    // The entry count ticks up once on load. The server already rendered the
+    // final number, so no-JS and reduced-motion readers just see it.
+    const stat = document.querySelector<HTMLElement>("[data-count-up]");
+    const total = Number(stat?.dataset.countUp);
+    if (
+      stat &&
+      total > 0 &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      const start = performance.now();
+      const duration = 900;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        stat.textContent = String(Math.round(total * (1 - (1 - t) ** 3)));
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
     }
   </script>
   {showTimeline && (

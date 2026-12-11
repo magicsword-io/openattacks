@@ -15,8 +15,6 @@ There is **no database and no runtime backend**. Everything is plain files in gi
 | Stack relevance    | `src/data/applicability.json`                                                           | JSON keyed by attack ID              | Reviewed "does this affect my stack" rules                               | No (the default is `not_assessed`)          |
 | ATLAS reference    | `src/data/atlas-techniques.json`                                                        | JSON                                 | Official MITRE ATLAS technique names and URLs (v5.6.0)                   | Only when new ATLAS IDs are needed          |
 | Simulations        | `simulations/definitions/*.yaml` + `simulations/fixtures/` → `simulations/catalog.json` | YAML in, generated JSON out          | Lab exercises linked to attack stages                                    | No (closed set; see §6)                     |
-| Editorial patterns | `src/pages/patterns.md`                                                                 | Markdown                             | Cross-entry observations                                                 | No                                          |
-
 Current coverage: 111 attack files. All 111 have a curated `attack_flow` and explicit stage-detection mappings; 66 have curated presentation and applicability annotations, and 95 have `atlas_techniques`.
 
 ### Load and validation pipeline
@@ -62,7 +60,7 @@ Generated at build time (do not edit by hand):
 | `name`                        | string            | Non-empty display name.                                                                                                                                                                                                |
 | `date_reported`               | string            | `YYYY-MM-DD` or `YYYY-MM` (a real calendar date). Precision is preserved; partial dates sort as the 1st of the month.                                                                                                  |
 | `researcher`                  | string            | Credited researcher(s), or `unknown`.                                                                                                                                                                                  |
-| `org`                         | string            | Researching organization, or `unknown`.                                                                                                                                                                                |
+| `org`                         | string            | Researching organization, or `unknown`. Must match a canonical name or alias in `src/data/publishers.json`. Add a new publisher there instead of inventing a spelling.                                                |
 | `sources`                     | array, at least 1 | Each item is `{ url (uri, required), title?, publisher? }` with no other keys.                                                                                                                                         |
 | `ai_role`                     | enum              | `attacker_uses_ai_as_operator`, `ai_tool_as_lure`, `ai_agent_or_mcp_as_target`, `ai_infra_as_c2`, `llm_generated_malware`, `ai_credential_theft`, `other`                                                              |
 | `technique_summary`           | string            | Non-empty. Describe the attack and the evidence for AI involvement.                                                                                                                                                    |
@@ -97,6 +95,26 @@ Generated at build time (do not edit by hand):
 | `atlas_techniques`                          | array                       | See §2.3.                                                                                   |
 | `attack_flow`                               | object                      | See §2.4.                                                                                   |
 | `typefully`                                 | object or null              | Legacy internal tracking. The loader **strips** it, so don't use it in this public repo.    |
+
+### 2.2.1 `attribution`
+
+Optional on the schema so older entries and in-flight pull requests still validate. A new or changed entry in a pull request must set `nation` and a resolvable `attributed_by`.
+
+| Field            | Type   | Rules                                                                                                                                                                                                                                                                                          |
+| ---------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `actor_name`     | string | Human-readable label. Keep it. `Unknown` means no actor was named.                                                                                                                                                                                                                            |
+| `actors`         | array  | Normalized, filterable actors. Each item is `{ name (required), id?, aliases? }`. `id` must be `actors/<id>.yaml`.                                                                                                                                                                            |
+| `actor_id`       | string | Legacy single id. Same rule as `actors[].id`.                                                                                                                                                                                                                                                 |
+| `country`        | string | One canonical country from the `regions` enum, excluding aggregates (`unknown`, continents, `Multiple regions`, `Not applicable`). `DPRK` is `North Korea`. `Global` and `Multiple ...` are null.                                                                                            |
+| `nation`         | enum   | `China`, `North Korea`, `Russia`, `Iran`, `Other`, `Language hint`, `Unattributed`. `Language hint` is language, timezone, or region only. Never store that as `country`. Optional `nation_hint` is the short signal, such as `Chinese-speaking`.                                            |
+| `basis`          | enum   | `named-actor`, `cluster`, `language-or-timezone-hint`, `no-attribution`, `no-human-adversary`. The last is research, red-team, and model-behavior entries.                                                                                                                                    |
+| `attributed_by`  | string | Canonical publisher name, or several joined with `; `. Each name must resolve in `src/data/publishers.json`. For `no-attribution` and `no-human-adversary`, this is who reported the entry.                                                                                                  |
+| `motivation`     | enum   | `nation-state`, `cybercrime`, `financially-motivated`, `hacktivism`, `unknown`.                                                                                                                                                                                                               |
+| `confidence`     | enum   | `high`, `medium`, `low`. This is attribution confidence. The top-level `confidence` field is AI-role confidence and is a different field.                                                                                                                                                     |
+
+Source tier is not stored on the entry. It is derived from `src/data/publishers.json`: the first `attributed_by` publisher, otherwise `org`. Tiers are 1 Government, 2 Foundation lab, 3 AI / AI-security startup, 4 Cyber vendor, 5 Researcher / News.
+
+`linked_actors` ids must also match `actors/<id>.yaml`.
 
 ### 2.3 `atlas_techniques`
 

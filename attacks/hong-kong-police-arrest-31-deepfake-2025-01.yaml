@@ -33,5 +33,11 @@ tags:
   - fraud-it-worker-schemes
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed Kowloon Bay scam syndicate
+  actors:
+    - name: Unnamed Kowloon Bay scam syndicate
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: The Star; South China Morning Post
+  basis: cluster
 ai_involvement_confidence: confirmed

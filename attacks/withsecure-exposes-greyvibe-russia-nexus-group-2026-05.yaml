@@ -32,6 +32,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: GREYVIBE
+  actors:
+    - name: GREYVIBE
+      id: greyvibe
   country: Russia
+  nation: Russia
   motivation: nation-state
+  attributed_by: WithSecure
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

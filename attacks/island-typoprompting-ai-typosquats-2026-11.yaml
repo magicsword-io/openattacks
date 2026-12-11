@@ -100,10 +100,14 @@ attack_flow:
       target: extension
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed typosquat operators"
+  actor_name: Unnamed typosquat operators
+  actors:
+    - name: Unnamed typosquat operators
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: Island
   confidence: low
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Suspicious Curl.EXE Download
@@ -130,3 +134,5 @@ timeline:
     - date: "2026-11-12"
       source: Island
       summary: "Oleg Zaytsev publishes TypoPrompting, including the decimal IP, Net Guard package identifiers, and the preplexity.ai extension path"
+tags:
+  - phishing-social-eng

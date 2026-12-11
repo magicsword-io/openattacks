@@ -33,10 +33,14 @@ source_notes: "Sysdig analysis; Microsoft Storm-3168 link. Langflow GitHub githu
 category: adversary-use-of-ai
 attribution:
   actor_name: Storm-3168
-  country: Unknown
+  actors:
+    - name: Storm-3168
+      id: storm-3168
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Microsoft, Sysdig
+  attributed_by: Microsoft; Sysdig
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Langflow ransomware agent detection

@@ -37,10 +37,16 @@ source_notes: "All facts, package names, hashes and network indicators are from 
 last_reviewed: "2026-11-30"
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Godfather Tech (教父科技)"
+  actor_name: Godfather Tech (教父科技)
+  actors:
+    - name: Godfather Tech (教父科技)
+      id: godfather-tech
+  nation: Language hint
+  nation_hint: Chinese-speaking
   motivation: financially-motivated
   attributed_by: CloudSEK
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Godfather Tech Android RAT and overlay kit

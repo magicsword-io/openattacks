@@ -1,0 +1,13 @@
+id: emerald-sleet
+name: Emerald Sleet
+description: Emerald Sleet is named by Microsoft Threat Intelligence.
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/03/06/ai-as-tradecraft-how-threat-actors-operationalize-ai/"
+    publisher: Microsoft Threat Intelligence
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-microsoft-ai-attack-lifecycle-intelligence/"
+  - url: "https://www.dataprivacyandsecurityinsider.com/2026/03/north-korean-threat-groups-using-ai-in-remote-technical-employee-schemes/"
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/"
+    publisher: Microsoft Threat Intelligence
+linked_attacks:
+  - microsoft-north-korean-coral-sleet-runs-2026-03
+  - microsoft-rates-eight-north-korean-actors-2026-10

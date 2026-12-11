@@ -1,0 +1,22 @@
+id: storm-3358
+name: Storm-3358
+country: Cambodia
+nation: Other
+motivation: financially-motivated
+description: "Storm-3358 is named by Microsoft in \"Microsoft Threat Intelligence: ARTEX Abuse Expands as Cybercriminals Target Financial Sector\"."
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/"
+    title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
+    publisher: Microsoft Threat Intelligence
+  - url: "https://therecord.media/microsoft-china-salt-typhoon-using-artex-ai-tool"
+    title: "Microsoft: China's Salt Typhoon hackers are using Artex"
+    publisher: The Record
+  - url: "https://www.infosecurity-magazine.com/news/chinese-north-korea-artex/"
+    title: Chinese, North Korean Hackers Adopt ARTEX AI Offensive Framework
+    publisher: Infosecurity Magazine
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/"
+    title: "Microsoft Threat Intelligence: ARTEX Abuse Expands as Cybercriminals Target Financial Sector"
+    publisher: Microsoft
+linked_attacks:
+  - microsoft-artex-nation-state-criminal-adoption-2026-11
+  - storm-3358-artex-bank-intrusions-2026-11

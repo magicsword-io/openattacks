@@ -34,5 +34,18 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: North Korean IT workers (Jasper Sleet cluster); Sapphire Sleet; Ruby Sleet; Storm-2077
+  actors:
+    - name: North Korean IT workers (Jasper Sleet cluster)
+      id: jasper-sleet
+    - name: Sapphire Sleet
+      id: sapphire-sleet
+    - name: Ruby Sleet
+      id: ruby-sleet
+    - name: Storm-2077
+      id: storm-2077
+  country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: Microsoft Threat Intelligence
+  basis: named-actor
 ai_involvement_confidence: confirmed

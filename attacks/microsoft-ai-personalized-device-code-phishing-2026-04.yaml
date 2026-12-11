@@ -27,5 +27,11 @@ tags:
   - phishing-social-eng
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed operators using the EvilTokens phishing-as-a-service kit
+  actors:
+    - name: Unnamed operators using the EvilTokens phishing-as-a-service kit
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Microsoft
+  basis: cluster
 ai_involvement_confidence: confirmed

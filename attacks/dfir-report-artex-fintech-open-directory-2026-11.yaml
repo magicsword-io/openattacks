@@ -115,11 +115,12 @@ attack_flow:
       target: exposed
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unknown operator"
-  country: Unknown
+  actor_name: Unknown operator
+  nation: Unattributed
   motivation: unknown
   attributed_by: The DFIR Report
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Public dumps, Gopher SSRF, and bundle secrets

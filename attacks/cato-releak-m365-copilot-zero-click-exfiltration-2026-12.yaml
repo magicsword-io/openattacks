@@ -88,11 +88,12 @@ attack_flow:
       target: interpreter
 category: attacks-on-ai
 attribution:
-  actor_name: "None (research)"
-  country: Unknown
+  actor_name: None (research)
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "Not attributed. Cato AI Labs published this as research."
+  attributed_by: Cato Networks
   confidence: low
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed
 detections:
   - name: No public endpoint rule sees Microsoft-hosted Copilot
@@ -115,3 +116,5 @@ timeline:
       source: "Cato AI Labs; BleepingComputer"
       summary: "Cato and BleepingComputer publish the three chains. Cato knows of no affected customer."
 linked_tools: []
+tags:
+  - vuln-discovery-exploit

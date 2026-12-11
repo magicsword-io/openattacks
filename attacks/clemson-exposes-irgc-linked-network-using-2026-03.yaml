@@ -30,6 +30,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: IRGC-affiliated network
+  actors:
+    - name: IRGC-affiliated network
   country: Iran
+  nation: Iran
   motivation: nation-state
+  attributed_by: Clemson University Media Forensics Hub
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

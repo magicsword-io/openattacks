@@ -41,10 +41,12 @@ last_reviewed: "2026-12-11"
 category: attacks-on-ai
 attribution:
   actor_name: Unattributed
-  country: Unknown
+  country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: StepSecurity
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 confidence: high
 iocs:

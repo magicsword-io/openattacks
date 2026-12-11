@@ -80,3 +80,9 @@ detections:
     format: guidance
     notes: Monitor for the techniques described in Arup Hong Kong deepfake
       video-conference $25M fraud. Refer to sources for specific IOCs and TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: Arup
+  basis: no-attribution
+tags:
+  - deepfake-voice

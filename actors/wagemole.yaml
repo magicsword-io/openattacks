@@ -1,0 +1,15 @@
+id: wagemole
+name: WageMole
+country: North Korea
+nation: North Korea
+motivation: nation-state
+description: WageMole is named by Okta Threat Intelligence.
+sources:
+  - url: "https://www.eset.com/us/about/newsroom/research/eset-research-deep-dive-deceptivedevelopment-virusbulletin/"
+    publisher: ESET Research
+  - url: "https://sec.okta.com/articles/2025/04/GenAIDPRK/"
+    publisher: Okta Threat Intelligence
+  - url: "https://www.okta.com/newsroom/articles/okta-threat-intelligence-exposes-genai-s-role-in-dprk-it-scams/"
+linked_attacks:
+  - eset-deceptivedevelopment-fake-interview-malware-dprk-2025-09
+  - okta-details-how-dprk-it-workers-2025-04

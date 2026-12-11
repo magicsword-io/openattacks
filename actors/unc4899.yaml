@@ -1,0 +1,11 @@
+id: unc4899
+name: UNC4899
+aliases:
+  - PUKCHONG
+country: North Korea
+nation: North Korea
+description: UNC4899 is named by Google Threat Intelligence Group.
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools/"
+linked_attacks:
+  - unc4899-pukchong-gemini-2025

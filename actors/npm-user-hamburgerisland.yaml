@@ -1,0 +1,11 @@
+id: npm-user-hamburgerisland
+name: npm user hamburgerisland
+nation: Unattributed
+motivation: cybercrime
+description: npm user hamburgerisland is named by Infosecurity Magazine (reporting Koi Security research).
+sources:
+  - url: "https://infosecurity-magazine.com/news/malware-ai-detection-npm-package"
+    publisher: Infosecurity Magazine (reporting Koi Security research)
+  - url: "https://thehackernews.com/2025/12/malicious-npm-package-uses-hidden.html"
+linked_attacks:
+  - malicious-npm-package-embeds-prompt-aimed-2025-12

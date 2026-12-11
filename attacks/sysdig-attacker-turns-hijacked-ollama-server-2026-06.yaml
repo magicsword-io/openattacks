@@ -32,3 +32,10 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 ai_involvement_confidence: confirmed
+attribution:
+  actor_name: Unnamed (VAPT tool developer; source IPs in India)
+  actors:
+    - name: Unnamed (VAPT tool developer; source IPs in India)
+  nation: Unattributed
+  attributed_by: Sysdig
+  basis: cluster

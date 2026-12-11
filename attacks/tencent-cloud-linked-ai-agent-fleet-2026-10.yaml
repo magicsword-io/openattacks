@@ -35,3 +35,10 @@ tags:
   - recon-osint
 category: adversary-use-of-ai
 ai_involvement_confidence: vendor-asserted
+attribution:
+  actor_name: Unnamed agent fleet (traced to Tencent Cloud; reportedly a Tencent evaluation research team)
+  actors:
+    - name: Unnamed agent fleet (traced to Tencent Cloud; reportedly a Tencent evaluation research team)
+  nation: Unattributed
+  attributed_by: Swarmchasers
+  basis: cluster

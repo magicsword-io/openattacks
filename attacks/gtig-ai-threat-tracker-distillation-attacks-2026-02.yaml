@@ -38,6 +38,13 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 attribution:
-  actor_name: APT31, UNC795, APT41, APT42, UNC2970, UNC6418, Temp.HEX, UNC5356, IO actors; private-sector distillers
+  actor_name: APT31, UNC795, APT41, APT42, UNC2970, UNC6418, Temp.HEX, UNC5356, IO actors;
+    private-sector distillers
+  actors:
+    - name: APT31, UNC795, APT41, APT42, UNC2970, UNC6418, Temp.HEX, UNC5356, IO actors
+    - name: private-sector distillers
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: Google Threat Intelligence Group
+  basis: named-actor
 ai_involvement_confidence: confirmed

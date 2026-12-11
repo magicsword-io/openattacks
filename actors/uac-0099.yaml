@@ -1,0 +1,21 @@
+id: uac-0099
+name: UAC-0099
+country: Russia
+nation: Russia
+motivation: nation-state
+description: "UAC-0099 is named by WeLiveSecurity in \"GuardBreaker: derailing AI-assisted malware analysis with a code comment\"."
+sources:
+  - url: "https://www.welivesecurity.com/en/business-security/guardbreaker-derailing-ai-assisted-malware-analysis-code-comment/"
+    title: "GuardBreaker: derailing AI-assisted malware analysis with a code comment"
+    publisher: WeLiveSecurity
+  - url: "https://www.helpnetsecurity.com/2026/08/31/russian-hackers-ai-safety-filters-manipulation/"
+    title: Russian hackers plant a nuclear-weapon prompt in malware to trip AI safety filters
+    publisher: Help Net Security
+  - url: "https://cert.gov.ua/article/6318634"
+    title: "UAC-0099: LUNCHPOKE, BURNYBEAR, updated MATCHBOIL.V2, and Notepad++ 8.8.3"
+    publisher: CERT-UA
+  - url: "https://www.dugganusa.com/post/we-tested-the-russian-anti-analysis-trick-on-three-models-two-analyzed-the-sample-and-flagged-the-d"
+    title: Independent A/B test of the decoy comment on three models
+    publisher: DugganUSA
+linked_attacks:
+  - eset-guardbreaker-uac-0099-decoy-prompt-2026-08

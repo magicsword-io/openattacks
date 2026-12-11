@@ -25,14 +25,32 @@ test("search, empty state, clear and keyboard shortcut work", async ({
     `Found ${cairn.length} entries of ${attacks.length}`,
   );
   await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
-    Math.min(10, cairn.length),
+    Math.min(25, cairn.length),
   );
   await page.getByRole("searchbox").fill("nonexistent-attack-xyz");
   await expect(
     page.getByRole("heading", { name: "No matching attacks" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear all filters" }).click();
-  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(10);
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(25);
+});
+
+test("page size menu shows more entries per page and survives reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const menu = page.getByRole("combobox", { name: "Entries per page" });
+  await expect(menu).toHaveValue("25");
+  await menu.selectOption("50");
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
+    Math.min(50, attacks.length),
+  );
+  await expect(page).toHaveURL(/[?&]per=50/);
+  await page.reload();
+  await expect(menu).toHaveValue("50");
+  await expect(page.locator("[data-page-status]")).toHaveText(
+    `Showing 1–${Math.min(50, attacks.length)} of ${attacks.length} entries`,
+  );
 });
 
 test("role and year filters survive reload and reset pagination", async ({
@@ -41,10 +59,10 @@ test("role and year filters survive reload and reset pagination", async ({
   await page.goto("/catalog/");
   await page.getByRole("button", { name: "Next page" }).click();
   await expect(page.locator("[data-page-status]")).toHaveText(
-    `Showing 11–20 of ${attacks.length} entries`,
+    `Showing 26–50 of ${attacks.length} entries`,
   );
   await page
-    .getByRole("combobox", { name: "Filter by attack pattern", exact: true })
+    .getByRole("combobox", { name: "Filter by AI role", exact: true })
     .selectOption("ai_tool_as_lure");
   await page.getByRole("button", { name: "More filters" }).click();
   await page
@@ -75,7 +93,7 @@ test("environment and evidence filters use the browse index and can be removed s
       a.environments.includes("windows") && a.evidence === "campaign",
   );
   await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
-    Math.min(10, expected.length),
+    Math.min(25, expected.length),
   );
   const ids = await page
     .locator("[data-attack-row]:visible")
@@ -169,7 +187,7 @@ test("platform and sector groups match descriptions across different source labe
     ),
   ).length;
   await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
-    Math.min(10, governmentCount),
+    Math.min(25, governmentCount),
   );
   await page.getByRole("combobox", { name: /^Sector/ }).selectOption("");
   await page
@@ -249,7 +267,6 @@ for (const theme of ["dark", "light"]) {
       "/catalog/",
       "/timeline/",
       "/regions/",
-      "/patterns/",
       "/about/",
       "/attacks/cairn-norforge-2026-10/",
       "/attacks/ghostaction-ai-creds-2026-10/",
@@ -273,7 +290,7 @@ for (const theme of ["dark", "light"]) {
   });
 }
 
-test("dot timeline supports highlighting, pausing and reduced motion", async ({
+test("dot timeline supports highlighting and reduced motion", async ({
   page,
 }) => {
   await page.goto("/");
@@ -289,17 +306,122 @@ test("dot timeline supports highlighting, pausing and reduced motion", async ({
   await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
     count,
   );
-  await page.getByRole("button", { name: "Pause timeline animation" }).click();
-  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
-    "data-paused",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: /timeline animation/ }),
+  ).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/timeline/");
   await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
     "data-paused",
     "true",
   );
+});
+
+test("year view legend click filters the catalog and month keeps that filter", async ({
+  page,
+}) => {
+  const years = [
+    ...new Set(attacks.map((attack) => attack.date_reported.slice(0, 4))),
+  ].sort();
+  const keys = attacks.map((attack) => attack.date_reported.slice(0, 7)).sort();
+  const start = keys[0];
+  const end = keys[keys.length - 1];
+  let year = Number(start.slice(0, 4));
+  let month = Number(start.slice(5, 7));
+  const endYear = Number(end.slice(0, 4));
+  const endMonth = Number(end.slice(5, 7));
+  let span = 0;
+  while (year < endYear || (year === endYear && month <= endMonth)) {
+    span += 1;
+    month += 1;
+    if (month === 13) {
+      month = 1;
+      year += 1;
+    }
+  }
+  const fits = (selector: string) =>
+    page.locator(selector).evaluate((el) => el.scrollWidth <= el.clientWidth + 1);
+  await page.goto("/?color=nation");
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-group",
+    "year",
+  );
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-color",
+    "nation",
+  );
+  await expect(page.getByRole("combobox", { name: "Group by" })).toHaveValue(
+    "year",
+  );
+  await expect(page.getByRole("combobox", { name: "Color by" })).toHaveValue(
+    "nation",
+  );
+  await expect(page.locator("[data-chart-year-count]")).toHaveCount(years.length);
+  await expect.poll(() => fits(".dot-chart-scroll")).toBe(true);
+  await expect
+    .poll(() => page.locator(".dot-chart-scroll > svg > title").textContent())
+    .toContain("report year");
+  const china = attacks.filter(
+    (attack) => (attack.attribution?.nation || "Unattributed") === "China",
+  );
+  expect(china.length).toBeGreaterThan(0);
+  await page.locator('.legend-button[data-highlight="China"]').click();
+  await expect(page).toHaveURL(/color=nation/);
+  await expect(page).toHaveURL(/nation=China/);
+  await expect(page).not.toHaveURL(/group=/);
+  await expect(
+    page.getByRole("combobox", { name: "Filter by nation" }),
+  ).toHaveValue("China");
+  await expect(
+    page.locator(".active-filter-chip", { hasText: "China" }),
+  ).toBeVisible();
+  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
+    china.length,
+  );
+  await page.getByRole("combobox", { name: "Group by" }).selectOption("month");
+  await expect(page).toHaveURL(/group=month/);
+  await expect(page).toHaveURL(/color=nation/);
+  await expect(page).toHaveURL(/nation=China/);
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-group",
+    "month",
+  );
+  await expect(page.locator("[data-chart-month-count]")).toHaveCount(span);
+  await expect
+    .poll(() =>
+      page
+        .locator(".dot-chart-scroll")
+        .evaluate((el) => el.scrollWidth > el.clientWidth + 1),
+    )
+    .toBe(true);
+  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
+    china.length,
+  );
+  await expect
+    .poll(() => page.locator(".dot-chart-scroll > svg > title").textContent())
+    .toContain("report month");
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-rings",
+    "false",
+  );
+  await page.getByRole("button", { name: "Show AOF use" }).click();
+  await expect(page.locator("[data-dot-chart]")).toHaveAttribute(
+    "data-rings",
+    "true",
+  );
+  await expect(page).toHaveURL(/rings=1/);
+  await expect(page).toHaveURL(/nation=China/);
+  await page.getByRole("combobox", { name: "Group by" }).selectOption("year");
+  await expect(page).not.toHaveURL(/group=/);
+  await expect(page).toHaveURL(/color=nation/);
+  await expect(page).toHaveURL(/nation=China/);
+  await expect(page).toHaveURL(/rings=1/);
+  await expect(page.locator('.chart-entry[data-muted="false"]')).toHaveCount(
+    china.length,
+  );
+  await expect(
+    page.getByRole("combobox", { name: "Filter by nation" }),
+  ).toHaveValue("China");
 });
 
 test("map markers lead to normalized region filters", async ({ page }) => {
@@ -596,7 +718,7 @@ test("homepage shows the dot timeline above the searchable catalog and offers op
   await expect(page.locator("[data-dot-chart]")).toBeVisible();
   await expect(page.locator(".chart-entry")).toHaveCount(attacks.length);
   await expect(page.locator("[data-stack-explorer]")).toHaveCount(0);
-  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(10);
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(25);
   const timeline = await page.locator(".home-timeline").boundingBox();
   const catalog = await page.locator("[data-catalog]").boundingBox();
   expect(timeline!.y + timeline!.height).toBeLessThanOrEqual(catalog!.y);
@@ -660,4 +782,69 @@ test("qualifications stay before the diagram and custom schema guidance stays ex
       .analyze();
     expect(result.violations, name).toEqual([]);
   }
+});
+
+test("nation and actor URL filters limit the catalog", async ({ page }) => {
+  const china = attacks.filter(
+    (attack) => attack.attribution?.nation === "China",
+  );
+  expect(china.length).toBeGreaterThan(0);
+  await page.goto("/catalog/?nation=China");
+  await expect(
+    page.getByRole("combobox", { name: "Filter by nation" }),
+  ).toHaveValue("China");
+  await expect(page.locator("[data-results-count]")).toHaveText(
+    `Found ${china.length} entries of ${attacks.length}`,
+  );
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
+    Math.min(25, china.length),
+  );
+  const actor = "vapor-panda";
+  const matching = attacks.filter((attack) =>
+    (attack.attribution?.actors || []).some((item) => item.id === actor),
+  );
+  expect(matching.length).toBeGreaterThan(0);
+  await page.goto(`/catalog/?actor=${actor}`);
+  await expect(
+    page.getByRole("combobox", { name: "Filter by actor" }),
+  ).toHaveValue(actor);
+  const actorLabel = matching.length === 1 ? "entry" : "entries";
+  await expect(page.locator("[data-results-count]")).toHaveText(
+    `Found ${matching.length} ${actorLabel} of ${attacks.length}`,
+  );
+  await expect(page.locator("[data-attack-row]:visible")).toHaveCount(
+    matching.length,
+  );
+});
+
+test("chart framework and legend picks filter the catalog list and point to it", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const chartMenu = page.locator("[data-framework-filter]");
+  const listMenu = page.locator('[data-catalog] select[name="framework"]');
+  const jump = page.getByRole("link", { name: /See them in the timeline below/ });
+  await expect(jump).toBeHidden();
+  const framework = await chartMenu
+    .locator("option")
+    .nth(1)
+    .getAttribute("value");
+  const expected = attacks.filter((attack) =>
+    attack.frameworks?.includes(framework!),
+  );
+  await chartMenu.selectOption(framework!);
+  await expect(listMenu).toHaveValue(framework!);
+  await expect(page.locator("[data-results-count]")).toHaveText(
+    `Found ${expected.length} ${expected.length === 1 ? "entry" : "entries"} of ${attacks.length}`,
+  );
+  await expect(jump).toBeVisible();
+  await listMenu.selectOption("");
+  await expect(chartMenu).toHaveValue("");
+  await expect(jump).toBeHidden();
+  await page.locator("[data-color-by]").selectOption("nation");
+  await page.locator('.legend-button[data-highlight="Language hint"]').click();
+  await expect(
+    page.locator("[data-attack-row]:visible").first(),
+  ).toHaveAttribute("data-nation", "Language hint");
+  await expect(jump).toBeVisible();
 });

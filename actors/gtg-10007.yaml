@@ -1,0 +1,11 @@
+id: gtg-10007
+name: GTG-10007
+description: GTG-10007 is named by Anthropic.
+sources:
+  - url: "https://www.anthropic.com/threat-intelligence-report-september-2026"
+    publisher: Anthropic
+  - url: "https://al-monitor.com/originals/2026/09/anthropic-disrupts-bioweapons-research-efforts-russian-hacking-chinese-claude"
+  - url: "https://thenextweb.com/news/anthropic-claude-misuse-threat-intelligence-report"
+  - url: "https://betterstack.com/community/guides/ai/anthropic-threat-report-2026/"
+linked_attacks:
+  - anthropic-september-2026-report-seven-china-2026-09

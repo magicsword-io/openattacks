@@ -73,10 +73,11 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unknown
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: UK Government
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: No public indicators

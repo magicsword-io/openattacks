@@ -9,8 +9,8 @@ sources:
   - url: https://www.elastic.co/security-labs/threat-command/cyberstrikeai-aws-cloudtrail-intrusion
     title: "56 AWS API calls in 141 milliseconds: Inside an AI-run intrusion"
     publisher: Elastic Security Labs
-  - url: https://github.com/AIPentest/CyberStrikeAI
-    title: CyberStrikeAI
+  - url: https://web.archive.org/web/20261010063215/https://github.com/AIPentest/CyberStrikeAI/
+    title: CyberStrikeAI (archived copy; the repository was removed)
     publisher: AIPentest
 magicsword_coverage: []
 borderline: false
@@ -35,7 +35,7 @@ scale_and_metrics: "One server, eight identities, four accounts, 78 alerts, four
 prevention_angle: "Rotate every identity that touched 43.240.29.11 and revoke active sessions. Replace instance profiles whose role credentials were used off-instance. Treat secrets in EC2 user data as exposed. Review SSM command history for the Oct 2 SendCommand. Restrict ec2:DescribeInstanceAttribute for userData. Correlate medium and low CloudTrail alerts by source IP across multi-day gaps."
 related_magicsword_projects:
   - LOLSkills
-source_notes: "API sequence, alert counts, rule names, certificate serial 3356730520974368630, and the three IPs are from the Elastic article. Only 43.240.29.11 appeared in the AWS alerts. The 24 SKILL.md count was checked on the repository default branch on 2026-11-15. Elastic cites https://github.com/Ed1s0nZ/CyberStrikeAI; that URL redirected to https://github.com/AIPentest/CyberStrikeAI. Link kaspersky-cyberstrikeai-schools-2026 and trendai-chinese-language-operators-used-cyberstrikeais-2026-10."
+source_notes: "API sequence, alert counts, rule names, certificate serial 3356730520974368630, and the three IPs are from the Elastic article. Only 43.240.29.11 appeared in the AWS alerts. The 24 SKILL.md count was checked on the repository default branch on 2026-11-15. Elastic cites https://github.com/Ed1s0nZ/CyberStrikeAI; that URL redirected to https://github.com/AIPentest/CyberStrikeAI, which was later removed. The catalog source is an archived copy. Link kaspersky-cyberstrikeai-schools-2026 and trendai-chinese-language-operators-used-cyberstrikeais-2026-10."
 last_reviewed: 2026-11-15
 region_notes: "No victim country is stated. Hong Kong and AS133199 are the server's hosting location and are not recorded as a target region."
 iocs:
@@ -91,11 +91,14 @@ attack_flow:
       target: return
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed CyberStrikeAI operator"
-  country: Unknown
+  actor_name: Unnamed CyberStrikeAI operator
+  actors:
+    - name: Unnamed CyberStrikeAI operator
+  nation: Unattributed
   motivation: unknown
   attributed_by: Elastic Security Labs
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: AWS EC2 User Data Retrieval for EC2 Instance

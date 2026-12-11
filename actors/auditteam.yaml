@@ -1,0 +1,14 @@
+id: auditteam
+name: AuditTeam
+nation: Unattributed
+motivation: financially-motivated
+description: "AuditTeam is named by Kaspersky in \"The forced audit: how AuditTeam's OpsAgent framework masks ransomware as consulting\"."
+sources:
+  - url: "https://securelist.com/auditteam-opsagent-forced-audit/122031/"
+    title: "The forced audit: how AuditTeam's OpsAgent framework masks ransomware as consulting"
+    publisher: Kaspersky
+  - url: "https://nvd.nist.gov/vuln/detail/cve-2026-19193"
+    title: CVE-2026-19193
+    publisher: NVD
+linked_attacks:
+  - kaspersky-auditteam-opsagent-2026-11

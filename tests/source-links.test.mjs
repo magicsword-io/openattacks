@@ -92,6 +92,16 @@ test("relative redirects work; loops and excessive redirects fail", async () => 
     (await check(async () => ({ status: 302, location: url }))).detail,
     /redirect loop/,
   );
+  // A cookie set on the way round makes the second visit a different request.
+  const cookies = [];
+  const cookieResult = await check(async (target, method, cookie) => {
+    cookies.push(cookie);
+    return cookie === "geo=us"
+      ? { status: 200 }
+      : { status: 302, location: url, cookies: ["geo=us; Path=/; Secure"] };
+  });
+  assert.equal(cookieResult.status, "ok");
+  assert.deepEqual(cookies.slice(0, 2), ["", "geo=us"]);
   assert.match(
     (
       await check(async (target) => ({

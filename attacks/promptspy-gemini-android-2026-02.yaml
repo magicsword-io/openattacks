@@ -31,10 +31,11 @@ source_notes: "ESET analysis. Demonstrates adversary use of commercial AI APIs f
 category: adversary-use-of-ai
 attribution:
   actor_name: Unknown
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: ESET
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Gemini API monitoring from mobile apps

@@ -144,9 +144,11 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Cato CTRL
+  attributed_by: Cato Networks
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: File Download or Read to Pipe Execution
@@ -188,3 +190,5 @@ timeline:
     - date: 2026-11-19
       source: Cato CTRL
       summary: "Cato publishes the Google Ads follow-up. parentpreneurx[.]com, vine-96[.]com, and grove-satin[.]com connect the Claude loader to the August Codex telemetry. basequill9[.]com, stride25[.]com, and plume-compass[.]com are the additional shared domains."
+tags:
+  - phishing-social-eng

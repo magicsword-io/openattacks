@@ -69,3 +69,9 @@ detections:
     notes: Monitor for the techniques described in Copilot Studio / Power Platform
       SharePoint connector SSRF (CVE-2024-38206). Refer to sources for specific
       IOCs and TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: Zenity
+  basis: no-attribution
+tags:
+  - vuln-discovery-exploit

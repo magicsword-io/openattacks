@@ -34,9 +34,11 @@ source_notes: "Cisco Talos first public documentation; discovered via CAIRN. Tal
 category: adversary-use-of-ai
 attribution:
   actor_name: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: Cisco Talos
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Correlated LLM-provider and Discord traffic

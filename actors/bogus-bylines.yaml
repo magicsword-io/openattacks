@@ -1,0 +1,11 @@
+id: bogus-bylines
+name: Bogus Bylines
+description: Bogus Bylines is named by OpenAI.
+sources:
+  - url: "https://openai.com/index/disrupting-ai-enabled-false-front-operations"
+    publisher: OpenAI
+  - url: "https://www.opb.org/article/2026/10/09/openai-bans-russian-iranian-accounts-over-influence-efforts/"
+  - url: "https://unite.ai/openai-bans-two-covert-influence-operations-using-false-fronts"
+  - url: "https://businesstoday.in/technology/news/story/openai-bans-russian-and-iranian-accounts-over-ai-powered-fake-news-campaigns-targeting-global-audiences-560608-2026-10-09"
+linked_attacks:
+  - openai-bans-russian-dark-clark-iranian-2026-10

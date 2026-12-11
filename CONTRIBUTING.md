@@ -39,7 +39,7 @@ last_reviewed: "2026-10-20"
 
 ## Offensive frameworks
 
-`frameworks` is an optional list of tool-page ids for an offensive or testing framework the operation used, such as `artex`, `antifox`, `cairn`, `cyberstrikeai`, `hexstrike`, or `pentagi`. Each id must match `tools/<id>.yaml`. The check fails when the id does not. The same attack id must appear in that tool's `linked_attacks`, and every `linked_attacks` entry must list the tool in `frameworks`. The site badges, the dot-chart ring, and `llms/by-framework/<id>.md` all read this field.
+`frameworks` is an optional list of tool-page ids for an offensive or testing framework the operation used, such as `artex`, `antifox`, `cairn`, `cyberstrikeai`, `hexstrike`, or `pentagi`. Each id must match `tools/<id>.yaml`. The check fails when the id does not. The same attack id must appear in that tool's `linked_attacks`, and every `linked_attacks` entry must list the tool in `frameworks`. The site badges, the dot-chart ring, and `llms/by-framework/<id>.md` all read this field. The homepage and timeline charts draw one dot per entry. They group by report year by default, and by report month when `?group=month` (`date_reported` truncated to `YYYY-MM`, with empty months kept on the axis). Switching the grouping keeps the color, the legend filter, and `?rings=1`. Dots color by AI role (the default), nation, source tier, or category (`?color=nation`, `tier`, or `category`). Category color uses the first category tag in `CATEGORY_TAGS` order from `src/lib/attribution.mjs` and skips `notion-import`; an entry with no category tag is grey. The framework ring is off until a reader turns on “Show framework use” (`?rings=1`). The framework menu filters dots either way.
 
 Leave the field off when a report only mentions a framework in passing, describes a lookalike ("ARTEX-like"), or the framework is the target of the attack rather than the operator's tool. Do not add a framework because a different product shares the name. Cisco Talos's CAIRN hunting program is not the Cairn offensive framework (`cairn`).
 
@@ -69,10 +69,6 @@ Use one of: `attacker_uses_ai_as_operator`, `ai_tool_as_lure`, `ai_agent_or_mcp_
 `related_magicsword_projects` accepts LOLSkills, LOLRMM, LOLDrivers, GTFOBins, LOLBAS, HijackLibs, and LOTTunnels. Add a project only when relevant to the reported technique. Prevention CTAs use the exact wording “free MagicSword.io”.
 
 `magicsword_coverage` is an optional list of **published public post URLs**. Never add publishing schedules or draft URLs. `typefully` is an optional legacy internal schema field; keep editorial tracking outside this public repository. The content loader strips it before generating pages or APIs.
-
-## Patterns
-
-Edit `src/pages/patterns.md` to update editorial observations. Link examples to catalog entries, distinguish observations from prevalence claims, and update the review date when you recheck the sources.
 
 ## Attack flows and MITRE ATLAS
 
@@ -139,6 +135,7 @@ The `attack-detections` job runs on `pull_request` and on merge-group checks. It
 The job first runs the required catalog and generated-artifact validation. It then produces a non-blocking editorial coverage report for each changed entry, reusing `entryErrors` from `src/lib/schema.mjs` and checking:
 
 - `category`, `attribution`, `ai_involvement_confidence`, `detections`, and `timeline` are present and non-empty. `attribution` and `timeline` need at least one filled value. `detections` needs at least one item.
+- `attribution.nation` is set, and `attribution.attributed_by` names a publisher from `src/data/publishers.json`. `no-attribution` and `no-human-adversary` still name who reported the entry. `org` must resolve there too. `attribution.actors[].id`, `attribution.actor_id`, and `linked_actors` must match an `actors/<id>.yaml` file. `attribution.country`, when set, is a canonical country (`North Korea`, not `DPRK`).
 - Every detection URL is a public HTTP(S) address and the final response is HTTP 200. The request uses the same private-address checks as the source-link checker. `guidance` items may omit a URL.
 - A Sigma, Splunk, Elastic, KQL, or LOLBAS rule's platform agrees with the operating systems named in the entry. Platforms come from the URL path (`rules/windows`, `rules/macos`, `rules/linux`, and the Sigma `win` filename token) or, when the path has no OS, from the rule's `logsource.product`. The entry's OS comes from its summary, tooling, flow, and notes, using the `windows`, `macos`, `linux`, and `android` ids in `src/lib/stack-matching.mjs`. A Windows rule on an entry that only describes macOS fails. When either side does not name an OS, that comparison is skipped.
 

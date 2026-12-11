@@ -101,10 +101,14 @@ attack_flow:
       target: spread
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed SCKit operator"
+  actor_name: Unnamed SCKit operator
+  actors:
+    - name: Unnamed SCKit operator
+  nation: Unattributed
   motivation: cybercrime
   attributed_by: Huntress
   confidence: low
+  basis: cluster
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Remote Access Tool - ScreenConnect Installation Execution
@@ -140,3 +144,5 @@ timeline:
     - date: "2026-11-13"
       source: Huntress
       summary: "A second wave at 16:12 UTC hits 205 hosts across 41 organizations from 185.241.211.197, including c=ExploitedNOTUSA. Blackpoint reports that a patched ScreenConnect Host did not fetch the file RelayTrap tried to send back with CVE-2026-84869."
+tags:
+  - vuln-discovery-exploit

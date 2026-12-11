@@ -110,11 +110,12 @@ attack_flow:
       target: resale
 category: attacks-on-ai
 attribution:
-  actor_name: "Unnamed"
-  country: Unknown
+  actor_name: Unnamed
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: "Railway; the agent-harness detail is from Wiz as cited by Railway"
+  attributed_by: Railway; Wiz
   confidence: medium
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Railway build-escape and KMS decrypt hunting

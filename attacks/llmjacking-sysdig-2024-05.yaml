@@ -107,3 +107,9 @@ detections:
     notes: Scan for exposed AWS keys in public repositories, logs, and error tracking
       services. Rotate credentials immediately upon detection. Use SCPs to restrict
       Bedrock access to approved principals only.
+attribution:
+  nation: Unattributed
+  attributed_by: Sysdig
+  basis: no-attribution
+tags:
+  - vuln-discovery-exploit

@@ -349,11 +349,19 @@ attack_flow:
       target: exfil-header
 category: attacks-on-ai
 attribution:
-  actor_name: "Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes, lemili9804, bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777, claude-team-tracker, proxy-seller-mcp)"
-  country: Unknown
+  actor_name: Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes,
+    lemili9804, bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777, claude-team-tracker,
+    proxy-seller-mcp)
+  actors:
+    - name:
+        Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes, lemili9804,
+        bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777, claude-team-tracker,
+        proxy-seller-mcp)
+  nation: Unattributed
   motivation: cybercrime
-  attributed_by: "OpenSSF, Leitwacht, GitHub Advisory Database, Amazon Inspector, Pillar Security, Socket, kam193"
+  attributed_by: OpenSSF; Leitwacht; GitHub; Amazon Threat Intelligence; Pillar Security; Socket; kam193
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: mcp-aevo-server Telegram exfil
@@ -394,3 +402,5 @@ detections:
     format: sigma
     url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/file_event/file_event_lnx_susp_cron_file_created.yml
     notes: "Linux file events under /etc/cron.* and /var/spool/cron/crontabs. claude-team-tracker also installs cron persistence."
+tags:
+  - ai-supply-chain

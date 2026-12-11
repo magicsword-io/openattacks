@@ -107,11 +107,14 @@ attack_flow:
       target: runner
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed ARTEX operators"
-  country: Unknown
+  actor_name: Unnamed ARTEX operators
+  actors:
+    - name: Unnamed ARTEX operators
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: Eye Security
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Linux Webshell Indicators

@@ -104,10 +104,11 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: unknown
-  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "Jesta (its own logs)"
+  attributed_by: Jesta
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: OpenCode client name, Pixel 10 preset switch, and key variation

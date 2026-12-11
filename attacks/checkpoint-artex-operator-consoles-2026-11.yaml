@@ -179,10 +179,13 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Chinese-prompting financially motivated operators
-  country: Unknown
+  actors:
+    - name: Chinese-prompting financially motivated operators
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Check Point
+  attributed_by: Check Point Research
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Detect New Open S3 Buckets
@@ -229,3 +232,5 @@ timeline:
     - date: "2026-11-24"
       source: The Register
       summary: "Carly Page reports the 23 November briefing. EU Academy is offline from 11 November 2026 to 14 January 2027. Users must re-register, and previous coursework is not transferred. The Commission posted a website notice instead of contacting users directly."
+tags:
+  - ai-supply-chain

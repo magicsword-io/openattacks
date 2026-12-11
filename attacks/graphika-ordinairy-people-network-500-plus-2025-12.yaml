@@ -28,4 +28,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: OrdinAIry People network (unnamed operator)
+  actors:
+    - name: OrdinAIry People network (unnamed operator)
+      id: ordinairy-people-network
+  nation: Unattributed
+  attributed_by: Graphika
+  basis: named-actor
 ai_involvement_confidence: confirmed

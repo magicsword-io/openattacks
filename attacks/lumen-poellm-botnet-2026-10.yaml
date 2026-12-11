@@ -100,3 +100,14 @@ attack_flow:
     - source: expand-botnet
       target: vuln-exploit
       loop: true
+attribution:
+  actor_name: Canto Incognito
+  actors:
+    - name: Canto Incognito
+      id: canto-incognito
+  nation: Language hint
+  nation_hint: Italian-speaking
+  attributed_by: Lumen
+  basis: named-actor
+tags:
+  - vuln-discovery-exploit

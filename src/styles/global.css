@@ -412,6 +412,16 @@ p {
 .chart-bottom a {
   color: var(--text);
 }
+.chart-inspector-group {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.chart-bottom .chart-jump {
+  color: var(--accent);
+}
+.chart-bottom .chart-jump[hidden] {
+  display: none;
+}
 .legend-dot {
   width: 4px;
   height: 4px;
@@ -686,6 +696,81 @@ p {
 .filter-select option {
   color: var(--text);
   background: var(--panel);
+}
+/* Browsers with customizable selects get a menu that matches the site.
+   Others keep the native menu. Catalog filters and the dataset explorer
+   menus share it. */
+@supports (appearance: base-select) {
+  .filter-select,
+  .ds-filter select,
+  .filter-select::picker(select),
+  .ds-filter select::picker(select) {
+    appearance: base-select;
+  }
+  .filter-select,
+  .ds-filter select {
+    display: inline-flex;
+    align-items: center;
+  }
+  .filter-select::picker-icon,
+  .ds-filter select::picker-icon {
+    display: none;
+  }
+  .filter-select:open,
+  .ds-filter select:open {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .filter-select::picker(select),
+  .ds-filter select::picker(select) {
+    margin-top: 6px;
+    padding: 5px;
+    max-height: min(340px, 60vh);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.16s ease-out,
+      translate 0.16s ease-out,
+      overlay 0.16s allow-discrete,
+      display 0.16s allow-discrete;
+  }
+  @starting-style {
+    .filter-select:open::picker(select),
+    .ds-filter select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -4px;
+    }
+  }
+  .filter-select option,
+  .ds-filter select option {
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .filter-select option:hover,
+  .ds-filter select option:hover,
+  .filter-select option:focus-visible,
+  .ds-filter select option:focus-visible {
+    background: var(--panel-hover);
+    color: var(--text);
+    outline: none;
+  }
+  .filter-select option:checked,
+  .ds-filter select option:checked {
+    color: var(--text);
+  }
+  .filter-select option::checkmark,
+  .ds-filter select option::checkmark {
+    color: var(--accent);
+  }
 }
 .more-filters {
   padding-inline: 12px;
@@ -1062,7 +1147,7 @@ p {
 .footer-links {
   margin-left: auto;
   display: flex;
-  gap: 26px;
+  gap: 24px;
   color: var(--muted);
   font-size: 11px;
 }
@@ -1102,7 +1187,7 @@ p {
   max-width: 900px;
   margin-bottom: 30px;
 }
-.timeline-chart-large .dot-chart {
+.timeline-chart-large .dot-chart-scroll[data-group="year"] > .dot-chart {
   max-height: 370px;
 }
 .timeline-chart-large .chart-header .eyebrow,
@@ -2320,24 +2405,150 @@ p {
   padding: 25px 28px 17px;
 }
 .interactive-timeline .dot-chart {
-  max-height: 345px;
+  max-height: none;
+  margin: 0;
+}
+.dot-chart-scroll {
+  overflow-x: hidden;
+  overflow-y: hidden;
+  max-width: 100%;
   margin: 10px 0 12px;
+}
+.dot-chart-scroll[data-group="month"] {
+  overflow-x: auto;
+}
+.dot-chart-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.dot-chart-scroll[data-group="year"] > .dot-chart {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 345px;
+}
+.dot-chart-scroll[data-group="month"] > .dot-chart {
+  width: auto;
+  max-width: none;
+  max-height: none;
+}
+/* Month columns scroll sideways. Faded edges, a hint chip and a one-time peek
+   make that scroll visible instead of hiding it behind a thin scrollbar. */
+.dot-chart-frame {
+  position: relative;
+}
+.dot-chart-frame .dot-chart-scroll {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent 100%
+  );
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.dot-chart-frame[data-fade-start="true"] .dot-chart-scroll {
+  --fade-start: 48px;
+}
+.dot-chart-frame[data-fade-end="true"] .dot-chart-scroll {
+  --fade-end: 96px;
+}
+.chart-peek > .dot-chart {
+  animation: chart-peek 1.4s cubic-bezier(0.45, 0, 0.2, 1) 0.35s both;
+}
+@keyframes chart-peek {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(-72px);
+  }
+}
+.chart-scroll-hint {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 11px;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translateY(-50%);
+  animation:
+    scroll-hint-in 0.4s ease-out both,
+    scroll-hint-glow 2.4s ease-out 0.4s 2;
+}
+.chart-scroll-hint[hidden] {
+  display: none;
+}
+.chart-scroll-hint:hover {
+  background: var(--accent-bg);
+}
+.chart-scroll-arrow {
+  color: var(--accent);
+  animation: scroll-hint-nudge 1.2s ease-in-out 4;
+}
+@keyframes scroll-hint-in {
+  from {
+    opacity: 0;
+    transform: translate(12px, -50%);
+  }
+}
+@keyframes scroll-hint-glow {
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+@keyframes scroll-hint-nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
+.interactive-timeline[data-paused="true"] .chart-scroll-hint,
+.interactive-timeline[data-paused="true"] .chart-scroll-arrow,
+.interactive-timeline[data-paused="true"] .chart-peek > .dot-chart {
+  animation: none;
 }
 .interactive-timeline .chart-header .eyebrow {
   font-size: 11px;
 }
-.interactive-timeline .chart-year {
-  font-size: 16px;
+.interactive-timeline .chart-year,
+.interactive-timeline .chart-month {
+  font-size: 11px;
+}
+.chart-month {
+  font: 11px var(--mono);
+  fill: var(--muted);
 }
 .interactive-timeline .chart-count {
-  font-size: 16px;
+  font-size: 12px;
   opacity: 1;
 }
-/* SVG text scales with the chart; a phone renders the 800-unit chart at
-   ~350px, so the year labels need larger user units to stay readable. */
+/* Year columns scale with the card. Month columns keep their own pixel size
+   and scroll sideways, so those labels stay at 11px. */
+.dot-chart[data-group-view="year"] .chart-year,
+.dot-chart[data-group-view="year"] .chart-count {
+  font-size: 16px;
+}
 @media (max-width: 580px) {
   .interactive-timeline .chart-year,
+  .interactive-timeline .chart-month,
   .interactive-timeline .chart-count {
+    font-size: 11px;
+  }
+  .dot-chart[data-group-view="year"] .chart-year,
+  .dot-chart[data-group-view="year"] .chart-count {
     font-size: 28px;
   }
 }
@@ -2345,21 +2556,6 @@ p {
   display: flex;
   align-items: center;
   gap: 18px;
-}
-.chart-motion-toggle {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 7px;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--muted);
-  font-size: 11px;
-}
-.chart-motion-toggle:hover {
-  color: var(--text);
-  border-color: var(--muted);
 }
 .chart-entry {
   transition: opacity 0.22s;
@@ -2389,7 +2585,7 @@ p {
     both;
 }
 .interactive-timeline .attack-dot {
-  animation: dot-shimmer 8s ease-in-out var(--pulse-delay) infinite;
+  animation: dot-shimmer 8s ease-in-out var(--pulse-delay) 2;
   transition: r 0.15s;
 }
 .interactive-timeline[data-paused="true"] .dot-arrival {
@@ -2398,12 +2594,67 @@ p {
 .interactive-timeline[data-paused="true"] .attack-dot {
   animation-play-state: paused;
 }
+.chart-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 14px;
+  margin: 8px 0 0;
+}
+.chart-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 140px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.chart-controls .filter-select {
+  height: 43px;
+  width: 100%;
+  min-width: 140px;
+  max-width: 220px;
+  flex: none;
+  font-size: 11px;
+}
+.chart-rings-toggle {
+  display: inline-flex;
+  align-items: center;
+  height: 43px;
+  padding: 0 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.chart-rings-toggle[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+@media (max-width: 580px) {
+  .chart-controls {
+    align-items: stretch;
+  }
+  .chart-controls label,
+  .chart-controls .filter-select,
+  .chart-controls .chart-rings-toggle {
+    flex: 1 1 140px;
+    max-width: none;
+    min-width: 0;
+  }
+}
+[data-dot-chart][data-rings="false"] .framework-ring {
+  display: none;
+}
 .chart-legend-heading {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 20px;
   flex-wrap: wrap;
+  margin-top: 22px;
   padding-top: 20px;
   border-top: 1px solid var(--line-soft);
 }
@@ -3663,9 +3914,6 @@ p {
   .interactive-timeline .chart-header {
     flex-wrap: nowrap;
   }
-  .chart-motion-toggle {
-    font-size: 11px;
-  }
   .chart-inspector {
     font-size: 11px;
   }
@@ -4655,6 +4903,40 @@ p {
   line-height: 1.9;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+.attribution-actors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.attribution-actors li + li {
+  margin-top: 0.25rem;
+}
+.actor-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin: 1px 4px 1px 0;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.actor-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.catalog-entry-meta .actor-chip {
+  margin-right: 0;
+}
+.attribution-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 .technical-facts {
   display: grid;

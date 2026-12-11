@@ -80,9 +80,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Air Security
+  attributed_by: AIR Security
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Unusual LD_PRELOAD/LD_LIBRARY_PATH Command Line Arguments

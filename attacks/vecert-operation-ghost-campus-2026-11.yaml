@@ -94,11 +94,15 @@ attack_flow:
       target: panel
 category: attacks-on-ai
 attribution:
-  actor_name: "Unnamed operator described by VECERT"
-  country: China
+  actor_name: Unnamed (Operation Ghost Campus)
+  actors:
+    - name: Unnamed (Operation Ghost Campus)
+  nation: Language hint
+  nation_hint: Possibly Shanghai academic community
   motivation: financially-motivated
-  attributed_by: VECERT Threat Research and Intelligence
+  attributed_by: VECERT
   confidence: low
+  basis: language-or-timezone-hint
 ai_involvement_confidence: unverified
 detections:
   - name: FOFA farming and provider-key validation

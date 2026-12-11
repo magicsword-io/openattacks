@@ -31,3 +31,7 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 ai_involvement_confidence: confirmed
+attribution:
+  nation: Unattributed
+  attributed_by: OpenAI
+  basis: no-human-adversary

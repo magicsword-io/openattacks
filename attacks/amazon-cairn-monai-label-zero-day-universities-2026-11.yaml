@@ -138,10 +138,14 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Chinese-nexus (unnamed)
+  actors:
+    - name: Chinese-nexus (unnamed)
   country: China
+  nation: China
   motivation: unknown
   attributed_by: Amazon Threat Intelligence
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Python Site or User Customize File Creation
@@ -169,3 +173,5 @@ timeline:
       summary: "AWS Security Blog publishes the campaign. CVE-2026-133968 is published the same day and says the traversal was exploited in the wild starting in September 2026."
 linked_tools:
   - cairn
+tags:
+  - vuln-discovery-exploit

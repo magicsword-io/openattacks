@@ -122,9 +122,11 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "Huntress; Forescout Vedere Labs; Blackpoint Cyber"
+  attributed_by: Huntress; Forescout; Blackpoint Cyber
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential Remote Install via MsiExec

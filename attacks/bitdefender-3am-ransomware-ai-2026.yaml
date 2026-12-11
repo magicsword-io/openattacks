@@ -101,3 +101,14 @@ attack_flow:
       target: persistence
     - source: persistence
       target: ransomware
+attribution:
+  actor_id: 3am
+  actor_name: 3AM affiliate
+  actors:
+    - name: 3AM affiliate
+      id: 3am
+  nation: Unattributed
+  attributed_by: Bitdefender
+  basis: named-actor
+linked_actors:
+  - 3am

@@ -23,7 +23,7 @@ const years = [...new Set(attacks.map((a) => a.date_reported.slice(0, 4)))]
   <div class="container">
     <header class="page-heading">
       <span class="eyebrow">A CHANGING ATTACK SURFACE</span>
-      <h1>The patterns take shape over time.</h1>
+      <h1>How the attacks unfold over time.</h1>
       <p>
         Follow the reported use of AI from branded lures to agent-driven
         intrusions. Dates reflect publication of the source report, rather than
@@ -162,8 +162,19 @@ const years = [...new Set(attacks.map((a) => a.date_reported.slice(0, 4)))]
       `${total} ${total === 1 ? "entry" : "entries"}`;
     document.querySelector<HTMLElement>("#timeline-empty")!.hidden = total > 0;
     if (update) {
+      const previous = new URL(location.href);
       const url = new URL(location.href);
       url.search = "";
+      // Keep the dot chart's color, rings, and legend filters across list changes.
+      for (const key of ["color", "rings", "group", "nation", "tier", "category"]) {
+        const value = previous.searchParams.get(key);
+        if (!value) continue;
+        if (key === "color" && !["nation", "tier", "category"].includes(value))
+          continue;
+        if (key === "rings" && value !== "1") continue;
+        if (key === "group" && value !== "month") continue;
+        url.searchParams.set(key, value);
+      }
       if (yearSelect.value) url.searchParams.set("year", yearSelect.value);
       if (roleSelect.value) url.searchParams.set("role", roleSelect.value);
       if (framework) url.searchParams.set("framework", framework);

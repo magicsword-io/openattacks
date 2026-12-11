@@ -95,3 +95,14 @@ attack_flow:
       target: c2
     - source: c2
       target: payload
+attribution:
+  actor_name: Yoba
+  actors:
+    - name: Yoba
+      id: yoba
+  nation: Language hint
+  nation_hint: Russian-origin (language, timezone)
+  attributed_by: Check Point Research
+  basis: named-actor
+tags:
+  - phishing-social-eng

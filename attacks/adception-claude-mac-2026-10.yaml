@@ -114,10 +114,13 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: Push AcSig ClickFix toolkit family
-  country: Unknown
+  actors:
+    - name: Push AcSig ClickFix toolkit family
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: "Push Security, Mate Security"
+  attributed_by: Push Security; Mate Security
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Clipboard Access Via OSAScript
@@ -153,3 +156,5 @@ timeline:
         AES-CTR stager, AMOS infostealer exfiltration to 152.42.143.45, LaunchDaemons
         persistence (com.apple.accountsd.helper, com.apple.metadata.mds.worker), signed
         DMG (Developer ID OSMAN ASTUR), Google Ads campaign 24303764142"
+tags:
+  - phishing-social-eng

@@ -1,0 +1,8 @@
+id: cl-unk-1211
+name: CL-UNK-1211
+nation: Unattributed
+description: CL-UNK-1211 is named by Unit 42.
+sources:
+  - url: "https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/"
+linked_attacks:
+  - cl-unk-1211-unit42-2026-10

@@ -1,3 +1,5 @@
+import { mountRail } from "./timeline-rail";
+
 const root = document.querySelector<HTMLElement>("[data-catalog]");
 if (root) {
   const rows = Array.from(
@@ -5,9 +7,15 @@ if (root) {
   );
   const list = root.querySelector<HTMLOListElement>("[data-entry-list]")!;
   const search = root.querySelector<HTMLInputElement>("input[name=q]")!;
+  // The page-size menu is not a filter, so it stays out of `selects`.
   const selects = Array.from(
-    root.querySelectorAll<HTMLSelectElement>("select"),
+    root.querySelectorAll<HTMLSelectElement>("select:not([data-page-size])"),
   );
+  const sizeSelect = root.querySelector<HTMLSelectElement>("[data-page-size]");
+  const defaultSize = Number(sizeSelect?.dataset.default) || 25;
+  const sizes = sizeSelect
+    ? Array.from(sizeSelect.options, (option) => Number(option.value))
+    : [defaultSize];
   const moreButton = root.querySelector<HTMLButtonElement>(".more-filters")!;
   const advanced = root.querySelector<HTMLElement>(".advanced-filters")!;
   const clearButton = root.querySelector<HTMLButtonElement>(".reset-filters")!;
@@ -15,21 +23,37 @@ if (root) {
   const next = root.querySelector<HTMLButtonElement>("[data-next]");
   let page = 1;
   let ascending = false;
-  const size = 10;
+  let size = defaultSize;
   const arrayFields: Record<string, string> = {
     environment: "environments",
     region: "regions",
     tool: "tools",
     framework: "frameworks",
+    actor: "actors",
+    category: "tags",
   };
+  const scalarKey = (name: string) =>
+    name === "attr_confidence" ? "attrConfidence" : name;
 
   function updateURL() {
+    const previous = new URL(location.href);
     const url = new URL(location.href);
     url.search = "";
+    // The dot chart owns these. Catalog filters must not drop them.
+    for (const key of ["color", "rings", "group"]) {
+      const value = previous.searchParams.get(key);
+      if (!value) continue;
+      if (key === "color" && !["nation", "tier", "category"].includes(value))
+        continue;
+      if (key === "rings" && value !== "1") continue;
+      if (key === "group" && value !== "month") continue;
+      url.searchParams.set(key, value);
+    }
     if (search.value.trim()) url.searchParams.set("q", search.value.trim());
     for (const select of selects)
       if (select.value) url.searchParams.set(select.name, select.value);
     if (ascending) url.searchParams.set("sort", "oldest");
+    if (size !== defaultSize) url.searchParams.set("per", String(size));
     if (page > 1) url.searchParams.set("page", String(page));
     history.replaceState(null, "", url);
   }
@@ -60,6 +84,8 @@ if (root) {
       filters.forEach((select) =>
         addChip(select.selectedOptions[0]?.textContent || select.value, () => {
           select.value = "";
+          // The dot chart listens for this so a chip clears its highlight too.
+          select.dispatchEvent(new Event("change", { bubbles: true }));
         }),
       );
     }
@@ -85,7 +111,7 @@ if (root) {
                   row.dataset[arrayFields[select.name]] || "[]",
                 ) as string[]
               ).includes(select.value);
-            return row.dataset[select.name] === select.value;
+            return row.dataset[scalarKey(select.name)] === select.value;
           }),
       )
       .sort(
@@ -163,6 +189,7 @@ if (root) {
       }
     }
     if (update) updateURL();
+    requestRail();
     const sortButton = root!.querySelector<HTMLButtonElement>(".sort-button")!;
     sortButton.setAttribute(
       "aria-label",
@@ -187,6 +214,9 @@ if (root) {
       ? Math.max(1, Math.floor(requestedPage))
       : 1;
     ascending = params.get("sort") === "oldest";
+    const requestedSize = Number(params.get("per"));
+    size = sizes.includes(requestedSize) ? requestedSize : defaultSize;
+    if (sizeSelect) sizeSelect.value = String(size);
     const hasAdvanced = selects.some(
       (select) => advanced.contains(select) && select.value,
     );
@@ -203,6 +233,9 @@ if (root) {
     });
     page = 1;
     render();
+    // Tell the dot chart the legend filter is gone. render() does not emit change.
+    for (const select of selects)
+      select.dispatchEvent(new Event("change", { bubbles: true }));
   }
   search.addEventListener("input", () => {
     page = 1;
@@ -214,6 +247,11 @@ if (root) {
       render();
     }),
   );
+  sizeSelect?.addEventListener("change", () => {
+    size = Number(sizeSelect.value) || defaultSize;
+    page = 1;
+    render();
+  });
   moreButton.addEventListener("click", () => {
     advanced.hidden = !advanced.hidden;
     moreButton.setAttribute("aria-expanded", String(!advanced.hidden));
@@ -244,6 +282,7 @@ if (root) {
       search.focus();
     }
   });
+  const requestRail = mountRail(list, "[data-attack-row]");
   window.addEventListener("popstate", readURL);
   readURL();
 }

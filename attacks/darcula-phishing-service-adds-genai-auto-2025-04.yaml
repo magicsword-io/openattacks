@@ -31,6 +31,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Darcula PhaaS (Smishing Triad ecosystem)
+  actors:
+    - name: Darcula PhaaS (Smishing Triad ecosystem)
+      id: darcula-phaas
   country: China
+  nation: China
   motivation: cybercrime
+  attributed_by: Netcraft
+  basis: named-actor
 ai_involvement_confidence: confirmed

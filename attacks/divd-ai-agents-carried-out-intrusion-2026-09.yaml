@@ -30,3 +30,7 @@ tags:
   - vuln-discovery-exploit
 category: adversary-use-of-ai
 ai_involvement_confidence: vendor-asserted
+attribution:
+  nation: Unattributed
+  attributed_by: DIVD
+  basis: no-attribution

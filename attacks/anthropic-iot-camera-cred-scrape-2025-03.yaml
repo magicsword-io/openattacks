@@ -71,6 +71,11 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: unknown sophisticated actor
+  actors:
+    - name: unknown sophisticated actor
+  nation: Unattributed
+  attributed_by: Anthropic
+  basis: named-actor
 ai_involvement_confidence: unverified
 detections:
   - name: Review attack-specific indicators

@@ -102,11 +102,14 @@ attack_flow:
       target: enumerate
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unattributed ARTEX operators"
-  country: Unknown
+  actor_name: Unattributed ARTEX operators
+  actors:
+    - name: Unattributed ARTEX operators
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Datadog Security Labs
+  attributed_by: Datadog
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: AWS S3 Unauthenticated Bucket Access by Rare Source

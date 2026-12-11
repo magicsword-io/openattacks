@@ -83,10 +83,11 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unknown
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: CISA
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: AOF burst and tool-tamper monitoring
@@ -107,3 +108,5 @@ timeline:
       source: GBHackers
       summary: "GBHackers restates the CISA alert."
 linked_tools: []
+tags:
+  - agentic-operations

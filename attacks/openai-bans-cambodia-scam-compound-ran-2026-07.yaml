@@ -30,5 +30,11 @@ tags:
   - deepfake-voice
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed Cambodia-based scam operation (Poipet, Banteay Meanchey)
+  actors:
+    - name: Unnamed Cambodia-based scam operation (Poipet, Banteay Meanchey)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: OpenAI
+  basis: cluster
 ai_involvement_confidence: confirmed

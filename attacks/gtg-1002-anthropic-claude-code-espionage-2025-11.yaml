@@ -89,8 +89,15 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: GTG-1002
+  actors:
+    - name: GTG-1002
+      id: gtg-1002
+  country: China
+  nation: China
   motivation: nation-state
+  attributed_by: Anthropic
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators

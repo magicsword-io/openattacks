@@ -44,11 +44,12 @@ source_notes: "Chain, paths, registry values, opcodes and MD5 hashes are from th
 last_reviewed: "2026-11-29"
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unattributed operator"
-  country: Unknown
+  actor_name: Unattributed operator
+  nation: Unattributed
   motivation: unknown
-  attributed_by: AhnLab Security Intelligence Center (ASEC)
+  attributed_by: AhnLab
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 confidence: high
 detections:
@@ -135,3 +136,5 @@ attack_flow:
       target: kernel
     - source: kernel
       target: patch
+tags:
+  - vuln-discovery-exploit

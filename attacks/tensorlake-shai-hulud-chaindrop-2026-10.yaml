@@ -81,10 +81,14 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: ChainDrop
-  country: Unknown
+  actors:
+    - name: ChainDrop
+      id: chaindrop
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Socket Security
+  attributed_by: Socket
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: npm postinstall script monitoring
@@ -101,3 +105,5 @@ timeline:
       source: Socket Security
       summary: "TensorZero packages compromised via phished maintainer credentials; ~450 downloads in 3-hour window before removal"
 last_reviewed: 2026-11-04
+tags:
+  - ai-supply-chain

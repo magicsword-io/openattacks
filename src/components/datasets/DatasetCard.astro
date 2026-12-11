@@ -1,0 +1,56 @@
+---
+// A published case study on the datasets hub.
+import Icon from "../Icon.astro";
+import { href } from "../../lib/catalog";
+import {
+  caseStudyLabel,
+  type DatasetConfig,
+} from "../../lib/datasets/registry";
+import { datasetStats } from "../../lib/datasets/dataset-format";
+
+interface Props {
+  dataset: DatasetConfig;
+}
+const { dataset } = Astro.props;
+const titleId = `dataset-${dataset.id}-title`;
+const external = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<article class="dataset-card" aria-labelledby={titleId}>
+  <div class="dataset-card-top">
+    <span class="dataset-card-number">
+      <span class="live-dot" aria-hidden="true"></span>
+      {caseStudyLabel(dataset)}
+    </span>
+  </div>
+  <h2 id={titleId}>{dataset.name}</h2>
+  <p class="dataset-card-summary">{dataset.summary}</p>
+  <ul class="dataset-stats" aria-label="Dataset size and period">
+    {datasetStats(dataset).map((stat) => (
+      <li title={stat.title}>
+        <strong>{stat.value}</strong> {stat.label}
+      </li>
+    ))}
+  </ul>
+  <p class="dataset-credit">
+    <span>
+      By{" "}
+      {dataset.author.url ? (
+        <a href={dataset.author.url} {...external}>
+          {dataset.author.name}
+        </a>
+      ) : (
+        dataset.author.name
+      )}
+    </span>
+  </p>
+  <div class="dataset-card-actions">
+    <a class="button button-primary" href={href(`datasets/${dataset.id}/`)}>
+      <Icon name="search" size={14} />
+      Search the data
+    </a>
+    <a class="button" href={href(`datasets/${dataset.id}/case/`)}>
+      Case notes
+    </a>
+  </div>
+</article>

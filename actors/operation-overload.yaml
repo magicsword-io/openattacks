@@ -1,0 +1,19 @@
+id: operation-overload
+name: Operation Overload
+aliases:
+  - Matryoshka
+  - Storm-1679
+country: Russia
+nation: Russia
+motivation: nation-state
+description: Operation Overload is named by CheckFirst and Reset Tech.
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/ai-vulnerability-exploitation-initial-access"
+    publisher: Google Threat Intelligence Group
+  - url: "https://helpnetsecurity.com/2026/05/11/google-ai-vulnerability-exploitation"
+  - url: "https://www.fortune.com/2026/05/12/google-hackers-using-ai-to-weaponize-zero-day-vulnerabilities/"
+  - url: "https://www.techmeme.com/260511/p33"
+linked_attacks:
+  - gtig-ai-threat-tracker-criminals-built-2026-05
+  - russia-linked-operation-overload-more-than-2025-06
+  - russias-matryoshka-hits-2026-us-midterms-2026-09

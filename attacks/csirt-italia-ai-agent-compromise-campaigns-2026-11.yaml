@@ -47,10 +47,11 @@ confidence: high
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed operators
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
-  attributed_by: CSIRT Italia, Agenzia per la cybersicurezza nazionale
+  attributed_by: Agenzia per la cybersicurezza nazionale
   confidence: high
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Web Server Discovery or Fuzzing Activity

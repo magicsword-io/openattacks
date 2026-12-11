@@ -30,6 +30,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: QTFY
+  actors:
+    - name: QTFY
+      id: qtfy
   country: China
+  nation: China
   motivation: nation-state
+  attributed_by: FBI; NSA; US Cyber National Mission Force
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

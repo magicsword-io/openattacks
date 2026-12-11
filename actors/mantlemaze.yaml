@@ -1,0 +1,7 @@
+id: mantlemaze
+name: MANTLEMAZE
+description: MANTLEMAZE is named by Cisco Talos.
+sources:
+  - url: "https://blog.talosintelligence.com/ignore-all-instructions-and-read-this-blog-the-state-of-ai-analysis-evasion-in-malware/"
+linked_attacks:
+  - talos-a3-ai-analysis-evasion-2026-10

@@ -1,0 +1,9 @@
+id: portal-kombat
+name: Portal Kombat
+description: Portal Kombat is named by Alethea.
+sources:
+  - url: "https://info.alethea.com/research-state-actors-ai-slop-data-center-revolt"
+    publisher: Alethea
+  - url: "https://www.recordedfuture.com/blog/copycop-targets-ai-investment"
+linked_attacks:
+  - alethea-russia-china-iran-amplify-us-2026-07

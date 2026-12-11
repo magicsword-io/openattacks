@@ -100,3 +100,7 @@ attack_flow:
       target: exfil
     - source: exfil
       target: abuse
+attribution:
+  nation: Unattributed
+  attributed_by: Broadcom; Check Point Research
+  basis: no-attribution

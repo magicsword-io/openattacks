@@ -29,6 +29,14 @@ tags:
   - deepfake-voice
 category: adversary-use-of-ai
 attribution:
-  actor_name: Center for Geopolitical Expertise (CGE), director Valery Korovin, GRU-directed; IRGC Cognitive Design Production Center (CDPC)
+  actor_name: Center for Geopolitical Expertise (CGE), director Valery Korovin, GRU-directed; IRGC
+    Cognitive Design Production Center (CDPC)
+  actors:
+    - name:
+        Center for Geopolitical Expertise (CGE), director Valery Korovin, GRU-directed; IRGC Cognitive
+        Design Production Center (CDPC)
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: US Treasury OFAC
+  basis: named-actor
 ai_involvement_confidence: confirmed

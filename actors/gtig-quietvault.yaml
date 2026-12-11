@@ -1,0 +1,9 @@
+id: gtig-quietvault
+name: GTIG QUIETVAULT
+nation: Unattributed
+description: GTIG QUIETVAULT is named by Google Threat Intelligence Group.
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools/"
+  - url: "https://research.splunk.com/stories/quietvault/"
+linked_attacks:
+  - quietvault-gtig-2025

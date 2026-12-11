@@ -123,10 +123,15 @@ attack_flow:
       target: exfil
 category: adversary-use-of-ai
 attribution:
-  actor_name: "BabidiGhost (Telegram @babidighost)"
+  actor_name: BabidiGhost (Telegram @babidighost)
+  actors:
+    - name: BabidiGhost (Telegram @babidighost)
+      id: babidighost
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: SOCRadar
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Telegram Bot API Request
@@ -178,3 +183,5 @@ timeline:
     - date: 2026-11-29
       source: The DFIR Report
       summary: "The DFIR Report posts its own review of 26 days of command history pulled from the exposed Hermes agent."
+tags:
+  - phishing-social-eng

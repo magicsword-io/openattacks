@@ -44,10 +44,14 @@ confidence: high
 category: adversary-use-of-ai
 attribution:
   actor_name: Likely Russian-speaking actor
-  country: Unknown
+  actors:
+    - name: Likely Russian-speaking actor
+  nation: Language hint
+  nation_hint: Russian-speaking
   motivation: unknown
-  attributed_by: "GreyNoise Intelligence; Hunt.io for the host artifacts"
+  attributed_by: GreyNoise; Hunt.io
   confidence: medium
+  basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
 detections:
   - name: Suspicious Java Class File Created in PaperCut Server Library
@@ -204,3 +208,5 @@ atlas_techniques:
       - https://hunt.io/blog/papercut-attacker-ai-toolkit-exploit-code-second-rce
 linked_tools:
   - pentagi
+tags:
+  - vuln-discovery-exploit

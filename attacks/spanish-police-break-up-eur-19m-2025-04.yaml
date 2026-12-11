@@ -33,5 +33,11 @@ tags:
   - fraud-it-worker-schemes
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed Spain-based investment fraud network
+  actors:
+    - name: Unnamed Spain-based investment fraud network
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: OCCRP
+  basis: cluster
 ai_involvement_confidence: vendor-asserted

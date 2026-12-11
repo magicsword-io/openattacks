@@ -87,10 +87,11 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unknown
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: NCSC Switzerland
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: No public indicators for the Swiss cases
