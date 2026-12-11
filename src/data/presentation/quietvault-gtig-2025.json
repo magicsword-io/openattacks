@@ -1,0 +1,6 @@
+{
+  "title": "QUIETVAULT AI-assisted credential stealer",
+  "summary": "A JavaScript stealer takes GitHub and npm tokens and uses AI CLIs installed on the host to hunt for more secrets. Industry reports link it to s1ngularity-style npm attacks.",
+  "environments": ["development"],
+  "evidence": "analysis"
+}

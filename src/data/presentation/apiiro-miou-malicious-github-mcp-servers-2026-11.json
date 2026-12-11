@@ -1,0 +1,6 @@
+{
+  "title": "Apiiro: MIOU GitHub MCP servers load Beretta and a clipper",
+  "summary": "Trojanized Lighter and Aster MCP servers on GitHub run a private Beretta stealer and a clipboard clipper when a coding agent starts them, before the first tool call.",
+  "environments": ["agents", "windows"],
+  "evidence": "campaign"
+}

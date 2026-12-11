@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-12-03",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The compromised process is the operator's ARTEX container. The targets are ordinary websites the operator chose to scan.",
+  "rules": []
+}

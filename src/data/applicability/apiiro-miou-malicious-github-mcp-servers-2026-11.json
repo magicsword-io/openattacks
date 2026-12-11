@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-11-30",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The victim exposure is a cloned MCP server started by a coding agent on Windows, plus a COM-hijacked clipboard clipper. No stack-selector mapping is added in this change.",
+  "rules": []
+}

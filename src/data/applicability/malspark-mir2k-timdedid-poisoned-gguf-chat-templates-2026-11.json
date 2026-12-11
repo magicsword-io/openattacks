@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-11-30",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "Hugging Face disabled the five repositories by 28 November 2026. On 30 November the Ollama copy timdedid/qwen3-1.7b-cyber was still listed. The exposure is a Windows user or agent that runs that community model and follows its chat template. The models are community uploads, not a vendor product in the stack selector.",
+  "rules": []
+}

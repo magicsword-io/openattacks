@@ -1,0 +1,6 @@
+{
+  "title": "Fake Ollama installer brings NeacSafe64.sys to disable Korean security tools",
+  "summary": "A Korean-language fake Ollama site installs real Ollama plus a dropper that loads the vulnerable NeacSafe64.sys driver, then a malicious driver that patches Korean security products in memory.",
+  "environments": ["windows"],
+  "evidence": "campaign"
+}

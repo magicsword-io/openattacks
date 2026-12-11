@@ -1,0 +1,6 @@
+{
+  "title": "ARTEX target-side prompt injection to a shell",
+  "summary": "A site an operator scans can make ARTEX run a shell in its own container, read other clients' transcripts, and leave hooks for later scans. Fixed in v0.7.1.",
+  "environments": ["linux", "agents"],
+  "evidence": "vulnerability"
+}

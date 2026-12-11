@@ -17,8 +17,4 @@ sources:
   - url: https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn
     title: "Inside Agentic Offensive Frameworks: Intent IDs"
     publisher: Wiz Research
-linked_attacks:
-  - arctic-wolf-antifox-iis-aws-2026-11
-  - infrawatch-autonomy-autonomous-intrusions-2026-11
-  - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
 linked_actors: []

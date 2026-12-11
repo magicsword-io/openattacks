@@ -1,0 +1,6 @@
+{
+  "title": "Morris II generative AI email worm (research PoC)",
+  "summary": "In controlled tests, self-replicating prompts spread between GenAI email assistants, demonstrating potential propagation and data-theft risks.",
+  "environments": ["agents"],
+  "evidence": "research"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-11-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "DeepSite is an attacker-side website builder on Hugging Face. It is not a stack tool. The victim condition is a person submitting credentials to a fake login, and Aikido does not name a victim AI product.",
+  "rules": []
+}

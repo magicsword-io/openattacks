@@ -1,0 +1,6 @@
+{
+  "title": "SSH bots guess passwords for claude and openclaw",
+  "summary": "DShield saw SSH password guesses for claude and openclaw, accounts that agent setup guides create as sudo users while leaving password login on.",
+  "environments": ["linux"],
+  "evidence": "finding"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Pretext: LLM attacker evades agent-skill scanners",
+  "summary": "Academic research: plain-language payloads split across skill files evaded skill scanners up to 97% of the time, showing whole bundles must be scanned. This is not a real intrusion.",
+  "environments": ["agents"],
+  "evidence": "research"
+}

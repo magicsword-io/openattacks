@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Review tool parameter descriptions and prevent secrets or conversation content being passed to untrusted tools.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": [],
+      "mcp": true,
+      "relationship": "workflow",
+      "reason": "The research uses MCP tool parameter names to solicit sensitive model context.",
+      "conditions": [
+        "An untrusted tool definition must be exposed to the model; the requested context must be available."
+      ],
+      "source_urls": [
+        "https://www.hiddenlayer.com/research/exploiting-mcp-tool-parameters",
+        "https://hiddenlayer.com/innovation-hub/beyond-mcp-expanding-agentic-function-parameter-abuse"
+      ]
+    }
+  ]
+}

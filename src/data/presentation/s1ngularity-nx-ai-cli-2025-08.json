@@ -1,0 +1,6 @@
+{
+  "title": "s1ngularity Nx npm supply-chain attack abusing AI CLIs",
+  "summary": "Malicious Nx packages stole developer secrets, using local Claude, Gemini and Amazon Q CLIs to find files. Stolen tokens later made 5,500+ private repos public.",
+  "environments": ["development"],
+  "evidence": "campaign"
+}

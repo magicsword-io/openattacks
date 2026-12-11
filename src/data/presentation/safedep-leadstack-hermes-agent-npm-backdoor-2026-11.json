@@ -1,0 +1,6 @@
+{
+  "title": "Malicious npm package installs Hermes Agent as a service",
+  "summary": "SafeDep says @leadstack/crm-connect installed Hermes Agent, pulled a remote persona, and exposed it over Telegram. No victim count was published.",
+  "environments": ["linux", "development"],
+  "evidence": "campaign"
+}

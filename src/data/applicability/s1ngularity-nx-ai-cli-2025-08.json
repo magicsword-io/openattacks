@@ -1,0 +1,26 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review dependency and postinstall history, audit local CLI permissions and rotate credentials exposed by affected packages.",
+  "rules": [
+    {
+      "tools": ["claude-code", "gemini", "npm-pypi"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "Compromised Nx packages invoke installed AI CLIs to search for secrets.",
+      "conditions": [
+        "Confirm installation of an affected Nx package and execution of its malicious postinstall.",
+        "Local Claude / Gemini / Amazon Q CLI use is a step after package compromise, not evidence of a flaw in those AI services."
+      ],
+      "source_urls": [
+        "https://www.wiz.io/blog/s1ngularity-supply-chain-attack",
+        "https://www.wiz.io/blog/s1ngularitys-aftermath",
+        "https://nx.dev/blog/s1ngularity-postmortem",
+        "https://snyk.io/blog/weaponizing-ai-coding-agents-for-malware-in-the-nx-malicious-package/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Verify dependency provenance and inspect hidden dependencies and token access before approving packages.",
+  "rules": [
+    {
+      "tools": ["npm-pypi"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The reported campaign uses malicious npm packages and AI-hallucination-style package names.",
+      "conditions": [
+        "Confirm installation of an affected package; receiving an AI code suggestion alone does not establish compromise."
+      ],
+      "source_urls": [
+        "https://www.koi.ai/blog/phantomraven-npm-malware-hidden-in-invisible-dependencies",
+        "https://www.sonatype.com/blog/phantomraven-npm-malware",
+        "https://www.bleepingcomputer.com/news/security/phantomraven-attack-floods-npm-with-credential-stealing-packages/"
+      ]
+    }
+  ]
+}

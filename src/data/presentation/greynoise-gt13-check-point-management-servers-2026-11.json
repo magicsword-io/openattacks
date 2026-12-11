@@ -1,0 +1,6 @@
+{
+  "title": "GreyNoise GT13: Check Point management server intrusions",
+  "summary": "GreyNoise says GT13 hit Check Point Security Management Servers at 22 organizations from shared VPN exits and a compromised hop. It suspects agentic harnesses and names no model.",
+  "environments": ["linux"],
+  "evidence": "campaign"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "JFrog: Hugging Face Spaces push fake game cheats to ClickFix",
+  "summary": "3,501 Hugging Face Spaces and 1,559 GitHub repositories advertised game cheats that led to a Win+R PowerShell paste or a ZIP with an in-memory stealer.",
+  "environments": ["windows", "web"],
+  "evidence": "campaign"
+}

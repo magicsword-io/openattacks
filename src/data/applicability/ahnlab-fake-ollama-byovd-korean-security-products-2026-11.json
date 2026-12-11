@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-11-29",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "Ollama is the impersonated lure, and the stack selector has no Ollama tool. The reported exposure is a Windows user running an installer from a fake download site.",
+  "rules": []
+}

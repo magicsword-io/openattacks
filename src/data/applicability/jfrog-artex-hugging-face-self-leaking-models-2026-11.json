@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-11-25",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "ARTEX and gpt-5.4 ran on the operator side. The victim condition is loading an unreviewed Hugging Face repository, and no stack tool represents that loader. JFrog saw no external victim loot.",
+  "rules": []
+}

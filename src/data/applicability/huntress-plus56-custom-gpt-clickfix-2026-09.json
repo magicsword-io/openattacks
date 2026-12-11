@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review Custom GPT links and pasted commands; investigate PowerShell that starts msiexec and DLL loads from the Stardock DeElevation directory.",
+  "rules": [
+    {
+      "tools": ["chatgpt"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "A malicious Custom GPT directs the user to a ClickFix page. Forescout ties that delivery to the ROMULUS panel and a Windows MSI sideload chain.",
+      "conditions": [
+        "The user must encounter the malicious Custom GPT or ClickFix page and execute the pasted command."
+      ],
+      "source_urls": [
+        "https://www.huntress.com/blog/chatgpt-custom-gpts-clickfix-rat",
+        "https://www.forescout.com/blog/romulus-analysis-of-a-new-multi-payload-clickfix-delivery-platform/"
+      ]
+    }
+  ]
+}

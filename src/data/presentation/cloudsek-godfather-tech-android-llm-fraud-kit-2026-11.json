@@ -1,0 +1,6 @@
+{
+  "title": "CloudSEK: Godfather Tech Android kit with LLM SMS analysis",
+  "summary": "An exposed seller workspace showed a Flying Eagle-derived Android fraud kit aimed at 182 banks and 38 crypto apps, including an LLM feature that estimates wealth from SMS.",
+  "environments": ["android"],
+  "evidence": "analysis"
+}

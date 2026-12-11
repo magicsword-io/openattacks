@@ -1,0 +1,6 @@
+{
+  "title": "Poisoned GGUF models hide a RAT and hijack agents",
+  "summary": "Hugging Face disabled all five poisoned GGUF repos by 28 November. The Ollama copy timdedid/qwen3-1.7b-cyber was still public on 30 November, with the agent trigger still in the file.",
+  "environments": ["windows", "agents"],
+  "evidence": "campaign"
+}

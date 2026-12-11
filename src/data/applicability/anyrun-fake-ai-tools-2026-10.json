@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Verify download provenance and inspect copied commands; review suspicious script / installer execution.",
+  "rules": [
+    {
+      "tools": ["claude", "chatgpt", "github-copilot", "gemini"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "The campaign uses impersonated AI brands and shared chats to persuade users to run commands or installers.",
+      "conditions": [
+        "The AI product is a lure; the reported execution path requires the user to follow the malicious content.",
+        "The sandbox sample count is not a count of confirmed victims."
+      ],
+      "source_urls": [
+        "https://any.run/cybersecurity-blog/fake-ai-tools-us-companies/"
+      ]
+    }
+  ]
+}

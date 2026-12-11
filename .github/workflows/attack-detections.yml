@@ -6,6 +6,9 @@ on:
   pull_request:
   merge_group:
     types: [checks_requested]
+  # Dispatched by ci.yml autofix and sync-prs.yml after a bot commit, because pushes
+  # made with GITHUB_TOKEN do not start workflows.
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
@@ -28,7 +31,14 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           set -euo pipefail
-          git fetch --no-tags origin "$BASE"
+          if [ -z "$BASE" ]; then
+            # Dispatched run: compare against where this branch left main.
+            git fetch --no-tags origin main
+            BASE=$(git merge-base FETCH_HEAD HEAD)
+          else
+            git fetch --no-tags origin "$BASE"
+          fi
+          echo "base=$BASE" >> "$GITHUB_OUTPUT"
           node scripts/lib/changed-attacks.mjs --base "$BASE"
 
       - uses: actions/setup-node@v4
@@ -49,7 +59,7 @@ jobs:
         if: success() && steps.changed.outputs.count != '0'
         continue-on-error: true
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          BASE: ${{ steps.changed.outputs.base }}
         run: node scripts/validate-pr-entries.mjs --base "$BASE"
 
       - name: Detection index week
@@ -61,7 +71,7 @@ jobs:
         if: success() && steps.changed.outputs.count != '0'
         id: enrich-plan
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          BASE: ${{ steps.changed.outputs.base }}
         run: node scripts/enrich-detections.mjs --base "$BASE" --dry-run
 
       - name: Restore detection index
@@ -81,7 +91,7 @@ jobs:
       - name: Generate matching detection-rule suggestions
         if: success() && steps.changed.outputs.count != '0' && steps.enrich-plan.outputs.needs == 'true'
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          BASE: ${{ steps.changed.outputs.base }}
           DETECTION_SUGGESTIONS_PATH: ${{ runner.temp }}/detection-suggestions.md
         run: node scripts/enrich-detections.mjs --base "$BASE"
 
@@ -93,3 +103,20 @@ jobs:
           path: ${{ runner.temp }}/detection-suggestions.md
           if-no-files-found: error
           retention-days: 7
+  # Dispatched runs (after a bot commit) do not show on the PR page, so publish the
+  # result as a commit status, which does.
+  report-dispatch:
+    if: always() && github.event_name == 'workflow_dispatch'
+    needs: [attack-detections]
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || (contains(needs.*.result, 'cancelled') && 'error' || 'success') }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$RESULT" -f context="$GITHUB_WORKFLOW (bot commit)" \
+            -f description="Dispatched run: $RESULT" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null

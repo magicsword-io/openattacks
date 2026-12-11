@@ -1,0 +1,6 @@
+{
+  "title": "NCSC Switzerland: first confirmed AI-agent attacks",
+  "summary": "NCSC Switzerland says the first AI-agent attacks it has seen compromised every victim, including critical infrastructure. It does not name the agent used in those cases.",
+  "environments": ["web"],
+  "evidence": "campaign"
+}

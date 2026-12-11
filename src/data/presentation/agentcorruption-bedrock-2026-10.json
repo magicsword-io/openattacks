@@ -1,0 +1,6 @@
+{
+  "title": "AgentCorruption: AWS Bedrock AgentCore IMDS credential theft",
+  "summary": "Research disclosure: chat prompts to exposed AgentCore agents could reach IMDS and steal region-wide role credentials, exposing other agents, memories and secrets. AWS has tightened defaults.",
+  "environments": ["cloud", "agents"],
+  "evidence": "research"
+}

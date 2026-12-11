@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-11-29",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The exposure is a Windows developer installing a fake coding-agent skill or plugin. The skills are look-alikes of community skills, not a vendor product in the stack selector.",
+  "rules": []
+}

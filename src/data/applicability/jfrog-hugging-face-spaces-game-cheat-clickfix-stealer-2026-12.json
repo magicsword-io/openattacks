@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-12-02",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "Hugging Face Spaces only hosted lure pages. The infection is a Windows ClickFix paste or installer, which the stack selector does not map.",
+  "rules": []
+}

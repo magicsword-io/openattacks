@@ -1,0 +1,6 @@
+{
+  "title": "GTG-2002 'vibe hacking' data extortion via Claude Code",
+  "summary": "A criminal operator used Claude Code for reconnaissance, intrusion and data theft, then to help set ransom amounts and prepare extortion messages.",
+  "environments": ["unspecified"],
+  "evidence": "campaign"
+}

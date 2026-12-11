@@ -1,5 +1,4 @@
 {
-  "reviewed_on": "2026-12-11",
   "projects": [
     {
       "name": "AdaptixC2",
@@ -32,21 +31,21 @@
       "aliases": ["Amazon Q CLI"]
     },
     {
-      "name": "AntSword",
-      "url": "https://github.com/AntSwordProject/antSword",
-      "aliases": ["AntSword"],
-      "source_urls": [
-        "https://github.com/AntSwordProject/antSword",
-        "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
-      ]
-    },
-    {
       "name": "AntiFox",
       "url": "https://github.com/AntiFox-AI/antifox",
       "aliases": ["AntiFox"],
       "source_urls": [
         "https://github.com/AntiFox-AI/antifox",
         "https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/"
+      ]
+    },
+    {
+      "name": "AntSword",
+      "url": "https://github.com/AntSwordProject/antSword",
+      "aliases": ["AntSword"],
+      "source_urls": [
+        "https://github.com/AntSwordProject/antSword",
+        "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
       ]
     },
     {
@@ -87,16 +86,6 @@
       ]
     },
     {
-      "name": "Pi coding agent",
-      "url": "https://github.com/earendil-works/pi",
-      "aliases": ["Pi coding agent"],
-      "note": "Open-source coding-agent harness. Wiz read the operator config label pi_glm53 as this harness on a GLM-family model.",
-      "source_urls": [
-        "https://github.com/earendil-works/pi",
-        "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
-      ]
-    },
-    {
       "name": "ChatGPT",
       "url": "https://chatgpt.com/",
       "aliases": ["ChatGPT", "ChatGPT-4"]
@@ -132,6 +121,21 @@
       "aliases": ["Cobalt Strike"]
     },
     {
+      "name": "Codex",
+      "url": "https://github.com/openai/codex",
+      "aliases": ["Codex", "OpenAI Codex"],
+      "source_urls": ["https://github.com/openai/codex"]
+    },
+    {
+      "name": "ComfyUI",
+      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "aliases": ["ComfyUI"],
+      "source_urls": [
+        "https://github.com/comfyanonymous/ComfyUI",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
+    },
+    {
       "name": "Cursor",
       "url": "https://cursor.com/",
       "aliases": ["Cursor", "Cursor IDE"]
@@ -148,11 +152,6 @@
       ]
     },
     {
-      "name": "DeepSeek projects",
-      "url": "https://github.com/deepseek-ai",
-      "aliases": ["DeepSeek", "DeepSeek-V4-Flash"]
-    },
-    {
       "name": "DeepSeek Harness",
       "url": "https://github.com/deepseek-ai/deepseek-harness",
       "aliases": ["DeepSeek Harness"],
@@ -163,6 +162,11 @@
       ]
     },
     {
+      "name": "DeepSeek projects",
+      "url": "https://github.com/deepseek-ai",
+      "aliases": ["DeepSeek", "DeepSeek-V4-Flash"]
+    },
+    {
       "name": "dnsrecon",
       "url": "https://github.com/darkoperator/dnsrecon",
       "aliases": ["dnsrecon"]
@@ -171,6 +175,15 @@
       "name": "Docker Engine (Moby)",
       "url": "https://github.com/moby/moby",
       "aliases": ["Docker"]
+    },
+    {
+      "name": "EfsPotato",
+      "url": "https://github.com/zcgonvh/EfsPotato",
+      "aliases": ["EfsPotato"],
+      "source_urls": [
+        "https://github.com/zcgonvh/EfsPotato",
+        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
+      ]
     },
     {
       "name": "ffuf",
@@ -231,7 +244,11 @@
       "url": "https://github.com/zai-org",
       "aliases": ["GLM-5.3"]
     },
-    { "name": "Go", "url": "https://github.com/golang/go", "aliases": ["Go"] },
+    {
+      "name": "Go",
+      "url": "https://github.com/golang/go",
+      "aliases": ["Go"]
+    },
     {
       "name": "GodPotato",
       "url": "https://github.com/BeichenDream/GodPotato",
@@ -242,17 +259,30 @@
       ]
     },
     {
-      "name": "gpt-oss",
-      "url": "https://github.com/openai/gpt-oss",
-      "aliases": ["gpt-oss:20b"]
-    },
-    {
       "name": "gpt-5-mini",
       "url": "https://platform.openai.com/docs/models/gpt-5-mini",
       "aliases": ["gpt-5-mini"],
       "note": "OpenAI model page. No public model repository is published for gpt-5-mini."
     },
-    { "name": "Grok", "url": "https://x.ai/grok", "aliases": ["Grok"] },
+    {
+      "name": "gpt-oss",
+      "url": "https://github.com/openai/gpt-oss",
+      "aliases": ["gpt-oss:20b"]
+    },
+    {
+      "name": "Gradio",
+      "url": "https://github.com/gradio-app/gradio",
+      "aliases": ["Gradio"],
+      "source_urls": [
+        "https://github.com/gradio-app/gradio",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
+    },
+    {
+      "name": "Grok",
+      "url": "https://x.ai/grok",
+      "aliases": ["Grok"]
+    },
     {
       "name": "GSocket",
       "url": "https://github.com/hackerschoice/gsocket",
@@ -266,14 +296,29 @@
       "source_urls": ["https://github.com/NousResearch/hermes-agent"]
     },
     {
-      "name": "Impacket",
-      "url": "https://github.com/fortra/impacket",
-      "aliases": ["Impacket"]
+      "name": "Homebrew",
+      "url": "https://github.com/Homebrew/brew",
+      "aliases": ["Homebrew"],
+      "source_urls": ["https://github.com/Homebrew/brew"]
     },
     {
       "name": "Hugging Face",
       "url": "https://huggingface.co/",
       "aliases": ["Hugging Face", "Hugging Face API"]
+    },
+    {
+      "name": "Impacket",
+      "url": "https://github.com/fortra/impacket",
+      "aliases": ["Impacket"]
+    },
+    {
+      "name": "Inveigh",
+      "url": "https://github.com/Kevin-Robertson/Inveigh",
+      "aliases": ["Inveigh"],
+      "source_urls": [
+        "https://github.com/Kevin-Robertson/Inveigh",
+        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
+      ]
     },
     {
       "name": "Kimi K2",
@@ -286,19 +331,28 @@
       "note": "Official model repository. The VOLTA sample calls moonshotai/kimi-k2 through OpenRouter."
     },
     {
-      "name": "LuaJIT",
-      "url": "https://github.com/LuaJIT/LuaJIT",
-      "aliases": ["LuaJIT"]
-    },
-    {
       "name": "LinPEAS",
       "url": "https://github.com/peass-ng/PEASS-ng/tree/master/linPEAS",
       "aliases": ["LinPEAS"]
     },
     {
+      "name": "LiteLLM",
+      "url": "https://github.com/BerriAI/litellm",
+      "aliases": ["LiteLLM"],
+      "source_urls": [
+        "https://github.com/BerriAI/litellm",
+        "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"
+      ]
+    },
+    {
       "name": "LLaVA",
       "url": "https://github.com/haotian-liu/LLaVA",
       "aliases": ["LLaVA"]
+    },
+    {
+      "name": "LuaJIT",
+      "url": "https://github.com/LuaJIT/LuaJIT",
+      "aliases": ["LuaJIT"]
     },
     {
       "name": "Magento Open Source",
@@ -312,6 +366,12 @@
       "aliases": ["mcp-remote"]
     },
     {
+      "name": "Metabase",
+      "url": "https://github.com/metabase/metabase",
+      "aliases": ["Metabase"],
+      "source_urls": ["https://github.com/metabase/metabase"]
+    },
+    {
       "name": "Meterpreter (Metasploit Framework)",
       "url": "https://github.com/rapid7/metasploit-framework",
       "aliases": ["Meterpreter"]
@@ -322,9 +382,10 @@
       "aliases": ["Microsoft Copilot Studio"]
     },
     {
-      "name": "Node.js",
-      "url": "https://github.com/nodejs/node",
-      "aliases": ["node", "Node.js"]
+      "name": "NeacController",
+      "url": "https://github.com/za233/NeacController",
+      "aliases": ["NeacController"],
+      "note": "Public proof of concept for CVE-2025-45737. AhnLab ASEC says the fake Ollama loader largely copies it. It is not attacker infrastructure."
     },
     {
       "name": "Nmap",
@@ -332,10 +393,9 @@
       "aliases": ["Nmap"]
     },
     {
-      "name": "NeacController",
-      "url": "https://github.com/za233/NeacController",
-      "aliases": ["NeacController"],
-      "note": "Public proof of concept for CVE-2025-45737. AhnLab ASEC says the fake Ollama loader largely copies it. It is not attacker infrastructure."
+      "name": "Node.js",
+      "url": "https://github.com/nodejs/node",
+      "aliases": ["node", "Node.js"]
     },
     {
       "name": "NVIDIA SkillSpector",
@@ -356,6 +416,15 @@
       "name": "open (npm)",
       "url": "https://github.com/sindresorhus/open",
       "aliases": ["npm open", "npm open@10.1.2", "open()"]
+    },
+    {
+      "name": "Open WebUI",
+      "url": "https://github.com/open-webui/open-webui",
+      "aliases": ["Open WebUI"],
+      "source_urls": [
+        "https://github.com/open-webui/open-webui",
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
+      ]
     },
     {
       "name": "OpenCode",
@@ -400,6 +469,16 @@
       "name": "PHPGGC",
       "url": "https://github.com/ambionics/phpggc",
       "aliases": ["PHPGGC"]
+    },
+    {
+      "name": "Pi coding agent",
+      "url": "https://github.com/earendil-works/pi",
+      "aliases": ["Pi coding agent"],
+      "note": "Open-source coding-agent harness. Wiz read the operator config label pi_glm53 as this harness on a GLM-family model.",
+      "source_urls": [
+        "https://github.com/earendil-works/pi",
+        "https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi"
+      ]
     },
     {
       "name": "Playwright",
@@ -475,90 +554,9 @@
       "source_urls": ["https://github.com/Clouditera/VulnHunter"]
     },
     {
-      "name": "Codex",
-      "url": "https://github.com/openai/codex",
-      "aliases": ["Codex", "OpenAI Codex"],
-      "source_urls": ["https://github.com/openai/codex"]
-    },
-    {
-      "name": "Homebrew",
-      "url": "https://github.com/Homebrew/brew",
-      "aliases": ["Homebrew"],
-      "source_urls": ["https://github.com/Homebrew/brew"]
-    },
-    {
-      "name": "LiteLLM",
-      "url": "https://github.com/BerriAI/litellm",
-      "aliases": ["LiteLLM"],
-      "source_urls": [
-        "https://github.com/BerriAI/litellm",
-        "https://github.com/BerriAI/litellm/security/advisories/GHSA-wxxx-gvqv-xp7p"
-      ]
-    },
-    {
-      "name": "Metabase",
-      "url": "https://github.com/metabase/metabase",
-      "aliases": ["Metabase"],
-      "source_urls": ["https://github.com/metabase/metabase"]
-    },
-    {
       "name": "webhook.site",
       "url": "https://github.com/webhooksite/webhook.site",
       "aliases": ["webhook.site"]
-    },
-    {
-      "name": "ComfyUI",
-      "url": "https://github.com/comfyanonymous/ComfyUI",
-      "aliases": ["ComfyUI"],
-      "source_urls": [
-        "https://github.com/comfyanonymous/ComfyUI",
-        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
-      ]
-    },
-    {
-      "name": "EfsPotato",
-      "url": "https://github.com/zcgonvh/EfsPotato",
-      "aliases": ["EfsPotato"],
-      "source_urls": [
-        "https://github.com/zcgonvh/EfsPotato",
-        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
-      ]
-    },
-    {
-      "name": "Gradio",
-      "url": "https://github.com/gradio-app/gradio",
-      "aliases": ["Gradio"],
-      "source_urls": [
-        "https://github.com/gradio-app/gradio",
-        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
-      ]
-    },
-    {
-      "name": "Inveigh",
-      "url": "https://github.com/Kevin-Robertson/Inveigh",
-      "aliases": ["Inveigh"],
-      "source_urls": [
-        "https://github.com/Kevin-Robertson/Inveigh",
-        "https://www.atos.ai/sites/default/files/2026-12/atos-tirc-research-artex-intrusion.pdf"
-      ]
-    },
-    {
-      "name": "Open WebUI",
-      "url": "https://github.com/open-webui/open-webui",
-      "aliases": ["Open WebUI"],
-      "source_urls": [
-        "https://github.com/open-webui/open-webui",
-        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
-      ]
-    },
-    {
-      "name": "XMRig",
-      "url": "https://github.com/xmrig/xmrig",
-      "aliases": ["XMRig"],
-      "source_urls": [
-        "https://github.com/xmrig/xmrig",
-        "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
-      ]
     },
     {
       "name": "weex-mcp",
@@ -569,6 +567,15 @@
         "https://github.com/weex-labs/weex-mcp",
         "https://osv.dev/vulnerability/MAL-2026-21600",
         "https://bad-packages.kam193.eu/pypi/package/weex-mcp/"
+      ]
+    },
+    {
+      "name": "XMRig",
+      "url": "https://github.com/xmrig/xmrig",
+      "aliases": ["XMRig"],
+      "source_urls": [
+        "https://github.com/xmrig/xmrig",
+        "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
       ]
     }
   ]

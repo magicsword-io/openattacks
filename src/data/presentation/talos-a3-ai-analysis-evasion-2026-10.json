@@ -1,0 +1,6 @@
+{
+  "title": "A3 malware that tells AI analysts to look away (Talos)",
+  "summary": "84 malware samples embed comments telling LLM analysts to ignore or refuse the file. In the best runs, the trick steered models toward a benign verdict about 35% of the time.",
+  "environments": ["unspecified"],
+  "evidence": "analysis"
+}

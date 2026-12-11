@@ -1,0 +1,6 @@
+{
+  "title": "Slopsquatting: hallucinated huggingface-cli package",
+  "summary": "Researchers registered huggingface-cli, a PyPI name LLMs often hallucinate, and saw tens of thousands of downloads. This shows how attackers could exploit AI-suggested fake packages.",
+  "environments": ["development"],
+  "evidence": "research"
+}

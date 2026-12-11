@@ -1,0 +1,6 @@
+{
+  "title": "CL-UNK-1211 AI-assisted campaign on government Linux servers",
+  "summary": "Espionage-style intrusions on government Linux servers used web shells, privilege escalation, SysGoRAT and tunnels. The code looks LLM-generated, but a live AI operator is not confirmed.",
+  "environments": ["linux"],
+  "evidence": "campaign"
+}

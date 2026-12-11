@@ -1,0 +1,6 @@
+{
+  "title": "Shadowserver measures exposed agentic attack frameworks",
+  "summary": "Daily scans found about 4,200 exposed agentic attack frameworks on 23 November 2026. Honeypot hosts running them tried relays, credential files, and a handful of known exploits.",
+  "environments": ["web", "agents"],
+  "evidence": "campaign"
+}

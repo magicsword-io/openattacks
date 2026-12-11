@@ -1,0 +1,6 @@
+{
+  "title": "Microsoft: nation-state and criminal actors integrated ARTEX",
+  "summary": "Microsoft says Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, and Salt Typhoon integrated ARTEX. Storm-0940 reached privileged access in under three hours.",
+  "environments": ["windows", "linux", "cloud", "web"],
+  "evidence": "campaign"
+}

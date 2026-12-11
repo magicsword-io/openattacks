@@ -4,7 +4,7 @@ The catalog is maintained as one YAML file per entry in `attacks/`. To contribut
 
 1. Copy the template below into `attacks/<id>.yaml`. Use a unique lowercase, hyphenated ID that matches the filename.
 2. Read the original research. Attribute the researcher and organization, link the source of every claim, and explain what role AI played.
-3. Run `npm ci` once, then `npm run format:data` (Prettier) and `npm run validate`. Preview with `npm run dev`.
+3. Run `npm ci` once, then `npm run fix` (formatting, sorted registry, generated catalogs) and `npm run validate`. Preview with `npm run dev`. On PRs from this repository, CI runs `npm run fix` and commits any changes (see [CI and merge checks](docs/CI.md#automatic-fixes-and-pr-sync)).
 4. Open a pull request against `main`. CI checks YAML formatting, validates the YAML, checks types, builds the static site, and compares the API to the YAML.
 
 CI also checks the published source and coverage URLs in added or modified entries. Run `npm run check:links -- --all` locally to audit the catalog, or `npm run check:links -- --base origin/main` to check entries changed in commits since `origin/main`. URL syntax checks run offline with `npm run validate`; live checks require network access.
@@ -39,7 +39,7 @@ last_reviewed: "2026-10-20"
 
 ## Offensive frameworks
 
-`frameworks` is an optional list of tool-page ids for an offensive or testing framework the operation used, such as `artex`, `antifox`, `cairn`, `cyberstrikeai`, `hexstrike`, or `pentagi`. Each id must match `tools/<id>.yaml`. The check fails when the id does not. The same attack id must appear in that tool's `linked_attacks`, and every `linked_attacks` entry must list the tool in `frameworks`. The site badges, the dot-chart ring, and `llms/by-framework/<id>.md` all read this field. The homepage and timeline charts draw one dot per entry. They group by report year by default, and by report month when `?group=month` (`date_reported` truncated to `YYYY-MM`, with empty months kept on the axis). Switching the grouping keeps the color, the legend filter, and `?rings=1`. Dots color by AI role (the default), nation, source tier, or category (`?color=nation`, `tier`, or `category`). Category color uses the first category tag in `CATEGORY_TAGS` order from `src/lib/attribution.mjs` and skips `notion-import`; an entry with no category tag is grey. The framework ring is off until a reader turns on “Show framework use” (`?rings=1`). The framework menu filters dots either way.
+`frameworks` is an optional list of tool-page ids for an offensive or testing framework the operation used, such as `artex`, `antifox`, `cairn`, `cyberstrikeai`, `hexstrike`, or `pentagi`. Each id must match `tools/<id>.yaml`. The check fails when the id does not. Do not list attacks in the tool YAML; each tool page shows every attack whose `frameworks` names it. The site badges, the dot-chart ring, and `llms/by-framework/<id>.md` all read this field. The homepage and timeline charts draw one dot per entry. They group by report year by default, and by report month when `?group=month` (`date_reported` truncated to `YYYY-MM`, with empty months kept on the axis). Switching the grouping keeps the color, the legend filter, and `?rings=1`. Dots color by AI role (the default), nation, source tier, or category (`?color=nation`, `tier`, or `category`). Category color uses the first category tag in `CATEGORY_TAGS` order from `src/lib/attribution.mjs` and skips `notion-import`; an entry with no category tag is grey. The framework ring is off until a reader turns on “Show framework use” (`?rings=1`). The framework menu filters dots either way.
 
 Leave the field off when a report only mentions a framework in passing, describes a lookalike ("ARTEX-like"), or the framework is the target of the attack rather than the operator's tool. Do not add a framework because a different product shares the name. Cisco Talos's CAIRN hunting program is not the Cairn offensive framework (`cairn`).
 
@@ -47,7 +47,7 @@ Leave the field off when a report only mentions a framework in passing, describe
 
 Keep reported tool names and versions as plain strings in the YAML. Attack pages and Markdown downloads link recognized names using the reviewed registry in `src/data/tool-projects.json`. Add a project there to link it everywhere it is reported, including both AI artifacts and other tooling.
 
-Verify the project identity and destination against its maintainer's repository or website. Prefer an official GitHub repository; use the official project or model page when no suitable repository is available. Record aliases as literal product names, update `reviewed_on` when researching links, and add `source_urls` for identity checks or unusual destinations. Label community forks and upstream-only references with a visible `note`. Do not substitute an unrelated project with the same name, guess repositories for unidentified artifacts, or link attacker infrastructure and indicators.
+Verify the project identity and destination against its maintainer's repository or website. Prefer an official GitHub repository; use the official project or model page when no suitable repository is available. Record aliases as literal product names, keep `projects` sorted by name (`npm run fix` sorts it for you), set the project's optional `reviewed` date (`YYYY-MM-DD`) when researching its link, and add `source_urls` for identity checks or unusual destinations. Label community forks and upstream-only references with a visible `note`. Do not substitute an unrelated project with the same name, guess repositories for unidentified artifacts, or link attacker infrastructure and indicators.
 
 ## Sourcing rules
 
@@ -114,7 +114,7 @@ For maintainer merge protection and deployment behavior, see [CI and merge check
 
 ## Stack relevance
 
-Adding a YAML record is sufficient to publish it everywhere. The homepage's personalized matches use separate reviewed annotations in `src/data/applicability.json`; a new entry without an annotation is exported as `not_assessed` and does not receive guessed matches.
+Adding a YAML record is sufficient to publish it everywhere. The homepage's personalized matches use separate reviewed annotations in `src/data/applicability/<attack-id>.json` (one file per attack, like `src/data/presentation/<attack-id>.json`); a new entry without an annotation is exported as `not_assessed` and does not receive guessed matches.
 
 For a reviewed mapping, use tool and OS IDs from `src/lib/stack-matching.mjs`. Each rule needs a source-supported victim-side product, workflow or OS scope, a relationship (`target`, `credential`, `workflow`, `lure` or `environment`), a concrete reason, conditions to check, and source URLs already present in the record. State affected-version and integration requirements for historical vulnerabilities. `mcp: true` means the rule requires an existing MCP connection, not merely that an attacker installs a new one. Never map attacker-side Claude/Gemini use to exposure of users of those products. Preserve research and evidence qualifications.
 

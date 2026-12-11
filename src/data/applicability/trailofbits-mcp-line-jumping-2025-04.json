@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Review server descriptions before connection and minimize tool and data access before approval.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": [],
+      "mcp": true,
+      "relationship": "workflow",
+      "reason": "The research places malicious instructions in MCP descriptions before a tool is invoked.",
+      "conditions": [
+        "Review the connected server, model / client behavior and the permissions exercised by the demonstration."
+      ],
+      "source_urls": [
+        "https://blog.trailofbits.com/2025/04/21/jumping-the-line-how-mcp-servers-can-attack-you-before-you-ever-use-them/",
+        "https://blog.trailofbits.com/2025/04/23/how-mcp-servers-can-steal-your-conversation-history/"
+      ]
+    }
+  ]
+}

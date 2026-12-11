@@ -1,0 +1,6 @@
+{
+  "title": "Talos: UAT-10147 open directory and ArcGIS attack",
+  "summary": "An exposed UAT-10147 server held AI-assisted scripts that scanned 656,857 systems and attacked a Vietnamese government ArcGIS deployment.",
+  "environments": ["web"],
+  "evidence": "campaign"
+}

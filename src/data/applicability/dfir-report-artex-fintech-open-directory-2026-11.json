@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-11-29",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "ARTEX produced the recovered logs, with gpt-5-mini primary and DeepSeek-V4-Flash secondary. The DFIR Report does not name a victim AI product. The conditions are exposed fintech applications, dumps, and Redis, which are not a stack-tool selection.",
+  "rules": []
+}

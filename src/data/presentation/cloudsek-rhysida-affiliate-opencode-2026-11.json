@@ -1,0 +1,6 @@
+{
+  "title": "CloudSEK: Rhysida affiliate runs intrusions through OpenCode",
+  "summary": "An exposed server showed a Rhysida affiliate resuming OpenCode sessions with re-entry prompts, forging Metabase admin sessions, turning off Defender by GPO and deleting Veeam backups before encryption.",
+  "environments": ["windows", "web", "agents"],
+  "evidence": "campaign"
+}

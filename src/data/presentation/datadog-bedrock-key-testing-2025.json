@@ -1,0 +1,6 @@
+{
+  "title": "Exposed AWS keys mass-tested for Bedrock LLMjacking",
+  "summary": "Datadog observed automated, internet-scale testing of exposed AWS keys specifically for Amazon Bedrock model access, a reconnaissance step toward LLMjacking.",
+  "environments": ["cloud"],
+  "evidence": "campaign"
+}
