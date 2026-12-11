@@ -375,13 +375,8 @@ a.dataset-pill:hover {
   border-radius: 50%;
   background: var(--subtle);
 }
-.dataset-page .ds-status[data-state="ready"] {
-  border-color: var(--ds-accent-line);
-  color: var(--accent);
-}
-.dataset-page .ds-status[data-state="ready"] .ds-status-dot {
-  background: var(--accent);
-  box-shadow: 0 0 9px color-mix(in srgb, var(--accent) 35%, transparent);
+.dataset-page .ds-status[hidden] {
+  display: none;
 }
 .dataset-page .ds-status[data-state="empty"] .ds-status-dot {
   background: var(--ds-warning);

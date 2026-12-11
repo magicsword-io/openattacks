@@ -305,7 +305,11 @@ test("search renders counts and rows, and the inspector shows log data as text",
   const requests = await mockApi(page);
   await page.goto(searchPath);
   await expect(page.locator("#event-total")).toHaveText("1,234");
-  await expect(page.locator("#connection")).toHaveText("Live index");
+  await expect(page.locator("#connection")).toHaveAttribute(
+    "data-state",
+    "ready",
+  );
+  await expect(page.locator("#connection")).toBeHidden();
   await expect(page.locator("#results-meta")).toHaveText(
     "1,234 matches · 412 ms",
   );

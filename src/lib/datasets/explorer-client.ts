@@ -496,12 +496,15 @@ function windowLabel() {
     " UTC";
 }
 
+// The badge only appears when search has a problem; a working index needs
+// no label.
 function setConnection(
   state: "ready" | "empty" | "error" | "offline",
-  label: string,
+  label = "",
 ) {
   connection.dataset.state = state;
   connectionLabel.textContent = label;
+  connection.hidden = state === "ready";
 }
 
 function toggleError(node: HTMLElement, message = "") {
@@ -1551,11 +1554,11 @@ async function search(cursor?: string) {
       throw new Error("The dataset search returned an unexpected response.");
     }
     if (numeric(result.total) > 0 || result.events.length) {
-      setConnection("ready", "Live index");
+      setConnection("ready");
     } else if (!appliedQuery && !appliedRange && !appliedCatalog) {
       setConnection("empty", "No indexed events");
     } else if (connection.dataset.state !== "ready") {
-      setConnection("ready", "Live index");
+      setConnection("ready");
     }
     loading = false;
     delete root.dataset.live;
