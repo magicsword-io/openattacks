@@ -112,11 +112,17 @@ attack_flow:
       target: malware
 category: adversary-use-of-ai
 attribution:
+  actor_id: vapor-panda
   actor_name: VAPOR PANDA (CrowdStrike; THN says previously VexatiousTemper, overlaps Earth Estries)
+  actors:
+    - name: VAPOR PANDA (CrowdStrike; THN says previously VexatiousTemper, overlaps Earth Estries)
+      id: vapor-panda
   country: China
+  nation: China
   motivation: nation-state
   attributed_by: CrowdStrike
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Detect Password Spray Attempts
@@ -159,3 +165,5 @@ timeline:
     - date: "2026-12-10"
       source: CrowdStrike
       summary: "CrowdStrike updates the campaign to about 290 organizations in nearly 60 countries, with 357,953 LLM calls, the planner and worker split, the no-restrictions order, Pressgang, Graphode, the Cobalt Strike sideload, acrobat_compat.dll, and the November identity and phishing tradecraft."
+linked_actors:
+  - vapor-panda

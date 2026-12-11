@@ -133,10 +133,12 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: Unknown
-  country: Unknown
+  nation: Language hint
+  nation_hint: Simplified Chinese strings; UTC+8
   motivation: unknown
-  attributed_by: Cyera Research
+  attributed_by: Cyera
   confidence: low
+  basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
 detections:
   - name: Linux Shell Pipe to Shell

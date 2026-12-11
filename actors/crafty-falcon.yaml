@@ -1,0 +1,20 @@
+id: crafty-falcon
+name: CRAFTY FALCON
+nation: Unattributed
+motivation: financially-motivated
+description: "CRAFTY FALCON is named by CERT-In in \"CERT-In Advisory CIAD-2026-0058: CRAFTY FALCON Campaign Against Indian Financial Sector\"."
+sources:
+  - url: "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0058"
+    title: "CERT-In Advisory CIAD-2026-0058: CRAFTY FALCON Campaign Against Indian Financial Sector"
+    publisher: CERT-In
+  - url: "https://indianexpress.com/article/technology/tech-news-technology/cert-in-crafty-falcon-ai-driven-hacking-campaign-fintech-10951672/"
+    title: CERT-In warns of AI-driven hacking campaign targeting Indian fintech sector
+    publisher: Indian Express
+  - url: "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2026-0062"
+    title: "CERT-In Advisory CIAD-2026-0062: Abuse of Business Payment Workflows and Use of AI-Driven Agentic Offensive Frameworks across Sectors"
+    publisher: CERT-In
+  - url: "https://www.medianama.com/2026/11/223-cert-in-agentic-ai-financial-cyberattacks-bfsi/"
+    title: CERT-In finds use of agentic AI for financial cyberattacks beyond the BFSI sector
+    publisher: MediaNama
+linked_attacks:
+  - cert-in-crafty-falcon-bfsi-2026-11

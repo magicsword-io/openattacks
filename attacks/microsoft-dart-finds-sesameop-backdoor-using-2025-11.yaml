@@ -30,3 +30,10 @@ tags:
   - api-key-account-abuse
 category: adversary-use-of-ai
 ai_involvement_confidence: confirmed
+attribution:
+  actor_name: Unnamed (SesameOp operators)
+  actors:
+    - name: Unnamed (SesameOp operators)
+  nation: Unattributed
+  attributed_by: Microsoft
+  basis: cluster

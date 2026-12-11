@@ -31,5 +31,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: UNC6032
+  actors:
+    - name: UNC6032
+      id: unc6032
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Google Threat Intelligence Group
+  basis: named-actor
 ai_involvement_confidence: confirmed

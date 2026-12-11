@@ -1,0 +1,14 @@
+id: golaxy
+name: GoLaxy
+country: China
+nation: China
+motivation: nation-state
+description: GoLaxy is named by Vanderbilt Institute of National Security (guest essay in The New York Times).
+sources:
+  - url: "https://www.nytimes.com/2025/08/05/opinion/china-ai-propaganda.html"
+    publisher: Vanderbilt Institute of National Security (guest essay in The New York Times)
+  - url: "https://theregister.com/2025/08/08/golaxy_ai_influence"
+  - url: "https://news.vanderbilt.edu/2025/08/25/ai-propaganda-has-arrived-vanderbilt-experts-call-for-action/"
+  - url: "https://www.axios.com/2025/08/22/ai-disinformation-china-golaxy-vanderbilt"
+linked_attacks:
+  - leaked-golaxy-files-show-china-linked-2025-08

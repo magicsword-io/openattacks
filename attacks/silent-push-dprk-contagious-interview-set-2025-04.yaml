@@ -33,6 +33,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Contagious Interview / Famous Chollima (Lazarus subgroup)
+  actors:
+    - name: Contagious Interview / Famous Chollima (Lazarus subgroup)
+      id: contagious-interview
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: Silent Push
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

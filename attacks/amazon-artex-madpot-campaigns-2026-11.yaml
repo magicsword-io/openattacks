@@ -122,10 +122,14 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed Chinese-nexus groups
+  actors:
+    - name: Unnamed Chinese-nexus groups
   country: China
+  nation: China
   motivation: financially-motivated
   attributed_by: Amazon Threat Intelligence
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: confirmed
 confidence: high
 detections:
@@ -156,3 +160,5 @@ timeline:
       summary: "Entry added from the Amazon blog and The Hacker News restatement. Community fork URLs were checked, and the detection rules above were taken from security-detections-mcp matches whose pages returned HTTP 200."
 linked_tools:
   - artex
+tags:
+  - deepfake-voice

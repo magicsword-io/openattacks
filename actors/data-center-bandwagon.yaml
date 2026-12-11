@@ -1,0 +1,11 @@
+id: data-center-bandwagon
+name: Data Center Bandwagon
+description: Data Center Bandwagon is named by OpenAI.
+sources:
+  - url: "https://openai.com/index/prc-linked-influence-operations-ai-debates/"
+    publisher: OpenAI
+  - url: "https://cdn.openai.com/pdf/96b559fa-c165-4575-805d-e636909e2f78/June-2026-Threat-Report.pdf"
+  - url: "https://openai.com/index/disrupting-malicious-uses-of-ai-tech-and-tariffs/"
+  - url: "https://www.visiontimes.com/2026/06/19/openai-report-finds-suspected-china-linked-accounts-used-chatgpt-for-influence-campaigns.html"
+linked_attacks:
+  - openai-june-2026-threat-report-prc-2026-06

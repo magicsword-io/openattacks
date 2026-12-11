@@ -122,11 +122,12 @@ attack_flow:
       label: one campaign
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed operators"
-  country: Unknown
+  actor_name: Unnamed operators
+  nation: Unattributed
   motivation: unknown
   attributed_by: Unit 42
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Suspicious Command Execution via Web Server
@@ -162,3 +163,5 @@ timeline:
       summary: "Unit 42 publishes the campaign set, the speed measurements, and the CyberStrikeAI host."
 linked_tools:
   - cyberstrikeai
+tags:
+  - vuln-discovery-exploit

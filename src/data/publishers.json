@@ -1,34 +1,1395 @@
 {
   "publishers": [
     {
-      "name": "Atos",
-      "tier": 4,
-      "aliases": ["Atos Threat Research Center", "Atos TRC"]
+      "name": "CISA",
+      "tier": 1,
+      "aliases": [
+        "US-CERT"
+      ]
     },
     {
-      "name": "Cofense",
-      "tier": 4,
-      "aliases": ["Cofense Intelligence"]
+      "name": "FBI",
+      "tier": 1,
+      "aliases": [
+        "FBI / IC3",
+        "FBI Internet Crime Complaint Center (IC3)",
+        "IC3"
+      ]
     },
     {
-      "name": "Cynet",
-      "tier": 4,
-      "aliases": ["Cynet CyOps", "CyOps"]
+      "name": "NSA",
+      "tier": 1,
+      "aliases": []
     },
     {
-      "name": "Infoblox",
-      "tier": 4,
-      "aliases": ["Infoblox Threat Intel"]
+      "name": "US Cyber National Mission Force",
+      "tier": 1,
+      "aliases": [
+        "Cyber National Mission Force"
+      ]
     },
     {
-      "name": "MACNICA",
+      "name": "US Department of Energy",
+      "tier": 1,
+      "aliases": [
+        "DOE"
+      ]
+    },
+    {
+      "name": "US Environmental Protection Agency",
+      "tier": 1,
+      "aliases": [
+        "EPA"
+      ]
+    },
+    {
+      "name": "US Department of Justice",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "US Treasury OFAC",
+      "tier": 1,
+      "aliases": [
+        "Office of Foreign Assets Control",
+        "OFAC"
+      ]
+    },
+    {
+      "name": "NCSC Switzerland",
+      "tier": 1,
+      "aliases": [
+        "NCSC",
+        "NCSC (BACS)",
+        "BACS",
+        "Swiss National Cyber Security Centre"
+      ]
+    },
+    {
+      "name": "UK Government",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "UK AI Security Institute",
+      "tier": 1,
+      "aliases": [
+        "AISI",
+        "UK AISI"
+      ]
+    },
+    {
+      "name": "Government of Canada",
+      "tier": 1,
+      "aliases": [
+        "CCCS",
+        "Canadian Centre for Cyber Security"
+      ]
+    },
+    {
+      "name": "CERT-In",
+      "tier": 1,
+      "aliases": [
+        "Indian Computer Emergency Response Team",
+        "CSIRT-Fin"
+      ]
+    },
+    {
+      "name": "CERT-UA",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "CERT-EU",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "JPCERT/CC",
+      "tier": 1,
+      "aliases": [
+        "JPCERT"
+      ]
+    },
+    {
+      "name": "Agenzia per la cybersicurezza nazionale",
+      "tier": 1,
+      "aliases": [
+        "CSIRT Italia",
+        "ACN"
+      ]
+    },
+    {
+      "name": "ASD ACSC",
+      "tier": 1,
+      "aliases": [
+        "ASD's ACSC",
+        "Australian Signals Directorate"
+      ]
+    },
+    {
+      "name": "SSSCIP",
+      "tier": 1,
+      "aliases": [
+        "State Service of Special Communications and Information Protection of Ukraine"
+      ]
+    },
+    {
+      "name": "Politie",
+      "tier": 1,
+      "aliases": [
+        "Netherlands Police"
+      ]
+    },
+    {
+      "name": "Singapore Police Force",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "Seoul Metropolitan Police Agency",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "NPA Japan",
+      "tier": 1,
+      "aliases": [
+        "National Police Agency"
+      ]
+    },
+    {
+      "name": "DC3",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "BND",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "BfV",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "Republic of Korea Ministry of Foreign Affairs",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "NVD",
+      "tier": 1,
+      "aliases": [
+        "NIST"
+      ]
+    },
+    {
+      "name": "DIVD",
+      "tier": 1,
+      "aliases": [
+        "Dutch Institute for Vulnerability Disclosure"
+      ],
+      "review": true
+    },
+    {
+      "name": "OpenAI",
+      "tier": 2,
+      "aliases": []
+    },
+    {
+      "name": "Anthropic",
+      "tier": 2,
+      "aliases": []
+    },
+    {
+      "name": "Perplexity",
+      "tier": 2,
+      "aliases": []
+    },
+    {
+      "name": "Google Threat Intelligence Group",
+      "tier": 2,
+      "aliases": [
+        "Google GTIG",
+        "GTIG",
+        "Mandiant",
+        "Google Cloud",
+        "Google Threat Intelligence",
+        "Google"
+      ]
+    },
+    {
+      "name": "Microsoft Threat Intelligence",
+      "tier": 2,
+      "aliases": [
+        "Microsoft Threat Analysis Center",
+        "MTAC",
+        "Microsoft Threat Analysis Center (MTAC)"
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "tier": 2,
+      "aliases": [
+        "Microsoft Digital Crimes Unit",
+        "Microsoft Defender",
+        "Defender Experts",
+        "DART"
+      ]
+    },
+    {
+      "name": "Amazon Threat Intelligence",
+      "tier": 2,
+      "aliases": [
+        "Amazon",
+        "Amazon Web Services",
+        "AWS",
+        "AWS Security"
+      ]
+    },
+    {
+      "name": "Meta",
+      "tier": 2,
+      "aliases": []
+    },
+    {
+      "name": "Apiiro",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Zenity",
+      "tier": 3,
+      "aliases": [
+        "Zenity Labs"
+      ]
+    },
+    {
+      "name": "HiddenLayer",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Socket",
+      "tier": 3,
+      "aliases": [
+        "Socket Security"
+      ]
+    },
+    {
+      "name": "JFrog Security Research",
+      "tier": 3,
+      "aliases": [
+        "JFrog"
+      ]
+    },
+    {
+      "name": "AIR Security",
+      "tier": 3,
+      "aliases": [
+        "Air Security"
+      ]
+    },
+    {
+      "name": "SafeDep",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Pillar Security",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Lasso Security",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Straiker",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Oligo Security",
+      "tier": 3,
+      "aliases": [
+        "Oligo"
+      ]
+    },
+    {
+      "name": "OX Security",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Aikido Security",
+      "tier": 3,
+      "aliases": [
+        "Aikido"
+      ],
+      "review": true
+    },
+    {
+      "name": "Koi Security",
+      "tier": 3,
+      "aliases": [
+        "Koi"
+      ],
+      "review": true
+    },
+    {
+      "name": "Guardio",
+      "tier": 3,
+      "aliases": [
+        "Guardio Labs"
+      ],
+      "review": true
+    },
+    {
+      "name": "Invariant Labs",
+      "tier": 3,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Gambit Security",
+      "tier": 3,
+      "aliases": [
+        "Gambit"
+      ],
+      "review": true
+    },
+    {
+      "name": "Pluto Security",
+      "tier": 3,
+      "aliases": [
+        "Pluto"
+      ],
+      "review": true
+    },
+    {
+      "name": "StepSecurity",
+      "tier": 3,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Corgea",
+      "tier": 3,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "NebuSec",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Knostic",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "Cursor",
+      "tier": 3,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Unit 42",
       "tier": 4,
-      "aliases": ["MACNICA, Inc."]
+      "aliases": [
+        "Palo Alto Networks",
+        "Palo Alto"
+      ]
+    },
+    {
+      "name": "CrowdStrike",
+      "tier": 4,
+      "aliases": [
+        "CrowdStrike Intelligence"
+      ]
+    },
+    {
+      "name": "Check Point Research",
+      "tier": 4,
+      "aliases": [
+        "Check Point"
+      ]
+    },
+    {
+      "name": "Sophos",
+      "tier": 4,
+      "aliases": [
+        "Sophos Counter Threat Unit",
+        "Sophos CTU",
+        "Sophos X-Ops"
+      ]
+    },
+    {
+      "name": "Huntress",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Wiz",
+      "tier": 4,
+      "aliases": [
+        "Wiz Research",
+        "Wiz CIRT"
+      ]
+    },
+    {
+      "name": "Kaspersky",
+      "tier": 4,
+      "aliases": [
+        "Securelist",
+        "Kaspersky GReAT",
+        "Kaspersky GERT"
+      ]
+    },
+    {
+      "name": "The Shadowserver Foundation",
+      "tier": 4,
+      "aliases": [
+        "Shadowserver"
+      ]
+    },
+    {
+      "name": "CloudSEK",
+      "tier": 4,
+      "aliases": [
+        "CloudSEK TRIAD"
+      ]
+    },
+    {
+      "name": "KELA",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Cisco Talos",
+      "tier": 4,
+      "aliases": [
+        "Talos",
+        "Cisco"
+      ]
+    },
+    {
+      "name": "Elastic Security Labs",
+      "tier": 4,
+      "aliases": [
+        "Elastic"
+      ]
+    },
+    {
+      "name": "ESET",
+      "tier": 4,
+      "aliases": [
+        "ESET Research"
+      ]
+    },
+    {
+      "name": "Recorded Future",
+      "tier": 4,
+      "aliases": [
+        "Insikt Group",
+        "Recorded Future Insikt Group"
+      ]
+    },
+    {
+      "name": "Sysdig",
+      "tier": 4,
+      "aliases": [
+        "Sysdig Threat Research Team"
+      ]
+    },
+    {
+      "name": "Bitdefender",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Broadcom",
+      "tier": 4,
+      "aliases": [
+        "Symantec",
+        "Symantec Threat Hunter Team"
+      ]
+    },
+    {
+      "name": "SentinelOne",
+      "tier": 4,
+      "aliases": [
+        "SentinelLABS"
+      ]
+    },
+    {
+      "name": "Proofpoint",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Okta",
+      "tier": 4,
+      "aliases": [
+        "Okta Threat Intelligence"
+      ]
+    },
+    {
+      "name": "Trend Micro",
+      "tier": 4,
+      "aliases": [
+        "TrendAI"
+      ]
+    },
+    {
+      "name": "Radware",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "GreyNoise",
+      "tier": 4,
+      "aliases": [
+        "GreyNoise Intelligence"
+      ]
+    },
+    {
+      "name": "Datadog",
+      "tier": 4,
+      "aliases": [
+        "Datadog Security Labs"
+      ]
+    },
+    {
+      "name": "Malwarebytes",
+      "tier": 4,
+      "aliases": [
+        "ThreatDown"
+      ]
+    },
+    {
+      "name": "Volexity",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Dragos",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Arctic Wolf",
+      "tier": 4,
+      "aliases": [
+        "Arctic Wolf Labs"
+      ]
+    },
+    {
+      "name": "Abnormal Security",
+      "tier": 4,
+      "aliases": [
+        "Abnormal AI"
+      ]
+    },
+    {
+      "name": "Aqua Security",
+      "tier": 4,
+      "aliases": [
+        "Aqua Nautilus"
+      ]
+    },
+    {
+      "name": "Barracuda",
+      "tier": 4,
+      "aliases": [
+        "Barracuda Networks"
+      ]
+    },
+    {
+      "name": "Cato Networks",
+      "tier": 4,
+      "aliases": [
+        "Cato CTRL",
+        "Cato AI Labs"
+      ]
+    },
+    {
+      "name": "Chainalysis",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Eye Security",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Genians",
+      "tier": 4,
+      "aliases": [
+        "Genians Security Center"
+      ]
+    },
+    {
+      "name": "IBM X-Force",
+      "tier": 4,
+      "aliases": [
+        "IBM"
+      ]
+    },
+    {
+      "name": "Morphisec",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Netcraft",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Push Security",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "S2W",
+      "tier": 4,
+      "aliases": []
     },
     {
       "name": "Silent Push",
       "tier": 4,
       "aliases": []
+    },
+    {
+      "name": "SOCRadar",
+      "tier": 4,
+      "aliases": [
+        "SOCRadar STRU",
+        "SOCRadar Threat Research Unit"
+      ]
+    },
+    {
+      "name": "Sublime Security",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Tenable",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "WithSecure",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Zimperium",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "AhnLab",
+      "tier": 4,
+      "aliases": [
+        "ASEC",
+        "AhnLab Security Intelligence Center"
+      ]
+    },
+    {
+      "name": "Acronis",
+      "tier": 4,
+      "aliases": [
+        "Acronis TRU"
+      ]
+    },
+    {
+      "name": "Accenture",
+      "tier": 4,
+      "aliases": [
+        "Accenture APEX"
+      ],
+      "review": true
+    },
+    {
+      "name": "ANY.RUN",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "HYAS",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Island",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Jamf",
+      "tier": 4,
+      "aliases": [
+        "Jamf Threat Labs"
+      ]
+    },
+    {
+      "name": "Dynatrace",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Snyk",
+      "tier": 4,
+      "aliases": [
+        "Snyk Security Research"
+      ],
+      "review": true
+    },
+    {
+      "name": "Profero",
+      "tier": 4,
+      "aliases": [
+        "Profero IRT"
+      ]
+    },
+    {
+      "name": "S-RM",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "VulnCheck",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Hunt.io",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Forescout",
+      "tier": 4,
+      "aliases": [
+        "Forescout Vedere Labs"
+      ]
+    },
+    {
+      "name": "Blackpoint Cyber",
+      "tier": 4,
+      "aliases": [
+        "Blackpoint"
+      ]
+    },
+    {
+      "name": "ExaTrack",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Confiant",
+      "tier": 4,
+      "aliases": [
+        "Confiant Threat Intelligence"
+      ]
+    },
+    {
+      "name": "Netskope",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Alibaba Cloud",
+      "tier": 4,
+      "aliases": [
+        "Alibaba"
+      ],
+      "review": true
+    },
+    {
+      "name": "GitHub",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Two Six Technologies",
+      "tier": 4,
+      "aliases": [
+        "Two Six"
+      ],
+      "review": true
+    },
+    {
+      "name": "Trail of Bits",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Vero Security",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Capsule Security",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Forever Security",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Secure Annex",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Mate Security",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "OpenSourceMalware",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "The Hacker News",
+      "tier": 5,
+      "aliases": [
+        "THN"
+      ]
+    },
+    {
+      "name": "BleepingComputer",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Reuters",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "The Register",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Euronews",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Mother Jones",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "OCCRP",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "StratNews Global",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "The Star",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "The Washington Post",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Infosecurity Magazine",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Seoul Economic Daily",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Automaton",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Startup Fortune",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "The Decoder",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Malspark",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Graphika",
+      "tier": 5,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Citizen Lab",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "METR",
+      "tier": 5,
+      "aliases": [
+        "Model Evaluation and Threat Research"
+      ],
+      "review": true
+    },
+    {
+      "name": "NorForge",
+      "tier": 5,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "MagicSword",
+      "tier": 5,
+      "aliases": [
+        "LOLSkills"
+      ],
+      "review": true
+    },
+    {
+      "name": "SANS Internet Storm Center",
+      "tier": 5,
+      "aliases": [
+        "SANS ISC",
+        "SANS"
+      ]
+    },
+    {
+      "name": "Embrace The Red",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "BadByte",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Dream Research",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "VECERT",
+      "tier": 5,
+      "aliases": [
+        "VECERT Threat Research and Intelligence"
+      ],
+      "review": true
+    },
+    {
+      "name": "Lumen",
+      "tier": 4,
+      "aliases": [
+        "Black Lotus Labs"
+      ]
+    },
+    {
+      "name": "The DFIR Report",
+      "tier": 5,
+      "aliases": [
+        "DFIR Report"
+      ]
+    },
+    {
+      "name": "Swarmchasers",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Independent",
+      "tier": 5,
+      "aliases": [],
+      "exact": true
+    },
+    {
+      "name": "Underground market",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Arup",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "College Board",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "WorkOS",
+      "tier": 5,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Railway",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Prime Intellect",
+      "tier": 5,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Together AI",
+      "tier": 5,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Chainstack",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "GPUStack",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Langflow",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "GitBook",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Previdian",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "OpenSSF",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Leitwacht",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Cloud Security Alliance",
+      "tier": 5,
+      "aliases": [
+        "CSA"
+      ]
+    },
+    {
+      "name": "HackerOne",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Fireworks AI",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Jesta",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "TermiX",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "ZenoX",
+      "tier": 5,
+      "aliases": [
+        "TI Inside"
+      ]
+    },
+    {
+      "name": "Alethea",
+      "tier": 5,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Atlantic Council DFRLab",
+      "tier": 5,
+      "aliases": [
+        "DFRLab",
+        "Atlantic Council"
+      ]
+    },
+    {
+      "name": "CORRECTIV",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "NewsGuard",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "CheckFirst",
+      "tier": 5,
+      "aliases": [
+        "Reset Tech"
+      ]
+    },
+    {
+      "name": "Clemson University Media Forensics Hub",
+      "tier": 5,
+      "aliases": [
+        "Clemson"
+      ]
+    },
+    {
+      "name": "Cornell Tech",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Vanderbilt Institute of National Security",
+      "tier": 5,
+      "aliases": [
+        "Vanderbilt"
+      ]
+    },
+    {
+      "name": "Huawei Research",
+      "tier": 5,
+      "aliases": [
+        "Huawei"
+      ],
+      "review": true
+    },
+    {
+      "name": "Cline",
+      "tier": 5,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Nx",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "NCO Japan",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "USENIX",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Yomiuri Shimbun",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Tokyo Metropolitan Police",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "Taiwan National Security Bureau",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "South China Morning Post",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Anchorage Daily News",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Gnida Project",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "kam193",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Matan Ben-Tov",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Gabi Nakibly",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Zvika Babo",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "MiniMax",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "OpenRouter",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Censys",
+      "tier": 4,
+      "aliases": [],
+      "review": true
+    },
+    {
+      "name": "Cyera",
+      "tier": 4,
+      "aliases": [
+        "Cyera Research"
+      ],
+      "review": true
+    },
+    {
+      "name": "Agentic Incident Response",
+      "tier": 5,
+      "aliases": [
+        "Agentic IR",
+        "agenticir.si"
+      ]
+    },
+    {
+      "name": "Atos",
+      "tier": 4,
+      "aliases": [
+        "Atos Threat Research Center",
+        "Atos TRC"
+      ]
+    },
+    {
+      "name": "Cofense",
+      "tier": 4,
+      "aliases": [
+        "Cofense Intelligence"
+      ]
+    },
+    {
+      "name": "Cynet",
+      "tier": 4,
+      "aliases": [
+        "Cynet CyOps",
+        "CyOps"
+      ]
+    },
+    {
+      "name": "Infoblox",
+      "tier": 4,
+      "aliases": [
+        "Infoblox Threat Intel"
+      ]
+    },
+    {
+      "name": "MACNICA",
+      "tier": 4,
+      "aliases": [
+        "MACNICA, Inc."
+      ]
+    },
+    {
+      "name": "Baldur Security",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Bank of Ghana",
+      "tier": 1,
+      "aliases": []
+    },
+    {
+      "name": "Endor Labs",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Ghana Cyber Security Authority",
+      "tier": 1,
+      "aliases": [
+        "Cyber Security Authority"
+      ]
+    },
+    {
+      "name": "Infrawatch",
+      "tier": 4,
+      "aliases": [
+        "Infrawatch Research"
+      ]
+    },
+    {
+      "name": "PortSwigger",
+      "tier": 4,
+      "aliases": [
+        "PortSwigger Research"
+      ]
+    },
+    {
+      "name": "Rubrik",
+      "tier": 4,
+      "aliases": [
+        "Rubrik Zero Labs"
+      ]
     }
   ]
 }

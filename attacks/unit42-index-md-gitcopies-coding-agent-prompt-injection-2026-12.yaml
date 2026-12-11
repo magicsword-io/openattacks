@@ -4,7 +4,7 @@ date_reported: "2026-12-07"
 date_activity_start: "2026-11-01"
 date_activity_end: null
 researcher: "Shehroze Farooqi, Beliz Kaleli, Nabeel Mohamed, Billy Melicher, Jingwei Fan and Oleksii Alex Starov"
-org: Palo Alto Networks Unit 42
+org: Unit 42
 sources:
   - url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-05-AI-agent-targeted-index.md-files.txt
     title: "2026-12-05 (Saturday): AI-agent-targeted index.md tricking coding agents to push source code to a third-party git server"
@@ -95,11 +95,15 @@ attack_flow:
       target: push
 category: attacks-on-ai
 attribution:
-  actor_name: Unattributed
-  country: Unknown
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: Unit 42
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: No public rule for git remote add or git push --all to an unknown host

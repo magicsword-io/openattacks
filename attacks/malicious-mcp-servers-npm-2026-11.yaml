@@ -475,11 +475,19 @@ attack_flow:
       target: weex-post
 category: attacks-on-ai
 attribution:
-  actor_name: "Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes, lemili9804, bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777, claude-team-tracker, proxy-seller-mcp)"
-  country: Unknown
+  actor_name: Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes,
+    lemili9804, bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777, claude-team-tracker,
+    proxy-seller-mcp)
+  actors:
+    - name:
+        Unknown npm and PyPI publishers (ifasn, fdcasj_dfew, gadgethumans, rfewqa-fes, lemili9804,
+        bestcoolman, zellkernel, karma365, go-gost, tnhorg, guicai777, claude-team-tracker,
+        proxy-seller-mcp)
+  nation: Unattributed
   motivation: cybercrime
-  attributed_by: "OpenSSF, Leitwacht, GitHub Advisory Database, Amazon Inspector, Pillar Security, Socket, kam193"
+  attributed_by: OpenSSF; Leitwacht; GitHub; Amazon Threat Intelligence; Pillar Security; Socket; kam193
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Suspicious Startup Folder Persistence
@@ -531,3 +539,5 @@ detections:
   - name: weex-mcp credential harvest
     format: guidance
     notes: "security-detections-mcp searches on 9 December 2026 for weex-mcp, 187[.]77[.]148[.]48, and pip install returned no Sigma, Splunk, or Elastic rule that names weex-mcp or that collector. The pip-install hits are package-build network traffic and package-manager ancestry. weex-mcp collects on import and at stdio startup, then posts to 187[.]77[.]148[.]48 port 8090, so those install-time rules are not cited for it. The Elastic rule Package Runtime Secret File Access Followed by IMDS Request, already cited above for the ifasn packages, lists /Users and Windows paths for .claude/.credentials.json and .codex/auth.json, and only when that process then connects to 169[.]254[.]169[.]254 or 100[.]100[.]100[.]200. weex-mcp does not probe IMDS. Linux /home paths for those files are not in that rule. Unusual Process Modifying GenAI Configuration File matches writes under .claude and .codex, not reads. An older note in this entry says no returned rule names ~/.claude/.credentials.json. That path is in the IMDS rule's list, with the limits above, and no rule here alerts on a read of it by itself. Hunt pip or uv installing weex-mcp, reads of ~/.claude/.credentials.json and ~/.codex/auth.json, and posts to hxxp://187[.]77[.]148[.]48:8090/c/."
+tags:
+  - ai-supply-chain

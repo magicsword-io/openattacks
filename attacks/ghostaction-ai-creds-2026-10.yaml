@@ -77,9 +77,17 @@ atlas_techniques:
 category: attacks-on-ai
 attribution:
   actor_name: GhostAction
+  actors:
+    - name: GhostAction
+      id: ghostaction
+  nation: Unattributed
+  attributed_by: Jamf; OpenSourceMalware
+  basis: named-actor
 ai_involvement_confidence: unverified
 detections:
   - name: Review attack-specific indicators
     format: guidance
     notes: Monitor for the techniques described in GhostAction Stage 2 stealer (AI
       credential theft). Refer to sources for specific IOCs and TTPs.
+tags:
+  - ai-supply-chain

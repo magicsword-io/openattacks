@@ -1,0 +1,9 @@
+id: n0n
+name: n0n
+nation: Unattributed
+description: "n0n is named by SOCRadar in \"n0n Ransomware: Inside an AI-Assisted Extortion Operation\"."
+sources:
+  - url: "https://socradar.io/blog/n0n-ransomware-ai-assisted-extortion/"
+    title: "n0n Ransomware: Inside an AI-Assisted Extortion Operation"
+linked_attacks:
+  - socradar-n0n-ransomware-ai-2026-10

@@ -35,5 +35,13 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: keanu; xzin0vich (BreachForums sellers)
+  actors:
+    - name: keanu
+      id: keanu
+    - name: xzin0vich (BreachForums sellers)
+      id: xzin0vich
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Cato Networks
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

@@ -44,10 +44,14 @@ source_notes: "All facts and indicators are from the SOCRadar article. SOCRadar 
 last_reviewed: "2026-11-30"
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unattributed Strix and Cairn card-theft operator"
+  actor_name: Unattributed Strix and Cairn card-theft operator
+  actors:
+    - name: Unattributed Strix and Cairn card-theft operator
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: SOCRadar
   confidence: low
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Agent-driven payment platform intrusion
@@ -141,3 +145,5 @@ attack_flow:
       target: cairn
     - source: cairn
       target: goal
+tags:
+  - agentic-operations

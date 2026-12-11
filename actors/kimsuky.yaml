@@ -1,0 +1,16 @@
+id: kimsuky
+name: Kimsuky
+country: North Korea
+nation: North Korea
+motivation: nation-state
+description: Kimsuky is named by Genians Security Center.
+sources:
+  - url: "https://www.genians.co.kr/en/blog/threat_intelligence/kimsuky_ai_llm"
+    publisher: Genians Security Center
+  - url: "https://cybersecuritynews.com/kimsuky-uses-local-llms/"
+  - url: "https://socprime.com/active-threats/kimsuky-expands-attack-operations-with-ai-and-local-llms/"
+  - url: "https://www.genians.co.kr/en/blog/threat_intelligence/deepfake"
+    publisher: Genians Security Center
+linked_attacks:
+  - genians-kimsuky-runs-local-llms-ai-2026-08
+  - kimsuky-used-chatgpt-generated-deepfake-south-2025-09

@@ -1,0 +1,11 @@
+id: qtfy
+name: QTFY
+country: China
+nation: China
+motivation: nation-state
+description: QTFY is named by FBI, NSA, Cyber National Mission Force.
+sources:
+  - url: "https://www.ic3.gov/CSA/2026/260826.pdf"
+    publisher: FBI, NSA, Cyber National Mission Force
+linked_attacks:
+  - fbi-nsa-cnmf-china-linked-qtfy-2026-08

@@ -67,11 +67,15 @@ category: adversary-use-of-ai
 frameworks:
   - cyberstrikeai
 attribution:
-  actor_name: Unattributed
-  country: Unknown
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: Silent Push
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: CyberStrikeAI consoles have no fitting public host rule

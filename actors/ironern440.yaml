@@ -1,0 +1,13 @@
+id: ironern440
+name: IronErn440
+nation: Unattributed
+motivation: cybercrime
+description: IronErn440 is named by Oligo Security.
+sources:
+  - url: "https://oligo.security/blog/shadowray-2-0-attackers-turn-ai-against-itself-in-global-campaign-that-hijacks-ai-into-self-propagating-botnet"
+    publisher: Oligo Security
+  - url: "https://www.theregister.com/2025/11/18/selfreplicating_botnet_ray_clusters/"
+  - url: "https://bleepingcomputer.com/news/security/new-shadowray-attacks-convert-ray-clusters-into-crypto-miners"
+  - url: "https://thehackernews.com/2025/11/shadowray-20-exploits-unpatched-ray.html"
+linked_attacks:
+  - shadowray-2-0-hijacks-exposed-ray-2025-11

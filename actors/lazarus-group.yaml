@@ -1,0 +1,11 @@
+id: lazarus-group
+name: Lazarus Group
+country: North Korea
+nation: North Korea
+motivation: nation-state
+description: Lazarus Group is named by Kaspersky GReAT (Securelist).
+sources:
+  - url: "https://securelist.com/lazarus-operation-flashhole/121541/"
+    publisher: Kaspersky GReAT (Securelist)
+linked_attacks:
+  - lazarus-operation-flashhole-uses-likely-ai-2026-10

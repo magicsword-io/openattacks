@@ -35,5 +35,11 @@ tags:
   - api-key-account-abuse
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed (Shai-Hulud)
+  actors:
+    - name: Unnamed (Shai-Hulud)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Wiz
+  basis: cluster
 ai_involvement_confidence: vendor-asserted

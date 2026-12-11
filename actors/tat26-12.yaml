@@ -1,0 +1,10 @@
+id: tat26-12
+name: TAT26-12
+nation: Language hint
+description: TAT26-12 is named by Dragos.
+sources:
+  - url: "https://www.dragos.com/blog/ai-assisted-ics-attack-water-utility"
+    publisher: Dragos
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-assisted-ot-intrusion-mexican-water-uti/"
+linked_attacks:
+  - dragos-intruder-used-claude-gpt-find-2026-05

@@ -1,0 +1,12 @@
+id: suspected-midnight-neptune
+name: Suspected MIDNIGHT NEPTUNE
+country: North Korea
+nation: North Korea
+motivation: nation-state
+description: "Suspected MIDNIGHT NEPTUNE is named by Google Threat Intelligence Group in \"GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold\"."
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold/"
+    title: "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold"
+    publisher: Google Threat Intelligence Group
+linked_attacks:
+  - gtig-midnight-neptune-claude-settings-2026-11

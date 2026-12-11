@@ -83,11 +83,15 @@ attack_flow:
       target: comply
 category: attacks-on-ai
 attribution:
-  actor_name: "Unnamed operator of a site in scope for a private HackerOne VDP"
-  country: Unknown
+  actor_name: Unnamed operator of a site in scope for a private HackerOne VDP
+  actors:
+    - name: Unnamed operator of a site in scope for a private HackerOne VDP
+  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: PortSwigger Research
+  attributed_by: PortSwigger
   confidence: low
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential Prompt Injection Coercing Shell Execution

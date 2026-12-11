@@ -71,9 +71,14 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: UAT-10147
+  actors:
+    - name: UAT-10147
+      id: uat-10147
   country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: Cisco Talos
+  basis: named-actor
   confidence: high
 ai_involvement_confidence: vendor-asserted
 detections: []

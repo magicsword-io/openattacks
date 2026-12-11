@@ -31,5 +31,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: WormGPT 4 and KawaiiGPT operators
+  actors:
+    - name: WormGPT 4 and KawaiiGPT operators
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Unit 42
+  basis: named-actor
 ai_involvement_confidence: confirmed

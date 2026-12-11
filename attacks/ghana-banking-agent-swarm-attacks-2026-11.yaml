@@ -4,7 +4,7 @@ date_reported: "2026-11-29"
 date_activity_start: "2026-11-23"
 date_activity_end: "2026-11-29"
 researcher: unknown
-org: Bank of Ghana, Cyber Security Authority
+org: Bank of Ghana; Ghana Cyber Security Authority
 sources:
   - url: https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf
     title: "PRESS RELEASE: RECENT CYBER ATTACKS AND SERVICE DISRUPTIONS: MEASURES TO SAFEGUARD THE FINANCIAL SYSTEM AND PROTECT CUSTOMERS' FUNDS"
@@ -83,11 +83,15 @@ attack_flow:
       target: respond
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed actor known to Ghanaian authorities"
-  country: Unknown
+  actor_name: Unnamed actor known to Ghanaian authorities
+  actors:
+    - name: Unnamed actor known to Ghanaian authorities
+  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Ghanaian government (Minister George, Cyber Security Authority, Bank of Ghana)
+  attributed_by: Bank of Ghana; Ghana Cyber Security Authority
   confidence: low
+  basis: cluster
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Web Server Discovery or Fuzzing Activity

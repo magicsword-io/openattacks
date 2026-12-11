@@ -83,3 +83,7 @@ detections:
     format: guidance
     notes: Monitor for the techniques described in HiddenLayer MCP tool parameter
       abuse / prompt leak. Refer to sources for specific IOCs and TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: HiddenLayer
+  basis: no-attribution

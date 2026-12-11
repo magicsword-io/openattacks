@@ -30,5 +30,11 @@ tags:
   - phishing-social-eng
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed fraudsters
+  actors:
+    - name: Unnamed fraudsters
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: StratNews Global
+  basis: cluster
 ai_involvement_confidence: confirmed

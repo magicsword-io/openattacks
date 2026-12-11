@@ -32,5 +32,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Montana Empire phishing kit operator; unnamed APK distributor
+  actors:
+    - name: Montana Empire phishing kit operator
+    - name: unnamed APK distributor
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Unit 42
+  basis: named-actor
 ai_involvement_confidence: confirmed

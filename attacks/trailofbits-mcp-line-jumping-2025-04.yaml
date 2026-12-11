@@ -71,3 +71,7 @@ detections:
     format: guidance
     notes: "Monitor for the techniques described in MCP line jumping: attack before
       first tool use. Refer to sources for specific IOCs and TTPs."
+attribution:
+  nation: Unattributed
+  attributed_by: Trail of Bits
+  basis: no-attribution

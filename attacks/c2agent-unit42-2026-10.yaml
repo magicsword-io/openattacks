@@ -94,6 +94,9 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
+  attributed_by: Unit 42
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Review attack-specific indicators

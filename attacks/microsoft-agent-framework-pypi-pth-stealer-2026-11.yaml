@@ -149,10 +149,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: Unnamed
-  country: Unknown
+  nation: Unattributed
   motivation: cybercrime
-  attributed_by: "Wiz Research (Rami McCarthy, Scott Piper, Benjamin Read)"
+  attributed_by: Wiz
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Python Path File (pth) Creation
@@ -197,3 +198,5 @@ timeline:
     - date: "2026-11-18"
       source: The Register
       summary: "Evening statement from Microsoft: the company made some repositories private while it investigates malicious content."
+tags:
+  - ai-supply-chain

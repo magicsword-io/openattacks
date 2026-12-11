@@ -1,0 +1,11 @@
+id: silver-lining-playbook
+name: Silver Lining Playbook
+description: Silver Lining Playbook is named by OpenAI.
+sources:
+  - url: "https://cdn.openai.com/pdf/df438d70-e3fe-4a6c-a403-ff632def8f79/disrupting-malicious-uses-of-ai.pdf"
+    publisher: OpenAI
+  - url: "https://openai.com/index/disrupting-malicious-ai-uses"
+  - url: "https://axios.com/2026/02/25/openai-chatgpt-china-japan-prime-minister"
+  - url: "https://www.darkreading.com/threat-intelligence/openai-bans-chatgpt-accounts-nation-state-threat-actors"
+linked_attacks:
+  - openai-february-report-prc-police-smear-2026-02

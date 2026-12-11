@@ -3,7 +3,7 @@ name: "NemesIIS: ARTEX-style agents followed CVE-2026-142748 within hours"
 date_reported: "2026-12-10"
 date_activity_start: "2026-12-09"
 researcher: "Martin Zugec; Joseph Bryant and the CyOps Threat Research Team; Cristian Poenaru, Ben Bernstein, and Lindsey O'Donnell-Welch; Johannes Ullrich"
-org: Bitdefender
+org: Bitdefender; Cynet
 sources:
   - url: https://www.bitdefender.com/en-us/blog/businessinsights/nemesiis-ai-agents-join-edge-exploitation-playbook-in-four-hours
     title: "NemesIIS: AI Agents Joined the Edge Exploitation Playbook in Four Hours"
@@ -124,11 +124,15 @@ category: adversary-use-of-ai
 frameworks:
   - artex
 attribution:
-  actor_name: Unattributed
-  country: Unknown
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Bitdefender and Cynet
+  attributed_by: Bitdefender; Cynet
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Potential IIS Web Shell File Creation

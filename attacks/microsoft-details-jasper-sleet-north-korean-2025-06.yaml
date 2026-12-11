@@ -29,6 +29,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Jasper Sleet (North Korean remote IT worker activity)
+  actors:
+    - name: Jasper Sleet (North Korean remote IT worker activity)
+      id: jasper-sleet
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: Microsoft Threat Intelligence
+  basis: named-actor
 ai_involvement_confidence: confirmed

@@ -1,0 +1,10 @@
+id: xzin0vich
+name: xzin0vich
+description: xzin0vich is named by Cato Networks (Cato CTRL).
+sources:
+  - url: "https://www.catonetworks.com/blog/cato-ctrl-wormgpt-variants-powered-by-grok-and-mixtral/"
+    publisher: Cato Networks (Cato CTRL)
+  - url: "https://securityboulevard.com/2025/06/wormgpt-variants-powered-by-grok-and-mixtral-have-emerged/"
+  - url: "https://www.techrepublic.com/article/news-wormgpt-variants-ai-models-grok-mixtral/"
+linked_attacks:
+  - cato-ctrl-new-wormgpt-variants-jailbroken-2025-06

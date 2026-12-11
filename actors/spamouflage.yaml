@@ -1,0 +1,18 @@
+id: spamouflage
+name: Spamouflage
+aliases:
+  - Dragonbridge
+  - Empire Dragon
+  - Taizi Flood
+country: China
+nation: China
+motivation: nation-state
+description: Spamouflage is named by Graphika.
+sources:
+  - url: "https://www.graphika.com/blogs/deepfakes-noise-and-doubt-ai-s-role-in-three-recent-elections"
+    publisher: Graphika
+  - url: "https://www.graphika.com/reports/ore-else"
+    publisher: Graphika
+linked_attacks:
+  - graphika-ai-deepfakes-ai-written-bilingual-2026-03
+  - graphika-spamouflage-uses-ai-text-images-2026-07

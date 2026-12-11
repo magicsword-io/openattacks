@@ -80,10 +80,13 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: Carbonato botnet operators
-  country: Unknown
+  actors:
+    - name: Carbonato botnet operators
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: ThreatDown Labs
+  attributed_by: Malwarebytes
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: Docker daemon exposure monitoring

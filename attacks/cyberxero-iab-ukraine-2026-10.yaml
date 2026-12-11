@@ -77,3 +77,13 @@ attack_flow:
       target: coordinated-escalation
     - source: coordinated-escalation
       target: sell-access
+attribution:
+  actor_name: CyberXero
+  actors:
+    - name: CyberXero
+      id: cyberxero
+  nation: Unattributed
+  attributed_by: SOCRadar
+  basis: named-actor
+tags:
+  - phishing-social-eng

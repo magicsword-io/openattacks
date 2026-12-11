@@ -108,3 +108,9 @@ attack_flow:
     - source: persistence
       target: collection
       loop: true
+attribution:
+  nation: Unattributed
+  attributed_by: Socket
+  basis: no-attribution
+tags:
+  - ai-supply-chain

@@ -46,9 +46,12 @@ confidence: high
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed
+  nation: Language hint
+  nation_hint: Chinese-speaking console language
   motivation: unknown
-  attributed_by: Profero IRT (Guy Barnhart-Magen)
+  attributed_by: Profero
   confidence: medium
+  basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
 detections:
   - name: SQL Injection Strings In URI

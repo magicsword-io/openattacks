@@ -1,0 +1,63 @@
+---
+import Layout from "../../../../layouts/Layout.astro";
+import Icon from "../../../../components/Icon.astro";
+import CaseContext from "../../../../components/datasets/CaseContext.astro";
+import OpeningMove from "../../../../components/datasets/OpeningMove.astro";
+import { href } from "../../../../lib/catalog";
+import { openingMoves } from "../../../../lib/datasets/opening-move";
+import {
+  caseStudyLabel,
+  datasets,
+  type DatasetConfig,
+} from "../../../../lib/datasets/registry";
+import "../../../../styles/datasets.css";
+
+export function getStaticPaths() {
+  return datasets.map((dataset) => ({
+    params: { dataset: dataset.id },
+    props: { dataset },
+  }));
+}
+
+interface Props {
+  dataset: DatasetConfig;
+}
+const { dataset } = Astro.props;
+const searchHref = href(`datasets/${dataset.id}/`);
+const openingMove = openingMoves[dataset.id];
+---
+
+<Layout
+  title={`Case notes: ${dataset.name} — OpenAttacks Datasets`}
+  description={`Publisher-reported milestones, sources and evidence boundaries for ${dataset.name}, ${caseStudyLabel(dataset).toLowerCase()} in the OpenAttacks datasets.`}
+  active="datasets"
+>
+  <div class="container dataset-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={href("datasets/")}>Datasets</a>
+      <span aria-hidden="true">/</span>
+      <a href={searchHref}>{dataset.name}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Case notes</span>
+    </nav>
+    <header class="dataset-summary dataset-case-heading">
+      <span class="eyebrow">
+        {caseStudyLabel(dataset).toUpperCase()}
+      </span>
+      <h1>Case notes</h1>
+      <p class="dataset-summary-copy">
+        Read the publisher’s timeline and see what the evidence can support
+        before querying nearby observations.
+      </p>
+      <p class="dataset-case-about">{dataset.description}</p>
+      <div class="dataset-card-actions">
+        <a class="button button-primary" href={searchHref}>
+          <Icon name="search" size={14} />
+          Search the data
+        </a>
+      </div>
+    </header>
+    {openingMove && <OpeningMove dataset={dataset} move={openingMove} />}
+    <CaseContext dataset={dataset} />
+  </div>
+</Layout>

@@ -80,10 +80,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: Unknown
-  country: Unknown
+  nation: Unattributed
   motivation: financially-motivated
   attributed_by: Push Security
   confidence: medium
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Behavioral monitoring
@@ -96,3 +97,5 @@ timeline:
     - date: "2026-03-06"
       source: Push Security
       summary: "Campaign discovered and analyzed"
+tags:
+  - ai-supply-chain

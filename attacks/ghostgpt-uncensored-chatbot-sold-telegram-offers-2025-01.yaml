@@ -31,5 +31,10 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: GhostGPT operators (unnamed)
+  actors:
+    - name: GhostGPT operators (unnamed)
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Abnormal Security
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

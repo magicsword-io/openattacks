@@ -5,6 +5,7 @@ aliases:
   - Fancy Bear
   - Sofacy
 country: Russia
+nation: Russia
 motivation: nation-state
 description: Russian state-sponsored advanced persistent threat group active since at least 2007. Known for targeting government, military, and security organizations globally. Observed using AI tools including LLM-generated malware (PROMPTSTEAL/LAMEHUG) that queries Qwen models at runtime to generate Windows reconnaissance commands.
 sources:

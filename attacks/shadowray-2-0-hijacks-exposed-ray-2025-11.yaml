@@ -33,5 +33,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: IronErn440
+  actors:
+    - name: IronErn440
+      id: ironern440
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Oligo Security
+  basis: named-actor
 ai_involvement_confidence: confirmed

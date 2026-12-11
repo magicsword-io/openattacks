@@ -1,0 +1,11 @@
+id: ref3364
+name: REF3364
+nation: Unattributed
+motivation: financially-motivated
+description: "REF3364 is named by Elastic Security Labs in \"0% GPU utilization: How SANSAR hides Linux cryptomining\"."
+sources:
+  - url: "https://www.elastic.co/security-labs/threat-command/sansar-linux-cryptomining-malware"
+    title: "0% GPU utilization: How SANSAR hides Linux cryptomining"
+    publisher: Elastic Security Labs
+linked_attacks:
+  - elastic-sansar-ray-gpu-2026-11

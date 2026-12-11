@@ -29,11 +29,17 @@ related_magicsword_projects: []
 source_notes: null
 category: adversary-use-of-ai
 attribution:
+  actor_id: apt41
   actor_name: APT41
+  actors:
+    - name: APT41
+      id: apt41
   country: China
+  nation: China
   motivation: nation-state
-  attributed_by: Google GTIG
+  attributed_by: Google Threat Intelligence Group
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 last_reviewed: 2026-10-20
 attack_flow:

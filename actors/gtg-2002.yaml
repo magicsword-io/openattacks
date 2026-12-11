@@ -1,0 +1,9 @@
+id: gtg-2002
+name: GTG-2002
+nation: Unattributed
+motivation: financially-motivated
+description: GTG-2002 is named by Anthropic.
+sources:
+  - url: "https://www-cdn.anthropic.com/b2a76c6f6992465c09a6f2fce282f6c0cea8c200.pdf"
+linked_attacks:
+  - gtg-2002-vibe-hacking-extortion-2025-08

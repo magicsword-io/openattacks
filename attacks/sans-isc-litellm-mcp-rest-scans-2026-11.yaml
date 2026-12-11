@@ -83,11 +83,12 @@ attack_flow:
       target: exec
 category: attacks-on-ai
 attribution:
-  actor_name: "Unnamed"
-  country: Unknown
+  actor_name: Unnamed
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "SANS ISC (observation only)"
+  attributed_by: SANS Internet Storm Center
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: LiteLLM MCP test endpoint abuse
@@ -100,3 +101,5 @@ timeline:
     - date: "2026-11-16"
       source: SANS ISC
       summary: "Honeypots record scans against the LiteLLM MCP test endpoint with anomalous Host headers."
+tags:
+  - vuln-discovery-exploit

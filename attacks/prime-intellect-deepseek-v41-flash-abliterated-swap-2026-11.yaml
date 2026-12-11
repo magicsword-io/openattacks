@@ -98,9 +98,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "Prime Intellect (self-reported; Audit Commons notes the advisory is not externally verified)"
+  attributed_by: Prime Intellect
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: Model integrity and refusal-rate canaries

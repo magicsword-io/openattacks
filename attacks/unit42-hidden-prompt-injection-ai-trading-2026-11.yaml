@@ -115,11 +115,14 @@ attack_flow:
       target: steer-user
 category: attacks-on-ai
 attribution:
-  actor_name: "Unnamed investment-scam operator"
-  country: Unknown
+  actor_name: Unnamed investment-scam operator
+  actors:
+    - name: Unnamed investment-scam operator
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: Palo Alto Networks Unit 42
+  attributed_by: Unit 42
   confidence: low
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Hidden-span prompt injection on fetched pages

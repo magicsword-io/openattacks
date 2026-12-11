@@ -1,0 +1,10 @@
+id: storm-2470
+name: Storm-2470
+nation: Unattributed
+motivation: cybercrime
+description: Storm-2470 is named by Microsoft Threat Intelligence.
+sources:
+  - url: "https://www.microsoft.com/en-us/security/blog/2026/01/14/inside-redvds-how-a-single-virtual-desktop-provider-fueled-worldwide-cybercriminal-operations/"
+    publisher: Microsoft Threat Intelligence
+linked_attacks:
+  - microsoft-disrupts-redvds-crime-infrastructure-whose-2026-01

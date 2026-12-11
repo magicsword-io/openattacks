@@ -1,0 +1,490 @@
+---
+import Icon from "./Icon.astro";
+import { href } from "../lib/catalog";
+---
+
+<button
+  class="site-search-trigger"
+  type="button"
+  data-site-search-open
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Meta+K Control+K"
+>
+  <Icon name="search" size={15} />
+  <span class="site-search-label">Search</span>
+  <kbd data-site-search-kbd aria-hidden="true">Ctrl K</kbd>
+</button>
+<dialog
+  class="site-search"
+  aria-label="Search OpenAttacks"
+  data-site-search
+  data-index={href("search-index.json")}
+  data-catalog-url={href()}
+>
+  <div class="site-search-box">
+    <Icon name="search" size={18} />
+    <input
+      type="search"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="site-search-results"
+      aria-autocomplete="list"
+      aria-label="Search attacks, threat actors, tools, datasets and docs"
+      placeholder="Search attacks, actors, tools, datasets and docs…"
+      autocomplete="off"
+      spellcheck="false"
+    />
+    <button class="site-search-close" type="button" aria-label="Close search">
+      Esc
+    </button>
+  </div>
+  <div
+    id="site-search-results"
+    class="site-search-results"
+    role="listbox"
+    aria-label="Search results"
+  >
+  </div>
+  <p class="site-search-foot" aria-hidden="true">
+    <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+    <span><kbd>Enter</kbd> open</span>
+    <span><kbd>Esc</kbd> close</span>
+  </p>
+  <span class="sr-only" aria-live="polite" data-site-search-status></span>
+</dialog>
+
+<script>
+  import {
+    prepareIndex,
+    searchIndex,
+    tokenize,
+  } from "../lib/site-search.mjs";
+
+  type Entry = {
+    type: string;
+    title: string;
+    sub: string;
+    url: string;
+    date?: string;
+    external?: boolean;
+  };
+  const LABELS: Record<string, string> = {
+    attack: "Attacks",
+    actor: "Threat actors",
+    tool: "Tools",
+    dataset: "Datasets",
+    doc: "Docs",
+  };
+  // Shown before anything is typed.
+  const STARTERS = [
+    "Use OpenAttacks with your LLM",
+    "Threat actors",
+    "AI attack tools",
+    "Find attacks for my stack",
+    "JSON API: all attacks",
+  ];
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-site-search]");
+  const opener = document.querySelector<HTMLButtonElement>(
+    "[data-site-search-open]",
+  );
+  if (dialog && opener && typeof dialog.showModal === "function") {
+    const input = dialog.querySelector<HTMLInputElement>("input")!;
+    const results = dialog.querySelector<HTMLElement>(".site-search-results")!;
+    const status = dialog.querySelector<HTMLElement>(
+      "[data-site-search-status]",
+    )!;
+    if (/Mac|iPhone|iPad/.test(navigator.platform))
+      opener.querySelector("[data-site-search-kbd]")!.textContent = "⌘K";
+    let index: Entry[] | null = null;
+    let loading: Promise<void> | null = null;
+    let options: HTMLAnchorElement[] = [];
+    let active = -1;
+
+    const load = () =>
+      (loading ||= fetch(dialog.dataset.index!)
+        .then((response) => response.json())
+        .then((entries) => {
+          index = prepareIndex(entries) as Entry[];
+          render();
+        })
+        .catch(() => {
+          loading = null;
+          results.replaceChildren(message("Search is unavailable right now."));
+        }));
+
+    function message(text: string) {
+      const element = document.createElement("p");
+      element.className = "site-search-empty";
+      element.textContent = text;
+      return element;
+    }
+    // Wrap matched tokens in <mark> without touching innerHTML.
+    function highlight(text: string, tokens: string[]) {
+      const fragment = document.createDocumentFragment();
+      if (!tokens.length) {
+        fragment.append(text);
+        return fragment;
+      }
+      const escaped = tokens.map((token) =>
+        token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+      );
+      const pattern = new RegExp(`(${escaped.join("|")})`, "gi");
+      text.split(pattern).forEach((part, i) => {
+        if (i % 2) {
+          const mark = document.createElement("mark");
+          mark.textContent = part;
+          fragment.append(mark);
+        } else if (part) fragment.append(part);
+      });
+      return fragment;
+    }
+    function option(entry: Entry, tokens: string[]) {
+      const link = document.createElement("a");
+      link.className = "site-search-option";
+      link.href = entry.url;
+      link.id = `site-search-option-${options.length}`;
+      link.setAttribute("role", "option");
+      link.dataset.type = entry.type;
+      if (entry.external) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      const title = document.createElement("span");
+      title.className = "site-search-title";
+      title.append(highlight(entry.title, tokens));
+      const sub = document.createElement("span");
+      sub.className = "site-search-sub";
+      sub.textContent = entry.sub;
+      link.append(title, sub);
+      link.addEventListener("mousemove", () =>
+        setActive(options.indexOf(link), false),
+      );
+      options.push(link);
+      return link;
+    }
+    function group(type: string, entries: Entry[], tokens: string[]) {
+      const section = document.createElement("div");
+      section.className = "site-search-group";
+      section.setAttribute("role", "group");
+      section.setAttribute("aria-label", LABELS[type]);
+      const heading = document.createElement("p");
+      heading.className = "site-search-heading";
+      heading.setAttribute("aria-hidden", "true");
+      heading.textContent = LABELS[type];
+      section.append(heading, ...entries.map((entry) => option(entry, tokens)));
+      return section;
+    }
+    function setActive(next: number, scroll = true) {
+      options[active]?.removeAttribute("aria-selected");
+      active = options.length ? (next + options.length) % options.length : -1;
+      const current = options[active];
+      if (!current) {
+        input.removeAttribute("aria-activedescendant");
+        return;
+      }
+      current.setAttribute("aria-selected", "true");
+      input.setAttribute("aria-activedescendant", current.id);
+      if (scroll) current.scrollIntoView({ block: "nearest" });
+    }
+    function render() {
+      options = [];
+      active = -1;
+      if (!index) {
+        results.replaceChildren(message("Loading the catalog…"));
+        return;
+      }
+      const query = input.value.trim();
+      const tokens = tokenize(query);
+      const sections: HTMLElement[] = [];
+      if (!tokens.length) {
+        const latest = index
+          .filter((entry) => entry.type === "attack")
+          .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+          .slice(0, 4);
+        const starters = STARTERS.map((title) =>
+          index!.find((entry) => entry.title === title),
+        ).filter(Boolean) as Entry[];
+        sections.push(group("doc", starters, []));
+        sections.push(group("attack", latest, []));
+        sections[1].querySelector(".site-search-heading")!.textContent =
+          "Latest attacks";
+        status.textContent = "";
+      } else {
+        const { groups, totals, order } = searchIndex(index, query);
+        for (const type of order) {
+          if (!groups[type].length) continue;
+          const section = group(type, groups[type], tokens);
+          if (type === "attack" && totals.attack > groups.attack.length) {
+            const url = new URL(dialog!.dataset.catalogUrl!, location.href);
+            url.searchParams.set("q", query);
+            url.hash = "catalog";
+            const more = option(
+              {
+                type: "more",
+                title: `See all ${totals.attack} matching attacks in the catalog`,
+                sub: "Opens the filtered timeline",
+                url: url.pathname + url.search + url.hash,
+              },
+              [],
+            );
+            more.classList.add("site-search-more");
+            section.append(more);
+          }
+          sections.push(section);
+        }
+        const count = Object.values(totals).reduce((a, b) => a + b, 0);
+        status.textContent = count
+          ? `${count} ${count === 1 ? "result" : "results"}`
+          : "No results";
+        if (!sections.length)
+          sections.push(message(`No matches for “${query}”.`));
+      }
+      results.replaceChildren(...sections);
+      results.scrollTop = 0;
+      if (tokens.length) setActive(0, false);
+    }
+    function open() {
+      if (dialog!.open) return;
+      dialog!.showModal();
+      input.select();
+      render();
+      load();
+    }
+
+    opener.addEventListener("click", open);
+    opener.addEventListener("pointerenter", load, { once: true });
+    dialog.querySelector(".site-search-close")!.addEventListener("click", () =>
+      dialog.close(),
+    );
+    // A click on the backdrop lands on the dialog element itself.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    dialog.addEventListener("close", () => opener.focus());
+    input.addEventListener("input", render);
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        setActive(active + (event.key === "ArrowDown" ? 1 : -1));
+      } else if (event.key === "Enter" && options[active]) {
+        event.preventDefault();
+        options[active].click();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      const target = event.target as HTMLElement;
+      const typing =
+        target.isContentEditable ||
+        /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        open();
+      } else if (
+        // "/" belongs to the catalog search where there is one.
+        event.key === "/" &&
+        !typing &&
+        !document.querySelector("[data-catalog]")
+      ) {
+        event.preventDefault();
+        open();
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .site-search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    min-width: 168px;
+    padding: 0 8px 0 11px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .site-search-trigger:hover {
+    border-color: var(--muted);
+    color: var(--text);
+  }
+  .site-search-trigger kbd {
+    margin-left: auto;
+  }
+  .site-search kbd,
+  .site-search-trigger kbd {
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--subtle);
+    font: 11px var(--mono);
+  }
+  .site-search {
+    width: min(640px, calc(100% - 32px));
+    max-width: none;
+    max-height: min(560px, calc(100dvh - 96px));
+    margin: 72px auto auto;
+    padding: 0;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 24px 64px #0007;
+  }
+  .site-search[open] {
+    display: flex;
+    animation: site-search-in 0.16s ease-out;
+  }
+  .site-search::backdrop {
+    background: #07090dad;
+    backdrop-filter: blur(3px);
+  }
+  @keyframes site-search-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.99);
+    }
+  }
+  .site-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+  }
+  .site-search-box input {
+    flex: 1;
+    min-width: 0;
+    height: 54px;
+    background: none;
+    border: 0;
+    outline: none;
+    color: var(--text);
+    font-size: 16px;
+  }
+  .site-search-box input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .site-search-close {
+    padding: 2px 6px;
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    color: var(--subtle);
+    font: 11px var(--mono);
+  }
+  .site-search-results {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px 8px 10px;
+    overscroll-behavior: contain;
+  }
+  .site-search-heading {
+    margin: 10px 8px 4px;
+    color: var(--subtle);
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .site-search-option {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    border-left: 2px solid transparent;
+  }
+  .site-search-option[aria-selected="true"] {
+    background: var(--panel-hover);
+    border-left-color: var(--accent);
+  }
+  .site-search-option:hover {
+    color: inherit;
+  }
+  .site-search-title {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .site-search-title mark {
+    background: none;
+    color: var(--accent);
+  }
+  .site-search-sub {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .site-search-more .site-search-title {
+    color: var(--accent);
+    font-size: 13px;
+  }
+  .site-search-empty {
+    margin: 0;
+    padding: 28px 12px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+  }
+  .site-search-foot {
+    display: flex;
+    gap: 16px;
+    margin: 0;
+    padding: 9px 14px;
+    border-top: 1px solid var(--line);
+    color: var(--subtle);
+    font-size: 11px;
+  }
+  .site-search-foot kbd {
+    margin-right: 3px;
+  }
+  /* Narrower headers run out of room for the box, so it becomes an icon.
+     From 1680px the body is zoomed 1.25x, so 1680-1775px is narrow again. */
+  @media (max-width: 1420px), (min-width: 1680px) and (max-width: 1775px) {
+    .site-search-trigger {
+      width: 34px;
+      min-width: 0;
+      justify-content: center;
+      padding: 0;
+    }
+    .site-search-label,
+    .site-search-trigger kbd {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (max-width: 900px) {
+    .site-search {
+      margin-top: 16px;
+      max-height: calc(100dvh - 32px);
+    }
+    .site-search-foot {
+      display: none;
+    }
+  }
+  /* Phones keep the header to one row: the trigger is a bare icon. */
+  @media (max-width: 580px) {
+    .site-search-trigger {
+      width: 30px;
+      height: 30px;
+      background: none;
+      border-color: transparent;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .site-search[open] {
+      animation: none;
+    }
+  }
+</style>

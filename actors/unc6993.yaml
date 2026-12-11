@@ -1,0 +1,18 @@
+id: unc6993
+name: UNC6993
+description: "UNC6993 is named by Google Threat Intelligence Group in \"The Rise of LLMJacking - How Threat Actors Monetize Compromised Cloud and Model Resources\"."
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models"
+    title: The Rise of LLMJacking - How Threat Actors Monetize Compromised Cloud and Model Resources
+    publisher: Google Threat Intelligence Group
+  - url: "https://fireworks.ai/security/bulletins/october-2026-security-incident-update"
+    title: "Fireworks AI: October 2026 Security Incident Update"
+    publisher: Fireworks AI
+  - url: "https://fireworks.ai/security/bulletins/october-2026-security-incident"
+    title: "Fireworks AI: October 2026 Security Incident"
+    publisher: Fireworks AI
+  - url: "https://www.notion.com/security/advisories/security-incident-involving-a-third-party-ai-vendor"
+    title: Security incident involving a third-party AI vendor
+    publisher: Notion
+linked_attacks:
+  - gtig-llmjacking-unc6993-2026-11

@@ -2,7 +2,7 @@ id: rubrik-whtns-rat-codex-antigravity-2026-12
 name: "Rubrik Zero Labs: WHTNS RAT abuses local Codex and Antigravity"
 date_reported: "2026-12-04"
 researcher: Varadharajan Krishnasamy
-org: Rubrik Zero Labs
+org: Rubrik
 sources:
   - url: https://zerolabs.rubrik.com/blog/ai-agents-under-control-whtns-rat-abuse-codex-and-antigravity
     title: "AI Agents Under Control: WHTNS RAT Abuse of Codex and Antigravity"
@@ -34,11 +34,15 @@ source_notes: "The chain, commands, paths, hashes, and the YARA rule are from th
 last_reviewed: "2026-12-08"
 category: attacks-on-ai
 attribution:
-  actor_name: null
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
   country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Rubrik Zero Labs
-  confidence: null
+  attributed_by: Rubrik
+  confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 confidence: high
 detections:

@@ -184,10 +184,11 @@ atlas_techniques:
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed
-  country: Unknown
+  nation: Unattributed
   motivation: cybercrime
-  attributed_by: Huntress (Michael Tigges)
+  attributed_by: Huntress
   confidence: medium
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Windows Unsigned DLL Side-Loading In Same Process Path
@@ -248,3 +249,5 @@ timeline:
     - date: "2026-11-05"
       source: ExaTrack
       summary: "ExaTrack publishes VMLoader, GPULoader, and FakeGuard. FakeGuard's model-generated assessment is vendor-asserted. VMLoader and GPULoader are not given that proof."
+tags:
+  - phishing-social-eng

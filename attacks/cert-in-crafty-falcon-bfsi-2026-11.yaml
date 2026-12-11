@@ -203,10 +203,14 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: CRAFTY FALCON
-  country: Unknown
+  actors:
+    - name: CRAFTY FALCON
+      id: crafty-falcon
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: CERT-In / CSIRT-Fin
+  attributed_by: CERT-In
   confidence: high
+  basis: named-actor
 ai_involvement_confidence: confirmed
 detections:
   - name: AWS Lambda Event Source Mapping Creation
@@ -252,3 +256,5 @@ timeline:
     - date: "2026-11-23"
       source: MediaNama
       summary: "MediaNama quotes CERT-In Director General Sanjay Bahl that the frameworks were misused and rebranded, with deployments in multiple countries. That wording is the interview, not the advisory text."
+tags:
+  - agentic-operations

@@ -44,9 +44,11 @@ confidence: high
 category: adversary-use-of-ai
 attribution:
   actor_name: Unnamed
+  nation: Unattributed
   motivation: financially-motivated
-  attributed_by: SOCRadar Threat Research Unit
+  attributed_by: SOCRadar
   confidence: medium
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Potential PHP2Shell Exploitation Attempt
@@ -191,3 +193,5 @@ attack_flow:
       target: persist
     - source: persist
       target: loot
+tags:
+  - vuln-discovery-exploit

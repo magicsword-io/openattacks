@@ -308,10 +308,15 @@ detections:
 category: attacks-on-ai
 attribution:
   actor_name: CementBeetleSteeple (GitHub account); Miasma-family, Shai-Hulud-descendant
-  country: Unknown
+  actors:
+    - name: CementBeetleSteeple (GitHub account)
+      id: cementbeetlesteeple
+    - name: Miasma-family, Shai-Hulud-descendant
+  nation: Unattributed
   motivation: cybercrime
-  attributed_by: JFrog Security Research, SafeDep, Socket
+  attributed_by: JFrog Security Research; SafeDep; Socket
   confidence: medium
+  basis: named-actor
 ai_involvement_confidence: confirmed
 timeline:
   first_seen: "2026-10-21"
@@ -337,3 +342,5 @@ timeline:
     - date: "2026-11-17"
       source: Bitdefender Labs
       summary: "Andrei Anton-Aanei and Alina Bîzgă publish 22 setup.js links and MD5s, an obfuscated loader that used Bun, home-directory agent configuration injection, and propagation through GitHub and GitLab."
+tags:
+  - ai-supply-chain

@@ -95,3 +95,11 @@ attack_flow:
       target: fmc-hijack
     - source: script-generation
       target: ransomware
+attribution:
+  actor_name: n0n
+  actors:
+    - name: n0n
+      id: n0n
+  nation: Unattributed
+  attributed_by: SOCRadar
+  basis: named-actor

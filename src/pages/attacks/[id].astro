@@ -6,6 +6,11 @@ import { attackFlow } from "../../lib/attack-flow";
 import { stageGuidance } from "../../lib/stage-guidance";
 import { incidentReportAction } from "../../lib/incident-report";
 import { simulationsFor } from "../../lib/simulation-preview.mjs";
+import {
+  caseStudyLabel,
+  datasetsForAttack,
+} from "../../lib/datasets/registry";
+import { datasetStats } from "../../lib/datasets/dataset-format";
 import Icon from "../../components/Icon.astro";
 import FrameworkBadges from "../../components/FrameworkBadges.astro";
 import ToolingList from "../../components/ToolingList.astro";
@@ -26,6 +31,12 @@ import {
   environments,
   meaningful,
 } from "../../lib/presentation";
+import {
+  categoryLabel,
+  categoryTagsOf,
+  sourceTier,
+  tierBadge,
+} from "../../lib/attribution.mjs";
 export async function getStaticPaths() {
   return (await getAttacks()).map((attack) => ({
     params: { id: attack.id },
@@ -33,6 +44,9 @@ export async function getStaticPaths() {
   }));
 }
 const { attack } = Astro.props as { attack: Attack };
+const tier = sourceTier(attack);
+const namedActors = attack.attribution?.actors || [];
+const categoryTags = categoryTagsOf(attack.tags);
 const correctionUrl = incidentReportAction
   ? href(`suggest/?${new URLSearchParams({ type: "change", incident: attack.id })}`)
   : `${repo}/issues/new?${new URLSearchParams({
@@ -61,6 +75,7 @@ const linkedTools = attack.linked_tools
   : [];
 const display = present(attack);
 const simulations = simulationsFor(attack.id);
+const datasets = datasetsForAttack(attack.id);
 const hasDetections = attackFlow(attack).nodes.some(
   (node) => stageGuidance(attack, node).queries,
 );
@@ -93,6 +108,12 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
         {hasDetections && (
           <a class="detection-available" href="#detections">
             <Icon name="search" size={13} /> Detection queries{" "}
+            <Icon name="down" size={11} />
+          </a>
+        )}
+        {datasets.length > 0 && (
+          <a class="simulation-available" href="#dataset">
+            <Icon name="layers" size={13} /> Telemetry dataset{" "}
             <Icon name="down" size={11} />
           </a>
         )}
@@ -167,6 +188,38 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
         ))}
       </div>
     </section>
+    {datasets.map((dataset) => (
+      <section
+        class="entry-dataset"
+        id="dataset"
+        aria-labelledby={`dataset-${dataset.id}`}
+      >
+        <p class="entry-dataset-eyebrow mono">
+          <span class="live-dot" aria-hidden="true"></span>
+          {caseStudyLabel(dataset)}
+        </p>
+        <h2 id={`dataset-${dataset.id}`}>Search the telemetry from this attack</h2>
+        <p>
+          {dataset.name}: {dataset.summary} Every indexed record opens with
+          every field its source logged.
+        </p>
+        <ul class="entry-dataset-stats" aria-label="Dataset size and period">
+          {datasetStats(dataset).map((stat) => (
+            <li title={stat.title}>
+              <strong>{stat.value}</strong> {stat.label}
+            </li>
+          ))}
+        </ul>
+        <div class="entry-dataset-actions">
+          <a class="button button-primary" href={href(`datasets/${dataset.id}/`)}>
+            Search the telemetry <Icon name="right" size={14} />
+          </a>
+          <a class="button" href={href(`datasets/${dataset.id}/case/`)}>
+            Case notes
+          </a>
+        </div>
+      </section>
+    ))}
     <AttackFlowSection
       attack={attack}
       simulation={
@@ -269,56 +322,86 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
               )}
             </section>
           )}
+          <section id="structured-attribution" class="attribution-panel">
+            <h2>Attribution</h2>
+            <dl class="technical-facts">
+              <dt>Source tier</dt>
+              <dd>
+                {tier ? (
+                  <span class="evidence-badge">{tierBadge(tier.tier)}</span>
+                ) : (
+                  "Not assessed"
+                )}
+              </dd>
+              <dt>Attributed by</dt>
+              <dd>{attack.attribution?.attributed_by || "Not recorded"}</dd>
+              <dt>Actor</dt>
+              <dd>
+                {namedActors.length > 0 ? (
+                  <ul class="attribution-actors">
+                    {namedActors.map((actor) => (
+                      <li>
+                        {actor.id ? (
+                          <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
+                            {actor.name}
+                          </a>
+                        ) : (
+                          actor.name
+                        )}
+                        {actor.aliases && actor.aliases.length > 0 && (
+                          <span class="actor-alias-list">
+                            {" "}
+                            ({actor.aliases.join(", ")})
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  "Unattributed"
+                )}
+              </dd>
+              <dt>Nation</dt>
+              <dd>
+                {attack.attribution?.nation || "Unattributed"}
+                {attack.attribution?.nation === "Language hint" &&
+                  attack.attribution.nation_hint &&
+                  ` (${attack.attribution.nation_hint})`}
+              </dd>
+              {attack.attribution?.country && (
+                <>
+                  <dt>Country</dt>
+                  <dd>{attack.attribution.country}</dd>
+                </>
+              )}
+              {attack.attribution?.motivation && (
+                <>
+                  <dt>Motivation</dt>
+                  <dd>{attack.attribution.motivation}</dd>
+                </>
+              )}
+              {attack.attribution?.confidence && (
+                <>
+                  <dt>Attribution confidence</dt>
+                  <dd>{attack.attribution.confidence}</dd>
+                </>
+              )}
+              {categoryTags.length > 0 && (
+                <>
+                  <dt>Category</dt>
+                  <dd class="attribution-tags">
+                    {categoryTags.map((tag: string) => (
+                      <span class="evidence-badge">{categoryLabel(tag)}</span>
+                    ))}
+                  </dd>
+                </>
+              )}
+            </dl>
+          </section>
           {meaningful(attack.attribution_or_cluster) && (
             <section>
               <h2>Reported attribution</h2>
               <p>{attack.attribution_or_cluster}</p>
-            </section>
-          )}
-          {attack.attribution && (
-            <section id="structured-attribution">
-              <h2>Structured attribution</h2>
-              <dl class="technical-facts">
-                {attack.attribution.actor_name && (
-                  <>
-                    <dt>Actor</dt>
-                    <dd>
-                      {attack.attribution.actor_name}
-                      {attack.attribution.actor_id && ` (${attack.attribution.actor_id})`}
-                    </dd>
-                  </>
-                )}
-                {attack.attribution.aliases && attack.attribution.aliases.length > 0 && (
-                  <>
-                    <dt>Aliases</dt>
-                    <dd>{attack.attribution.aliases.join(" · ")}</dd>
-                  </>
-                )}
-                {attack.attribution.country && (
-                  <>
-                    <dt>Country</dt>
-                    <dd>{attack.attribution.country}</dd>
-                  </>
-                )}
-                {attack.attribution.motivation && (
-                  <>
-                    <dt>Motivation</dt>
-                    <dd>{attack.attribution.motivation}</dd>
-                  </>
-                )}
-                {attack.attribution.attributed_by && (
-                  <>
-                    <dt>Attributed by</dt>
-                    <dd>{attack.attribution.attributed_by}</dd>
-                  </>
-                )}
-                {attack.attribution.confidence && (
-                  <>
-                    <dt>Attribution confidence</dt>
-                    <dd>{attack.attribution.confidence}</dd>
-                  </>
-                )}
-              </dl>
             </section>
           )}
           {attack.detections && attack.detections.length > 0 && (
@@ -378,7 +461,9 @@ const iocCount = Object.values(attack.iocs || {}).reduce(
               <ul class="linked-list">
                 {linkedActors.map((actor) => actor && (
                   <li>
-                    <a href={href(`actors/${actor.id}/`)}>{actor.data.name}</a>
+                    <a class="actor-chip" href={href(`actors/${actor.id}/`)}>
+                      {actor.data.name}
+                    </a>
                     {actor.data.country && ` — ${actor.data.country}`}
                   </li>
                 ))}

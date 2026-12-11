@@ -4,7 +4,7 @@ date_reported: "2026-12-07"
 date_activity_start: "2026-10"
 date_activity_end: "2026-11"
 researcher: Poonam Dongare
-org: Atos Threat Research Center
+org: Atos
 sources:
   - url: https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america
     title: "ARTEX operational exposure: A multi-target campaign across Latin America"
@@ -118,11 +118,15 @@ category: adversary-use-of-ai
 frameworks:
   - artex
 attribution:
-  actor_name: Unattributed
-  country: Unknown
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Atos Threat Research Center
+  attributed_by: Atos
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: SQL Injection Strings In URI

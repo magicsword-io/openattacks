@@ -33,6 +33,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Lazarus-linked npm cluster
+  actors:
+    - name: Lazarus-linked npm cluster
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: JFrog Security Research
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

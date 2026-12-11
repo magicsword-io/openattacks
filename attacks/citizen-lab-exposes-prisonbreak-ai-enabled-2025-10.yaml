@@ -29,5 +29,11 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: PRISONBREAK network
+  actors:
+    - name: PRISONBREAK network
+      id: prisonbreak-network
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: Citizen Lab
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

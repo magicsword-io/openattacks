@@ -1,0 +1,23 @@
+{
+  "engagement-prompt": {
+    "profile": "unassessed"
+  },
+  "portal-backup": {
+    "profile": "web"
+  },
+  "portal-foothold": {
+    "profile": "web"
+  },
+  "k8s-secret": {
+    "profile": "credentials"
+  },
+  "domain-admin-cert": {
+    "profile": "identity"
+  },
+  "domain-hashes": {
+    "profile": "windows-credential-dump"
+  },
+  "global-admin": {
+    "profile": "identity"
+  }
+}

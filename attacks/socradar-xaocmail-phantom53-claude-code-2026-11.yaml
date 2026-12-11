@@ -168,10 +168,15 @@ attack_flow:
       target: beacon
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Unnamed Russian-speaking operator"
+  actor_name: Unnamed (Russian-speaking)
+  actors:
+    - name: Unnamed (Russian-speaking)
+  nation: Language hint
+  nation_hint: Russian-speaking
   motivation: cybercrime
-  attributed_by: SOCRadar Threat Research Unit
+  attributed_by: SOCRadar
   confidence: low
+  basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
 detections:
   - name: Suspicious Msiexec Quiet Install From Remote Location
@@ -241,3 +246,5 @@ timeline:
     - date: "2026-11-18"
       source: Hunt.io
       summary: "Hunt.io publishes the same server's four AI credential scripts, 603 hosts, the operator login 188.137.236[.]209, Level, and ScreenConnect."
+tags:
+  - phishing-social-eng

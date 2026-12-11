@@ -30,10 +30,11 @@ source_notes: "AWS Security bulletin. Detection: monitor FortiGate appliances fo
 category: adversary-use-of-ai
 attribution:
   actor_name: Unknown
-  country: Unknown
+  nation: Unattributed
   motivation: unknown
-  attributed_by: AWS Security
+  attributed_by: Amazon Threat Intelligence
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: FortiGate compromise monitoring
@@ -90,3 +91,5 @@ attack_flow:
       target: lateral
     - source: lateral
       target: compromise
+tags:
+  - vuln-discovery-exploit

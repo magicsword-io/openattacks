@@ -77,9 +77,13 @@ attack_flow:
 category: adversary-use-of-ai
 attribution:
   actor_name: "@Xakmee (Neural Override operator)"
+  actors:
+    - name: "@Xakmee (Neural Override operator)"
   country: null
+  nation: Unattributed
   motivation: unknown
   attributed_by: Palo Alto Networks Unit 42
+  basis: named-actor
   confidence: medium
 ai_involvement_confidence: confirmed
 detections:

@@ -77,3 +77,9 @@ detections:
     format: guidance
     notes: Monitor for the techniques described in PROMPTLOCK LLM-generated Lua
       ransomware PoC. Refer to sources for specific IOCs and TTPs.
+attribution:
+  nation: Unattributed
+  attributed_by: Google Threat Intelligence Group; ESET
+  basis: no-attribution
+tags:
+  - malware-tooling-dev

@@ -36,6 +36,24 @@ tags:
   - deepfake-voice
 category: adversary-use-of-ai
 attribution:
-  actor_name: Cyber Special Operations (PRC law enforcement-linked), Date Bait, False Witness, Silver Lining Playbook, Trolling Stone, No Bell, Fish Food (Rybar-linked)
+  actor_name:
+    Cyber Special Operations (PRC law enforcement-linked), Date Bait, False Witness, Silver
+    Lining Playbook, Trolling Stone, No Bell, Fish Food (Rybar-linked)
+  actors:
+    - name: Cyber Special Operations (PRC law enforcement-linked)
+      id: cyber-special-operations
+    - name: Date Bait
+      id: date-bait
+    - name: False Witness
+      id: false-witness
+    - name: Silver Lining Playbook
+      id: silver-lining-playbook
+    - name: Trolling Stone
+      id: trolling-stone
+    - name: Fish Food (Rybar-linked)
+      id: fish-food
+  nation: Unattributed
   motivation: nation-state
+  attributed_by: OpenAI
+  basis: named-actor
 ai_involvement_confidence: confirmed

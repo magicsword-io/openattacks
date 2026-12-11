@@ -120,11 +120,12 @@ attack_flow:
       target: retune
 category: attacks-on-ai
 attribution:
-  actor_name: "Unidentified operator"
-  country: Unknown
+  actor_name: Unidentified operator
+  nation: Unattributed
   motivation: unknown
   attributed_by: JFrog Security Research
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Kubernetes Service Account Secret Access
@@ -150,3 +151,5 @@ timeline:
       summary: "JFrog reports the 13 repositories to security@huggingface.co. Hugging Face disables all 13 the same day. Both loot drops are empty."
 linked_tools:
   - artex
+tags:
+  - phishing-social-eng

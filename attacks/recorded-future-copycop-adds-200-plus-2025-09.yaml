@@ -31,6 +31,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: CopyCop / Storm-1516 (John Mark Dougan; Center for Geopolitical Expertise; GRU)
+  actors:
+    - name: CopyCop / Storm-1516 (John Mark Dougan; Center for Geopolitical Expertise; GRU)
+      id: storm-1516
   country: Russia
+  nation: Russia
   motivation: nation-state
+  attributed_by: Recorded Future
+  basis: named-actor
 ai_involvement_confidence: confirmed

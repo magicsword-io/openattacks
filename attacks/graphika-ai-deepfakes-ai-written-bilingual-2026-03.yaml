@@ -30,6 +30,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Spamouflage (Tibet case); unnamed actors in Bangladesh and Colombia
+  actors:
+    - name: Spamouflage (Tibet case)
+      id: spamouflage
   country: China
+  nation: China
   motivation: nation-state
+  attributed_by: Graphika
+  basis: named-actor
 ai_involvement_confidence: confirmed

@@ -29,4 +29,9 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Pro-Russia and pro-China inauthentic X networks
+  actors:
+    - name: Pro-Russia and pro-China inauthentic X networks
+  nation: Unattributed
+  attributed_by: Two Six Technologies
+  basis: named-actor
 ai_involvement_confidence: vendor-asserted

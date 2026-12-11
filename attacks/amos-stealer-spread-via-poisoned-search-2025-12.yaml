@@ -29,5 +29,11 @@ tags:
   - malware-tooling-dev
 category: adversary-use-of-ai
 attribution:
+  actor_name: Unnamed AMOS (Atomic macOS Stealer) affiliate
+  actors:
+    - name: Unnamed AMOS (Atomic macOS Stealer) affiliate
+  nation: Unattributed
   motivation: cybercrime
+  attributed_by: Huntress
+  basis: cluster
 ai_involvement_confidence: confirmed

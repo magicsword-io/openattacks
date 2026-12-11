@@ -1,0 +1,11 @@
+id: gtg-1002
+name: GTG-1002
+country: China
+nation: China
+motivation: nation-state
+description: GTG-1002 is named by Anthropic.
+sources:
+  - url: "https://www-cdn.anthropic.com/d7dd50dd1185f59be051b307150d877f2b82bd2c.pdf"
+  - url: "https://attack.mitre.org/campaigns/C0062/"
+linked_attacks:
+  - gtg-1002-anthropic-claude-code-espionage-2025-11

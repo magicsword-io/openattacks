@@ -84,11 +84,12 @@ attack_flow:
       target: exfil-or-phish
 category: attacks-on-ai
 attribution:
-  actor_name: "Researcher disclosure only"
-  country: Unknown
+  actor_name: Researcher disclosure only
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Check Point
+  attributed_by: Check Point Research
   confidence: low
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed
 detections:
   - name: ChatGPT security monitoring
@@ -101,3 +102,5 @@ timeline:
     - date: "2026-09-18"
       source: Check Point / OpenAI
       summary: "Alexey Bukhteyev discloses Lockdown Mode bypass; OpenAI patches same day; no in-wild exploitation documented"
+tags:
+  - phishing-social-eng

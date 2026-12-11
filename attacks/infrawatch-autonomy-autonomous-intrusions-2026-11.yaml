@@ -134,11 +134,15 @@ attack_flow:
       target: chatbot
 category: adversary-use-of-ai
 attribution:
-  actor_name: "Many unnamed operators using AOFs"
-  country: Unknown
+  actor_name: Many unnamed operators using AOFs
+  actors:
+    - name: Many unnamed operators using AOFs
+  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Infrawatch Research
+  attributed_by: Infrawatch
   confidence: medium
+  basis: cluster
 ai_involvement_confidence: confirmed
 detections:
   - name: Linux Webshell Indicators

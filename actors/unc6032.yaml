@@ -1,0 +1,12 @@
+id: unc6032
+name: UNC6032
+nation: Unattributed
+motivation: cybercrime
+description: UNC6032 is named by Google Threat Intelligence Group / Mandiant.
+sources:
+  - url: "https://cloud.google.com/blog/topics/threat-intelligence/cybercriminals-weaponize-fake-ai-websites/"
+    publisher: Google Threat Intelligence Group / Mandiant
+  - url: "https://www.theregister.com/2025/05/27/fake_social_media_ads_ai_tool/"
+  - url: "https://infosecurity-magazine.com/news/vietnam-hackers-malware-fake-ai"
+linked_attacks:
+  - mandiant-vietnam-nexus-unc6032-uses-fake-2025-05

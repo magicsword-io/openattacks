@@ -133,9 +133,11 @@ attack_flow:
 category: attacks-on-ai
 attribution:
   actor_name: unknown
+  nation: Unattributed
   motivation: unknown
   attributed_by: Cursor
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: confirmed
 detections:
   - name: Scheduled Task Creation Via Schtasks.EXE

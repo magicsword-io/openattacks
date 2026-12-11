@@ -1,0 +1,12 @@
+id: cl-cri-1163
+name: CL-CRI-1163
+aliases:
+  - SHADOW-AETHER-040
+  - SHADOW-AETHER-064
+description: CL-CRI-1163 is named by Palo Alto Networks Unit 42.
+sources:
+  - url: "https://unit42.paloaltonetworks.com/ai-tool-use-targeting-latam-orgs/"
+    publisher: Palo Alto Networks Unit 42
+  - url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-tool-abuse-latam-campaigns-20260903-csa/"
+linked_attacks:
+  - unit-42-latam-crime-clusters-used-2026-09

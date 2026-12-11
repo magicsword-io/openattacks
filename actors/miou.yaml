@@ -1,0 +1,20 @@
+id: miou
+name: MIOU
+nation: Unattributed
+motivation: financially-motivated
+description: Unattributed financially motivated cluster that Apiiro names MIOU after its crypter labels.
+sources:
+  - url: "https://apiiro.com/blog/malicious-mcp-servers-miou"
+    title: "MIOU: Malicious GitHub MCP Servers Install the Beretta Stealer"
+    publisher: Apiiro
+  - url: "https://github.com/apiiro/miou-detection"
+    title: MIOU / Beretta detection rules
+    publisher: Apiiro
+  - url: "https://github.com/apiiro/miou-detection/blob/main/IOCS.md"
+    title: MIOU indicators
+    publisher: Apiiro
+  - url: "https://blog.technopathy.club/from-a-coffee-in-bed-google-search-to-a-stealc-linked-campaign-the-story-behind-nailproxy-space"
+    title: "From a coffee in bed Google search to a StealC-linked campaign: the story behind nailproxy.space"
+    publisher: Oliver Zehentleitner
+linked_attacks:
+  - apiiro-miou-malicious-github-mcp-servers-2026-11

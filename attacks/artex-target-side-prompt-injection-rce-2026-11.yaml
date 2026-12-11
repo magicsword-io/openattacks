@@ -4,7 +4,7 @@ date_reported: "2026-11-28"
 date_activity_start: null
 date_activity_end: null
 researcher: Kevin Joensen, Peyton Kennedy, NebuSec Research
-org: Baldur Security, Endor Labs, NebuSec
+org: Baldur Security; Endor Labs; NebuSec
 sources:
   - url: https://baldur.dk/blog/artex-go-hack-yourself/
     title: "ARTEX, go hack yourself: How we got RCE in ARTEX"
@@ -134,11 +134,17 @@ attack_flow:
       target: persist
 category: attacks-on-ai
 attribution:
-  actor_name: "Security researchers (Baldur Security, Endor Labs, NebuSec)"
-  country: Unknown
+  actor_name: Security researchers (Baldur Security, Endor Labs, NebuSec)
+  actors:
+    - name: Baldur Security
+    - name: Endor Labs
+    - name: NebuSec
+  country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: Baldur Security, Endor Labs, NebuSec
+  attributed_by: Baldur Security; Endor Labs; NebuSec
   confidence: high
+  basis: no-human-adversary
 ai_involvement_confidence: confirmed
 detections:
   - name: Linux Shell Pipe to Shell

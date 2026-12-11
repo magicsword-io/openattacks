@@ -1,0 +1,122 @@
+---
+// A dataset's publisher-reported opening move, with a link into the search.
+import Icon from "../Icon.astro";
+import { href } from "../../lib/catalog";
+import { caseSearchHref } from "../../lib/datasets/case-navigation";
+import type { openingMoves } from "../../lib/datasets/opening-move";
+import type { DatasetConfig } from "../../lib/datasets/registry";
+
+interface Props {
+  dataset: DatasetConfig;
+  move: NonNullable<(typeof openingMoves)[string]>;
+}
+const { dataset, move: openingMove } = Astro.props;
+const external = { target: "_blank", rel: "noopener noreferrer" };
+
+const clock = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  timeZone: "UTC",
+});
+const minutes = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "UTC",
+});
+const reviewDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+}).format(new Date(openingMove.window.from));
+const windowText = `${minutes.format(new Date(openingMove.window.from))}–${minutes.format(new Date(openingMove.window.to))} UTC`;
+const searchHref = caseSearchHref(
+  openingMove.window,
+  href(`datasets/${dataset.id}/`),
+);
+---
+
+<section
+  class="ds-panel ds-case-panel"
+  id="opening-move"
+  aria-labelledby="opening-title"
+>
+  <div class="ds-panel-heading">
+    <div>
+      <span class="eyebrow">
+        <Icon name="activity" size={14} /> OPENING MOVE
+      </span>
+      <h2 id="opening-title">{openingMove.title}</h2>
+    </div>
+    <span class="ds-chip ds-chip-accent">Publisher-reported</span>
+  </div>
+  <p class="ds-case-lead">{openingMove.summary}</p>
+
+  <p class="ds-opening-date">
+    <Icon name="clock" size={13} />
+    {reviewDate} · UTC
+  </p>
+  <ol
+    class="ds-opening-timeline"
+    aria-label="Publisher-reported opening timeline"
+  >
+    {openingMove.milestones.map((milestone) => (
+      <li>
+        <time datetime={milestone.at}>
+          {clock.format(new Date(milestone.at))}
+        </time>
+        <strong>{milestone.label}</strong>
+        <p>{milestone.note}</p>
+      </li>
+    ))}
+  </ol>
+
+  <h3 class="ds-case-subhead">What the evidence answers</h3>
+  <div class="ds-opening-questions">
+    {openingMove.questions.map(({ question, answer }) => (
+      <details>
+        <summary>{question}</summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+
+  <div class="ds-opening-review">
+    <div>
+      <p class="ds-opening-boundary">{openingMove.publicCoverage}</p>
+      <details class="ds-opening-checklist">
+        <summary>How to review the evidence</summary>
+        <ol>
+          {openingMove.reviewSteps.map((step) => (
+            <li>
+              <strong>{step.label}</strong> <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <ul class="ds-link-row" aria-label="Opening move sources">
+        <li>
+          <a href={openingMove.articleUrl} {...external}>
+            Part 1 report <Icon name="arrow" size={11} />
+          </a>
+        </li>
+        <li>
+          <a href={openingMove.evidenceUrl} {...external}>
+            Evidence release <Icon name="arrow" size={11} />
+          </a>
+        </li>
+        <li>
+          <a href={href(`api/datasets/${dataset.id}/opening-move`)}>
+            <Icon name="code" size={13} /> JSON evidence brief
+          </a>
+        </li>
+      </ul>
+    </div>
+    <a class="button ds-case-jump" href={searchHref}>
+      <Icon name="calendar" size={14} />
+      Explore {windowText}
+      <Icon name="right" size={14} />
+    </a>
+  </div>
+</section>

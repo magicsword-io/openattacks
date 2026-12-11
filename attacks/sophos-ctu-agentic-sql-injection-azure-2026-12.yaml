@@ -4,7 +4,7 @@ date_reported: "2026-12-08"
 date_activity_start: "2026-09"
 date_activity_end: "2026-09"
 researcher: Sophos Counter Threat Unit Research Team
-org: Sophos Counter Threat Unit
+org: Sophos
 sources:
   - url: https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
     title: Agentic AI framework drives web application attack
@@ -108,11 +108,15 @@ frameworks:
   - cairn
   - cyberstrikeai
 attribution:
-  actor_name: Unattributed
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
   country: null
+  nation: Unattributed
   motivation: unknown
-  attributed_by: "Sophos Counter Threat Unit reported the incident and did not name an actor."
+  attributed_by: Sophos
   confidence: low
+  basis: no-attribution
 ai_involvement_confidence: vendor-asserted
 detections:
   - name: SQL Injection Strings In URI

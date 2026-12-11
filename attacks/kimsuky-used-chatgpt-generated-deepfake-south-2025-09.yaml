@@ -34,6 +34,12 @@ tags:
 category: adversary-use-of-ai
 attribution:
   actor_name: Kimsuky
+  actors:
+    - name: Kimsuky
+      id: kimsuky
   country: North Korea
+  nation: North Korea
   motivation: nation-state
+  attributed_by: Genians
+  basis: named-actor
 ai_involvement_confidence: confirmed
