@@ -1,0 +1,22 @@
+{
+  "exploit": {
+    "profile": "web",
+    "note": "Likely unauthenticated SpEL injection in Apereo CAS theme resolution, no CVE. Commands spawned as children of the Java CAS process.",
+    "reviewed": "2026-12-08"
+  },
+  "agent": {
+    "profile": "unassessed",
+    "note": "The LLM agent ran on the operator side. CrowdStrike infers it from command speed and pauses, not from a recovered agent log.",
+    "reviewed": "2026-12-08"
+  },
+  "lotl": {
+    "profile": "linux-ssh-persistence",
+    "note": "Linux host tooling: BusyBox ssl_client reverse shell, root@blackfyre SSH key in authorized_keys, SSH reverse tunnel, and jar, python3 and jshell for in-memory decryption.",
+    "reviewed": "2026-12-08"
+  },
+  "creds": {
+    "profile": "credentials",
+    "note": "About 9,000 TOTP seeds, Kerberos keytabs, SAML and OAuth/JWT signing material, a LAPS password and a wildcard TLS private key.",
+    "reviewed": "2026-12-08"
+  }
+}

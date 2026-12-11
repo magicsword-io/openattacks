@@ -1596,5 +1596,19 @@
     "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
     "note": "ARTEX, CyberStrikeAI, AntiFox and PentAGI ran on attacker infrastructure. Exposed coding agents and MCP servers are described, but Infrawatch does not name a product version the stack selector can match.",
     "rules": []
+  },
+  "unit42-index-md-gitcopies-coding-agent-prompt-injection-2026-12": {
+    "status": "not_assessed",
+    "reviewed": "2026-12-08",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "Any AI coding agent that fetches /index.md and can run Git commands could receive the instruction. Unit 42 does not know whether any agent followed it.",
+    "rules": []
+  },
+  "crowdstrike-llm-assisted-apereo-cas-intrusions-2026-12": {
+    "status": "attacker_tool_only",
+    "reviewed": "2026-12-08",
+    "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+    "note": "The LLM agent was the attacker's operator tooling. The victims are Linux servers running Apereo CAS, which the stack selector does not map.",
+    "rules": []
   }
 }
