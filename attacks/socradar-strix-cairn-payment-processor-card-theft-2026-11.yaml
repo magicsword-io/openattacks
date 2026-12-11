@@ -82,7 +82,10 @@ iocs:
     - 45.32.187[.]213
   hashes: []
   urls: []
-linked_tools: []
+frameworks:
+  - cairn
+linked_tools:
+  - cairn
 atlas_techniques:
   - id: AML.T0103
     rationale: "The operator gave Strix a one-line goal and the root agent planned and delegated 28 assessments to sub-agents."

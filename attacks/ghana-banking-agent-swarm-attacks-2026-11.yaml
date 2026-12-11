@@ -1,0 +1,126 @@
+id: ghana-banking-agent-swarm-attacks-2026-11
+name: 'Ghana banking sector: government-asserted "agent swarm" attacks disrupt digital payments for days'
+date_reported: "2026-11-29"
+date_activity_start: "2026-11-23"
+date_activity_end: "2026-11-29"
+researcher: unknown
+org: Bank of Ghana, Cyber Security Authority
+sources:
+  - url: https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf
+    title: "PRESS RELEASE: RECENT CYBER ATTACKS AND SERVICE DISRUPTIONS: MEASURES TO SAFEGUARD THE FINANCIAL SYSTEM AND PROTECT CUSTOMERS' FUNDS"
+    publisher: Bank of Ghana
+  - url: https://www.bbc.com/news/articles/ckj05e7gzq6go
+    title: "Ghana limits bank withdrawals over cyber-attack targeting financial system"
+    publisher: BBC Africa
+  - url: https://www.investing.com/news/world-news/bank-of-ghana-says-ai-bank-cyberattacks-largely-contained-bloomberg-reports-5058837
+    title: "Bank of Ghana says AI bank cyberattacks largely contained, Bloomberg reports"
+    publisher: Investing.com
+  - url: https://www.isd.gov.gh/president-mahama-directs-communications-minister-to-form-task-force-over-cyber-attacks-on-financial-institutions/
+    title: "President Mahama directs Communications Minister to form task force over cyber attacks on Financial Institutions"
+    publisher: Information Services Department, Ghana
+  - url: https://3news.com/news/sam-george-knows-who-behind-bank-cyberattacks
+    title: "Sam George says Ghana knows who is behind the bank cyberattacks"
+    publisher: 3News Ghana
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Ghanaian authorities and the Bank of Ghana assert the attacks were 'agent swarm' attacks involving multiple artificial intelligence agents. The Bank of Ghana (press release, 29 November 2026) does not mention AI. The BBC (3 December 2026) and Bloomberg (1 December 2026) attribute the 'agent swarm' characterization to authorities. No artifacts are published, and the government says it knows who is behind the attacks but has not publicly named the actor. AI involvement is government-asserted, not independently verified."
+technique_summary: "The Bank of Ghana (press release, 29 November 2026) says recent cyber attacks targeted various sectors of the economy, including entities within the financial ecosystem, with disruptions to some banking and digital payment services. Banking apps, online banking, account-to-wallet, interbank transfers and mobile money were disrupted for several days from late in the week of 23 November through the weekend. The Bank says there is nothing to suggest customers' deposits have been compromised. It imposed temporary daily limits on mobile money wallets and bank accounts, daily and monthly limits on mobile money agents, and directed banks to extend hours to serve customers above the revised limits. It directed banks to implement smart fraud-monitoring tools to detect and block suspicious transactions and to communicate promptly with customers on affected services and expected restoration times. The Bank noted that some institutions attributed interruptions to system maintenance and others to technical issues. BBC Africa (Accra correspondent Thomas Naadi) says the authorities believe the incident was caused by 'agent swarm' cyber-attacks, a type of digital attack involving multiple artificial intelligence agents. Bloomberg (1 December 2026, via Investing.com) quotes Ismail Adam, the Bank of Ghana's head of banking supervision, as saying the attacks are largely contained and that the Financial Industry Command Security Operations Centre rapidly flagged suspicious network activity. Bloomberg says the attacks involved 'agent swarm' attacks utilizing multiple artificial intelligence agents. President Mahama directed Communications Minister Samuel Nartey George on 30 November 2026 to form a task force chaired by the Cyber Security Authority, with a preliminary report due in 7 days. The task force includes the Bank of Ghana, GhIPSS, MTN MoMo, Telecel Cash, AT Money, the Financial Intelligence Centre, the National Communications Authority, the Bureau of National Intelligence, National Signals Bureau, police CID, Ghana Association of Banks, and the Digital Chamber of Ghana. Minister George told Parliament on 1 December 2026 that the state knows who is behind the attacks, how, when and where each happened, and offered to brief a closed or select committee in camera. The government launched Operation Unified Shield. No victim count, actor name, IOCs, or technical artifacts are published. The pattern sits alongside NEXCOL (Canada, Global Affairs Canada, Nov 2026) and DWP (UK, PM Andy Burnham, Nov 2026) as government-asserted AI-enabled intrusions with no public technical evidence."
+initial_access: "Not named. The Bank of Ghana says cyber attacks targeted entities within the financial ecosystem. No initial access vector, vulnerability, or compromise mechanism is described."
+ai_tooling_and_models:
+  - '"Agent swarm" attacks involving multiple artificial intelligence agents (BBC, Bloomberg, government sources; no specific framework, model, or tool named)'
+other_tooling:
+  - "Financial Industry Command Security Operations Centre (Bank of Ghana)"
+  - "Smart fraud-monitoring tools (directed by Bank of Ghana)"
+victims_and_sectors: "Ghana banking sector. Banking apps, online banking, account-to-wallet, instant interbank transfer, mobile money wallets, and mobile money agents were affected. No organization is named. The Bank of Ghana says deposits were not compromised."
+regions:
+  - Africa
+region_notes: "Ghana only. The Bank of Ghana, Cyber Security Authority, and President Mahama are Ghanaian authorities. No cross-border victims are named."
+attribution_or_cluster: "Unnamed actor. Minister George told Parliament on 1 December 2026 that the state knows who is behind the attacks but said the details are too sensitive to disclose in public. He offered to brief a closed committee. No actor name, country, or motivation is published."
+scale_and_metrics: "Several days of disruption from late in the week of 23 November through the weekend (29 November 2026 press release). Banking apps, online banking, account-to-wallet, interbank transfers and mobile money affected. The Bank of Ghana imposed temporary daily limits on wallets and accounts, and daily and monthly limits on mobile money agents. Banks extended hours. No victim count, transaction count, or financial loss is published. The attacks are described as largely contained on 1 December 2026."
+prevention_angle: "Implement smart fraud-monitoring tools to detect and block suspicious transactions. Alert on anomalous network activity across financial infrastructure. Do not disclose PINs, passwords, or OTPs. Be cautious of unsolicited calls, messages, emails, or links. Transact only through official channels. Report suspicious activity immediately to the bank or mobile money provider. Organizations in sectors where government-asserted 'agent swarm' or AI-enabled attacks are reported without public artifacts should harden against high-rate automated exploitation, credential attacks, and application-layer abuse, using the same controls effective against traditional automated threats."
+related_magicsword_projects: []
+source_notes: "The 29 November 2026 press release from the Bank of Ghana describes the cyber attacks, the service disruptions, the temporary limits, the extended banking hours, the smart fraud-monitoring tools directive, the communication directive, the system-maintenance and technical-issues claims, and the assurance that deposits were not compromised. The Bank's press release does not mention AI or 'agent swarm' attacks. The BBC (3 December 2026) and Bloomberg (1 December 2026, via Investing.com) attribute the 'agent swarm' characterization to authorities. Bloomberg quotes Ismail Adam (head of banking supervision) on the largely-contained status and the Financial Industry Command Security Operations Centre flagging suspicious activity. The ISD press release (30 November 2026) describes President Mahama's directive to the Minister, the task force membership, the 7-day preliminary report requirement, and the task force mandate. 3News Ghana (1 December 2026) quotes Minister George telling Parliament the state knows who is behind the attacks and offering an in-camera briefing, and describes the meeting on Tuesday morning, Operation Unified Shield, and the 0800 419 419 hotline. Bloomberg (via Investing.com) cites Check Point data on a 48% year-over-year increase in weekly cyberattacks in September 2026 (2,803 average); that is global context, not Ghana-specific. No IOCs, hashes, domains, or IPs are published. LOLBAS has no result for 'agent swarm'. The pattern sits alongside NEXCOL (gac-nexcol-ai-enabled-breach-2026-11) and DWP (uk-dwp-ai-enabled-cyberattack-2026-11) as government-asserted AI-enabled intrusions with no public technical evidence; the note in source_notes says so."
+last_reviewed: "2026-12-03"
+confidence: medium
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Ghanaian authorities and the Bank of Ghana assert the attacks were 'agent swarm' attacks involving multiple artificial intelligence agents, though no technical artifacts are published and AI involvement is not independently verified."
+    source_urls:
+      - https://www.bbc.com/news/articles/ckj05e7gzq6go
+      - https://www.investing.com/news/world-news/bank-of-ghana-says-ai-bank-cyberattacks-largely-contained-bloomberg-reports-5058837
+attack_flow:
+  nodes:
+    - id: initial
+      title: Cyber attacks target financial ecosystem
+      description: "Cyber attacks targeted entities within Ghana's financial ecosystem, disrupting banking apps, online banking, account-to-wallet, interbank transfers and mobile money for several days from late in the week of 23 November through 29 November 2026."
+      kind: access
+      source_urls: &bog
+        - https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf
+        - https://www.bbc.com/news/articles/ckj05e7gzq6go
+    - id: disrupt
+      title: Banking and mobile money services disrupted
+      description: "Banking apps, online banking, account-to-wallet, instant interbank transfer and mobile money were disrupted. Customers could not access accounts. The Bank of Ghana says deposits were not compromised."
+      kind: impact
+      source_urls: *bog
+    - id: respond
+      title: Temporary limits and task force
+      description: "The Bank of Ghana imposed temporary daily limits on wallets and accounts, and daily and monthly limits on mobile money agents. Banks extended hours. President Mahama directed a task force chaired by the Cyber Security Authority with a 7-day preliminary report due."
+      kind: execution
+      source_urls:
+        - https://www.bog.gov.gh/wp-content/uploads/2026/11/PRESS-RELEASE-RECENT-CYBER-ATTACKS-AND-SERVICE-DISRUPTIONS-MEASURES-TO-SAFEGUARD-THE-FINANCIAL-SYSTEM-AND-PROTECT-CUSTOMERS-FUNDS-29112026-1.pdf
+        - https://www.isd.gov.gh/president-mahama-directs-communications-minister-to-form-task-force-over-cyber-attacks-on-financial-institutions/
+  edges:
+    - source: initial
+      target: disrupt
+    - source: disrupt
+      target: respond
+category: adversary-use-of-ai
+attribution:
+  actor_name: "Unnamed actor known to Ghanaian authorities"
+  country: Unknown
+  motivation: unknown
+  attributed_by: Ghanaian government (Minister George, Cyber Security Authority, Bank of Ghana)
+  confidence: low
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Web Server Discovery or Fuzzing Activity
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/reconnaissance_web_server_discovery_or_fuzzing_activity.toml
+    notes: "Web server access logs (nginx, Apache, Tomcat, IIS, Traefik). A high volume of GET requests from one source that return 404 or 403. Ghana published no request logs. This is a standing control for high-rate automated probing of banking and payment apps, not a match to a published indicator."
+  - name: SQL Injection Strings In URI
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/web/webserver_generic/web_sql_injection_in_access_logs.yml
+    notes: "Web access logs. SQL injection strings in GET requests. The Bank of Ghana did not name SQL injection. The rule is included as a generic automated-exploitation control for internet-facing banking apps."
+  - name: No host or network artifact
+    format: guidance
+    notes: "A security-detections-mcp search on 3 December 2026 found no Splunk rule that maps to an unpublished banking-app outage. No sample, IP, domain or vulnerability was published, so no IOC rule can be written. Keep the Bank of Ghana controls: fraud monitoring that blocks anomalous transfers, rate limits, and refusal of unsolicited PIN, password or OTP requests."
+timeline:
+  first_seen: "2026-11-23"
+  last_updated: "2026-12-03"
+  updates:
+    - date: "2026-11-23"
+      source: Bank of Ghana
+      summary: "Disruptions to banking apps, online banking, account-to-wallet, interbank transfers and mobile money begin late in the week."
+    - date: "2026-11-29"
+      source: Bank of Ghana
+      summary: "The Bank of Ghana publishes a press release describing the cyber attacks, the service disruptions, and the temporary limits. The release does not mention AI or 'agent swarm' attacks."
+    - date: "2026-11-30"
+      source: Information Services Department
+      summary: "President Mahama directs the Communications Minister to form a task force chaired by the Cyber Security Authority, with a preliminary report due in 7 days."
+    - date: "2026-12-01"
+      source: Bloomberg
+      summary: "Bloomberg quotes Ismail Adam (Bank of Ghana) saying the attacks are largely contained and that the Financial Industry Command Security Operations Centre flagged suspicious activity. Bloomberg says the attacks involved 'agent swarm' attacks utilizing multiple AI agents."
+    - date: "2026-12-01"
+      source: 3News Ghana
+      summary: "Minister George tells Parliament the state knows who is behind the attacks and offers an in-camera briefing. The government launches Operation Unified Shield."
+    - date: "2026-12-03"
+      source: BBC Africa
+      summary: "BBC reports the authorities believe the incident was caused by 'agent swarm' cyber-attacks involving multiple artificial intelligence agents."
+linked_tools: []

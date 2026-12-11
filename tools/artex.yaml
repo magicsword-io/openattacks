@@ -43,6 +43,7 @@ sources:
     publisher: Wiz Research
 linked_attacks:
   - amazon-artex-madpot-campaigns-2026-11
+  - artex-target-side-prompt-injection-rce-2026-11
   - barracuda-artex-cloud-key-intrusion-2026-11
   - cert-in-crafty-falcon-bfsi-2026-11
   - chainstack-intruder-reached-production-user-password-2026-11
@@ -53,6 +54,7 @@ linked_attacks:
   - dfir-report-artex-fintech-open-directory-2026-11
   - dragos-ai-inference-canaries-provider-breaches-2026-11
   - gtig-mandiant-unc7228-other-crews-run-2026-10
+  - infrawatch-autonomy-autonomous-intrusions-2026-11
   - jfrog-artex-hugging-face-self-leaking-models-2026-11
   - kimjen-krrk-artex-korean-universities-2026-11
   - microsoft-artex-github-secrets-keyvault-2026-11

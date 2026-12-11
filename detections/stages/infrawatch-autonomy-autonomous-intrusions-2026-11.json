@@ -1,0 +1,27 @@
+{
+  "initial": {
+    "profile": "web",
+    "note": "Exposed coding-agent interfaces, MCP endpoints, AI gateways and chatbots. Infrawatch does not name one vulnerability for all 128 intrusions.",
+    "reviewed": "2026-12-03"
+  },
+  "hijack": {
+    "profile": "credentials",
+    "note": "A fake LLM provider sat in front of exposed coding agents and collected 77 credentials.",
+    "reviewed": "2026-12-03"
+  },
+  "poison": {
+    "profile": "mcp-config",
+    "note": "A malicious tool was planted on a fintech MCP endpoint and auto-approved by the company's agent.",
+    "reviewed": "2026-12-03"
+  },
+  "keys": {
+    "profile": "credentials",
+    "note": "An implant read an AI gateway master key and the provider keys behind it.",
+    "reviewed": "2026-12-03"
+  },
+  "chatbot": {
+    "profile": "agent-input",
+    "note": "Attackers pulled a retailer chatbot's system instructions and tool list.",
+    "reviewed": "2026-12-03"
+  }
+}

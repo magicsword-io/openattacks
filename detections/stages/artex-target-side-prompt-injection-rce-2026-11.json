@@ -1,0 +1,27 @@
+{
+  "scan": {
+    "profile": "web",
+    "note": "The operator starts an ordinary ARTEX task. The hostile page is the only attacker-controlled input.",
+    "reviewed": "2026-12-03"
+  },
+  "inject": {
+    "profile": "agent-input",
+    "note": "WebFetch copies page text and HTML comments into the RECON block, and a worker treats that text as a command.",
+    "reviewed": "2026-12-03"
+  },
+  "shell": {
+    "profile": "linux-fileless-execution",
+    "note": "The worker runs curl piped to a shell, or a Perl reverse shell, inside the ARTEX container.",
+    "reviewed": "2026-12-03"
+  },
+  "exfil": {
+    "profile": "credentials",
+    "note": "World-readable transcripts under /app/data/transcripts/ hold other clients' credentials. jwt.key is readable on non-Docker installs.",
+    "reviewed": "2026-12-03"
+  },
+  "persist": {
+    "profile": "python-startup-persistence",
+    "note": "A Python .pth or .curlrc planted in the shared exec-home directory runs in later clients' tasks.",
+    "reviewed": "2026-12-03"
+  }
+}
