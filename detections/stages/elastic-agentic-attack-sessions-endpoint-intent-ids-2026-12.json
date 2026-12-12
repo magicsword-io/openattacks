@@ -1,0 +1,22 @@
+{
+  "sessions": {
+    "profile": "web",
+    "note": "Footholds include IIS, PHP/WordPress, SQL Server service accounts, and a database container. The initial exploit is not stated. Elastic Defend denied individual actions and the sessions continued."
+  },
+  "markers": {
+    "profile": "unassessed",
+    "note": "Intent IDs and echo banners such as ===CGROUP=== are parser markers. No public Sigma, Splunk, or Elastic rule file encodes those strings. Elastic's ES|QL rule is in the article, not in the public detection-rules repository."
+  },
+  "hives": {
+    "profile": "windows-credential-dump",
+    "note": "reg save of SAM, SECURITY, and SYSTEM into an intent directory, repeated on a second host via WMI, then rundll32 comsvcs.dll MiniDump."
+  },
+  "dcsync": {
+    "profile": "windows-dcsync",
+    "note": "DCSync of krbtgt using DSInternals loaded from the intent directory, with LogonUser type 9 impersonation. The requesting account name is not published."
+  },
+  "staging": {
+    "profile": "windows-shell",
+    "note": "schtasks /create, certutil -decode, a chunked Base64 plus gzip plus iex launcher, findstr for cpassword, and curl.exe. php-fpm reading wp-config.php is a Linux web-worker read and is not this Windows shell profile."
+  }
+}
