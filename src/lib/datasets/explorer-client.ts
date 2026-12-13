@@ -1347,18 +1347,18 @@ function showExport() {
   const maximum = numeric(latest.capabilities.exportMaxRows);
   exportLimit.textContent =
     latest.total === null
-      ? "This search matches too many events to count. Each download is limited to the first " +
+      ? "This search matches too many events to count. A download is a sample of the first " +
         countFormat.format(maximum) +
         " events."
       : total > maximum
         ? "This search matches " +
           countFormat.format(total) +
-          " events. A download includes only the first " +
+          " events. A download is a sample of the first " +
           countFormat.format(maximum) +
-          ". Narrow your query for a complete download."
+          "."
         : "This search matches " +
           countFormat.format(total) +
-          " events. Each download is limited to " +
+          " events. Downloads are samples of up to " +
           countFormat.format(maximum) +
           " events.";
   exportStatus.textContent = "";
@@ -1402,8 +1402,8 @@ async function downloadExport(format: "csv" | "jsonl") {
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
     const count = numeric(response.headers.get("X-Dataset-Row-Count"));
-    const more = response.headers.get("X-Dataset-Next-Cursor")
-      ? " More events match; narrow the search or page through the API for the rest."
+    const more = response.headers.get("X-Dataset-Truncated")
+      ? " More events match; this file is a sample."
       : "";
     exportStatus.textContent =
       (count

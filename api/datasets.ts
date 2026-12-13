@@ -4,6 +4,7 @@
 // (astro.config.mjs). Pages stay static; only these JSON and download
 // responses are dynamic.
 import {
+  datasetLicense,
   getDataset,
   type DatasetConfig,
 } from "../src/lib/datasets/registry.ts";
@@ -13,6 +14,7 @@ import {
   EXPORT_MAX_ROWS,
   exportSearchInput,
   versionedSearchInput,
+  withLicenseHeaders,
 } from "../src/lib/datasets/export.ts";
 import {
   inspectorEventId,
@@ -48,7 +50,7 @@ const privateNoStore: HeaderSet = {
 };
 
 // Per function instance, like the middleware this replaces. A search holds up
-// to two database connections, and an export reads up to 5,000 rows.
+// to two database connections, and an export reads a sample of up to 500 rows.
 const concurrency = { queries: 6, exports: 1 } as const;
 let activeQueries = 0;
 let activeExports = 0;
@@ -110,6 +112,7 @@ const endpoints: Record<string, Handler> = {
       return json(
         {
           ...result,
+          license: datasetLicense(dataset),
           capabilities: {
             export: datasetConfigured(dataset),
             exportMaxRows: EXPORT_MAX_ROWS,
@@ -149,7 +152,7 @@ const endpoints: Record<string, Handler> = {
     }
   },
 
-  // CSV or JSONL download of up to 5,000 rows of the current view.
+  // CSV or JSONL sample of up to 500 rows of the current view. No cursor.
   async export(dataset, url, signal) {
     try {
       const { args, format } = exportSearchInput(url, dataset.defaultWindow);
@@ -179,7 +182,7 @@ const endpoints: Record<string, Handler> = {
         signal,
       );
       return result
-        ? json(result, 200, headers)
+        ? json({ ...result, license: datasetLicense(dataset) }, 200, headers)
         : json({ error: "Event not found." }, 404, headers);
     } catch (error) {
       return failure(
@@ -277,7 +280,10 @@ export async function GET(request: Request): Promise<Response> {
     input.searchParams.delete("route");
     input.searchParams.delete("path");
     return secure(
-      await endpoints[route.endpoint]!(dataset, input, request.signal),
+      withLicenseHeaders(
+        await endpoints[route.endpoint]!(dataset, input, request.signal),
+        dataset,
+      ),
     );
   } finally {
     activeQueries--;
