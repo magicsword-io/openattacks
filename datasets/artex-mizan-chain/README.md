@@ -78,7 +78,7 @@ Base URL: `https://openattacks.ai/api/datasets/artex-mizan-chain/`
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `search`        | What the explorer shows: a page of events, `nextCursor`, `total` and `countsAvailable`, a histogram, facets, the window and `capabilities` |
 | `events`        | A page of events in the versioned format (`schemaVersion: 2`) with `nextCursor`                                                            |
-| `export`        | The same events as CSV or JSONL, up to 5,000 rows per request                                                                              |
+| `export`        | A sample of the same events as CSV or JSONL, up to 500 rows. Exports do not page.                                                          |
 | `event?id=<id>` | One record: its index row, the parsed fields and the full stored document                                                                  |
 | `status`        | `{ "backend": "supabase", "connection": …, "search": … }`                                                                                  |
 | `opening-move`  | The cited opening-move brief. It is editorial, publisher-reported context, not telemetry.                                                  |
@@ -89,13 +89,15 @@ Base URL: `https://openattacks.ai/api/datasets/artex-mizan-chain/`
 | -------------- | -------------------------------------------------------------------------------------- |
 | `q`            | Query, as above. Empty matches everything in the window.                               |
 | `from`, `to`   | ISO 8601 times with a timezone. The default is the incident window.                    |
-| `limit`        | Rows per page, 1 to 100, default 50. For `export`, 1 to 5,000, default 5,000.          |
-| `cursor`       | The `nextCursor` from the previous page                                                |
+| `limit`        | Rows per page, 1 to 100, default 50. For `export`, 1 to 500, default 500.              |
+| `cursor`       | `search` and `events` only: the `nextCursor` from the previous page                    |
 | `catalog`      | `lolbas`, `gtfobins` or `lolrmm`: only events whose executable name is in that catalog |
 | `process_name` | Exact process name, case-insensitive, combined with `q`                                |
 | `format`       | `export` only: `csv` or `jsonl` (required)                                             |
 
-`events` and `export` reject unknown or repeated parameters. An export downloads as `artex-mizan-chain-events.csv` or `.jsonl`, with `X-Dataset-Row-Count`, `X-Dataset-From`, `X-Dataset-To` and `X-Dataset-Revision` headers. It adds `X-Dataset-Next-Cursor` when more rows are available; pass its value as `cursor` for the next request. CSV cells that start with `=`, `+`, `-` or `@` get a `Text: ` prefix so spreadsheets do not run them as formulas. JSONL keeps the exact text.
+`events` and `export` reject unknown or repeated parameters. An export is a sample, not a bulk download: it takes no `cursor` and returns the first 500 matching rows at most. It downloads as `artex-mizan-chain-events.csv` or `.jsonl`, with `X-Dataset-Row-Count`, `X-Dataset-From`, `X-Dataset-To` and `X-Dataset-Revision` headers, and `X-Dataset-Truncated: true` when more rows match. For commercial use or the full dataset, contact the publisher.
+
+Every response names its license. `search`, `events` and `event` carry a `license` object (`name`, `url`, `terms`, `attribution`, `notice`). Every CSV and JSONL row has a `license` column with the full notice: "ARTEX vs Mizan Chain (AIR-DS-2026-001) by Renzon Cruz, licensed CC BY-NC 4.0. Non-commercial use only. https://creativecommons.org/licenses/by-nc/4.0/". Every response also sends `Link: <https://creativecommons.org/licenses/by-nc/4.0/>; rel="license"` and `X-Dataset-License` with the same notice. CSV cells that start with `=`, `+`, `-` or `@` get a `Text: ` prefix so spreadsheets do not run them as formulas. JSONL keeps the exact text.
 
 ```text
 GET /api/datasets/artex-mizan-chain/search?q=exists:command

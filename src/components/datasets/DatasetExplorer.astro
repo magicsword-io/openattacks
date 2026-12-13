@@ -3,7 +3,10 @@
 // api/datasets/<id>/ and renders every event value with DOM text APIs.
 import Icon from "../Icon.astro";
 import { href } from "../../lib/catalog";
-import type { DatasetConfig } from "../../lib/datasets/registry";
+import {
+  datasetLicense,
+  type DatasetConfig,
+} from "../../lib/datasets/registry";
 import { starterQueries } from "../../lib/datasets/starter-queries";
 
 interface Props {
@@ -12,6 +15,7 @@ interface Props {
 const { dataset } = Astro.props;
 const starters = starterQueries(dataset.id);
 const caseNotes = href(`datasets/${dataset.id}/case/`);
+const license = datasetLicense(dataset);
 
 const searchFilters = [
   ["family", "Log family", "All log families"],
@@ -410,7 +414,7 @@ const stackFields = [
   <dialog class="ds-dialog" id="export-dialog" aria-labelledby="export-title">
     <div class="ds-dialog-header">
       <div>
-        <p class="eyebrow">FILTERED EXPORT</p>
+        <p class="eyebrow">SAMPLE EXPORT</p>
         <h2 id="export-title">Export these results</h2>
       </div>
       <form method="dialog">
@@ -424,6 +428,12 @@ const stackFields = [
         The export uses your query, UTC window and catalog filter. Each row
         carries the indexed fields shown in the results, including command lines
         and messages, with its source and provenance.
+      </p>
+      <p id="export-license">
+        {license.attribution}, licensed{" "}
+        <a href={license.url} rel="license noopener noreferrer" target="_blank"
+          >{license.name}</a
+        >. {license.terms}. Every row carries this notice.
       </p>
       <p id="export-limit" class="ds-notice"></p>
       <p id="export-status" class="ds-action-note" role="status"></p>

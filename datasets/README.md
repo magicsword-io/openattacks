@@ -73,7 +73,8 @@ ARTEX_TEST_POSTGRES=1 node --test tests/datasets/query-postgres.test.ts   # comp
 Each dataset keeps its publisher's license. The Apache 2.0 license on OpenAttacks covers the site code, not the telemetry.
 
 - Credit the publisher by name on the dataset's pages, in its registry entry and in its README, with links to the original release and write-up.
-- State the license wherever the data is offered, including the API documentation. Responses from the API and exports carry the same terms as the source.
+- State the license wherever the data is offered, including the API documentation. Set `license.terms` in the registry: every API response body and every exported row carries the credit and terms (`datasetLicense()` in `registry.ts`), not only the README.
+- Exports are samples of at most 500 rows with no cursor. Do not add a bulk download: publishers may license commercial use of the full dataset separately.
 - Follow the license's conditions. Case study 01 is CC BY-NC 4.0: attribution required, non-commercial use only.
 - Say what OpenAttacks changed. The site normalizes fields for search and shows each original record unchanged in the inspector.
 - Publish only data the publisher released for public use. If the terms are unclear, ask the publisher before indexing.

@@ -7,9 +7,13 @@ import {
   exportSearchInput,
   EXPORT_MAX_ROWS,
   versionedSearchInput,
+  withLicenseHeaders,
 } from "../../src/lib/datasets/export.ts";
 import { InputError } from "../../src/lib/datasets/query.ts";
-import { featuredDataset as dataset } from "../../src/lib/datasets/registry.ts";
+import {
+  datasetLicense,
+  featuredDataset as dataset,
+} from "../../src/lib/datasets/registry.ts";
 
 const window = {
   from: "2026-12-06T18:42:00.000Z",
@@ -83,10 +87,10 @@ function apiUrl(values: Record<string, string>) {
   );
 }
 
-test("V1 page and export limits are separate and preserve live filters and cursor", () => {
-  const params = { q: 'process="CuRl"', ...window, cursor };
+test("V1 page and export limits are separate and preserve live filters", () => {
+  const params = { q: 'process="CuRl"', ...window };
   const visible = versionedSearchInput(
-    apiUrl({ ...params, limit: "100" }),
+    apiUrl({ ...params, cursor, limit: "100" }),
     defaults,
   );
   const { args, format } = exportSearchInput(
@@ -94,9 +98,11 @@ test("V1 page and export limits are separate and preserve live filters and curso
     defaults,
   );
   assert.equal(visible.limit, 100);
+  assert.ok(visible.anchor);
+  assert.equal(EXPORT_MAX_ROWS, 500);
   assert.equal(args.limit, EXPORT_MAX_ROWS);
   assert.equal(format, "jsonl");
-  assert.deepEqual({ ...visible, limit: args.limit }, args);
+  assert.deepEqual({ ...visible, anchor: undefined, limit: args.limit }, args);
   assert.equal(
     exportSearchInput(apiUrl({ format: "csv", limit: "1" }), defaults).args
       .limit,
@@ -108,11 +114,14 @@ test("V1 page and export limits are separate and preserve live filters and curso
   );
   for (const invalid of [
     { format: "html" },
-    { format: "csv", limit: "5001" },
+    { format: "csv", limit: "501" },
+    { format: "csv", limit: "5000" },
     { format: "csv", limit: "1e3" },
     { format: "csv", limit: "0" },
     { format: "csv", process: "curl" },
     { format: "csv", cursor: "invalid" },
+    // Exports are samples: a valid cursor is refused too, so they cannot page.
+    { format: "csv", cursor },
   ] as Record<string, string>[]) {
     assert.throws(
       () => exportSearchInput(apiUrl(invalid), defaults),
@@ -163,7 +172,7 @@ test("process_name intersects the DSL as a separate typed filter", () => {
   );
 });
 
-test("V1 JSON and JSONL share a fixed metadata projection with cursor and provenance", async () => {
+test("V1 JSON and JSONL share a fixed metadata projection with provenance and license", async () => {
   const page = { events: [fixture], nextCursor: cursor };
   const visible = pageResponse(page);
   const exported = exportResponse(page, "jsonl");
@@ -194,9 +203,14 @@ test("V1 JSON and JSONL share a fixed metadata projection with cursor and proven
       matchedField: "process",
     },
   ]);
-  assert.deepEqual(JSON.parse(rawFile), record);
+  const license = datasetLicense(dataset);
+  assert.deepEqual(data.license, license);
+  assert.deepEqual(JSON.parse(rawFile), { ...record, license: license.notice });
   assert.equal(data.datasetRevision, dataset.revision);
-  assert.equal(exported.headers.get("X-Dataset-Next-Cursor"), cursor);
+  // A truncated sample says so but never hands out a cursor to the next page.
+  assert.equal(exported.headers.get("X-Dataset-Truncated"), "true");
+  assert.equal(exported.headers.get("X-Dataset-Next-Cursor"), null);
+  assert.doesNotMatch(rawFile, new RegExp(cursor));
   assert.equal(exported.headers.get("X-Dataset-Row-Count"), "1");
   assert.equal(exported.headers.get("X-Dataset-From"), window.from);
   assert.equal(exported.headers.get("X-Dataset-To"), window.to);
@@ -209,7 +223,7 @@ test("V1 JSON and JSONL share a fixed metadata projection with cursor and proven
     'attachment; filename="artex-mizan-chain-events.jsonl"',
   );
   assert.equal(exported.headers.get("Cache-Control"), "private, no-store");
-  // Cross-origin API clients (vercel.json allows any origin) can read the cursor.
+  // Cross-origin API clients (vercel.json allows any origin) can read these.
   assert.deepEqual(
     exported.headers.get("Access-Control-Expose-Headers")!.split(", "),
     Object.values(EXPORT_HEADERS),
@@ -259,7 +273,7 @@ test("CSV quotes separators and neutralizes formula-like input without altering 
       nextCursor: null,
     };
     const csv = exportResponse(page, "csv");
-    assert.equal(csv.headers.get("X-Dataset-Next-Cursor"), null);
+    assert.equal(csv.headers.get("X-Dataset-Truncated"), null);
     assert.match(csv.headers.get("Content-Type")!, /^text\/csv/);
     assert.ok((await csv.text()).includes(`"Text: ${label}"`));
     assert.equal(
@@ -280,4 +294,35 @@ test("empty export remains machine-readable with an exact row count", async () =
   assert.equal(csv.headers.get("X-Dataset-Row-Count"), "0");
   assert.equal((await csv.text()).split("\r\n").length, 2);
   assert.equal(await exportResponse(page, "jsonl").text(), "");
+});
+
+test("every exported row and response names the credit and non-commercial terms", async () => {
+  const license = datasetLicense(dataset);
+  assert.equal(
+    license.notice,
+    "ARTEX vs Mizan Chain (AIR-DS-2026-001) by Renzon Cruz, licensed CC BY-NC 4.0. Non-commercial use only. https://creativecommons.org/licenses/by-nc/4.0/",
+  );
+  const page = {
+    events: [fixture, { ...fixture, id: "3-1186" }],
+    nextCursor: null,
+  };
+  const [header, ...rows] = (await exportResponse(page, "csv").text())
+    .trimEnd()
+    .split("\r\n");
+  assert.ok(header!.endsWith(",license"));
+  assert.equal(rows.length, 2);
+  for (const row of rows) assert.ok(row.endsWith(`,"${license.notice}"`));
+  for (const line of (await exportResponse(page, "jsonl").text())
+    .trimEnd()
+    .split("\n"))
+    assert.equal(JSON.parse(line).license, license.notice);
+
+  const response = withLicenseHeaders(exportResponse(page, "csv"), dataset);
+  assert.equal(response.headers.get("Link"), `<${license.url}>; rel="license"`);
+  assert.equal(response.headers.get("X-Dataset-License"), license.notice);
+  const exposed = response.headers
+    .get("Access-Control-Expose-Headers")!
+    .split(", ");
+  assert.ok(exposed.includes("X-Dataset-Row-Count"));
+  assert.ok(exposed.includes("Link") && exposed.includes("X-Dataset-License"));
 });

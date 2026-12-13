@@ -165,8 +165,25 @@ test("without database secrets the API reports not-configured", async () => {
   assert.equal((await call(base + "export?format=html")).status, 400);
   assert.equal((await call(base + "event?id=raw")).status, 400);
   assert.equal((await call(base + "events?limit=500")).status, 400);
+  // Exports are samples: no paging and no bulk page size.
+  const paged = await call(base + "export?format=csv&cursor=abc");
+  assert.equal(paged.status, 400);
+  assert.match((await paged.json()).error, /samples and do not page/);
+  assert.equal((await call(base + "export?format=csv&limit=5000")).status, 400);
   // Case notes need no database.
-  assert.equal((await call(base + "opening-move")).status, 200);
+  const notes = await call(base + "opening-move");
+  assert.equal(notes.status, 200);
+  // Every dataset response, even an error, names the license.
+  for (const response of [notes, status, paged]) {
+    assert.equal(
+      response.headers.get("Link"),
+      `<${dataset.license.url}>; rel="license"`,
+    );
+    assert.match(
+      response.headers.get("X-Dataset-License")!,
+      /CC BY-NC 4\.0\. Non-commercial use only\./,
+    );
+  }
 });
 
 test("each instance runs at most 6 queries and 1 export at once", async () => {
