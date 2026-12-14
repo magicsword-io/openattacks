@@ -1,0 +1,6 @@
+{
+  "title": "SOCRadar: Strix and Cairn agents steal cards from payment processors",
+  "summary": "A one-line prompt sent Strix after 26 payment providers, and Cairn intents decrypted and exported card tables. SOCRadar counts 737,793 valid card numbers.",
+  "environments": ["web", "cloud", "agents"],
+  "evidence": "campaign"
+}

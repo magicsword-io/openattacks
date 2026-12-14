@@ -1,0 +1,6 @@
+{
+  "title": "Malicious Chrome extensions steal ChatGPT and DeepSeek chats",
+  "summary": "Chrome extensions posing as AITOPIA stole ChatGPT and DeepSeek conversations and browsing URLs. The related cluster reportedly affected over 900,000 users.",
+  "environments": ["browser"],
+  "evidence": "campaign"
+}

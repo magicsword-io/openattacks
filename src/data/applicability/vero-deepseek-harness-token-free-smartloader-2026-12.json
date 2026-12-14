@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-07",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "loader",
+  "action": "Install DeepSeek Harness only from the legitimate repository and treat a ZIP that starts util.exe or zen.exe as a loader.",
+  "rules": [
+    {
+      "tools": ["deepseek"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "The fake repositories copy the legitimate DeepSeek Harness client. The malware does not call the model.",
+      "conditions": [
+        "The user must download the fake ZIP and run Application.cmd."
+      ],
+      "source_urls": [
+        "https://www.vero.security/blog/token-free-deepseek-harness-malware-loader"
+      ]
+    }
+  ]
+}

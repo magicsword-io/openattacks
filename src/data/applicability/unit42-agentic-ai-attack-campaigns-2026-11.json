@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-11-25",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The agents and the CyberStrikeAI instance are attacker-side. Unit 42 does not name a victim AI product. Initial access was a web shell on a vulnerable web application.",
+  "rules": []
+}

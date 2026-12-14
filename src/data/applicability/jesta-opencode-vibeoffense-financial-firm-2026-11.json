@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-11-25",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "OpenCode ran on the operator's Mac. The victim side is a public web API, and the key the agent tested was a Jesta plant.",
+  "rules": []
+}

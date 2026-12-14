@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-11-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "NCSC confirms attacker-side AI agents and does not name the product used in the Swiss cases. ARTEX and CyberStrikeAI are mentioned only as examples of internet-accessible agents. Victims are unnamed organisations and critical infrastructure, not a stack-tool selection.",
+  "rules": []
+}

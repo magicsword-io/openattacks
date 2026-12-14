@@ -26,13 +26,4 @@ sources:
   - url: https://hunt.io/blog/papercut-attacker-ai-toolkit-exploit-code-second-rce
     title: "Inside a PaperCut Attacker's AI Toolkit"
     publisher: Hunt.io
-linked_attacks:
-  - cert-in-crafty-falcon-bfsi-2026-11
-  - gtig-mandiant-unc7228-other-crews-run-2026-10
-  - infrawatch-autonomy-autonomous-intrusions-2026-11
-  - keyhunter-llm-key-theft-2026-11
-  - csirt-italia-ai-agent-compromise-campaigns-2026-11
-  - greynoise-papercut-ai-campaign-2026-09
-  - shadowserver-exposed-ai-attack-frameworks-honeypots-2026-11
-  - cisa-agentic-offensive-frameworks-advisory-2026-11
 linked_actors: []

@@ -1,0 +1,6 @@
+{
+  "title": "OpenAI disruption: 'Phish and Scripts' cyber cluster",
+  "summary": "Chinese-language accounts used ChatGPT for phishing and malware help and researched further automation with DeepSeek, an example of switching between models.",
+  "environments": ["provider"],
+  "evidence": "provider"
+}

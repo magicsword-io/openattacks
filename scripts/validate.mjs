@@ -1,12 +1,9 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseDocument } from "yaml";
-import {
-  actorErrors,
-  frameworkLinkErrors,
-  toolErrors,
-} from "../src/lib/schema.mjs";
+import { actorErrors, toolErrors } from "../src/lib/schema.mjs";
+import { readAnnotations } from "../src/lib/annotations.mjs";
 import { readCatalog } from "./lib/catalog.mjs";
 
 const { entries, errors } = readCatalog();
@@ -50,18 +47,25 @@ function readCollection(relativeDirectory, validate) {
     }
   }
 
-  if (!files.length) errors.push(`${relativeDirectory}/: no YAML entries found`);
+  if (!files.length)
+    errors.push(`${relativeDirectory}/: no YAML entries found`);
   return records;
 }
 
 const actors = readCollection("actors", actorErrors);
 const tools = readCollection("tools", toolErrors);
-errors.push(
-  ...frameworkLinkErrors(
-    entries.map((entry) => entry.data),
-    tools,
-  ),
-);
+
+// Per-attack annotations live in src/data/<name>/<attack-id>.json so concurrent PRs never edit the same file.
+const attackIds = new Set(entries.map((entry) => entry.data?.id));
+for (const name of ["presentation", "applicability"]) {
+  if (existsSync(new URL(`../src/data/${name}.json`, import.meta.url)))
+    errors.push(
+      `src/data/${name}.json: move each entry to src/data/${name}/<attack-id>.json and delete this file`,
+    );
+  for (const id of Object.keys(readAnnotations(name)))
+    if (!attackIds.has(id))
+      errors.push(`src/data/${name}/${id}.json: no attacks/${id}.yaml`);
+}
 
 if (errors.length) {
   console.error(

@@ -8,7 +8,4 @@ sources:
   - url: https://github.com/topics/pentest-ai
     title: AI Penetration Testing Tools
     publisher: GitHub
-linked_attacks:
-  - bossai-12-agent-attack-mesh-2026-11
-  - cisa-agentic-offensive-frameworks-advisory-2026-11
 linked_actors: []

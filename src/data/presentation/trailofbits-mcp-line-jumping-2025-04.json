@@ -1,0 +1,6 @@
+{
+  "title": "MCP line jumping: attacks before the first tool use",
+  "summary": "Research showed malicious MCP tool descriptions can inject instructions before any tool runs, enabling code execution, data theft and approval bypass.",
+  "environments": ["agents"],
+  "evidence": "research"
+}

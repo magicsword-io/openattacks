@@ -1,0 +1,20 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-11-25",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Strip HTML comments and other hidden markup written by outsiders before an issue-triage, CI, or review agent reads the raw item, and do not give that agent secrets or a shell.",
+  "rules": [
+    {
+      "tools": ["github-copilot", "claude-code", "gemini"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "target",
+      "reason": "The paper's attack examples land on project agents, including GitHub Copilot review settings, claude-code-action, and gemini-cli issues.",
+      "conditions": [
+        "An agent reads raw GitHub issue, pull request, comment, or README text, including HTML comments and other markup the rendered page hides."
+      ],
+      "source_urls": ["https://arxiv.org/abs/2611.28763"]
+    }
+  ]
+}

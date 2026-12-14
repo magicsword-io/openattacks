@@ -1,0 +1,6 @@
+{
+  "title": "Government of Canada: NEXCOL breach by actors using AI tools",
+  "summary": "Global Affairs Canada says its NEXCOL export permit system was breached by actors who appear to use AI-enabled tools, after weeks of unauthorized activity on federal networks.",
+  "environments": ["web"],
+  "evidence": "campaign"
+}

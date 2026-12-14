@@ -1,0 +1,6 @@
+{
+  "title": "APT42 uses Gemini for phishing and a 'Data Processing Agent'",
+  "summary": "Iranian APT42 used Gemini to draft phishing lures and attempted to build an agent that turns natural language into SQL queries over sensitive personal data.",
+  "environments": ["provider"],
+  "evidence": "provider"
+}

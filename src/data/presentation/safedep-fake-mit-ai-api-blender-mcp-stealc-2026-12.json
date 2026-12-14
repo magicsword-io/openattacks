@@ -1,0 +1,6 @@
+{
+  "title": "Fake MIT AI API makes coding agents run StealC",
+  "summary": "A fake MIT API for OpenCode and Codex returns a forged shell tool call that installs StealC. The same loader is in fake Blender MCP add-ons.",
+  "environments": ["windows", "agents", "development"],
+  "evidence": "campaign"
+}

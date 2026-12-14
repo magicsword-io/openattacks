@@ -5,13 +5,115 @@ on:
     types: [checks_requested]
   push:
     branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
   group: catalog-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  # Regenerate derived and mechanical files on same-repo PRs and commit them, so
+  # contributors and agents never hand-edit formatting, sort order or catalogs.
+  # Two jobs keep the PR trust boundary: `autofix` runs PR code read-only and hands
+  # over only a patch; `autofix-push` has write access and runs no PR code.
+  autofix:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run fix
+      - id: diff
+        name: Collect the patch
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git diff --stat
+          # A bot commit that still needs fixing means npm run fix is not idempotent; stop instead of looping.
+          if [ "$(git log -1 --format=%an)" = "github-actions[bot]" ]; then
+            echo "::error::npm run fix changed files again right after its own commit. Make the fix idempotent."
+            exit 1
+          fi
+          git diff --binary > autofix.patch
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - if: steps.diff.outputs.changed == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: autofix-patch
+          path: autofix.patch
+          retention-days: 1
+  autofix-push:
+    needs: autofix
+    if: needs.autofix.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Uses the built-in GITHUB_TOKEN; no secret to configure. This job runs no PR code.
+    permissions:
+      contents: write
+      actions: write
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: autofix-patch
+          path: ${{ runner.temp }}
+      - id: push
+        name: Apply the patch, push it, and start CI for the new commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PATCH: ${{ runner.temp }}/autofix.patch
+        run: |
+          echo "pushed=false" >> "$GITHUB_OUTPUT"
+          # The patch came from PR code: accept only the files npm run fix may write.
+          bad=$(git apply --numstat "$PATCH" | cut -f3 | grep -Ev '^(attacks/[^/]+\.yaml|schema\.yaml|src/data/(presentation|applicability)/[^/]+\.json|src/data/tool-projects\.json|detections/catalog\.json|simulations/catalog\.json)$' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Refusing autofix patch that touches: $bad"
+            exit 1
+          fi
+          git apply --index "$PATCH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "chore: npm run fix (format, sort tool registry, regenerate catalogs)"
+          # The helper reads the token from the environment, keeping it out of argv.
+          # The lease refuses the push if the branch moved since the triggering commit.
+          git -c credential.helper= \
+            -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f' \
+            push --force-with-lease="refs/heads/$BRANCH:$HEAD_SHA" \
+            "https://github.com/$GITHUB_REPOSITORY.git" "HEAD:refs/heads/$BRANCH"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          # GITHUB_TOKEN pushes start no workflows, so start every PR workflow for the new commit.
+          for workflow in ci.yml simulation-labs.yml attack-detections.yml; do
+            gh workflow run "$workflow" --ref "$BRANCH"
+          done
+          echo "::notice::Committed npm run fix output and started CI for the new commit."
   validate:
+    needs: [autofix, autofix-push]
+    # Skip when autofix pushed a new commit: autofix-push starts CI for that commit.
+    if: ${{ !cancelled() && needs.autofix-push.outputs.pushed != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -62,8 +164,29 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "$GITHUB_REF_NAME" != "main" ]; then
+            git fetch --quiet origin main
+            BASE_SHA=$(git merge-base origin/main HEAD)
+          fi
           if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
             npm run check:links -- --base "$BASE_SHA"
           else
             npm run check:links -- --all
           fi
+  # Dispatched runs (after a bot commit) do not show on the PR page, so publish the
+  # result as a commit status, which does.
+  report-dispatch:
+    if: always() && github.event_name == 'workflow_dispatch'
+    needs: [validate, source-links]
+    runs-on: ubuntu-latest
+    permissions:
+      statuses: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ contains(needs.*.result, 'failure') && 'failure' || (contains(needs.*.result, 'cancelled') && 'error' || 'success') }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$RESULT" -f context="$GITHUB_WORKFLOW (bot commit)" \
+            -f description="Dispatched run: $RESULT" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >/dev/null

@@ -1,0 +1,6 @@
+{
+  "title": "Ghana: authorities call bank outages an agent swarm",
+  "summary": "Ghanaian authorities say agent-swarm attacks disrupted banking apps and mobile money for several days. The Bank of Ghana release does not mention AI, and no artifacts are public.",
+  "environments": ["web"],
+  "evidence": "claim"
+}

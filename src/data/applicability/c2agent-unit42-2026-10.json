@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Investigate unexpected implants, process trees, tool calls and outbound control traffic.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "The analyzed implant runs on Windows; its LLM is an attacker-side component.",
+      "conditions": [
+        "The report does not establish how the implant initially reaches every victim host."
+      ],
+      "source_urls": [
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-10-09-C2Agent-malware.txt"
+      ]
+    }
+  ]
+}

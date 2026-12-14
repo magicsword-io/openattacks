@@ -1,0 +1,6 @@
+{
+  "title": "LLMjacking expands to DeepSeek",
+  "summary": "Within days of DeepSeek going viral, LLMjacking proxies running on stolen credentials added DeepSeek alongside OpenAI, AWS and Azure access.",
+  "environments": ["cloud"],
+  "evidence": "campaign"
+}

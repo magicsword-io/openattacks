@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Inventory AI service keys, scope permissions, rotate exposed tokens and investigate anomalous usage.",
+  "rules": [
+    {
+      "tools": ["ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "The reported path uses stolen AI-service or cloud credentials to resell model access.",
+      "conditions": [
+        "Confirm the affected service and credential type in the source; consumer chat use alone is not the reported condition."
+      ],
+      "source_urls": [
+        "https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack",
+        "https://www.sysdig.com/blog/growing-dangers-of-llmjacking"
+      ]
+    }
+  ]
+}

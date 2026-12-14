@@ -1,0 +1,6 @@
+{
+  "title": "APT41 uses Gemini to develop the OSSTUN C2 framework",
+  "summary": "PRC-linked APT41 used Gemini for C++ and Go coding help on tools, including the OSSTUN C2 framework, and for help with public obfuscation libraries.",
+  "environments": ["provider"],
+  "evidence": "provider"
+}

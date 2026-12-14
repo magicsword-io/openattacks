@@ -1,0 +1,6 @@
+{
+  "title": "Unit 42: Neural Override AI autopilot RAT",
+  "summary": "A Telegram-controlled Python RAT sends host state to a free OpenRouter model every five minutes and runs the attack plan it returns.",
+  "environments": ["windows"],
+  "evidence": "analysis"
+}

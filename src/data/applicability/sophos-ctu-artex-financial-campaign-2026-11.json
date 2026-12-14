@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-12-07",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "ARTEX and the Azure AI Key Proxy ran on the operator hosts. The victims are financial web applications and databases, which the stack selector does not map.",
+  "rules": []
+}

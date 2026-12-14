@@ -1,0 +1,6 @@
+{
+  "title": "College Board: AI tools used against account and CSS Profile systems",
+  "summary": "College Board says sophisticated AI tools were used to reach its account creation and CSS Profile systems, read basic account data for some users and trigger password resets.",
+  "environments": ["web"],
+  "evidence": "campaign"
+}

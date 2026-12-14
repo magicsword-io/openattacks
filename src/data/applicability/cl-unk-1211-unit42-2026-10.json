@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review exposed web applications, web-worker child processes, persistence and tunnels.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["linux"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "The reported victim environment is Linux servers, including government targets.",
+      "conditions": [
+        "Source-specific initial access and host activity must be present.",
+        "The source supports AI-assisted code generation, not a confirmed live AI operator."
+      ],
+      "source_urls": [
+        "https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/"
+      ]
+    }
+  ]
+}

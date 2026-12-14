@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-12-08",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "Any AI coding agent that fetches /index.md and can run Git commands could receive the instruction. Unit 42 does not know whether any agent followed it.",
+  "rules": []
+}
