@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Check the connector advisory and audit shared agent actions, connector permissions and destinations.",
+  "rules": [
+    {
+      "tools": ["copilot-studio"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "target",
+      "reason": "The source describes a SharePoint connector token-exposure path used by Copilot Studio.",
+      "conditions": [
+        "Confirm that the installed version is affected by the historical report; selecting a product does not establish its version or patch status.",
+        "The path depends on the affected SharePoint connector, a malicious agent action and the victim connecting or retrying."
+      ],
+      "source_urls": [
+        "https://labs.zenity.io/post/the-power-of-one-ssrf-vulnerability-a-multi-platform-threat",
+        "https://nvd.nist.gov/vuln/detail/cve-2024-38206"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "title": "DFIR Report: ARTEX full-chain logs on fintech",
+  "summary": "The DFIR Report recovered ARTEX logs naming primary model gpt-5-mini and secondary model DeepSeek-V4-Flash. The playbook produced 46 findings across fintech, crypto-payment, and iGaming targets.",
+  "environments": ["web", "cloud"],
+  "evidence": "campaign"
+}

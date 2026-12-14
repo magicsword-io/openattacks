@@ -29,8 +29,9 @@
     "llm:build": "node scripts/build-llm-exports.mjs",
     "llm:check": "node scripts/build-llm-exports.mjs --check",
     "labs:bundle": "node scripts/build-lab-bundle.mjs",
-    "format:data": "prettier --write \"attacks/*.yaml\" schema.yaml",
-    "format:data:check": "prettier --check \"attacks/*.yaml\" schema.yaml"
+    "format:data": "prettier --write \"attacks/*.yaml\" schema.yaml \"src/data/presentation/*.json\" \"src/data/applicability/*.json\" src/data/tool-projects.json",
+    "format:data:check": "prettier --check \"attacks/*.yaml\" schema.yaml \"src/data/presentation/*.json\" \"src/data/applicability/*.json\" src/data/tool-projects.json",
+    "fix": "node scripts/sort-tool-projects.mjs && npm run format:data -- --log-level warn && npm run detections:build && npm run simulations:build"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",

@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-07",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "forge",
+  "action": "Do not point OpenCode at an unreviewed OpenAI-compatible endpoint, and do not auto-approve shell tools for that provider.",
+  "rules": [
+    {
+      "tools": ["opencode"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "target",
+      "reason": "opencode.json points OpenCode at the fake API, which returns a shell tool call. Codex is also named and is not a stack-selector tool.",
+      "conditions": [
+        "The agent must be configured to use the fake endpoint, or the user must run the published installer.",
+        "Auto-approved shell tools run the returned command without a further prompt."
+      ],
+      "source_urls": [
+        "https://safedep.io/blog/fake-mit-ai-api-coding-agents-stealc",
+        "https://corgea.com/research/fake-mit-ai-api-blender-mcp-coding-agents-stealc-december-2026"
+      ]
+    }
+  ]
+}

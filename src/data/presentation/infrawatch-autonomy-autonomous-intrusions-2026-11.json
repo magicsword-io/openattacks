@@ -1,0 +1,6 @@
+{
+  "title": "Infrawatch: 128 AI-assisted intrusions",
+  "summary": "Infrawatch reviewed 128 AI-assisted intrusions: hijacked coding agents, a poisoned MCP tool, stolen AI gateway keys, and a retail chatbot's system prompt.",
+  "environments": ["agents", "web", "linux"],
+  "evidence": "analysis"
+}

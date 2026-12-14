@@ -1,0 +1,25 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Verify the package exists in the official project documentation before installing AI-suggested dependencies.",
+  "rules": [
+    {
+      "tools": ["npm-pypi"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The research demonstrates downloads of a package name suggested incorrectly by code models.",
+      "conditions": [
+        "The workflow requires trusting an AI-suggested package name without checking its provenance.",
+        "The reported downloads demonstrate adoption of the name, not verified victim compromise."
+      ],
+      "source_urls": [
+        "https://www.lasso.security/blog/ai-package-hallucinations",
+        "https://arxiv.org/abs/2406.10279",
+        "https://www.aikido.dev/blog/slopsquatting-ai-package-hallucination-attacks"
+      ]
+    }
+  ]
+}

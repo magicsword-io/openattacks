@@ -1,0 +1,6 @@
+{
+  "title": "Radware: hidden text in GitHub aimed at project agents",
+  "summary": "Radware found 47 hidden-text attacks in about 145 million GitHub issues, pull requests, comments, and READMEs. Most aimed at the project's own triage, CI, or review agents.",
+  "environments": ["development", "agents"],
+  "evidence": "research"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Unit 42: LLMs obfuscate malicious JavaScript",
+  "summary": "Research showed LLMs can effectively rewrite existing malicious JavaScript to evade detection, though writing full malware from scratch was less practical at the time.",
+  "environments": ["unspecified"],
+  "evidence": "research"
+}

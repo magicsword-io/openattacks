@@ -1,0 +1,6 @@
+{
+  "title": "LLMjacking via stolen cloud credentials (Sysdig)",
+  "summary": "Attackers used stolen cloud credentials to probe ten AI services and resell LLM access through proxies, leaving victims to pay the inference bills.",
+  "environments": ["cloud"],
+  "evidence": "campaign"
+}

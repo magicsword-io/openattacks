@@ -1,0 +1,6 @@
+{
+  "title": "ARTEX campaign against financial and digital-asset firms",
+  "summary": "Sophos found an ARTEX operator host with an open /tmp, an Azure AI Key Proxy, and an AdaptixC2 backdoor, tasked against financial firms.",
+  "environments": ["linux", "windows", "web"],
+  "evidence": "campaign"
+}

@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-11-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The named AI product is used by the attacker. Hunt.io's jump server, Claude Code Router, and operator-written skills are on that attacker's host, not a victim product exposure.",
+  "rules": []
+}

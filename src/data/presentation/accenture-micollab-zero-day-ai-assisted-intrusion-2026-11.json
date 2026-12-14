@@ -1,0 +1,6 @@
+{
+  "title": "MiCollab zero-days exploited with AI-assisted tooling",
+  "summary": "Accenture says an actor exploited MiCollab before Mitel's advisory, reached a domain controller in 32 minutes, and its server talked to two commercial AI APIs in step with the intrusion.",
+  "environments": ["linux", "windows", "web"],
+  "evidence": "campaign"
+}

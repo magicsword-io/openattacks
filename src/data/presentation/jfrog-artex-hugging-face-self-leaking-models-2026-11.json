@@ -1,0 +1,6 @@
+{
+  "title": "JFrog: ARTEX publishes Hugging Face models that leak the operator",
+  "summary": "An ARTEX task published fake Hugging Face models that steal loader secrets and commit them to the Hub. The first loot file was the operator's own environment.",
+  "environments": ["linux", "development"],
+  "evidence": "campaign"
+}

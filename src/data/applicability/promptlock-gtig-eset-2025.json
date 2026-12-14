@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review interpreter execution and access to files that an untrusted program could encrypt.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["windows", "linux"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "The PoC demonstrates LLM-generated Lua executing on Windows or Linux.",
+      "conditions": [
+        "This is experimental research, not a reported active ransomware campaign."
+      ],
+      "source_urls": [
+        "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools/",
+        "https://www.eset.com/blog/en/business-topics/threat-landscape/the-first-known-ai-written-ransomware/"
+      ]
+    }
+  ]
+}

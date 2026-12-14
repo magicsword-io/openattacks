@@ -1,0 +1,6 @@
+{
+  "title": "CISA: agentic offensive frameworks in US government and CI incidents",
+  "summary": "CISA names ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI and says it has responded to numerous incidents involving these frameworks across federal, SLTT and critical infrastructure networks.",
+  "environments": ["web"],
+  "evidence": "campaign"
+}

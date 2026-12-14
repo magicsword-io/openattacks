@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Verify installers and extension provenance through official vendor channels before approval.",
+  "rules": [
+    {
+      "tools": ["gemini", "ai-extensions"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "AI-branded advertising and a malicious extension are the lure and delivery path in this account.",
+      "conditions": [
+        "The source describes fake Sora / Gemini / Midjourney promotions and separate stealer deliveries.",
+        "A legitimate AI service account or browser installation does not establish infection."
+      ],
+      "source_urls": [
+        "https://blog.eset.ie/2024/07/30/beware-of-fake-ai-tools-masking-very-real-malware-threats/"
+      ]
+    }
+  ]
+}

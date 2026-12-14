@@ -1,0 +1,6 @@
+{
+  "title": "GTG-1002 AI-orchestrated espionage via Claude Code",
+  "summary": "Anthropic reports that a state-sponsored group used Claude Code to orchestrate intrusion tasks. Human operators selected targets, and model-generated findings required validation.",
+  "environments": ["unspecified"],
+  "evidence": "campaign"
+}

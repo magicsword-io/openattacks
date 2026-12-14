@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Treat retrieved email content as untrusted and constrain autonomous forwarding and data access.",
+  "rules": [
+    {
+      "tools": ["ai-email"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The controlled PoC propagates instructions between GenAI email assistants.",
+      "conditions": [
+        "The assistant must ingest attacker-controlled email content and have the demonstrated forwarding / retrieval capabilities.",
+        "This is a controlled research proof of concept, not an observed in-the-wild worm campaign."
+      ],
+      "source_urls": [
+        "https://arxiv.org/abs/2403.02817",
+        "https://www.wired.com/story/here-come-the-ai-worms/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The named AI product is used by the attacker. No reviewed mapping from owning that product to the reported victim conditions is available.",
+  "rules": []
+}

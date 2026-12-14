@@ -1,0 +1,6 @@
+{
+  "title": "PROMPTFLUX Gemini-powered self-modifying VBScript dropper",
+  "summary": "An experimental VBScript dropper queries Gemini for antivirus-evasion rewrites. The analyzed self-update function was commented out, so active self-rewriting is not established.",
+  "environments": ["unspecified"],
+  "evidence": "analysis"
+}

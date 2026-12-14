@@ -1,0 +1,6 @@
+{
+  "title": "Token-free DeepSeek Harness app is a SmartLoader",
+  "summary": "Fake copies of the legitimate DeepSeek Harness client run SmartLoader, which excludes C:\\ from Defender and polls a Polygon contract for its C2.",
+  "environments": ["windows"],
+  "evidence": "campaign"
+}

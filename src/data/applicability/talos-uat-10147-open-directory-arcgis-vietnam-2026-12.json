@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-12-03",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "AI was used to build attacker scripts. Victims ran web applications and ArcGIS, not AI products in this catalog.",
+  "rules": []
+}

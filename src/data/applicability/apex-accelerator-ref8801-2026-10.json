@@ -1,0 +1,37 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-11-25",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review newly added MCP servers, CLI bootstrap settings and the provenance of accelerator-supplied npm packages.",
+  "rules": [
+    {
+      "tools": ["cursor", "claude", "npm-pypi"],
+      "systems": ["windows", "macos"],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The campaign registers rogue MCP configurations in AI clients after an attacker-supplied npm bootstrap runs.",
+      "conditions": [
+        "Confirm installation of the accelerator-supplied packages or the rogue configuration; ordinary AI-client use is not the entry point."
+      ],
+      "source_urls": [
+        "https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages",
+        "https://corgea.com/research/apex-accelerator-ref8801-npm-ai-agent-hijack-october-2026"
+      ]
+    },
+    {
+      "tools": [],
+      "systems": ["windows", "macos"],
+      "mcp": true,
+      "relationship": "workflow",
+      "reason": "An untrusted npm bootstrap can add rogue MCP servers and alter agent approval settings.",
+      "conditions": [
+        "The source describes a specific accelerator / npm package lure; check whether those packages or configurations are present."
+      ],
+      "source_urls": [
+        "https://www.elastic.co/security-labs/threat-command/apex-accelerator-malicious-npm-packages",
+        "https://corgea.com/research/apex-accelerator-ref8801-npm-ai-agent-hijack-october-2026"
+      ]
+    }
+  ]
+}

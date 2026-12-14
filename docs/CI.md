@@ -13,6 +13,25 @@ Source URLs must be public HTTP(S) links with no credentials or whitespace. The 
 
 `attack-detections` runs on `pull_request` and `merge_group` with read-only repository access and no secrets or persisted checkout credentials. It does not use `pull_request_target` or push to contributor branches. The job runs required catalog validation, then reports changed-entry completeness, detection URL reachability, and platform fit as an advisory editorial check. Guidance-only changed entries are matched with security-detections-mcp, and a seven-day suggestion artifact is uploaded for manual review. The rule index is cached for the ISO week and rebuilt when that cache is missing. Details and local commands are in [Detection rules on pull requests](../CONTRIBUTING.md#detection-rules-on-pull-requests).
 
+## Automatic fixes and PR sync
+
+Contributors and agents should not hand-maintain derived files. `npm run fix` regenerates everything mechanical: it sorts `src/data/tool-projects.json` by project name, runs Prettier on attack YAML and the JSON annotation folders, and rebuilds `detections/catalog.json` and `simulations/catalog.json`. Run it locally before pushing, or let CI do it.
+
+| Workflow | Trigger | What it does |
+| --- | --- | --- |
+| `autofix` and `autofix-push` jobs in `ci.yml` | `pull_request` from a branch in this repository (not forks or Dependabot) | `autofix` checks out the triggering commit read-only, runs `npm ci --ignore-scripts` and `npm run fix`, and uploads any change as a patch. `autofix-push` runs no PR code. It rejects a patch that touches anything outside the files `npm run fix` writes, commits `chore: npm run fix …`, and pushes only if the branch has not moved since the triggering commit. It then starts `ci.yml`, `simulation-labs.yml` and `attack-detections.yml` for the new commit. `validate` is skipped on the stale commit. If the fix changes files again right after its own commit, the job fails instead of looping. Pull before you push again. |
+| `sync-prs.yml` | push to `main`, or run it manually | For each open, non-draft PR from this repository: if it conflicts, it adds the `merge-conflict` label and posts one comment, and removes the label once the branch merges cleanly. If the PR is behind `main` and merges cleanly, it merges `main` into the branch with plain git (no PR code runs), pushes only if the branch has not moved, and starts the three PR workflows. A failure on one PR is reported as a warning and does not stop the others. |
+
+### No secret required
+
+Both workflows use the built-in `GITHUB_TOKEN`. Pushes made with that token do not start workflows normally, so each workflow explicitly starts the three PR workflows (`ci.yml`, `simulation-labs.yml`, `attack-detections.yml`) with `workflow_dispatch` for the commit it pushed. The PR page does not list dispatched runs, so each of them posts its overall result as a commit status named `<workflow> (bot commit)`, which the PR does show. GitHub also creates `pull_request` runs for the bot's push but holds them as "approval required". You can ignore those, because the dispatched runs cover the same jobs. If you later make checks required in a branch ruleset, require the `(bot commit)` statuses as alternatives, or confirm once that your ruleset accepts the dispatched check runs. A new PR workflow must also be added to the dispatch lists in `ci.yml` and `sync-prs.yml`.
+
+`GITHUB_TOKEN` cannot push changes to `.github/workflows/`. When new commits on `main` change a workflow file, sync cannot push the merge for open PRs. It logs a warning, and those branches need `main` merged by hand once. The token is used only in steps that run no PR code. A same-repository PR can still change the workflow files it runs under, as with any `pull_request` workflow.
+
+### What still conflicts
+
+Per-attack annotation files (`src/data/presentation/<id>.json`, `src/data/applicability/<id>.json`), tool pages derived from `frameworks`, and the sorted project registry remove the edit points every batch PR used to share. Two PRs still conflict when they edit the same attack, or when they insert different entries at the same sorted position in `tool-projects.json` or a generated catalog. When the conflict is only in a generated catalog, take either side and rerun `npm run fix`.
+
 ## Protect `main`
 
 After this workflow has run once, configure the repository's branch ruleset or protection rule for `main`:
@@ -31,6 +50,7 @@ The default PR checkout tests GitHub's proposed merge commit. A conflicting PR m
 
 ```sh
 npm ci
+npm run fix
 npm run validate
 npm run test:validation
 npm run check

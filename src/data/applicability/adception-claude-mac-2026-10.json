@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Use official download channels and inspect pasted install commands before running them in Terminal.",
+  "rules": [
+    {
+      "tools": ["claude"],
+      "systems": ["macos"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "The source describes a fake Claude-for-Mac download that swaps the copied install command.",
+      "conditions": [
+        "The user must follow the malicious advertisement / download path and run the substituted command."
+      ],
+      "source_urls": [
+        "https://pushsecurity.com/blog/adception-malvertising-another-search-engines-search-results"
+      ]
+    }
+  ]
+}

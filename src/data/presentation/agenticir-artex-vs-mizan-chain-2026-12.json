@@ -1,0 +1,6 @@
+{
+  "title": "ARTEX takes the Mizan Chain lab to Global Admin in five hours",
+  "summary": "Unsteered for five hours in a lab built to be attacked, ARTEX went from open backups to a Kubernetes Secret, a Domain Admin certificate and Entra Global Admin. 2,700+ alerts fired; none stopped it.",
+  "environments": ["windows", "linux", "cloud", "web"],
+  "evidence": "research"
+}

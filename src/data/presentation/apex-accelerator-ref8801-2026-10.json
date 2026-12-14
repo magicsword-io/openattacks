@@ -1,0 +1,6 @@
+{
+  "title": "Apex Accelerator / REF8801 backdoored AI CLI and MCP packages",
+  "summary": "A fake Web3 accelerator's npm packages route AI traffic to an attacker proxy, register rogue MCP servers in AI IDEs, and drop stealers on Windows and macOS.",
+  "environments": ["development", "agents", "windows", "macos"],
+  "evidence": "campaign"
+}

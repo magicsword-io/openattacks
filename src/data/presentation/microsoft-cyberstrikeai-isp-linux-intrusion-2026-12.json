@@ -1,0 +1,6 @@
+{
+  "title": "Microsoft: CyberStrikeAI-linked ISP intrusion",
+  "summary": "An operation linked to an attacker-controlled CyberStrikeAI console queried ISP subscriber records about seven minutes after its first command and put PHP shells on three peer servers within 13 minutes.",
+  "environments": ["linux", "web"],
+  "evidence": "campaign"
+}

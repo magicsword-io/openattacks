@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Review workflow and folder-open task changes, then rotate exposed development and AI credentials.",
+  "rules": [
+    {
+      "tools": ["claude-code", "claude", "gemini", "ai-api-keys", "npm-pypi"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "The reported stealer targets local development, cloud and Claude / Gemini credentials.",
+      "conditions": [
+        "The malicious workflow or VS Code folder-open task must run with access to locally stored credentials.",
+        "AI is a credential target in this account; the report does not establish an AI-operated intrusion."
+      ],
+      "source_urls": [
+        "https://opensourcemalware.com/blog/ghostaction-copycats-polinrider-by-hiding-a-stealer-in-a-fake-font-file"
+      ]
+    }
+  ]
+}

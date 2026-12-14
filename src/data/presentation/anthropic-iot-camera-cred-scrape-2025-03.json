@@ -1,0 +1,6 @@
+{
+  "title": "Claude-assisted IoT security camera credential scraping toolkit",
+  "summary": "An actor used Claude to build tooling that tests leaked IoT camera credentials against internet-facing devices. Anthropic did not confirm successful real-world deployment.",
+  "environments": ["provider"],
+  "evidence": "provider"
+}

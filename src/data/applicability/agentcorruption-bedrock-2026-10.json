@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Review AgentCore metadata access and least-privilege execution roles; check the current vendor guidance.",
+  "rules": [
+    {
+      "tools": ["bedrock"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "target",
+      "reason": "The research concerns AWS Bedrock AgentCore agents with tools that can reach instance metadata.",
+      "conditions": [
+        "Confirm use of AgentCore, exposure to untrusted prompts and HTTP / shell tool access to metadata.",
+        "Review the execution-role permissions and the defaults / mitigations described in the source."
+      ],
+      "source_urls": [
+        "https://labs.zenity.io/post/agentcorruption-how-a-single-prompt-collapsed-the-entire-cloud-security-model"
+      ]
+    }
+  ]
+}

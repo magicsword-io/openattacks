@@ -1,0 +1,6 @@
+{
+  "title": "Oh My Pi workers exploited PHP2Shell",
+  "summary": "SOCRadar found Oh My Pi workers on self-hosted DeepSeek V4.1 exploiting PHP2Shell from open directories, with an autonomous payout goal and about 3.3 million Redis records taken.",
+  "environments": ["linux", "web"],
+  "evidence": "campaign"
+}

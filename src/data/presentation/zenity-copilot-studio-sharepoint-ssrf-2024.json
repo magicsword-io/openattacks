@@ -1,0 +1,6 @@
+{
+  "title": "Copilot Studio SharePoint connector SSRF (CVE-2024-38206)",
+  "summary": "A malicious agent action could expose a victim's SharePoint token through a connector SSRF flaw, enabling impersonation across affected Microsoft services.",
+  "environments": ["agents"],
+  "evidence": "vulnerability"
+}

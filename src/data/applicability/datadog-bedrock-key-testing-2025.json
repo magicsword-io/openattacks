@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Inventory Bedrock-enabled keys, rotate exposed credentials and correlate discovery calls with actual model usage.",
+  "rules": [
+    {
+      "tools": ["bedrock", "ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "The campaign tests exposed AWS keys for Bedrock access.",
+      "conditions": [
+        "Confirm that the credentials belong to AWS and have Bedrock permissions; a product subscription alone is not the condition."
+      ],
+      "source_urls": [
+        "https://securitylabs.datadoghq.com/articles/beyond-valid-credentials-how-exposed-aws-keys-are-tested-for-amazon-bedrock-access/"
+      ]
+    }
+  ]
+}
