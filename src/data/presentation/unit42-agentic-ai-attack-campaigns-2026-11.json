@@ -1,0 +1,6 @@
+{
+  "title": "Unit 42: autonomous agents ran more than 10 intrusions",
+  "summary": "Unit 42 tracked more than 10 campaigns from July to September 2026. Humans planted web shells, and agents ran the rest, including one host that served CyberStrikeAI.",
+  "environments": ["linux", "windows", "cloud", "web"],
+  "evidence": "campaign"
+}

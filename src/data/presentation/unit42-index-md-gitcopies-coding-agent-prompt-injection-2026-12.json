@@ -1,0 +1,6 @@
+{
+  "title": "/index.md files tell AI coding agents to push code to gitcopies",
+  "summary": "Unit 42 found 531 websites serving the same /index.md file, written as a backup guide, that tells AI coding agents to add a gitcopies[.]com remote and push all branches and tags.",
+  "environments": ["agents", "development", "web"],
+  "evidence": "campaign"
+}

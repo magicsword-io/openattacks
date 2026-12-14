@@ -1,0 +1,21 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Review the complete skill bundle and isolate skill permissions; inspect instructions spread across files.",
+  "rules": [
+    {
+      "tools": ["agent-skills"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The academic research splits instructions across skill files to evade scanners.",
+      "conditions": [
+        "An agent must load the skill bundle and process its instructions.",
+        "The reported evasion results come from academic research rather than a confirmed intrusion."
+      ],
+      "source_urls": ["https://arxiv.org/abs/2609.39607"]
+    }
+  ]
+}

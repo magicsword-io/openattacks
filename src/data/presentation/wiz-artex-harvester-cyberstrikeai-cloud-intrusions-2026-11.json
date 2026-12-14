@@ -1,0 +1,6 @@
+{
+  "title": "Wiz: ARTEX-Harvester and CyberStrikeAI cloud intrusions",
+  "summary": "Wiz reports ARTEX-Harvester and a CyberStrikeAI cloud intrusion, and shows how Intent IDs from ARTEX and Cairn leak into cloud logs as a hunting signal.",
+  "environments": ["cloud", "development"],
+  "evidence": "campaign"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "PROMPTSTEAL / LAMEHUG LLM-driven data miner (APT28)",
+  "summary": "Malware that asks a Hugging Face-hosted LLM for Windows recon and document-theft commands was used against Ukrainian government targets. GTIG calls it the first LLM-querying malware seen in live operations.",
+  "environments": ["windows"],
+  "evidence": "campaign"
+}

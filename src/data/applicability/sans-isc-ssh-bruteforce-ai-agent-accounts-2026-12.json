@@ -1,0 +1,20 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-07",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "guess",
+  "action": "Disable SSH password authentication on hosts that follow agent setup guides, and do not leave a sudo account named claude or openclaw on the public internet.",
+  "rules": [
+    {
+      "tools": ["claude"],
+      "systems": ["linux"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "The bots guess the username claude. openclaw is in the same list and is not a stack-selector tool. DShield ranks are attempt volume, not confirmed compromises.",
+      "conditions": [
+        "The host must expose SSH password login and have one of the listed account names with a weak password."
+      ],
+      "source_urls": ["https://isc.sans.edu/diary/33570"]
+    }
+  ]
+}

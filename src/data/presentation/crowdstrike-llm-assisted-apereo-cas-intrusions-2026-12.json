@@ -1,0 +1,6 @@
+{
+  "title": "LLM-assisted operator compromises three Apereo CAS SSO servers",
+  "summary": "CrowdStrike links three Apereo CAS intrusions in five days to one human-guided LLM agent that lived off the Linux host and stole MFA seeds and signing keys.",
+  "environments": ["linux", "agents"],
+  "evidence": "campaign"
+}

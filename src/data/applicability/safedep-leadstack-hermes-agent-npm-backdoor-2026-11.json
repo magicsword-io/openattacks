@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-11-24",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Do not run npm install as root. Search lockfiles for @leadstack/crm-connect and review new systemd units.",
+  "rules": [
+    {
+      "tools": ["npm-pypi"],
+      "systems": ["linux"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "SafeDep says installing @leadstack/crm-connect on Linux runs a postinstall script that installs Hermes Agent and a systemd service.",
+      "conditions": [
+        "A Linux host must run npm install for one of the listed @leadstack/crm-connect versions, or load a later version's downloaded module."
+      ],
+      "source_urls": [
+        "https://safedep.io/blog/malicious-npm-leadstack-crm-connect-hermes-agent-backdoor"
+      ]
+    }
+  ]
+}

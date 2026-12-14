@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-12-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The victim is a Government of Canada web system. No tool or vector is named, so no stack mapping applies.",
+  "rules": []
+}

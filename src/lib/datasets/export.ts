@@ -1,5 +1,5 @@
 import { InputError } from "./query.ts";
-import type { DatasetConfig } from "./registry.ts";
+import { datasetLicense, type DatasetConfig } from "./registry.ts";
 import {
   catalogs,
   searchInput,
@@ -9,15 +9,20 @@ import {
 } from "./search.ts";
 import { logFamily } from "./log-family.ts";
 
-export const EXPORT_MAX_ROWS = 5_000;
+// Exports are samples, not a bulk download: one file of at most this many
+// rows, with no cursor to the next. Commercial use of the full dataset is
+// licensed by the publisher separately.
+export const EXPORT_MAX_ROWS = 500;
 // Export responses carry these headers. Cross-origin API clients can read them.
 export const EXPORT_HEADERS = {
   rowCount: "X-Dataset-Row-Count",
   revision: "X-Dataset-Revision",
   from: "X-Dataset-From",
   to: "X-Dataset-To",
-  nextCursor: "X-Dataset-Next-Cursor",
+  truncated: "X-Dataset-Truncated",
 } as const;
+// Every dataset API response names its license in headers too (api/datasets.ts).
+export const LICENSE_HEADER = "X-Dataset-License";
 const SEARCH_KEYS = new Set([
   "q",
   "from",
@@ -33,11 +38,18 @@ const BASE_HEADERS = {
 };
 
 type ExportFormat = "csv" | "jsonl";
-type DatasetStamp = Pick<DatasetConfig, "id" | "revision">;
+type DatasetStamp = Pick<
+  DatasetConfig,
+  "id" | "revision" | "name" | "datasetId" | "author" | "license"
+>;
 
 function strictSearchParams(url: URL, exportMode: boolean) {
   const seen = new Set<string>();
   for (const key of url.searchParams.keys()) {
+    if (exportMode && key === "cursor")
+      throw new InputError(
+        "Exports are samples and do not page. Narrow the search instead.",
+      );
     if (!SEARCH_KEYS.has(key) && !(exportMode && key === "format"))
       throw new InputError("Unknown API parameter.");
     if (seen.has(key))
@@ -62,7 +74,7 @@ export function exportSearchInput(
   const rawLimit = url.searchParams.get("limit");
   const limit = rawLimit === null ? EXPORT_MAX_ROWS : Number(rawLimit);
   if (
-    (rawLimit !== null && !/^\d{1,4}$/.test(rawLimit)) ||
+    (rawLimit !== null && !/^\d{1,3}$/.test(rawLimit)) ||
     limit < 1 ||
     limit > EXPORT_MAX_ROWS
   ) {
@@ -70,7 +82,7 @@ export function exportSearchInput(
       `Export page size must be between 1 and ${EXPORT_MAX_ROWS}.`,
     );
   }
-  // Use exactly the same query/filter/cursor parser as the browser. Its public JSON
+  // Use exactly the same query/filter parser as the browser. Its public JSON
   // page bound is lower, so validate the export limit separately above.
   const searchUrl = new URL(url);
   searchUrl.searchParams.delete("limit");
@@ -182,6 +194,8 @@ function exportEvent(row: EvidenceRow, datasetRevision: string) {
   };
 }
 
+type ExportRow = ReturnType<typeof exportEvent> & { license: string };
+
 const CSV_FIELDS = [
   "id",
   "timestamp",
@@ -207,7 +221,8 @@ const CSV_FIELDS = [
   "catalogMatches",
   "eventType",
   "logFamily",
-] as const satisfies readonly (keyof ReturnType<typeof exportEvent>)[];
+  "license",
+] as const satisfies readonly (keyof ExportRow)[];
 
 function csvCell(value: string) {
   // A literal words-and-space prefix is durable even when a spreadsheet strips
@@ -228,6 +243,7 @@ export function eventPageResponse(
   return Response.json(
     {
       schemaVersion: 2,
+      license: datasetLicense(dataset),
       datasetRevision,
       from: window.from,
       to: window.to,
@@ -245,7 +261,12 @@ export function eventExportResponse(
   dataset: DatasetStamp,
 ) {
   const datasetRevision = dataset.revision;
-  const rows = page.events.map((row) => exportEvent(row, datasetRevision));
+  // The notice rides on every row so it survives any slice of the file.
+  const license = datasetLicense(dataset).notice;
+  const rows: ExportRow[] = page.events.map((row) => ({
+    ...exportEvent(row, datasetRevision),
+    license,
+  }));
   const body =
     format === "csv"
       ? [
@@ -273,6 +294,19 @@ export function eventExportResponse(
     [EXPORT_HEADERS.from]: window.from,
     [EXPORT_HEADERS.to]: window.to,
   });
-  if (page.nextCursor) headers.set(EXPORT_HEADERS.nextCursor, page.nextCursor);
+  if (page.nextCursor) headers.set(EXPORT_HEADERS.truncated, "true");
   return new Response(body, { headers });
+}
+
+// Link and X-Dataset-License on every dataset response, readable cross-origin.
+export function withLicenseHeaders(response: Response, dataset: DatasetStamp) {
+  const { url, notice } = datasetLicense(dataset);
+  response.headers.set("Link", `<${url}>; rel="license"`);
+  response.headers.set(LICENSE_HEADER, notice);
+  const exposed = response.headers.get("Access-Control-Expose-Headers");
+  response.headers.set(
+    "Access-Control-Expose-Headers",
+    [exposed, "Link", LICENSE_HEADER].filter(Boolean).join(", "),
+  );
+  return response;
 }

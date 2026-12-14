@@ -1,0 +1,6 @@
+{
+  "title": "Adception fake Claude for Mac InstallFix malvertising",
+  "summary": "A Google ad for 'claude mac' leads to a fake Claude download page whose Copy button swaps the real install command for one that pipes an attacker URL into zsh.",
+  "environments": ["macos"],
+  "evidence": "campaign"
+}

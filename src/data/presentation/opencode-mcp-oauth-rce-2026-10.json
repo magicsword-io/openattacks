@@ -1,0 +1,6 @@
+{
+  "title": "opencode remote MCP OAuth command execution",
+  "summary": "A malicious remote MCP server can return an OAuth URL that runs commands via PowerShell when opencode opens it on Windows or WSL. No prompt injection is needed.",
+  "environments": ["agents", "windows"],
+  "evidence": "vulnerability"
+}

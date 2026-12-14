@@ -1,0 +1,6 @@
+{
+  "title": "Profero Ultra operator and AI-triage canaries",
+  "summary": "Profero describes an unnamed operator running ARTEX, VulnHunter, Hermes Agent, and earlier CyberStrikeAI, and canary text that a victim AI report treated as an authorized test.",
+  "environments": ["web", "cloud"],
+  "evidence": "campaign"
+}

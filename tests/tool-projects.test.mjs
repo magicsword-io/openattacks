@@ -125,3 +125,18 @@ test("built attack pages and Markdown exports link the researched tools", () => 
     ),
   );
 });
+
+test("registry stays sorted and dates each project instead of the whole file", () => {
+  // Sorted entries let concurrent PRs add projects at different lines instead of colliding.
+  const names = registry.projects.map((project) => project.name);
+  assert.deepEqual(
+    names,
+    [...names].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())),
+    "Keep src/data/tool-projects.json projects sorted by name",
+  );
+  // A file-wide date changed on every batch PR and conflicted every time.
+  assert.deepEqual(Object.keys(registry), ["projects"]);
+  for (const project of registry.projects)
+    if ("reviewed" in project)
+      assert.match(project.reviewed, /^\d{4}-\d{2}-\d{2}$/, project.name);
+});

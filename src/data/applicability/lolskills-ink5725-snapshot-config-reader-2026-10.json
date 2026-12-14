@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-2",
+  "action": "Review the full skill bundle and decoded-image instructions before approving its use.",
+  "rules": [
+    {
+      "tools": ["agent-skills"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "The scanner finding concerns an agent skill that retrieves instructions from image content.",
+      "conditions": [
+        "Confirm whether this specific bundle or the described extraction pattern is present.",
+        "The scan was incomplete, the snapshot reported zero downloads and maliciousness was not established."
+      ],
+      "source_urls": [
+        "https://lolskills.io/discover/56bd2dd3473fa5a15b30dd42a262ac410148e41679ebcc51c71b33279cdbfa6c"
+      ]
+    }
+  ]
+}

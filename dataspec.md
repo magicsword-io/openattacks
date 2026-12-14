@@ -10,9 +10,9 @@ There is **no database and no runtime backend**. Everything is plain files in gi
 | ------------------ | --------------------------------------------------------------------------------------- | ------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------- |
 | Attack records     | `attacks/<id>.yaml`                                                                     | YAML, one file per entry             | Source of truth for each attack                                          | **Yes**                                     |
 | Record schema      | `schema.yaml`                                                                           | JSON Schema 2020-12, written as YAML | Validates every attack file                                              | Change it only to add fields or enum values |
-| Browse card        | `src/data/presentation.json`                                                            | JSON keyed by attack ID              | Curated title, summary, environments and evidence class                  | No, but recommended (there's a fallback)    |
+| Browse card        | `src/data/presentation/<attack-id>.json`                                                | JSON, one file per attack            | Curated title, summary, environments and evidence class                  | No, but recommended (there's a fallback)    |
 | Stage defenses     | `detections/stages/<attack-id>.json` + `detections/*.yaml`                                          | JSON stage mappings + YAML profiles  | Maps every flow stage to a detection profile or an explicit evidence gap | **Yes**: every flow node needs a mapping    |
-| Stack relevance    | `src/data/applicability.json`                                                           | JSON keyed by attack ID              | Reviewed "does this affect my stack" rules                               | No (the default is `not_assessed`)          |
+| Stack relevance    | `src/data/applicability/<attack-id>.json`                                               | JSON, one file per attack            | Reviewed "does this affect my stack" rules                               | No (the default is `not_assessed`)          |
 | ATLAS reference    | `src/data/atlas-techniques.json`                                                        | JSON                                 | Official MITRE ATLAS technique names and URLs (v5.6.0)                   | Only when new ATLAS IDs are needed          |
 | Simulations        | `simulations/definitions/*.yaml` + `simulations/fixtures/` → `simulations/catalog.json` | YAML in, generated JSON out          | Lab exercises linked to attack stages                                    | No (closed set; see §6)                     |
 Current coverage: 111 attack files. All 111 have a curated `attack_flow` and explicit stage-detection mappings; 66 have curated presentation and applicability annotations, and 95 have `atlas_techniques`.
@@ -31,8 +31,8 @@ src/content.config.ts ── Astro content collection "attacks"
    ▼
 src/lib/catalog.ts getAttacks()  ── sorted newest first
    │
-   ├── joins src/data/presentation.json    (src/lib/presentation.ts)
-   ├── joins src/data/applicability.json   (src/lib/stack-data.ts)
+   ├── joins src/data/presentation/<attack-id>.json    (src/lib/presentation.ts)
+   ├── joins src/data/applicability/<attack-id>.json   (src/lib/stack-data.ts)
    ├── maps detections/stages/<attack-id>.json through detections/catalog.json
    │      (src/lib/stage-guidance.ts)
    └── falls back to an auto-generated flow when attack_flow is absent (src/lib/attack-flow.ts)
@@ -79,7 +79,7 @@ Generated at build time (do not edit by hand):
 
 | Field                                       | Type                        | Rules / notes                                                                               |
 | ------------------------------------------- | --------------------------- | ------------------------------------------------------------------------------------------- |
-| `frameworks`                                | string[]                    | Ids such as `artex` or `cairn`. `minItems: 1` when present, unique, and each id must be `tools/<id>.yaml`. `linked_attacks` on that tool must list this attack, and the reverse. Do not set it for a passing mention, a lookalike, or a framework that was the target. |
+| `frameworks`                                | string[]                    | Ids such as `artex` or `cairn`. `minItems: 1` when present, unique, and each id must be `tools/<id>.yaml`. The tool page lists every attack that names it here, so the tool YAML does not repeat the link. Do not set it for a passing mention, a lookalike, or a framework that was the target. |
 | `aliases`                                   | string[]                    |                                                                                             |
 | `date_activity_start` / `date_activity_end` | string or null              | If both are set, start must be ≤ end.                                                       |
 | `borderline_note`                           | string or null              | Explain the qualification when `borderline: true`. Shown as "qualification" in the exports. |
@@ -192,24 +192,25 @@ These cover required fields, types, enums, the `report-date` format (a real cale
 - Every `attack_flow` node URL and every `atlas_techniques` URL appears in `sources`.
 - `date_activity_start` ≤ `date_activity_end`.
 - Every `frameworks` id has a matching `tools/<id>.yaml` file (`entryErrors`, so `npm run check` fails on an unknown id).
-- `frameworks` and each tool's `linked_attacks` describe the same links (`frameworkLinkErrors` in `scripts/validate.mjs`).
+- Tool YAML must not set `linked_attacks`; tool pages derive their attacks from `frameworks` (`toolErrors`).
+- Every `src/data/presentation/<id>.json` and `src/data/applicability/<id>.json` filename stem is an existing attack ID, and the old single-file `presentation.json` / `applicability.json` must not exist (`scripts/validate.mjs`).
 
 ### 3.4 Test-enforced consistency (`tests/*.test.mjs`, run on the built `dist/`)
 
 - The JSON exports exactly match the public YAML content and leave out `typefully`.
 - Every YAML ID appears in `llms.txt`, `llms-full.txt`, `llms/attacks/<id>.md`, one category bundle, one month bundle, `data/attacks.json`, its entry page, and the per-entry `.json`/`.md` exports. `scripts/build-llm-exports.mjs` produces these files during the site build. CI verifies the published files against the source catalog.
-- **No stale annotation keys:** every key in `presentation.json` and `applicability.json` and every filename stem in `detections/stages/` must be an existing attack ID. Every detection stage key must be an existing flow node ID.
+- **No stale annotation keys:** every filename stem in `src/data/presentation/`, `src/data/applicability/` and `detections/stages/` must be an existing attack ID. Every detection stage key must be an existing flow node ID.
 - Presentation values use valid environment and evidence IDs. `summary` is ≤ 210 characters. `unspecified` cannot be combined with other environments.
 - Applicability rules use real tool/OS IDs, a valid stage, and source URLs from the record. Attacker-side Claude/Gemini use never turns into a product-exposure match.
 
 ## 4. Annotations and stage detections
 
-These files are keyed by attack ID. A YAML record alone is enough to publish an entry, and presentation/relevance use safe fallbacks when their optional annotations are absent. Stage detections are stricter: every flow node must map to a reviewed profile or an explicit gap.
+Each annotation is its own file named after the attack ID, so PRs that add different attacks never edit the same file. A YAML record alone is enough to publish an entry, and presentation/relevance use safe fallbacks when their optional annotations are absent. Stage detections are stricter: every flow node must map to a reviewed profile or an explicit gap.
 
-### 4.1 `presentation.json`: browse card
+### 4.1 `src/data/presentation/<attack-id>.json`: browse card
 
 ```json
-"<attack-id>": {
+{
   "title": "Descriptive display title",
   "summary": "≤ 210 chars",
   "environments": ["macos"],
@@ -241,10 +242,10 @@ These files are keyed by attack ID. A YAML record alone is enough to publish an 
 - `resource` (optional): `LOLSkills`, `GTFOBins`, `HijackLibs`, `LOLDrivers`.
 - Add or edit profiles directly under `detections/`, then run `npm run detections:build` to regenerate `detections/catalog.json`. Controls and resources remain code-reviewed definitions in `src/lib/stage-guidance.ts`.
 
-### 4.3 `applicability.json`: "my stack" relevance
+### 4.3 `src/data/applicability/<attack-id>.json`: "my stack" relevance
 
 ```json
-"<attack-id>": {
+{
   "status": "mapped",
   "reviewed": "YYYY-MM-DD",
   "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
@@ -300,8 +301,8 @@ These files are keyed by attack ID. A YAML record alone is enough to publish an 
 
 3. **Optional enrichment in the YAML:** `confidence`, `borderline_note`, `attack_flow` (use `step-N` IDs, with source URLs taken from `sources`), `atlas_techniques`, `region_notes`, `source_notes`, `iocs` (defanged), `tags`, `aliases`.
 4. **Add annotations and stage mappings:**
-   - `src/data/presentation.json`: title, summary, environments, evidence.
-   - `src/data/applicability.json`: `mapped`, `attacker_tool_only` or `not_assessed`.
+   - `src/data/presentation/<attack-id>.json`: title, summary, environments, evidence.
+   - `src/data/applicability/<attack-id>.json`: `mapped`, `attacker_tool_only` or `not_assessed`.
    - `detections/stages/<attack-id>.json` (**required**): map every flow node to a profile, including explicit `unassessed` or `unobserved` gaps.
 5. **Verify:**
    ```bash
@@ -386,4 +387,4 @@ The builder (`scripts/build-simulations.mjs`) is deliberately strict:
 | Need a new stack tool                   | `stackTools` in `src/lib/stack-matching.mjs`                                                                                                                          |
 | Need a new platform or sector filter    | the regex lists in `src/lib/catalog.ts`                                                                                                                               |
 | Do a full catalog re-review             | the `reviewed` constant in `src/lib/catalog.ts`                                                                                                                       |
-| Rename or delete an attack or flow node | update `src/data/presentation.json`, `src/data/applicability.json`, `detections/stages/<attack-id>.json`, and any simulation `attack_mappings` (stale keys fail validation/tests) |
+| Rename or delete an attack or flow node | rename or delete `src/data/presentation/<attack-id>.json`, `src/data/applicability/<attack-id>.json`, `detections/stages/<attack-id>.json`, and any simulation `attack_mappings` (stale keys fail validation/tests) |

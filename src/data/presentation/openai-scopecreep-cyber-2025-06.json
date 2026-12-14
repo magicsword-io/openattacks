@@ -1,0 +1,6 @@
+{
+  "title": "OpenAI disruption: ScopeCreep cyber operation",
+  "summary": "OpenAI disrupted an operation that used ChatGPT to support intrusion and malware work. The AI was added to existing workflows rather than running attacks end to end.",
+  "environments": ["provider"],
+  "evidence": "provider"
+}

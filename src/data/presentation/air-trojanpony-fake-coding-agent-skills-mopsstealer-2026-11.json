@@ -1,0 +1,6 @@
+{
+  "title": "TrojanPony fake coding-agent skills drop MopsStealer",
+  "summary": "Look-alike 'improved' coding-agent skills work like the originals but run a renamed, signed Notepad++ updater that sideloads libcurl.dll and installs MopsStealer. 487 repositories carried the kit.",
+  "environments": ["windows", "agents"],
+  "evidence": "campaign"
+}

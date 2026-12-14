@@ -1,0 +1,6 @@
+{
+  "title": "PROMPTLOCK LLM-generated Lua ransomware (PoC)",
+  "summary": "A Go ransomware proof of concept uses an LLM to generate Lua scripts for recon, data theft and encryption on Windows and Linux. It has not been reported as an active campaign.",
+  "environments": ["windows", "linux"],
+  "evidence": "research"
+}

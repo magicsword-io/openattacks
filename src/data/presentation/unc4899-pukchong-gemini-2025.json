@@ -1,0 +1,6 @@
+{
+  "title": "UNC4899 (PUKCHONG) uses Gemini for exploit and tooling R&D",
+  "summary": "DPRK group UNC4899 used Gemini for code development, exploit research and tooling aimed at edge devices and modern browsers.",
+  "environments": ["provider"],
+  "evidence": "provider"
+}

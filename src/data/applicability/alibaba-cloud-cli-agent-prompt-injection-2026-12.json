@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-12-06",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "Any AI agent that runs aliyun-cli and reads its output could receive the prompt. No agent is reported to have complied.",
+  "rules": []
+}

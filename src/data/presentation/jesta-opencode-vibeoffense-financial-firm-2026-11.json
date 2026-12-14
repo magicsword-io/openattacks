@@ -1,0 +1,6 @@
+{
+  "title": "Jesta: OpenCode tested a planted key in under six minutes",
+  "summary": "On 16 November an operator used OpenCode, Chrome 157, and macOS curl from one Mac against a financial firm. Jesta flagged it in 64 seconds. The key was a plant.",
+  "environments": ["macos", "web", "agents"],
+  "evidence": "campaign"
+}

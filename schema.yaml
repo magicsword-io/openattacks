@@ -156,7 +156,7 @@ properties:
     items:
       type: string
   frameworks:
-    description: Tool-page ids (tools/<id>.yaml) for offensive or testing frameworks this attack used, such as artex. Omit the field when none apply. Each id must exist, and that tool's linked_attacks must list this attack.
+    description: Tool-page ids (tools/<id>.yaml) for offensive or testing frameworks this attack used, such as artex. Omit the field when none apply. Each id must exist. The tool page lists every attack that names it here.
     type: array
     minItems: 1
     uniqueItems: true

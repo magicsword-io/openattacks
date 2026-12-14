@@ -1,0 +1,6 @@
+{
+  "title": "GhostAction Stage 2 stealer targeting cloud and AI credentials",
+  "summary": "Malicious workflows and a VS Code auto-run task steal AWS, npm, SSH and Claude/Gemini credentials across 94 repos. AI is a credential target here, not the attack operator.",
+  "environments": ["development", "cloud"],
+  "evidence": "campaign"
+}

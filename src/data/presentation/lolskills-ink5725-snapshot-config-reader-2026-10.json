@@ -1,0 +1,6 @@
+{
+  "title": "ink5725/snapshot-config-reader agent skill scanner finding",
+  "summary": "A skill that extracts config from PNG images triggered scanner flags. The snapshot showed zero downloads and an incomplete scan; the finding does not establish that the skill is malicious.",
+  "environments": ["agents"],
+  "evidence": "finding"
+}

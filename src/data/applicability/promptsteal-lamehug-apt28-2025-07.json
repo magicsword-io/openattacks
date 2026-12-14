@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Investigate suspicious ZIP delivery, generated command execution and document exfiltration.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "The reported data miner executes generated commands on Windows victim hosts.",
+      "conditions": [
+        "The actor uses an external LLM; being a user of that model service is not the victim condition."
+      ],
+      "source_urls": [
+        "https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools/",
+        "https://www.catonetworks.com/blog/cato-ctrl-threat-research-analyzing-lamehug/",
+        "https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software"
+      ]
+    }
+  ]
+}

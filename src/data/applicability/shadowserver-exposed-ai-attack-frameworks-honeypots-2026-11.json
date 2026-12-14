@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-11-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "secrets",
+  "action": "Look for repeated requests for .env files, Git metadata, and LLM credential paths from hosts that also probe public applications.",
+  "rules": [
+    {
+      "tools": ["ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "Shadowserver says about one in ten honeypot events from these frameworks requested .env files, Git metadata, or default Jenkins logins, and that the same hosts also probed LLM listing and MCP endpoints and AI coding-assistant credential files.",
+      "conditions": [
+        "A request for an environment or credential file is not by itself evidence of a named framework. Pair it with the other paths Shadowserver describes."
+      ],
+      "source_urls": [
+        "https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/"
+      ]
+    }
+  ]
+}

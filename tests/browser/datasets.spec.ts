@@ -125,7 +125,7 @@ function searchResponse(from: string, to: string) {
     elapsedMs: 412,
     capabilities: {
       export: true,
-      exportMaxRows: 5000,
+      exportMaxRows: 500,
       mode: "public",
       catalog: true,
     },
@@ -202,7 +202,7 @@ async function mockApi(page: Page) {
         headers: {
           "Content-Disposition": 'attachment; filename="events.csv"',
           "X-Dataset-Row-Count": "2",
-          "X-Dataset-Next-Cursor": "eyJpZCI6IjItMSJ9",
+          "X-Dataset-Truncated": "true",
         },
         body: '"id","timestamp"\r\n"2-2733492","2026-12-06T18:50:59.998Z"\r\n',
       });
@@ -274,7 +274,7 @@ test("the hub shows case study 01 and the next case study placeholder", async ({
   ).toHaveAttribute("href", dataset.author.url!);
   await expect(
     card.getByRole("link", { name: dataset.license.name }),
-  ).toHaveCount(0);
+  ).toBeVisible();
   const search = card.getByRole("link", { name: "Search the data" });
   await expect(search).toHaveAttribute("href", searchPath);
   await expect(search).toHaveClass(/button-primary/);
@@ -376,17 +376,21 @@ test("export downloads the current search and says when more events match", asyn
   await page.getByRole("button", { name: "Export", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Export these results" });
   await expect(dialog).toContainText(
-    "This search matches 1,234 events. Each download is limited to 5,000 events.",
+    "This search matches 1,234 events. A download is a sample of the first 500.",
+  );
+  await expect(dialog.locator("#export-license")).toContainText(
+    "by Renzon Cruz, licensed CC BY-NC 4.0. Non-commercial use only.",
   );
   const download = page.waitForEvent("download");
   await dialog.getByRole("button", { name: "Download CSV" }).click();
   expect((await download).suggestedFilename()).toBe(`${dataset.id}-events.csv`);
   await expect(dialog.locator("#export-status")).toHaveText(
-    /^Download started · 2 events\. More events match/,
+    /^Download started · 2 events\. More events match; this file is a sample\.$/,
   );
   const exported = requests.find((url) => url.pathname === `${api}export`)!;
   expect(exported.searchParams.get("format")).toBe("csv");
-  expect(exported.searchParams.get("limit")).toBe("5000");
+  expect(exported.searchParams.get("limit")).toBe("500");
+  expect(exported.searchParams.has("cursor")).toBe(false);
   expect(exported.searchParams.get("from")).toBe(dataset.defaultWindow.from);
 });
 

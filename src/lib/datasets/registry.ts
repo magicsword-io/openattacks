@@ -24,7 +24,8 @@ export interface DatasetConfig {
   /** A short paragraph for the dataset page. */
   description: string;
   author: { name: string; url?: string };
-  license: { name: string; url: string };
+  /** `terms` is the plain-language condition stamped on API data and exports. */
+  license: { name: string; url: string; terms: string };
   sources: DatasetLink[];
   /** OpenAttacks tool ids (tools/*.yaml) that the dataset exercises. */
   tools: string[];
@@ -68,6 +69,7 @@ export const datasets: readonly DatasetConfig[] = [
     license: {
       name: "CC BY-NC 4.0",
       url: "https://creativecommons.org/licenses/by-nc/4.0/",
+      terms: "Non-commercial use only",
     },
     sources: [
       {
@@ -104,6 +106,22 @@ export function getDataset(id: string): DatasetConfig | undefined {
 
 export function datasetsForAttack(id: string): DatasetConfig[] {
   return datasets.filter((dataset) => dataset.attacks.includes(id));
+}
+
+// The credit and terms that travel with the data itself: every API response
+// body and every exported row, not only the README.
+export function datasetLicense(
+  dataset: Pick<DatasetConfig, "name" | "datasetId" | "author" | "license">,
+) {
+  const { name, url, terms } = dataset.license;
+  const attribution = `${dataset.name} (${dataset.datasetId}) by ${dataset.author.name}`;
+  return {
+    name,
+    url,
+    terms,
+    attribution,
+    notice: `${attribution}, licensed ${name}. ${terms}. ${url}`,
+  };
 }
 
 export function caseStudyLabel(dataset: Pick<DatasetConfig, "caseStudy">) {

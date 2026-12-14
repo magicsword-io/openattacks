@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-10-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "step-3",
+  "action": "Verify desktop installer provenance and investigate unapproved executables and persistence.",
+  "rules": [
+    {
+      "tools": ["deepseek", "grok"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "Fake DeepSeek / Grok Windows installers deliver the payloads in this account.",
+      "conditions": [
+        "The reported path requires installation of a malicious desktop package."
+      ],
+      "source_urls": [
+        "https://securelist.com/backdoors-and-stealers-prey-on-deepseek-and-grok/115801/",
+        "https://www.kaspersky.com/blog/trojans-disguised-as-deepseek-grok-clients/53116/",
+        "https://www.mcafee.com/blogs/other-blogs/mcafee-labs/bogus-deepseek-ai-installers-are-infecting-devices-with-malware-research-finds/"
+      ]
+    }
+  ]
+}

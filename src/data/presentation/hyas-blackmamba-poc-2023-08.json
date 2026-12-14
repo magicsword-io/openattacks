@@ -1,0 +1,6 @@
+{
+  "title": "BlackMamba AI-generated polymorphic keylogger (PoC)",
+  "summary": "A research proof of concept asks an LLM for fresh in-memory keylogger code on each run and demonstrates exfiltration through Teams. The report describes a lab demo, not an observed campaign.",
+  "environments": ["unspecified"],
+  "evidence": "research"
+}
