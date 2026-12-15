@@ -1,0 +1,27 @@
+{
+  "host": {
+    "profile": "web",
+    "note": "The third-party update host deutz-diagnose[.]de was breached and served payloads and control PHP scripts. Customers do not see this stage.",
+    "reviewed": "2026-12-15"
+  },
+  "updater": {
+    "profile": "persistence",
+    "note": "DeutzUpdateTool.exe writes scripts, zz9911.exe and zz9911.lnk into the all-users Startup folder and zz9911gpo.vbs into the machine Group Policy Startup scripts folder.",
+    "reviewed": "2026-12-15"
+  },
+  "agent": {
+    "profile": "unobserved",
+    "note": "The agent loop runs on operator infrastructure. Defenders only see the result: seven collector versions redelivered through the updater in under two hours.",
+    "reviewed": "2026-12-15"
+  },
+  "run": {
+    "profile": "windows-shell",
+    "note": "explorer.exe starts wscript.exe on a Startup VBScript, zz9911.exe starts hidden PowerShell with ExecutionPolicy Bypass, and rundll32.exe runs zzd64.dll,Run.",
+    "reviewed": "2026-12-15"
+  },
+  "exfil": {
+    "profile": "credentials",
+    "note": "Browser, DPAPI, Credential Manager, SSH, cloud, developer, remote-access and VPN secrets are staged under C:\\ProgramData\\zz9911probe\\ and posted in chunks to /zz9911b/c.php.",
+    "reviewed": "2026-12-15"
+  }
+}

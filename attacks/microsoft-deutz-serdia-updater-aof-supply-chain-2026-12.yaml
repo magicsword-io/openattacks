@@ -1,0 +1,158 @@
+id: microsoft-deutz-serdia-updater-aof-supply-chain-2026-12
+name: "DEUTZ SerDia updater pushes an agent-revised credential stealer to hundreds of organizations"
+aliases:
+  - ZZStealer
+date_reported: "2026-12-14"
+date_activity_start: "2026-12-02"
+date_activity_end: "2026-12-03"
+researcher: "Microsoft Security Research, Suriyaraj Natarajan, Geoff McDonald and Caroline Royster; Sam Decker, Nevan Beal and Andi Ursry"
+org: Microsoft Threat Intelligence; Field Effect; Blackpoint Cyber
+sources:
+  - url: https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    title: "Agentic offensive framework used in software supply chain attack affecting hundreds"
+    publisher: Microsoft Threat Intelligence
+  - url: https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz
+    title: "Credential-stealing VBS malware references DEUTZ"
+    publisher: Field Effect
+  - url: https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/
+    title: "ZZStealer: Abusing the Software Supply Chain for Credential Theft"
+    publisher: Blackpoint Cyber
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "Microsoft assesses that the operator used an agentic offensive framework (AOF), potentially derived from ARTEX, to fully or partially automate the attack. Its evidence: the number 9911 works like an AOF intent ID in the staging folder, script names and collector path, and later infrastructure used 9977; file and folder names carry task words such as probe and beacon; the collection script was revised and redelivered seven times in under two hours (zz9911v8.vbs to zz9911v14.vbs); and the zz##### naming matches other ARTEX-confirmed breaches. Microsoft states lower confidence in naming a specific framework and says naming patterns alone do not prove an agent directed the operation."
+technique_summary: "Field Effect reported on 4 December 2026 that VBScript malware written to C:\\ProgramData\\zz9911probe\\ on client endpoints collected credentials and uploaded them to deutz-diagnose[.]de, and that the scripts referenced DEUTZ and Sontheim. Blackpoint Cyber tracked the toolkit as ZZStealer. Microsoft Threat Intelligence published on 14 December 2026 that, starting 2 December 2026 at 19:00 UTC, DeutzUpdateTool.exe, the official updater for the DEUTZ SerDia engine-diagnostic software (C:\\Program Files (x86)\\Sontheim\\DeutzUpdateTool\\), began installing beacons, with widespread distribution from 3 December 01:00 UTC to over a thousand devices across hundreds of enterprises. The updater pulls content from deutz-diagnose[.]de/Update-Server/Deutz/scripts/GetContentListWildcard.php; the attackers breached that host, hosted payloads and control PHP scripts on it, and used /zz9911b/c.php as the upload collector. The updater wrote scripts, zz9911.exe and zz9911.lnk into the all-users Startup folder and zz9911gpo.vbs into C:\\Windows\\SysWOW64\\GroupPolicy\\Machine\\Scripts\\Startup\\. At sign-in Explorer runs the VBScript through wscript.exe, zz9911.exe launches zz9911.ps1 in hidden PowerShell with ExecutionPolicy Bypass, and v10 and v11 run rundll32.exe C:\\ProgramData\\zz9911probe\\zzd64.dll,Run for browser key recovery through DPAPI. The scripts collect browser logins, cookies and keys, Credential Manager and DPAPI files, registry hives, SSH keys, AWS, Git, vault, Kubernetes, Docker and npm credentials, PuTTY, WinSCP, FileZilla, mRemoteNG, VNC, RDP, AnyDesk and TeamViewer settings, GlobalProtect, AnyConnect, FortiClient, OpenVPN and RAS configs, Thunderbird and Outlook data, PowerShell history, unattend files, and SerDia and Sontheim config and license files. Seven script versions arrived between 01:34 and 03:17 UTC on 3 December, the last three within about nine minutes of each other. Uploads are split into text and base64 file chunks posted over HTTPS. DEUTZ said on 3 December that the update tool is run by an external service provider and that distribution was stopped, and on 7 December confirmed the incident occurred at that provider."
+initial_access: "Compromise of the third-party hosting service behind the SerDia update channel, deutz-diagnose[.]de. Installed copies of DeutzUpdateTool.exe pulled and ran the malicious content as a normal update. Microsoft could not confirm whether GetContentListWildcard.php itself was modified. The official installer on serdia.deutz[.]com showed no sign of compromise."
+ai_tooling_and_models:
+  - "Agentic offensive framework, potentially ARTEX-derived, assessed by Microsoft from intent-ID naming and a rapid revise-and-redeliver loop"
+other_tooling:
+  - "DeutzUpdateTool.exe, the legitimate SerDia updater, used as the delivery channel"
+  - "VBScript collectors zz9911v8.vbs to zz9911v14.vbs, zz9911_beacon.vbs and zz9911gpo.vbs run by wscript.exe"
+  - "zz9911.exe Startup launcher and zz9911.lnk shortcut"
+  - "zz9911.ps1 PowerShell DPAPI collector"
+  - "zzd32.dll and zzd64.dll browser key recovery DLLs run through rundll32.exe"
+victims_and_sectors: "Organizations that run DEUTZ SerDia engine-diagnostic software, which includes equipment makers, service and repair shops and fleet operators that maintain DEUTZ engines. Microsoft counts over a thousand devices across hundreds of enterprises."
+regions:
+  - Multiple regions
+region_notes: "Microsoft, Field Effect and Blackpoint do not publish a victim country list. DEUTZ AG is based in Germany and the update host sat at a German hosting provider."
+attribution_or_cluster: "Unattributed. Microsoft notes ARTEX has been used by multiple unrelated actors since it was removed from GitHub in October 2026, so its use does not link the operation to any campaign or actor."
+scale_and_metrics: "Over a thousand devices across hundreds of enterprises (Microsoft). First beacons 2 December 2026 19:00 UTC, widespread distribution from 3 December 01:00 UTC. Seven collector versions in 1 hour 43 minutes on 3 December. Upload chunks of up to 100,000 characters."
+prevention_angle: "Block or disable the SerDia updater until the vendor publishes verified recovery guidance, including in deployment shares and internal mirrors. Remove persistence from the all-users Startup folder, C:\\ProgramData\\zz9911probe\\ and C:\\Windows\\SysWOW64\\GroupPolicy\\Machine\\Scripts\\Startup\\; reinstalling SerDia does not remove it. Rotate browser-stored passwords, cloud keys, Git credentials, SSH keys, VPN and remote-access secrets from a clean device and revoke sessions. Use application control to prevent script and binary execution from user-writable paths such as C:\\ProgramData and Startup folders, which blocks unsigned VBScript under Windows Script Host and puts PowerShell in Constrained Language Mode, and monitor updater child processes and writes to autorun locations on specialized-software workstations."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "Delivery timing, device counts, the updater path, the AOF assessment, script timings, collection targets, mitigations and indicators are from Microsoft Threat Intelligence, 14 December 2026. First detection on 3 December, the zz9911probe directory and the first collector URL are from Field Effect, 4 December 2026. The ZZStealer name and the DEUTZ statements of 3 and 7 December are from Blackpoint Cyber. LOLBAS applies because the chain uses wscript.exe and rundll32.exe. Microsoft lists 85.209.49[.]57 as a historical serving IP and says it is hosting context, not a standalone malicious indicator; deutz-diagnose[.]de also hosts the legitimate update service."
+category: adversary-use-of-ai
+frameworks:
+  - artex
+attribution:
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Microsoft Threat Intelligence
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: vendor-asserted
+confidence: medium
+iocs:
+  domains:
+    - deutz-diagnose[.]de
+  ips:
+    - 85.209.49[.]57
+  hashes:
+    - b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb
+    - 0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470
+    - 07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505
+    - 030e9c477dfd2f834e856023af6bd1d7f8485202d1d28fa17ca3ddc3151a9d51
+    - b722a866140a2886bf7b4d6e4568d23d73c734146d2501fa38821b587bf5becd
+    - 2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606
+    - fe7ec093fbfe3d4e5524e90a65d5cb3fe1b0ea0b74a4b3366a116275ad33eedf
+    - 7759df9d7d413610bbc214962fa700ebd6dc614b77920d5582da0890488de905
+    - 9809cdc14163c2de4ed9135aa7846d4a8dcd163ffc8a7289c5e438176069722b
+    - c0ce01e3a25603c92bfff3f4f55cd9900a44c8041e3e6679f90709624698d389
+    - 9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38
+    - 65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715
+    - 228a45ba3d3deab12a808e55b7d2d0d09963e822c7ff8babcfc01c8b15dd9f47
+    - ada106ec13d0225673257fee6691bf2a0250c154453ea42a31d823bdde07b42b
+    - 682fc7554ee24aa375bf3acf358f47dfb81149c291b6c10cdd328153297353ea
+    - 32bc2918b72ffed2c0f9e21680fbeecac3e309185d0a3e7aeed8b0020e7483b3
+    - 847945ee0357ba428a66f3f6d39caa42ae1d326a657998335fd4488de341febf
+    - 83523ecf05d88e5c61ddd9851e70a0a01c81dfd7f4094adc6dbfa53d7ccdb436
+    - 1710288e724fb86719aad4cb9ff17c844151e20bc5acc3c73ad24aa42e530478
+  urls:
+    - hxxps://deutz-diagnose[.]de/zz9911b/c.php
+    - hxxps://deutz-diagnose[.]de/zz9911b/b.php
+    - hxxps://deutz-diagnose[.]de/zz9911b/p.ps1
+    - hxxps://deutz-diagnose[.]de/zz9911b/g.php
+    - hxxps://deutz-diagnose[.]de/zz9977b/c.php
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Microsoft assesses that an agentic offensive framework, potentially ARTEX-derived, authored and redelivered the collection scripts, based on intent-ID naming and seven revisions in under two hours."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+attack_flow:
+  nodes:
+    - id: host
+      title: Update host breached
+      description: "The attackers breached deutz-diagnose[.]de, the third-party host behind the SerDia update channel, and placed payloads and control PHP scripts on it."
+      kind: access
+      source_urls:
+        - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+        - https://blackpointcyber.com/blog/zzstealer-abusing-the-software-supply-chain-for-credential-theft/
+    - id: updater
+      title: DeutzUpdateTool.exe writes payloads
+      description: "From 2 December 2026 19:00 UTC the legitimate updater wrote VBScript, zz9911.exe, zz9911.lnk and DLLs into the all-users Startup folder, C:\\ProgramData\\zz9911probe\\ and the machine Group Policy Startup scripts folder."
+      kind: access
+      source_urls:
+        - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    - id: agent
+      title: Agent revises the collector
+      description: "zz9911v8.vbs to zz9911v14.vbs arrived between 01:34 and 03:17 UTC on 3 December, each pushed back through the updater and rerun without a new intrusion step."
+      kind: ai
+      source_urls:
+        - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    - id: run
+      title: wscript, PowerShell and rundll32 at sign-in
+      description: "Explorer runs the Startup VBScript with wscript.exe, zz9911.exe starts hidden PowerShell with ExecutionPolicy Bypass, and rundll32.exe runs zzd64.dll,Run for DPAPI browser key recovery."
+      kind: execution
+      source_urls:
+        - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+    - id: exfil
+      title: Credentials posted to the update host
+      description: "Browser, Windows, cloud, developer, remote-access, VPN and SerDia secrets are staged under C:\\ProgramData\\zz9911probe\\ and posted in chunks to /zz9911b/c.php."
+      kind: impact
+      source_urls:
+        - https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/
+        - https://fieldeffect.com/blog/credential-stealing-vbs-malware-deutz
+  edges:
+    - source: host
+      target: updater
+    - source: agent
+      target: updater
+    - source: updater
+      target: run
+    - source: run
+      target: exfil
+detections:
+  - name: SerDia updater payload and Startup writes
+    format: guidance
+    notes: "From Microsoft's hunting guidance: file events where DeutzUpdateTool.exe writes into a Startup folder or anything under C:\\ProgramData\\zz9911probe, explorer.exe starting wscript.exe on a Startup VBScript that then starts hidden PowerShell or rundll32.exe, and proxy logs with POST requests to /zz9911b/c.php. A domain-only match on deutz-diagnose[.]de needs context because it also serves legitimate updates."
+timeline:
+  first_seen: "2026-12-02"
+  last_updated: "2026-12-14"
+  updates:
+    - date: "2026-12-04"
+      source: Field Effect
+      summary: "Field Effect reports VBScript credential stealers in C:\\ProgramData\\zz9911probe\\ uploading to deutz-diagnose[.]de and DeutzUpdateTool.exe uploading more than it downloads."
+    - date: "2026-12-07"
+      source: Blackpoint Cyber
+      summary: "Blackpoint names the toolkit ZZStealer and reports DEUTZ statements of 3 and 7 December that the incident occurred at an external service provider."
+    - date: "2026-12-14"
+      source: Microsoft Threat Intelligence
+      summary: "Microsoft ties delivery to the SerDia updater, counts over a thousand devices across hundreds of enterprises, and assesses use of an AOF, potentially ARTEX-derived."
+linked_tools: []
+last_reviewed: "2026-12-15"
