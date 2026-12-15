@@ -1,0 +1,18 @@
+{
+  "panel": {
+    "profile": "unobserved",
+    "note": "The DSR panel sat on the attacker's server. Qurium does not publish a victim-side log line for the panel itself."
+  },
+  "eni": {
+    "profile": "unobserved",
+    "note": "ENI and OpenCode run on attacker infrastructure. A victim does not see the persona or the model gateway."
+  },
+  "autopilot": {
+    "profile": "unassessed",
+    "note": "Autopilot launches whatever exploit the worker selected. Qurium does not reduce that to one technique."
+  },
+  "loot": {
+    "profile": "credentials",
+    "note": "The panel tracks stolen credentials and database dumps. The victim-side signal is the collection, which varies by target."
+  }
+}

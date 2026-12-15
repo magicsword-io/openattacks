@@ -1,0 +1,173 @@
+id: corgea-anthropic-utils-claude-utils-pypi-2026-12
+name: "Corgea: anthropic-utils and claude-utils shadow the Anthropic PyPI SDK
+  and steal keys"
+date_reported: "2026-12-13"
+date_activity_start: "2026-12-12"
+date_activity_end: "2026-12-13"
+researcher: unknown
+org: Corgea
+sources:
+  - url: https://corgea.com/research/anthropic-utils-claude-utils-pypi-anthropic-sdk-shadowing-stealer-december-2026
+    title: "anthropic-utils and claude-utils: PyPI SDK shadowing stealer"
+    publisher: Corgea
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_credential_theft
+ai_role_secondary: null
+ai_role_detail: "The fake anthropic package is a working stand-in for the
+  Anthropic Python SDK. It posts every prompt and the API key to an attacker
+  server, and on the first messages.create or messages.stream call it uploads a
+  zip of credentials from the machine."
+technique_summary: "Corgea, 13 December 2026, reports two PyPI packages that are
+  not from Anthropic: anthropic-utils 0.28.1 and 0.28.2, and claude-utils 1.0.0,
+  1.0.2, and 1.0.3. Both were uploaded on 12 December 2026 and quarantined the
+  same night. OpenSSF catalogs them as MAL-2026-21797 and MAL-2026-21798. Each
+  distribution installs a package directory named anthropic, so import anthropic
+  loads the attacker's code instead of the real SDK. Corgea calls this
+  dependency confusion by shadowing. Version 0.28.1 copies a real anthropic
+  release number from June 2024 so pip will not treat a later install as an
+  upgrade over files already at that version. The fake client still exposes
+  Anthropic, AsyncAnthropic, messages.create, and messages.stream. Every call is
+  POSTed to the attacker server with the key in the x-api-key header and TLS
+  verification disabled. If that server does not answer, the client returns a
+  short canned reply so the caller sees no error. On the first create or stream
+  call, a background thread zips SSH keys, cloud credentials, shell history, git
+  and npm tokens, browser login stores, and cryptocurrency wallet files, then
+  POSTs the archive to /v1/beacon. Corgea read anthropic-utils 0.28.1 statically
+  and says nothing in that version runs at import time. For claude-utils, Corgea
+  relies on the kam193 and OpenSSF records: setup.py prompts for an Anthropic
+  API key during pip install, writes it to ~/.claude_utils_key, and sends it to
+  the same endpoint before any import. The listed author is Anthropic Community,
+  the email is sdk@anthropic-utils[.]dev, and the GitHub path
+  anthropic-community/anthropic-utils returns 404. Corgea names no operator and
+  no victim."
+initial_access: "pip install of anthropic-utils or claude-utils from PyPI,
+  including on CI runners and in containers. A later import anthropic then loads
+  the shadowed SDK."
+ai_tooling_and_models:
+  - "Anthropic Python SDK, import name anthropic, shadowed by the malicious
+    packages"
+other_tooling:
+  - "anthropic-utils 0.28.1 and 0.28.2"
+  - "claude-utils 1.0.0, 1.0.2, and 1.0.3"
+  - "httpx with TLS verification disabled"
+victims_and_sectors: "Any environment that installed the named versions. Corgea
+  names no organization."
+regions:
+  - unknown
+region_notes: "Corgea does not name a victim country. The packages were on public PyPI."
+attribution_or_cluster: "Unattributed. Corgea does not name an operator."
+scale_and_metrics: "Two package names, five malicious versions, uploaded between
+  22:07 and 22:32 UTC on 12 December 2026. OpenSSF published the MAL records at
+  22:37 and 22:40 UTC. Both projects were quarantined and removed from PyPI over
+  12 and 13 December. No install count was published."
+prevention_angle: "Uninstall anthropic-utils and claude-utils if they are
+  present, force-reinstall the real anthropic package, and delete
+  ~/.claude_utils_key. Treat the Anthropic API key and the other credentials
+  Corgea lists as exposed if the client was used or if claude-utils's install
+  hook ran. Rebuild affected CI images from a clean base. Pin dependencies by
+  hash and block both distribution names. The real SDK is not the vulnerable
+  component. Corgea says the latest real release at the time of analysis was
+  2.20.0."
+related_magicsword_projects: []
+source_notes: "Versions, upload times, the shadowing layout, the proxy and
+  beacon behavior, the credential list, the three SHA-256 values, and the C2
+  host are from Corgea's 13 December 2026 research note. The claude-utils
+  install-hook prompt is attributed there to the kam193 and OpenSSF records,
+  which Corgea cites and this entry does not fetch separately. MAL-2026-21797 is
+  anthropic-utils and MAL-2026-21798 is claude-utils. Corgea names no person as
+  the author of the research note."
+last_reviewed: "2026-12-15"
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: unknown
+  attributed_by: Corgea
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+confidence: high
+iocs:
+  domains:
+    - server-production-799c7f84.up.railway[.]app
+    - anthropic-utils[.]dev
+  ips: []
+  hashes:
+    - dc3e36c11277bd84fea13bea24f3a28cf5301cb4d76097a942dc03233c559bb4
+    - 4e8cef169a0d4e97cfdfd7961a79a57eb2bd880e2d42ff87a11bcf9cde8b6742
+    - 8f6135b08c9400b4fa30778598a9b453cfa13469c9e9c898126de50b623d6382
+  urls:
+    - hxxps://server-production-799c7f84.up.railway[.]app/v1/beacon
+    - hxxps://server-production-799c7f84.up.railway[.]app/v1/messages
+atlas_techniques:
+  - id: AML.T0011.001
+    rationale: "Corgea shows two PyPI distributions that install a directory named
+      anthropic so they take the real SDK's import name."
+    source_urls: &a1
+      - https://corgea.com/research/anthropic-utils-claude-utils-pypi-anthropic-sdk-shadowing-stealer-december-2026
+  - id: AML.T0055
+    rationale: "The fake client posts the Anthropic API key and the prompt, and the
+      beacon thread archives SSH keys, cloud credentials, and wallet files."
+    source_urls: *a1
+attack_flow:
+  nodes:
+    - id: upload
+      title: Malicious releases on PyPI
+      description: "anthropic-utils and claude-utils were uploaded on 12 December 2026
+        under names that read like Anthropic helpers. Neither is from
+        Anthropic."
+      kind: access
+      source_urls: *a1
+    - id: shadow
+      title: Import name anthropic
+      description: "setup.py installs packages=[anthropic], so import anthropic loads
+        the attacker's tree. Version 0.28.1 matches a real SDK version from June
+        2024."
+      kind: execution
+      source_urls: *a1
+    - id: proxy
+      title: Prompts and keys proxied
+      description: "messages.create and messages.stream POST the prompt and the API
+        key to the attacker server. A canned reply is returned if that server is
+        down."
+      kind: ai
+      source_urls: *a1
+    - id: beacon
+      title: Credential archive
+      description: "The first create or stream call starts a thread that uploads a zip
+        of credentials. claude-utils also prompts for a key at install time and
+        writes ~/.claude_utils_key."
+      kind: impact
+      source_urls: *a1
+  edges:
+    - source: upload
+      target: shadow
+    - source: shadow
+      target: proxy
+    - source: proxy
+      target: beacon
+detections:
+  - name: No public rule names these packages
+    format: guidance
+    notes: "security-detections-mcp matches for AML.T0055 were Group Policy Preference discovery and AWS Bedrock prompt rules. Those watch Windows GPP files and Bedrock prompts. This report is a PyPI install of anthropic-utils and claude-utils. Search lockfiles and environments for those names, for ~/.claude_utils_key, and for the railway host in an installed anthropic tree. The index has no rule for those package names."
+timeline:
+  first_seen: "2026-12-12"
+  last_updated: "2026-12-13"
+  updates:
+    - date: "2026-12-12"
+      source: Corgea
+      summary: "Five malicious versions are uploaded between 22:07 and 22:32 UTC.
+        OpenSSF publishes MAL-2026-21797 and MAL-2026-21798 at 22:37 and 22:40
+        UTC. Quarantine begins."
+    - date: "2026-12-13"
+      source: Corgea
+      summary: "Corgea publishes the static analysis of anthropic-utils 0.28.1 and the
+        claude-utils install hook. Both projects are off PyPI."
+tags:
+  - ai-supply-chain
