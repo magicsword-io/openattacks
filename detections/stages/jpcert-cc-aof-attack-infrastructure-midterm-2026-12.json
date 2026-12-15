@@ -1,0 +1,18 @@
+{
+  "stand-up": {
+    "profile": "unassessed",
+    "note": "Server setup happens on attacker infrastructure. It is not a victim-host event."
+  },
+  "attack": {
+    "profile": "web",
+    "note": "Exploitation of web applications and APIs, including Metabase CVE-2026-72898, followed by web shells. JPCERT/CC does not publish request content."
+  },
+  "relay": {
+    "profile": "unassessed",
+    "note": "VPN and proxy relays change the source address. JPCERT/CC says sharing these addresses now has little practical value."
+  },
+  "dark": {
+    "profile": "unassessed",
+    "note": "Infrastructure lifecycle observed through internet-wide scans, not victim telemetry."
+  }
+}

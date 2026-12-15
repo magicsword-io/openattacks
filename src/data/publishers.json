@@ -1378,6 +1378,11 @@
       ]
     },
     {
+      "name": "Lupovis",
+      "tier": 4,
+      "aliases": []
+    },
+    {
       "name": "PortSwigger",
       "tier": 4,
       "aliases": [
