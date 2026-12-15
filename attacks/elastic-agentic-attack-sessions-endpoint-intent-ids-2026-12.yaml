@@ -1,0 +1,155 @@
+id: elastic-agentic-attack-sessions-endpoint-intent-ids-2026-12
+name: Suspected agentic sessions on eight hosts kept Elastic Defend alerting for 36 hours
+date_reported: "2026-12-11"
+researcher: Samir Bousseaden
+org: Elastic Security Labs
+sources:
+  - url: https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+    title: "36 hours, no isolation: Automating containment for agentic attacks"
+    publisher: Elastic Security Labs
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Elastic labels the four sessions suspected agentic attack activity. Defend denied individual actions and the sessions continued, which Elastic attributes to frameworks that route around blocks. Intent IDs, parser echo banners, an artex- prefix, and an Art3x-prefixed password are the published markers. Elastic does not confirm ARTEX or any other named framework."
+technique_summary: "Elastic Security Labs (Samir Bousseaden; 11 December 2026) describes four suspected agentic attack sessions on eight hosts. Over 30 days Elastic analyzed more than 15,000 Elastic Defend behavior alerts from those sessions. Activity kept alerting for 36 hours 54 minutes, and one Linux web server accounted for more than 19 hours. Defend denied individual actions, but the sessions carried on. Elastic says the frameworks are built to route around blocks. Footholds were IIS application servers, PHP/WordPress sites, SQL Server instances running under service accounts, and a database container with mounted credentials. Recurring intent IDs such as i39350_secrets, i2113pl, and i44184 appeared in scratch directories (C:\\Windows\\Temp\\i44184\\), scheduled task names (schtasks /create /tn i2113pl, and i43345sys run as SYSTEM), script names (i43345_sys.ps1), PHP files in web roots (i1278probe.php), and certutil -decode targets (i4952c.b64). Framework-prefixed forms such as artex-i42463 also appeared. Echo section banners for a parser were ===CGROUP===, ===DOCKERSOCK===, and ===SQL_CTX===. Observed techniques included a reg save of the SAM, SECURITY, and SYSTEM hives into an intent directory, the same save repeated on a second host 11 minutes later via WMI, and an LSASS dump via rundll32 comsvcs.dll MiniDump two hours later. A copy of DSInternals loaded from the intent directory was used for DCSync of krbtgt, with LogonUser type 9 impersonation. Other activity was curl.exe --resolve virtual-host and address sweeps, PowerShell TcpClient port sweeps, a findstr search for cpassword in SYSVOL, base64 -d and certutil -decode staging, a chunked Base64 + gzip + iex launcher, php-fpm reading wp-config.php database credentials, and curl to an SMB IPC$ share with an Art3x-prefixed password. Elastic published an ES|QL rule on intent IDs and echo banners and wired it to automatic host isolation in about three seconds. Elastic treats this as suspected agentic offensive framework activity. The artex- prefix and the Art3x-prefixed password are ARTEX indicators, and Elastic does not confirm the framework."
+initial_access: "Not stated. Observed footholds were IIS application servers, PHP/WordPress sites, SQL Server instances running under service accounts, and a database container with mounted credentials."
+ai_tooling_and_models:
+  - "Suspected agentic offensive framework. Elastic does not name or confirm which framework."
+  - "Unconfirmed ARTEX markers only: an artex- prefix, including artex-i42463, and an Art3x-prefixed SMB password."
+other_tooling:
+  - "reg.exe save of the SAM, SECURITY, and SYSTEM hives"
+  - "WMI, used to repeat the hive save on a second host"
+  - "rundll32 comsvcs.dll MiniDump"
+  - "DSInternals, loaded from the intent directory, with LogonUser type 9 impersonation"
+  - "schtasks /create"
+  - "certutil -decode"
+  - "curl.exe, including --resolve and an SMB IPC$ request"
+  - "PowerShell TcpClient"
+  - "findstr"
+  - "php-fpm"
+  - "base64 -d and a chunked Base64 + gzip + iex launcher"
+victims_and_sectors: "Eight hosts across four suspected sessions. No organization or sector is named."
+regions:
+  - unknown
+region_notes: "No victim country is stated."
+attribution_or_cluster: "Unattributed. Elastic describes suspected agentic offensive framework activity and does not confirm ARTEX. The artex- prefix and an Art3x-prefixed password are indicators only."
+scale_and_metrics: "Over 30 days, more than 15,000 Elastic Defend behavior alerts from four suspected sessions on eight hosts. Activity kept alerting for 36 hours 54 minutes. One Linux web server accounted for more than 19 hours. The published ES|QL rule isolated a host in about three seconds."
+prevention_angle: "A denied action was not containment. Elastic Defend denied individual actions and the sessions continued, which Elastic attributes to frameworks that route around blocks. Elastic published an ES|QL rule on intent IDs and echo banners and wired it to automatic host isolation, which ran in about three seconds. Hunt intent IDs such as i39350_secrets, i2113pl, and i44184, the banners ===CGROUP===, ===DOCKERSOCK===, and ===SQL_CTX===, schtasks /create names, certutil -decode targets, reg save of SAM, SECURITY, and SYSTEM, rundll32 comsvcs.dll MiniDump, DCSync of krbtgt, findstr for cpassword in SYSVOL, and php-fpm reading wp-config.php. An artex- prefix or an Art3x-prefixed password is not, on this report, a confirmed framework name."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "Alert counts, durations, footholds, intent IDs, task and file names, echo banners, the credential sequence, and the ES|QL isolation time are from Samir Bousseaden, Elastic Security Labs, 11 December 2026. Elastic does not confirm a framework, so this entry does not list ARTEX under frameworks. No victim names, network indicators, or file hashes are in the facts used here."
+last_reviewed: "2026-12-12"
+confidence: medium
+atlas_techniques:
+  - id: AML.T0053
+    rationale: "Elastic describes suspected agentic sessions that kept going after individual actions were denied, with recurring intent IDs and echo banners meant for a parser. Elastic does not confirm the framework."
+    source_urls:
+      - https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+  - id: AML.T0055
+    rationale: "The sessions saved SAM, SECURITY, and SYSTEM, dumped LSASS, ran DCSync of krbtgt, searched SYSVOL for cpassword, and had php-fpm read wp-config.php database credentials."
+    source_urls:
+      - https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+attack_flow:
+  nodes:
+    - id: sessions
+      title: Sessions continue after denies
+      description: "Four suspected agentic sessions on eight hosts. Elastic Defend denied individual actions and the sessions carried on. Elastic says the frameworks are built to route around blocks. Footholds included IIS application servers, PHP and WordPress sites, SQL Server instances under service accounts, and a database container with mounted credentials."
+      kind: access
+      source_urls:
+        - https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+    - id: markers
+      title: Intent IDs and echo banners
+      description: "Intent IDs such as i39350_secrets, i2113pl, and i44184 showed up in scratch directories, scheduled task names, script names, PHP files, and certutil -decode targets. Echo banners included ===CGROUP===, ===DOCKERSOCK===, and ===SQL_CTX===. Forms such as artex-i42463 appeared. Elastic does not confirm the framework."
+      kind: ai
+      source_urls:
+        - https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+    - id: hives
+      title: Hive saves, then an LSASS dump
+      description: "reg save wrote the SAM, SECURITY, and SYSTEM hives into an intent directory. The same save was repeated on a second host 11 minutes later via WMI. An LSASS dump via rundll32 comsvcs.dll MiniDump followed two hours later."
+      kind: execution
+      source_urls:
+        - https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+    - id: dcsync
+      title: DCSync of krbtgt
+      description: "A copy of DSInternals loaded from the intent directory was used for DCSync of krbtgt, with LogonUser type 9 impersonation. Elastic does not publish the requesting account name."
+      kind: execution
+      source_urls:
+        - https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+    - id: staging
+      title: Sweeps, staging, and secret reads
+      description: "Separately described activity included curl.exe --resolve virtual-host and address sweeps, PowerShell TcpClient port sweeps, findstr for cpassword in SYSVOL, base64 -d and certutil -decode staging, a chunked Base64 plus gzip plus iex launcher, php-fpm reading wp-config.php database credentials, and curl to an SMB IPC$ share with an Art3x-prefixed password. Elastic does not confirm that password as a framework attribution."
+      kind: execution
+      source_urls:
+        - https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+  edges:
+    - source: sessions
+      target: markers
+    - source: markers
+      target: hives
+    - source: markers
+      target: dcsync
+    - source: sessions
+      target: staging
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Elastic Security Labs
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Dumping of Sensitive Hives Via Reg.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_reg_dumping_sensitive_hives.yml
+    notes: "Windows process creation. reg.exe saving or exporting SAM, SYSTEM, or SECURITY. Elastic describes a reg save of those three hives into an intent directory, repeated on a second host via WMI."
+  - name: Windows Sensitive Registry Hive Dump Via CommandLine
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_sensitive_registry_hive_dump_via_commandline.yml
+    notes: "Windows process creation. reg.exe save or export of sam, system, or security. Same hive-save behavior as the Sigma rule."
+  - name: Process Memory Dump Via Comsvcs.DLL
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_rundll32_process_dump_via_comsvcs.yml
+    notes: "Windows process creation. rundll32 invoking comsvcs.dll MiniDump. Elastic describes that dump two hours after the hive save."
+  - name: Dump LSASS via comsvcs DLL
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/dump_lsass_via_comsvcs_dll.yml
+    notes: "Windows. rundll32 and comsvcs.dll MiniDump. Same LSASS dump as the Sigma rule. A dump that does not put MiniDump on the command line will not match."
+  - name: Active Directory Replication from Non Machine Account - DcSync Indicator
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_ad_replication_non_machine_account.yml
+    notes: "Windows Security 4662. Replication rights requested by an account whose name does not end in $. Elastic describes DCSync of krbtgt with DSInternals and LogonUser type 9 impersonation, and does not publish the requesting account."
+  - name: First Time Seen Account Performing DCSync
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/credential_access_dcsync_newterm_subjectuser.toml
+    notes: "Windows Security. A subject account performing DCSync for the first time in the lookback. Elastic does not say the account was new, so a repeat of a known replication account will not match."
+  - name: Scheduled Task Creation Via Schtasks.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_creation.yml
+    notes: "Windows. schtasks.exe with /create, filtering a creating user whose name contains AUTHORI or AUTORI. Elastic publishes schtasks /create /tn i2113pl and a task i43345sys run as SYSTEM. A task created by SYSTEM can miss that filter. The run-as account is not the creating user."
+  - name: File Decoded From Base64/Hex Via Certutil.EXE
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_certutil_decode.yml
+    notes: "Windows. certutil.exe with -decode or -decodehex. Elastic names certutil -decode targets such as i4952c.b64. base64 -d on Linux is not this rule."
+  - name: Findstr GPP Passwords
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_findstr_gpp_passwords.yml
+    notes: "Windows. find.exe or findstr.exe whose command line contains cpassword, \\sysvol\\, and .xml. Elastic describes a findstr search for cpassword in SYSVOL and does not quote .xml. A command without .xml will not match."
+  - name: Intent IDs, echo banners, and the ES|QL isolation rule
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule file encodes intent IDs such as i39350_secrets, i2113pl, and i44184, the banners ===CGROUP===, ===DOCKERSOCK===, and ===SQL_CTX===, artex-i42463, or an Art3x-prefixed password. Elastic's ES|QL rule is published in the article and wired to host isolation in about three seconds. It is not a file in the public detection-rules repository, so it is not given a rule URL here. Also hunt php-fpm reading wp-config.php, curl.exe --resolve, PowerShell TcpClient port sweeps, and a chunked Base64 + gzip + iex launcher. Do not treat the artex- prefix as a confirmed framework."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-12"
+  updates:
+    - date: "2026-12-11"
+      source: Elastic Security Labs
+      summary: "Samir Bousseaden publishes the four suspected sessions, the 36 hour 54 minute alerting stretch, the intent-ID and echo-banner markers, and an ES|QL rule wired to host isolation in about three seconds. Elastic does not confirm the framework."
+    - date: "2026-12-12"
+      source: OpenAttacks
+      summary: "Cataloged from the Elastic article. Frameworks is left unset because Elastic does not confirm ARTEX."
+tags:
+  - agentic-operations
