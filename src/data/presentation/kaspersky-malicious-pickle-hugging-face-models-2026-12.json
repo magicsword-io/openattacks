@@ -1,0 +1,6 @@
+{
+  "title": "Kaspersky: malicious pickle models on Hugging Face",
+  "summary": "Kaspersky analyzed Hugging Face PyTorch models whose data.pkl runs code on load, including a reverse shell, plus PyInstaller pickle packages and droppers, with January-November 2026 detection counts.",
+  "environments": ["windows", "linux", "development"],
+  "evidence": "analysis"
+}

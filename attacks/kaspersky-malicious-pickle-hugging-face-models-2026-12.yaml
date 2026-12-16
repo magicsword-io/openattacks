@@ -1,0 +1,212 @@
+id: kaspersky-malicious-pickle-hugging-face-models-2026-12
+name: "Kaspersky: malicious Hugging Face pickle models and PyInstaller payloads"
+aliases:
+  - "Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution"
+date_reported: "2026-12-16"
+date_activity_start: "2026-01"
+date_activity_end: "2026-11"
+researcher: Ilya Martynov
+org: Kaspersky
+sources:
+  - url: https://securelist.com/python-pickle-exploitation/122317/
+    title: "Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution"
+    publisher: Kaspersky
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_tool_as_lure
+ai_role_secondary: null
+ai_role_detail: "The AI-specific finding is malicious PyTorch models on Hugging Face. Loading data.pkl runs builtins.exec. Kaspersky does not say a model wrote the payload. The PyInstaller packages and pickle droppers in the same article are separate pickle malware, not described as AI-generated."
+technique_summary: "Kaspersky (Ilya Martynov, Securelist, 16 December 2026) describes malicious pickle files found in the wild. On Hugging Face, one infected PyTorch model is the archive star23-baller13.tar.gz (MD5 24299f5060a6236ff88ab2057f37ccae) from author star23. It has fewer than 10,000 parameters, which Kaspersky says are most likely random data. Unpacking the gzip TAR shows data.pkl. pickletools shows a malicious string pushed onto the stack and executed by builtins.exec. The script connects to 136.243.156[.]120 port 53252 and passes received commands to a shell. On Unix-like systems it opens a socket, uses os.dup2, and starts sh with pty.spawn. On Windows it uses subprocess with helpers s2p and p2s to pipe data into powershell.exe. The author's other uploads were similarly infected. Kaspersky detects these samples as Trojan.Python.Agent.gen. A separate section covers PyInstaller packages. MD5 78aed7b0705ee345f927d96f0e2c6f81 unpacks to cs.pyc, which loads a Base64 pickle with pickle.loads. builtins.exec then runs a script that loads Base64 shellcode into the current process and starts a thread. That shellcode downloads a payload from 125.34.198[.]147/XYFf and executes it. Another sample, MD5 ae1b5a9a2ab8ee6cdd4c6f24f1f4105f, downloads AES-encrypted Base64 shellcode from 114.116.227[.]194 port 10000 path 1.txt and injects it into the current process. Pickle droppers are a third group. MD5 ed16139dace781005041578ae0d760ef uses os.system, tries curl and then Python, downloads from 5.78.73[.]122 port 81 path private/bins.sh, saves the file as /tmp/.9qi7xr, and executes it. Kaspersky says these scripts target Linux and that the result is a crypto miner from the PoeLLM family. Other droppers use exec or eval to run downloaded Python, or subprocess.Popen to launch a downloaded .exe. MD5 46d511a60a1877e1a26684338cf6a3d1 downloads code from pastebin[.]com/raw/sVvZph7V. Kaspersky says that sample is a proof of concept and the payload is not malicious. Detection counts on user devices, and unique malicious pickle files, for January through November 2026 are January 198 and 29, February 1361 and 154, March 322 and 50, April 249 and 66, May 301 and 36, June 319 and 81, July 1059 and 513, August 1747 and 599, September 469 and 133, October 536 and 128, November 1026 and 288. Kaspersky says its products detect every sample in the article, including those in the statistics, as Trojan.Python.Agent.gen."
+initial_access: "Someone loads an unreviewed PyTorch model, or runs a PyInstaller package or pickle file from a third-party source. Kaspersky does not name a victim organization or a delivery email."
+ai_tooling_and_models:
+  - "PyTorch model archive star23-baller13.tar.gz on Hugging Face, author star23. Fewer than 10,000 parameters."
+  - "JSON and safetensors, which Kaspersky says major language-model providers are moving to instead of pickle."
+other_tooling:
+  - "data.pkl, executed through builtins.exec when the model is deserialized"
+  - "PyInstaller. The examined package unpacks to cs.pyc."
+  - "Pickle droppers that download a following stage, including a PoeLLM crypto miner"
+victims_and_sectors: "Not named. Kaspersky reports detection counts on user devices and does not list sectors or organizations."
+regions:
+  - unknown
+region_notes: "The article does not name a victim country. Addresses in the indicators are published download or shell endpoints, not victim locations."
+attribution_or_cluster: "Unknown. Kaspersky names the Hugging Face author star23 for the example model and does not attribute a group or country. It does not say the PyInstaller samples and the droppers are the same operator."
+scale_and_metrics: "One named model archive, fewer than 10,000 parameters, plus the author's other Hugging Face uploads, which were similarly infected. Kaspersky's malicious-pickle counts for January through November 2026, detections on user devices then unique files: January 198 and 29, February 1361 and 154, March 322 and 50, April 249 and 66, May 301 and 36, June 319 and 81, July 1059 and 513, August 1747 and 599, September 469 and 133, October 536 and 128, November 1026 and 288. The article does not date each sample inside that window."
+prevention_angle: "Kaspersky says major language-model providers are moving from pickle to JSON and safetensors, and that every pickle file from a third-party source should be inspected before it is loaded. Prefer safetensors, or a PyTorch load that does not execute pickle code, and scan pickle files before loading them. Kaspersky says current Kaspersky Premium and Kaspersky Endpoint Security builds detect the samples in this article, including PyInstaller packages, as Trojan.Python.Agent.gen."
+related_magicsword_projects: []
+source_notes: "All claims, counts, and indicators are from the 16 December 2026 Securelist article by Ilya Martynov. Hashes are MD5, stored here in lowercase. Two article lines wrap a hash. The OpenTIP link for the wrapped value 0D3E394A6772D1CE995CF144B253773 is 00d3e394a6772d1ce995cf144b253773, and the body text gives ae1b5a9a2ab8ee6cdd4c6f24f1f4105f in full. The article defangs URLs with [:]. Indicator pairings, in article order: 24299f5060a6236ff88ab2057f37ccae 136.243.156[.]120:53252; 991b5a9910dd0897672f677135a9ee6e 136.243.156[.]104:24829; 129d8504b6c2dcacc2d58ad24183f28e 136.243.156[.]104:27303; f984e24930ed6fb4f94be93c60c84a48 128.204.218[.]63:61844; d9d8f097970610f8c1cb654f2fa2cda4 91.185.189[.]19:61844; 3f6a7475cce2dc7d19bc393f4eb86207 192.248.1[.]167:4242; f27b50de271e886b0ab2eb426144be4d 192.248.1[.]167:80; ea5927f1d03a5e9cf1f4d140e9987fa1 192.248.1[.]167:4242; 78aed7b0705ee345f927d96f0e2c6f81 hxxp://125.34.198[.]147/XYFf; 1d5a933bd2e5c0ffbaa1bba5a8085f3a hxxp://10.96.137[.]135/NVXa; a4be55834e30d708806f414431c8d2a6 hxxp://192.168.230[.]158/XZt7; cdc3d3710199eac37ec8711a0b22498d hxxp://192.168.10[.]141/QrFT; ae1b5a9a2ab8ee6cdd4c6f24f1f4105f and acb196b12da39568e5260b54aa98440e hxxp://114.116.227[.]194:10000/1.txt; afaa2a54406b645e140a72cc6ede8fd2 hxxp://47.105.186[.]146:8080/shell.txt; 7a430925ec0a659f10951ab1afd77267 hxxp://20.239.69[.]211:8001/test.html; 44b8d4c1ec0c96876eb2c88a0e2b746f hxxp://47.112.242[.]70/code.txt; 2b5748d1ee64a2ae2197e6e512eba7aa hxxp://42.193.97[.]228/shellcode.txt; 8f7f73004a1b6831ac40a18dd8394a7d hxxp://8.140.31[.]4/a.html; 10c50c794103cacdf73e9197dcd21cb3 hxxp://49.234.67[.]167/d41d8cd98f00b204e9800998ecf8427e.html; f11e538c403c773b86b774e06542f846 hxxp://10.26.140[.]216:80/2.txt; 49f1336d3e739947e825df8db0031376 hxxp://10.10.10[.]137:8000/shellcode.bin; c498087e04e8d188f659e3afd4a3b94e hxxp://192.168.206[.]150/payload.txt; ed16139dace781005041578ae0d760ef hxxp://5.78.73[.]122:81/private/bins.sh; 0577dc67598587cb042f3f2e3f4b611d hxxp://43.156.213[.]200:8899/u6rs/mr3045/cb?m=MARK&calc=42×101; 00d3e394a6772d1ce995cf144b253773, 68f8bf43cf72cdb0ef78ec6b21607b9f, d0171ad9a0a2c3da0eaa361be90a53c4 and d227f21791eed8e6c65d206c61897f01 hxxp://217.76.63[.]67:81/private/manager; 23304394a31721b54db7265c5c53e75f and c2b8a998030188c68cbd3da27d83bde4 hxxp://155.94.155[.]111:81/private/manager; f874aa1036dfe0cf6d9968e11943b012 hxxps://eozlys11waso3oz.m.pipedream[.]net; 07b9e2b8be3bd690683ef0647c3b2034 hxxps://tog[.]re/shuuush; 024165b73797e5231a8802bb3cb96175 hxxp://xj39k2update.pythonanywhere[.]com/a08d2hd8a2ha8dha22h8a0dda0dja02nmdai; 46d511a60a1877e1a26684338cf6a3d1 hxxps://pastebin[.]com/raw/sVvZph7V. Several download URLs use private-range addresses as Kaspersky published them. They are not victim addresses added here. The pastebin sample is the non-malicious proof of concept. The PyInstaller samples and the droppers are not described as one chain with the Hugging Face models. PoeLLM is the miner family Kaspersky names for the bins.sh sample. This entry does not identify that family with any other catalog record."
+last_reviewed: "2026-12-16"
+confidence: high
+iocs:
+  domains:
+    - eozlys11waso3oz.m.pipedream[.]net
+    - tog[.]re
+    - xj39k2update.pythonanywhere[.]com
+    - pastebin[.]com
+  ips:
+    - 136.243.156[.]120
+    - 136.243.156[.]104
+    - 128.204.218[.]63
+    - 91.185.189[.]19
+    - 192.248.1[.]167
+    - 125.34.198[.]147
+    - 10.96.137[.]135
+    - 192.168.230[.]158
+    - 192.168.10[.]141
+    - 114.116.227[.]194
+    - 47.105.186[.]146
+    - 20.239.69[.]211
+    - 47.112.242[.]70
+    - 42.193.97[.]228
+    - 8.140.31[.]4
+    - 49.234.67[.]167
+    - 10.26.140[.]216
+    - 10.10.10[.]137
+    - 192.168.206[.]150
+    - 5.78.73[.]122
+    - 43.156.213[.]200
+    - 217.76.63[.]67
+    - 155.94.155[.]111
+  hashes:
+    - 24299f5060a6236ff88ab2057f37ccae
+    - 991b5a9910dd0897672f677135a9ee6e
+    - 129d8504b6c2dcacc2d58ad24183f28e
+    - f984e24930ed6fb4f94be93c60c84a48
+    - d9d8f097970610f8c1cb654f2fa2cda4
+    - 3f6a7475cce2dc7d19bc393f4eb86207
+    - f27b50de271e886b0ab2eb426144be4d
+    - ea5927f1d03a5e9cf1f4d140e9987fa1
+    - 78aed7b0705ee345f927d96f0e2c6f81
+    - 1d5a933bd2e5c0ffbaa1bba5a8085f3a
+    - a4be55834e30d708806f414431c8d2a6
+    - cdc3d3710199eac37ec8711a0b22498d
+    - ae1b5a9a2ab8ee6cdd4c6f24f1f4105f
+    - acb196b12da39568e5260b54aa98440e
+    - afaa2a54406b645e140a72cc6ede8fd2
+    - 7a430925ec0a659f10951ab1afd77267
+    - 44b8d4c1ec0c96876eb2c88a0e2b746f
+    - 2b5748d1ee64a2ae2197e6e512eba7aa
+    - 8f7f73004a1b6831ac40a18dd8394a7d
+    - 10c50c794103cacdf73e9197dcd21cb3
+    - f11e538c403c773b86b774e06542f846
+    - 49f1336d3e739947e825df8db0031376
+    - c498087e04e8d188f659e3afd4a3b94e
+    - ed16139dace781005041578ae0d760ef
+    - 0577dc67598587cb042f3f2e3f4b611d
+    - 00d3e394a6772d1ce995cf144b253773
+    - 68f8bf43cf72cdb0ef78ec6b21607b9f
+    - d0171ad9a0a2c3da0eaa361be90a53c4
+    - d227f21791eed8e6c65d206c61897f01
+    - 23304394a31721b54db7265c5c53e75f
+    - c2b8a998030188c68cbd3da27d83bde4
+    - f874aa1036dfe0cf6d9968e11943b012
+    - 07b9e2b8be3bd690683ef0647c3b2034
+    - 024165b73797e5231a8802bb3cb96175
+    - 46d511a60a1877e1a26684338cf6a3d1
+  urls:
+    - hxxp://125.34.198[.]147/XYFf
+    - hxxp://10.96.137[.]135/NVXa
+    - hxxp://192.168.230[.]158/XZt7
+    - hxxp://192.168.10[.]141/QrFT
+    - hxxp://114.116.227[.]194:10000/1.txt
+    - hxxp://47.105.186[.]146:8080/shell.txt
+    - hxxp://20.239.69[.]211:8001/test.html
+    - hxxp://47.112.242[.]70/code.txt
+    - hxxp://42.193.97[.]228/shellcode.txt
+    - hxxp://8.140.31[.]4/a.html
+    - hxxp://49.234.67[.]167/d41d8cd98f00b204e9800998ecf8427e.html
+    - hxxp://10.26.140[.]216:80/2.txt
+    - hxxp://10.10.10[.]137:8000/shellcode.bin
+    - hxxp://192.168.206[.]150/payload.txt
+    - hxxp://5.78.73[.]122:81/private/bins.sh
+    - hxxp://43.156.213[.]200:8899/u6rs/mr3045/cb?m=MARK&calc=42×101
+    - hxxp://217.76.63[.]67:81/private/manager
+    - hxxp://155.94.155[.]111:81/private/manager
+    - hxxps://eozlys11waso3oz.m.pipedream[.]net
+    - hxxps://tog[.]re/shuuush
+    - hxxp://xj39k2update.pythonanywhere[.]com/a08d2hd8a2ha8dha22h8a0dda0dja02nmdai
+    - hxxps://pastebin[.]com/raw/sVvZph7V
+atlas_techniques:
+  - id: AML.T0058
+    rationale: "Kaspersky found the infected PyTorch archive on Hugging Face under author star23, and says that author's other uploads were similarly infected."
+    source_urls:
+      - https://securelist.com/python-pickle-exploitation/122317/
+  - id: AML.T0011.000
+    rationale: "data.pkl in the model archive runs builtins.exec when the pickle is deserialized, which Kaspersky shows with pickletools."
+    source_urls:
+      - https://securelist.com/python-pickle-exploitation/122317/
+attack_flow:
+  nodes:
+    - id: model
+      title: Tiny model archive on Hugging Face
+      description: "Author star23 published star23-baller13.tar.gz (MD5 24299f5060a6236ff88ab2057f37ccae). Fewer than 10,000 parameters, most likely random data. The archive contains data.pkl."
+      kind: ai
+      source_urls:
+        - https://securelist.com/python-pickle-exploitation/122317/
+    - id: exec
+      title: Load runs builtins.exec
+      description: "Deserializing data.pkl executes a string with builtins.exec. The script opens a reverse shell to 136.243.156[.]120 port 53252. Unix uses a socket, os.dup2 and pty.spawn of sh. Windows uses subprocess helpers s2p and p2s into powershell.exe. The author's other uploads were similarly infected."
+      kind: execution
+      source_urls:
+        - https://securelist.com/python-pickle-exploitation/122317/
+    - id: packed
+      title: PyInstaller package carries a pickle
+      description: "Separate from the models. MD5 78aed7b0705ee345f927d96f0e2c6f81 unpacks to cs.pyc. That file loads a Base64 pickle with pickle.loads, and builtins.exec runs the payload string."
+      kind: access
+      source_urls:
+        - https://securelist.com/python-pickle-exploitation/122317/
+    - id: shellcode
+      title: In-memory shellcode download
+      description: "The examined loader places Base64 shellcode in the current process and starts a thread. The shellcode downloads from 125.34.198[.]147/XYFf. MD5 ae1b5a9a2ab8ee6cdd4c6f24f1f4105f instead downloads AES-encrypted Base64 shellcode from 114.116.227[.]194 port 10000 path 1.txt."
+      kind: execution
+      source_urls:
+        - https://securelist.com/python-pickle-exploitation/122317/
+    - id: dropper
+      title: Pickle file fetches a second stage
+      description: "Separate samples. MD5 ed16139dace781005041578ae0d760ef uses os.system, tries curl and then Python, and targets Linux. Other files use exec, eval, or subprocess.Popen. Kaspersky does not tie these files to the Hugging Face author."
+      kind: execution
+      source_urls:
+        - https://securelist.com/python-pickle-exploitation/122317/
+    - id: stage2
+      title: Miner, script, executable, or proof of concept
+      description: "The bins.sh download is saved as /tmp/.9qi7xr and executed, and Kaspersky says the computer then runs a PoeLLM crypto miner. Other samples run downloaded Python or launch an .exe. MD5 46d511a60a1877e1a26684338cf6a3d1 is a proof of concept whose payload is not malicious."
+      kind: impact
+      source_urls:
+        - https://securelist.com/python-pickle-exploitation/122317/
+  edges:
+    - source: model
+      target: exec
+    - source: packed
+      target: shellcode
+    - source: dropper
+      target: stage2
+category: attacks-on-ai
+attribution:
+  actor_name: Unknown
+  actors:
+    - name: Unknown
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Kaspersky
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: Trojan.Python.Agent.gen
+    format: guidance
+    notes: "Kaspersky says its products detect every sample in the article, including the files behind the January through November 2026 statistics, as Trojan.Python.Agent.gen. It also names current Kaspersky Premium and Kaspersky Endpoint Security builds as detecting standalone pickle files and PyInstaller packages. The article does not publish a Sigma, Splunk, or Elastic rule."
+timeline:
+  first_seen: "2026-01"
+  last_updated: "2026-12-16"
+  updates:
+    - date: "2026-11"
+      source: Kaspersky
+      summary: "The article's malicious-pickle statistics run from January through November 2026. It does not date the individual samples."
+    - date: "2026-12-16"
+      source: Kaspersky
+      summary: "Ilya Martynov publishes the Securelist analysis of the Hugging Face models, the PyInstaller packages, the pickle droppers, and the indicator list."
+linked_tools: []
+tags:
+  - ai-supply-chain
+  - malware-tooling-dev
