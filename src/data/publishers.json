@@ -1390,6 +1390,11 @@
       "aliases": [
         "Rubrik Zero Labs"
       ]
+    },
+    {
+      "name": "Defused Cyber",
+      "tier": 4,
+      "aliases": []
     }
   ]
 }
