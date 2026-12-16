@@ -1,0 +1,32 @@
+{
+  "model": {
+    "profile": "repository",
+    "note": "The example is a public Hugging Face model archive, star23-baller13.tar.gz, with fewer than 10,000 parameters. Kaspersky does not publish the repository URL.",
+    "reviewed": "2026-12-16"
+  },
+  "exec": {
+    "profile": "payload",
+    "note": "Loading data.pkl runs builtins.exec and opens a reverse shell. Unix and Windows paths are both described. A process name alone does not identify the model.",
+    "reviewed": "2026-12-16"
+  },
+  "packed": {
+    "profile": "package",
+    "note": "Separate from the models. A PyInstaller package unpacks to cs.pyc, which loads a Base64 pickle. This is not an npm or PyPI package.",
+    "reviewed": "2026-12-16"
+  },
+  "shellcode": {
+    "profile": "payload",
+    "note": "The loader places shellcode in the current process. One sample stores it in the package. Another downloads AES-encrypted shellcode. Kaspersky does not say this is the same operator as the models.",
+    "reviewed": "2026-12-16"
+  },
+  "dropper": {
+    "profile": "package",
+    "note": "Separate pickle files download a second stage. The shell-script group targets Linux. Kaspersky does not link these files to the Hugging Face author.",
+    "reviewed": "2026-12-16"
+  },
+  "stage2": {
+    "profile": "payload",
+    "note": "The bins.sh sample ends in a PoeLLM miner. Other samples run downloaded Python or an executable. One listed file is a non-malicious proof of concept.",
+    "reviewed": "2026-12-16"
+  }
+}
