@@ -1,0 +1,117 @@
+id: jpcert-cc-aof-attack-infrastructure-midterm-2026-12
+name: "JPCERT/CC: tracking agentic offensive framework servers that attack within hours and go dark in days"
+date_reported: "2026-12-14"
+date_activity_start: "2026-05"
+researcher: Hayato Sasaki
+org: JPCERT/CC
+sources:
+  - url: https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+    title: "Challenges in Developing a Long-Term Response to AI-Assisted Cyber Attacks: Lessons from Tracking Attack Infrastructure"
+    publisher: JPCERT/CC
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: ai_credential_theft
+ai_role_detail: "Attackers run AI-powered penetration testing tools, which JPCERT/CC calls agentic offensive frameworks (AOFs), including ARTEX, against target organizations. JPCERT/CC says the operators keep these servers running by abusing cloud resources and leaked or circulated LLM API keys, and found opencode2api and a service called API Key Monitor on attack infrastructure."
+technique_summary: "Hayato Sasaki, JPCERT/CC, 14 December 2026, summarizes JPCERT/CC's work with private-sector partners to track infrastructure used in AI-assisted intrusions. The attackers investigate each target for points of entry and adapt their techniques, attacking web applications, members-only sites, APIs, and email services, and exploiting recently disclosed bugs such as the Metabase SQL injection CVE-2026-72898. Web shells and Mimikatz were also used, with lateral movement after initial compromise. AOF servers attacked shortly after they became operational and went inactive within two to three days. In one case a server came up around 29 October 2026, was seen running ARTEX from 30 October, and exposed attack files in an open directory until 2 November. Between September and October attacks came directly from AOF servers. Since November, after defenders blocked server addresses, attackers switched to multiple VPNs and proxies. Common traits of AOF and proxy servers are the Interactsh out-of-band testing tool and wildcard DNS services such as sslip.io. JPCERT/CC found opencode2api used to switch between LLMs and manage token usage, and a handful of servers running API Key Monitor, which it suspects manages API keys for multiple LLMs. JPCERT/CC concludes that sharing IoCs for AOF and proxy servers now has little practical benefit and that response must move earlier than reports from affected organizations. It thanks Macnica, Inc."
+initial_access: "Varies per target: web application and API vulnerabilities, including Metabase CVE-2026-72898, members-only websites, and email services."
+ai_tooling_and_models:
+  - ARTEX
+  - "Agentic offensive frameworks (AI-powered penetration testing tools)"
+  - opencode2api
+  - "API Key Monitor (suspected LLM API key manager)"
+other_tooling:
+  - "Interactsh. https://github.com/projectdiscovery/interactsh"
+  - "sslip.io wildcard DNS"
+  - Web shells
+  - Mimikatz
+  - VPNs and proxy servers
+victims_and_sectors: "Organizations in Japan and abroad, including operators of web applications, APIs, members-only websites, and email services that suffered large-scale personal data theft."
+regions:
+  - Japan
+region_notes: "JPCERT/CC says it identified attack infrastructure targeting organizations both in Japan and abroad, and that it does not see Japan as specifically targeted. The three appendix addresses are attacker infrastructure, not victims."
+attribution_or_cluster: "Several unattributed threat actors using AOF servers since May 2026."
+scale_and_metrics: "AOF servers typically active for two to three days. Three attacker IP addresses in the appendix. JPCERT/CC cites Shadowserver dashboard data as of 8 December 2026 showing a growing number of AOF servers."
+prevention_angle: "Patch internet-facing web applications quickly, including Metabase for CVE-2026-72898. Block outbound callbacks to OAST services such as Interactsh and watch for requests that resolve through wildcard DNS services like sslip.io. Keep LLM API keys out of code and shared channels and revoke leaked ones. Share attacking source addresses and techniques with JPCERT/CC early."
+related_magicsword_projects: []
+source_notes: "All facts are from Hayato Sasaki, JPCERT/CC Eyes, 14 December 2026, which was machine-translated and manually reviewed. The ARTEX observation is from internet-wide scan records of one server. Earlier JPCERT/CC work is cataloged as jpcert-cc-attackers-used-ai-find-2026-10 and jpcert-cc-ai-resource-hijacking-2026-12."
+last_reviewed: "2026-12-14"
+confidence: high
+iocs:
+  domains: []
+  ips:
+    - 104.223.55[.]96
+    - 176.65.144[.]71
+    - 207.241.172[.]54
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Attackers run agentic offensive frameworks such as ARTEX to investigate and attack target organizations."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+  - id: AML.T0012
+    rationale: "JPCERT/CC says operators sustain AOF servers with leaked or circulated LLM API keys and LLMjacking."
+    source_urls:
+      - https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+attack_flow:
+  nodes:
+    - id: stand-up
+      title: AOF server comes online
+      description: "An AOF server such as ARTEX is stood up, often with Interactsh and sslip.io wildcard DNS, and funded with leaked or hijacked LLM API keys."
+      kind: ai
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+    - id: attack
+      title: Attacks within hours
+      description: "Targets are probed and exploited soon after the server is operational, including web apps, APIs, email services, and Metabase CVE-2026-72898."
+      kind: access
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+    - id: relay
+      title: VPNs and proxies after blocking
+      description: "Since November 2026, attacks route through multiple VPNs and proxies when server addresses are blocked."
+      kind: execution
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+    - id: dark
+      title: Server goes inactive in two to three days
+      description: "Infrastructure shuts down or goes inactive soon after the attacks, sometimes alternating between active and inactive."
+      kind: unknown
+      source_urls:
+        - https://blogs.jpcert.or.jp/en/2026/12/midterm_report_aof_attacks_en.html
+  edges:
+    - source: stand-up
+      target: attack
+    - source: attack
+      target: relay
+    - source: relay
+      target: dark
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed operators
+  actors:
+    - name: Unattributed operators
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: JPCERT/CC
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: Interactsh and wildcard DNS callbacks
+    format: guidance
+    notes: "JPCERT/CC names Interactsh and wildcard DNS services such as sslip.io as common to AOF and proxy servers. Alert on outbound DNS or HTTP to OAST domains and on inbound requests whose Host or callback values use sslip.io from unexpected sources. JPCERT/CC does not publish rule content."
+timeline:
+  first_seen: "2026-05"
+  last_updated: "2026-12-14"
+  updates:
+    - date: "2026-10-21"
+      source: JPCERT/CC
+      summary: "JPCERT/CC publishes the earlier article on AI-assisted attacks in Japan."
+    - date: "2026-12-10"
+      source: JPCERT/CC
+      summary: "JPCERT/CC publishes the AI resource hijacking cases."
+    - date: "2026-12-14"
+      source: JPCERT/CC
+      summary: "Hayato Sasaki publishes the infrastructure tracking report with three appendix addresses."

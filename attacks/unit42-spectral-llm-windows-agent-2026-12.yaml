@@ -1,0 +1,190 @@
+id: unit42-spectral-llm-windows-agent-2026-12
+name: "Unit 42: Spectral, an LLM-driven Windows agent from PowerShell to a .NET
+  implant"
+date_reported: "2026-12-14"
+date_activity_start: "2026-07-09"
+researcher: "Gaurav C G, Jingwen Shi, Mark Lim, Tyler Halfpop, Ashutosh Chitwadgi"
+org: Unit 42
+sources:
+  - url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Evolution-of-LLM-driven-agent-named-Spectral.txt
+    title: "Spectral: From PowerShell to .NET — An LLM-Orchestrated Agent Evolving
+      Toward Explicit Evasion"
+    publisher: Unit 42
+  - url: https://x.com/Unit42_Intel/status/2132536313999986816
+    title: Unit 42 Intel post on Spectral
+    publisher: Unit 42
+magicsword_coverage: []
+borderline: true
+borderline_note: "Both files were submitted to VirusTotal on 9 July 2026. Unit
+  42 does not name a victim organization or a confirmed intrusion. It describes
+  agent.ps1 as a self-hosting proof of concept with a placeholder key and a
+  benign assistant prompt, and svchost.exe as a weaponized follow-on that orders
+  the model to disable security tools."
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "Both samples ask Groq's chat-completions API for the next
+  Windows command. The model is llama-3.1-70b-versatile, temperature 0.1,
+  max_tokens 2048. Each loop stops at 20 turns and expects a single command as
+  JSON, with no conversation history."
+technique_summary: "Unit 42 (Gaurav C G, Jingwen Shi, Mark Lim, Tyler Halfpop,
+  and Ashutosh Chitwadgi, 14 December 2026) documents two related Windows
+  samples that outsource runtime commands to an LLM. Both were submitted to
+  VirusTotal on 9 July 2026. agent.ps1 is a 3,339-byte PowerShell script that
+  runs in memory from a download-and-execute one-liner. It sends the computer
+  name, username, and admin status to the model, runs the returned command with
+  Invoke-Expression, and feeds the output or a JSON error back into the next
+  turn. After the loop it creates the HKCU Run value SpectralService. It also
+  binds an HTTP listener on 0[.]0[.]0[.]0 port 8080 and serves its own source.
+  Its prompt is framed as a Windows system configuration assistant and falls
+  back to a placeholder key. svchost.exe is an unpacked 12.8 KB .NET executable
+  compiled 9 July 2026 at 02:54 UTC. It hides its console, relaunches with
+  --elevated to force a UAC prompt, and masquerades as svchost.exe. Its system
+  prompt, which Unit 42 quotes, tells the model it is Spectral and orders it to
+  disable Windows Defender, the firewall, and any AV or EDR, then to add
+  exclusions, hide files, and establish persistence. Unlike the script, it
+  starts powershell.exe -NoProfile -NonInteractive -Command and does not send
+  command output back. It logs to %TEMP%\\svc.log and does not open port 8080. A
+  Groq-format key (gsk_ prefix) is hardcoded if config.json is missing. After
+  the loop it creates the HKCU Run value Spectral and a logon scheduled task
+  also named Spectral. Both load the API key from config.json before the
+  hardcoded fallback. Unit 42 names no operator and no victim."
+initial_access: "Unknown. Unit 42 describes a download-and-execute one-liner for
+  the script and a .NET executable that masquerades as svchost.exe. It does not
+  describe how either file reached a host."
+ai_tooling_and_models:
+  - "Groq chat-completions API, model llama-3.1-70b-versatile"
+other_tooling:
+  - "agent.ps1, in-memory PowerShell, Invoke-Expression"
+  - "svchost.exe, unpacked .NET executable with a UAC relaunch"
+  - "HKCU Run values SpectralService and Spectral"
+  - "Scheduled task Spectral, logon trigger"
+victims_and_sectors: "No victim organization is named. The evidence is two VirusTotal submissions."
+regions:
+  - unknown
+region_notes: "Unit 42 does not state where the samples were submitted from or
+  whom they were aimed at."
+attribution_or_cluster: "Unattributed. Unit 42 does not name an operator, a cluster, or a country."
+scale_and_metrics: "Two samples. agent.ps1 is 3,339 bytes. svchost.exe is 12.8
+  KB, compiled 9 July 2026 at 02:54 UTC. Each loop is capped at 20 turns."
+prevention_angle: "Hunt for PowerShell or a binary named svchost.exe, outside
+  the Windows directory, calling a hosted LLM API and then running the returned
+  text. Review HKCU Run values named SpectralService or Spectral, a logon
+  scheduled task named Spectral, %TEMP%\\svc.log, and a process that listens on
+  TCP 8080 and returns a script body. Treat a Groq API key in config.json next
+  to either sample as exposed."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "Hashes, sizes, the compile time, the shared Groq settings, the
+  20-turn JSON loop, both Run key names, the scheduled task, %TEMP%\\svc.log,
+  the port 8080 listener, and the quoted Spectral system prompt are from the
+  Unit 42 note of 14 December 2026. The same note is what the linked Unit 42
+  Intel post points at. LOLBAS applies because the .NET sample starts
+  powershell.exe. Unit 42 does not publish a victim, a delivery email, or an
+  operator handle. The listener address is the unspecified bind published in
+  that note, written here in defanged form."
+last_reviewed: "2026-12-15"
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: unknown
+  attributed_by: Unit 42
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+confidence: high
+iocs:
+  domains:
+    - api.groq[.]com
+  ips: []
+  hashes:
+    - 66aec91111de8f31eba670863adc7e98deaf449499943450a25d2571d287aeee
+    - 63575cd79601101522b0d28715a160257ad8a4841444baceefc0e0f33102378e
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Unit 42 describes Spectral as an autonomous agent that runs on the
+      host and asks an LLM for the next action."
+    source_urls: &a1
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-14-Evolution-of-LLM-driven-agent-named-Spectral.txt
+  - id: AML.T0102
+    rationale: "The 20-turn loop expects the model to return a single PowerShell
+      command as JSON. The .NET prompt orders that command stream to disable
+      security tools."
+    source_urls: *a1
+  - id: AML.T0040
+    rationale: "Both samples call Groq's chat-completions API for
+      llama-3.1-70b-versatile, using a key from config.json or a hardcoded
+      fallback."
+    source_urls: *a1
+attack_flow:
+  nodes:
+    - id: samples
+      title: Two VirusTotal samples
+      description: "agent.ps1 and a .NET file named svchost.exe were both submitted on
+        9 July 2026. Unit 42 treats the script as a proof of concept and the
+        executable as the weaponized follow-on."
+      kind: access
+      source_urls: *a1
+    - id: loop
+      title: Twenty-turn Groq loop
+      description: "Each sample queries llama-3.1-70b-versatile for one JSON command
+        per turn, up to 20 turns, with no conversation history. The script sends
+        host identity and command output back. The executable does not."
+      kind: ai
+      source_urls: *a1
+    - id: run
+      title: PowerShell on the host
+      description: "The script runs model output with Invoke-Expression. The
+        executable starts powershell.exe -NoProfile -NonInteractive -Command,
+        logs to %TEMP%\\svc.log, and relaunches itself elevated."
+      kind: execution
+      source_urls: *a1
+    - id: persist
+      title: Spectral persistence
+      description: "The script creates the Run value SpectralService and listens on
+        TCP 8080. The executable creates the Run value Spectral and a logon
+        scheduled task named Spectral."
+      kind: impact
+      source_urls: *a1
+  edges:
+    - source: samples
+      target: loop
+    - source: loop
+      target: run
+    - source: run
+      target: persist
+detections:
+  - name: Connection to Common Large Language Model Endpoints
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/command_and_control_common_llm_endpoint.toml
+    notes: "The rule's domain list includes api.groq[.]com. Unit 42 says the script calls Groq's llama-3.1-70b-versatile endpoint. The rule does not name Spectral. Found with security-detections-mcp."
+  - name: Powershell Create Scheduled Task
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_cmdlet_scheduled_task.yml
+    notes: "PowerShell script-block text containing Register-ScheduledTask or the other scheduled-task cmdlets. Unit 42 says agent.ps1 registers a logon task named Spectral. The rule matches the cmdlet, not that task name. Found with security-detections-mcp."
+  - name: Suspicious PowerShell In Registry Run Keys
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_powershell_in_run_keys.yml
+    notes: "A Run key value whose data contains powershell or Invoke-Expression. Unit 42 says the script writes Run values named SpectralService and Spectral that start PowerShell. The rule matches the command text, not those value names. Found with security-detections-mcp."
+  - name: No public rule names Spectral
+    format: guidance
+    notes: "security-detections-mcp searches for this script did not return a rule for the value names SpectralService and Spectral, the task name Spectral, %TEMP%\\svc.log, or a listener on TCP 8080."
+timeline:
+  first_seen: "2026-07-09"
+  last_updated: "2026-12-14"
+  updates:
+    - date: "2026-07-09"
+      source: Unit 42
+      summary: "Both samples are submitted to VirusTotal. The .NET file's compile time
+        is 02:54 UTC the same day."
+    - date: "2026-12-14"
+      source: Unit 42
+      summary: "Unit 42 publishes the Spectral note and the Unit 42 Intel post. No
+        operator is named."
+tags:
+  - llm-agent

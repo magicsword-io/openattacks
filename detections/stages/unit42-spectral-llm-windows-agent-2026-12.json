@@ -1,0 +1,18 @@
+{
+  "samples": {
+    "profile": "unassessed",
+    "note": "Unit 42 has the two files from VirusTotal and does not describe how they arrived on a host."
+  },
+  "loop": {
+    "profile": "model-network",
+    "note": "Both samples call Groq for llama-3.1-70b-versatile and expect one JSON command per turn."
+  },
+  "run": {
+    "profile": "windows-shell",
+    "note": "Invoke-Expression in the script, and powershell.exe -NoProfile -NonInteractive -Command from the .NET file, plus a log at %TEMP%\\svc.log."
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "HKCU Run values SpectralService and Spectral, and a logon scheduled task named Spectral. The script also listens on TCP 8080."
+  }
+}

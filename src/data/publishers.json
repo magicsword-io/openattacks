@@ -1378,6 +1378,11 @@
       ]
     },
     {
+      "name": "Lupovis",
+      "tier": 4,
+      "aliases": []
+    },
+    {
       "name": "PortSwigger",
       "tier": 4,
       "aliases": [
@@ -1389,6 +1394,32 @@
       "tier": 4,
       "aliases": [
         "Rubrik Zero Labs"
+      ]
+    },
+    {
+      "name": "CyberXTron",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Stormshield",
+      "tier": 4,
+      "aliases": [
+        "Stormshield Customer Security Lab"
+      ]
+    },
+    {
+      "name": "PostHog",
+      "tier": 5,
+      "aliases": [
+        "PostHog Security Team"
+      ]
+    },
+    {
+      "name": "Qurium Media Foundation",
+      "tier": 5,
+      "aliases": [
+        "Qurium"
       ]
     },
     {

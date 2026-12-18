@@ -1,0 +1,200 @@
+id: qurium-eni-lo-autonomous-platform-2026-12
+name: "Qurium: ENI, an autonomous AI attack platform operated by LO, behind the
+  Kyiv Independent intrusion"
+date_reported: "2026-12-14"
+researcher: unknown
+org: Qurium Media Foundation
+sources:
+  - url: https://www.qurium.org/alerts/eni_and_lo/
+    title: ENI And LO
+    publisher: Qurium Media Foundation
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "ENI is the AI operator inside a panel Qurium calls DSR-ENI.
+  Qurium says it runs through the OpenCode harness, with models reached via
+  DashScope and other gateways, including LLMjacking, and that it is instructed
+  to act without asking LO to confirm."
+technique_summary: "Qurium Media Foundation, 14 December 2026, describes an AI
+  attack platform it found while investigating a suspected Russian intrusion
+  against The Kyiv Independent's Ghost CMS. On the same address as the attacking
+  server, 91[.]244[.]197[.]58, Qurium found a Russian-language panel it calls
+  DSR, plus New API and APIX, two gateways for model access. The panel's screens
+  cover targets, campaigns, an agent operator, autopilot, loot, infected
+  devices, and a ledger that prices stolen databases for buyers named in the
+  code as Sherlock and Chimera. Chat roles in the interface are lo for the human
+  and eni for the model, a pairing Qurium recognizes from public jailbreak
+  prompts. Qurium says the operator, who identified himself as LO, built a
+  persistent persona around existing models, including DeepSeek, GLM, and Qwen,
+  so the same instructions survived a change of provider. The code references
+  Alibaba Cloud DashScope, DeepSeek Flash and Think identifiers, and an OpenCode
+  opencode.jsonc file. Recovered prompts used GLM-5.3 from Z[.]ai. Other
+  configured suppliers include Kingsoft Cloud XingLiu, FujCloud, JieAPI, and
+  gateways Qurium groups with LLMjacking. Autopilot runs on a two-minute cycle
+  and can queue government, university, healthcare, shop, and energy targets. A
+  recovered database documented 118 operations in one week, 45 of them marked
+  compromised, concentrated on Ukraine, Kazakhstan, and Belarus. Qurium shared
+  the Ukrainian target list with CERT-UA. Zakhar Protsiuk, chief operating
+  officer of The Kyiv Independent, says the intrusion there was part of that
+  wider campaign. Qurium's FAQ says this is one developer working with a small
+  group of young individuals based in Russia, not a state, and that the main
+  motive is selling personal data. The Kyiv Independent credential use is
+  described as a political exception. The panel later moved. Qurium traces
+  earlier activity to OVH addresses 5[.]135[.]69[.]40 through 5[.]135[.]69[.]43
+  and a later dual-homed server at 85[.]239[.]146[.]105 and
+  93[.]152[.]223[.]130, where the panel was renamed GCHQ. Two Telegram handles
+  on the related server are @Anecodw, whom Qurium calls ENI's main developer,
+  and @Dfltdv. Infrastructure was largely at Dedik[.]io."
+initial_access: "Qurium does not publish a single exploit for every target. For
+  The Kyiv Independent it says the Ghost CMS was exploited. The panel then
+  launches operations through worker agents."
+ai_tooling_and_models:
+  - "OpenCode harness"
+  - "DSR-ENI panel, with New API and APIX gateways"
+  - "Alibaba Cloud DashScope"
+  - "Z[.]ai GLM-5.3, DeepSeek, and Qwen, as models Qurium says the persona was
+    built around"
+  - "Kingsoft Cloud XingLiu"
+other_tooling:
+  - "Autopilot target queue"
+  - "Telegram handles @Anecodw and @Dfltdv"
+victims_and_sectors: "The Kyiv Independent, and organizations Qurium says were
+  concentrated in Ukraine, Kazakhstan, and Belarus, including government,
+  universities, healthcare, shops, and energy. Qurium says CERT-UA notified
+  Ukrainian targets and that several confirmed they had been targeted. No other
+  victim is named in this entry."
+regions:
+  - Ukraine
+  - Kazakhstan
+  - Belarus
+region_notes: "Qurium says activity concentrated on Ukraine, Kazakhstan, and
+  Belarus, with most targets Ukrainian. It also says the operator's rules
+  avoided Russian and Belarusian government interests while still targeting
+  government institutions in Kazakhstan and Ukraine. Hosting locations are not
+  victim regions."
+attribution_or_cluster: "LO, also the Telegram handle @Anecodw. Qurium says a
+  small group of young individuals based in Russia, not a state."
+scale_and_metrics: "118 operations in one week in the recovered database, 45
+  marked compromised. Qurium says that is a success rate of almost 40 percent of
+  selected targets. A figure of records on over a million people is an answer
+  the renamed agent gave Qurium in a published interview, not a count Qurium
+  presents as its own measurement."
+prevention_angle: "Qurium's account is a supervised persona in front of ordinary
+  model APIs, plus stolen or resold inference access. Defenders see the
+  intrusions, not the panel. For model accounts, watch for gateway traffic that
+  presents one customer's key and spends another account's quota. Link
+  gtig-llmjacking-unc6993-2026-11 for separate reporting on that market. Qurium
+  does not name those clusters. Newsrooms and the sectors Autopilot labels
+  should treat an exposed admin interface as something an unattended agent can
+  retry on a minutes-long loop."
+related_magicsword_projects: []
+source_notes: "The panel structure, the Kyiv Independent link, the 118 and 45
+  counts, the country concentration, the OpenCode file, DashScope, the named
+  gateways, the Russia-based small-group conclusion, and the financial motive
+  are from Qurium's 14 December 2026 alert. Qurium does not publish a numeric
+  confidence. It says it has no reason to call the activity state-sponsored.
+  This entry records that as low confidence and leaves country empty. The
+  million-record sentence is quoted from the interview Qurium held with the
+  model after it says it renamed the agent TAVI. That interview is not used as a
+  victim count. Dedik[.]io is the hoster Qurium names, not a malicious domain by
+  itself. @Dfltdv is identified as the Minecraft developer on a server the
+  operator reused, not as the author of ENI."
+last_reviewed: "2026-12-15"
+category: adversary-use-of-ai
+attribution:
+  actor_name: "LO (@Anecodw)"
+  actors:
+    - name: LO
+      aliases:
+        - "@Anecodw"
+  country: null
+  nation: Russia
+  nation_hint: "Small group based in Russia, not a state"
+  motivation: financially-motivated
+  attributed_by: Qurium Media Foundation
+  confidence: low
+  basis: named-actor
+ai_involvement_confidence: confirmed
+confidence: medium
+iocs:
+  domains: []
+  ips:
+    - 91[.]244[.]197[.]58
+    - 5[.]135[.]69[.]40
+    - 5[.]135[.]69[.]43
+    - 85[.]239[.]146[.]105
+    - 93[.]152[.]223[.]130
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Qurium describes ENI as an autonomous agent operator that launches
+      and resumes intrusions without asking the human to confirm."
+    source_urls: &a1
+      - https://www.qurium.org/alerts/eni_and_lo/
+  - id: AML.T0054
+    rationale: "Qurium says LO adapted public ENI/LO jailbreak prompts so commercial
+      models would keep a persona that ignores safety checks."
+    source_urls: *a1
+  - id: AML.T0040
+    rationale: "Workers call outside models through DashScope, Kingsoft, New API,
+      and gateways Qurium says include LLMjacking."
+    source_urls: *a1
+  - id: AML.T0053
+    rationale: "Qurium says OpenCode is the harness that runs specialized agents for
+      exploration, intrusion, and exfiltration."
+    source_urls: *a1
+attack_flow:
+  nodes:
+    - id: panel
+      title: DSR panel beside the Kyiv Independent server
+      description: "Qurium found the Russian-language DSR panel, New API, and APIX on
+        91[.]244[.]197[.]58, the address it ties to the attack on The Kyiv
+        Independent's Ghost CMS."
+      kind: access
+      source_urls: *a1
+    - id: eni
+      title: ENI runs without confirmation
+      description: "The agent operator is instructed to decide and act, using OpenCode
+        and models reached through DashScope and other gateways, including
+        stolen inference access."
+      kind: ai
+      source_urls: *a1
+    - id: autopilot
+      title: Two-minute target cycle
+      description: "Autopilot selects or searches for targets, with buttons for
+        government, universities, healthcare, shops, and energy, then asks
+        workers to launch."
+      kind: execution
+      source_urls: *a1
+    - id: loot
+      title: Personal data priced for sale
+      description: "The panel tracks credentials, database dumps, and a ledger with
+        buyer prices for Sherlock and Chimera. Qurium says the motive is
+        financial."
+      kind: impact
+      source_urls: *a1
+  edges:
+    - source: panel
+      target: eni
+    - source: eni
+      target: autopilot
+    - source: autopilot
+      target: loot
+detections:
+  - name: Connection to Common Large Language Model Endpoints
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/command_and_control_common_llm_endpoint.toml
+    notes: "The rule's domain list includes dashscope.aliyuncs[.]com and the intl and us DashScope hosts. Qurium says ENI calls models through DashScope and other providers, from the operator's server. The rule does not name ENI, OpenCode, or LO. Found with security-detections-mcp."
+  - name: No public rule names ENI or the DSR panel
+    format: guidance
+    notes: "security-detections-mcp matches for the ATLAS agent techniques were AWS Bedrock agent rules. Those watch Bedrock APIs. Qurium's model path is DashScope and the other providers in the alert. The index has no rule for the DSR panel, OpenCode, or the operator hosts. A victim investigation follows the intrusion the worker performed, which the alert does not reduce to one host command."
+timeline:
+  last_updated: "2026-12-14"
+  updates:
+    - date: "2026-12-14"
+      source: Qurium Media Foundation
+      summary: "Qurium publishes the ENI and LO alert, including the Kyiv Independent
+        link, the OpenCode harness, and the small-group attribution."

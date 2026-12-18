@@ -1,95 +1,132 @@
 id: rathat-android-ai-runtime-2026-09
-name: RatHat Android trojan with AI-driven runtime behavior
-date_reported: 2026-09-16
-researcher: Zimperium
-org: Zimperium
+name: "RatHat Android trojan uses an AI UI fallback, including Gemini against IndianOil customers"
+date_reported: "2026-09-17"
+researcher: "Bill Toulas; Zimperium zLabs; CyberXTron"
+org: "BleepingComputer; Zimperium; CyberXTron"
 sources:
   - url: https://www.bleepingcomputer.com/news/security/new-rathat-android-malware-uses-ai-to-automate-device-control/
-    title: "BleepingComputer: New RatHat Android malware uses AI to automate device control"
+    title: "New RatHat Android malware uses AI to automate device control"
+    publisher: BleepingComputer
+  - url: https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482
+    title: "CyberXTron uncovers an AI-assisted RatHat campaign using Gemini to target IndianOil consumers"
+    publisher: CyberXTron
+magicsword_coverage: []
 borderline: false
 borderline_note: null
 ai_role: attacker_uses_ai_as_operator
-ai_role_secondary: llm_generated_malware
-ai_role_detail: "RatHat Android trojan calls AI models at runtime to dynamically adapt malicious behavior based on device state"
-technique_summary: "Sep 16, 2026: Zimperium discovered RatHat, Android banking trojan making real-time API calls to Chinese LLM providers (DeepSeek, Qwen) during execution to adapt behavior. Trojan collects device state (installed apps, security tools, screen content) and sends to LLM with prompt requesting optimal attack strategy. LLM responds with commands for credential harvesting, screen overlay injection, or SMS interception based on context. China-linked based on LLM provider selection and C2 infrastructure. Observed targeting banking apps across multiple regions."
-initial_access: "Sideloaded APK via phishing or malicious app stores"
+ai_role_secondary: null
+ai_role_detail: "The September report says RatHat sends the live Accessibility tree to an AI assistant the article does not name, and acts on the returned tap point, label, or scroll instruction. CyberXTron's IndianOil build names that fallback as Gemini 2.5 Flash-Lite and reports each success to the operator."
+technique_summary: "Bill Toulas, BleepingComputer, 17 September 2026, reports Zimperium zLabs research on RatHat, an Android remote-access trojan. Zimperium says distribution was malvertising, SMS, and phishing sites offering APKs outside Google Play. The app asks for Accessibility, turns on Developer Options and wireless debugging, and pairs with the phone's own ADB daemon so a Go agent, liblocal-service.so, runs with shell privileges. A second library, libmedia_codec.so, is an FRP reverse-proxy client. The app shows HTML overlays on banking and cryptocurrency apps, reads SMS and notifications including one-time passwords, and captures lock-screen secrets. The AI subsystem serializes the Accessibility tree to XML and sends it to a popular AI assistant that Zimperium does not name. Prompts are written in Chinese, which is why Zimperium says it believes the operators are in China. The assistant is asked for the center of a named control, the on-screen text, or a navigation step such as SCROLL_DOWN. On 21 September 2026 a Google spokesperson told BleepingComputer that Play Protect, on by default, blocked known versions and that no such apps were on Google Play. CyberXTron, 12 December 2026, reports a later affiliate build aimed at people in India. A lookalike site, indianoil[.]cc, registered 30 November 2026, offers an IndianOil fuel gift card and a ₹1,500 reward and serves an APK from an AWS Lambda URL in Mumbai. The dropper blinds Play Protect with a VPN that black-holes only Play Store and Play services traffic, then leads the user to Accessibility. This build's GeminiAiAdapter sends the Accessibility XML and a Simplified Chinese prompt to Gemini 2.5 Flash-Lite when a built-in map of 38 languages and 12 brands misses. The model returns JSON with tap coordinates, SCROLL_DOWN, or a label. Each success is posted back as ai_adaptation_report so the operator can extend the map. In CyberXTron's lab the built-in map was enough and the Gemini call was not required. The Go agent calls itself RatHat, exposes 585 local routes, and can delete accounts, set itself as device owner, turn the screen off while the operator continues, and wipe the phone four ways. C2 is 31 hostnames on 27 addresses under vm7um[.]cc, aovpr[.]cc, and hc9m8[.]cc. CyberXTron says none of the indicators match earlier RatHat infrastructure and that it is not naming an actor. It reads the family as Chinese-speaking malware-as-a-service and this build as an affiliate."
+initial_access: "Sideloaded APK. The September reporting describes malvertising, SMS, and phishing sites. The December campaign adds social-ad traffic to indianoil[.]cc and an APK from AWS Lambda in Mumbai."
 ai_tooling_and_models:
-  - DeepSeek (Chinese LLM)
-  - Qwen (Alibaba, Chinese LLM)
+  - "Unnamed AI assistant in the September 2026 Zimperium analysis, prompts in Chinese"
+  - "Gemini 2.5 Flash-Lite, fallback navigator in the IndianOil build"
 other_tooling:
-  - Android banking trojan
-  - Screen overlay injection
-  - SMS interception
-victims_and_sectors: "Android users with banking apps; multiple regions"
+  - "RatHat Go agent liblocal-service.so"
+  - "frp client libmedia_codec.so"
+  - "Accessibility service and wireless ADB self-pairing"
+victims_and_sectors: "Android users. September reporting describes banking and cryptocurrency overlays and does not name a country. CyberXTron's build impersonates IndianOil, HPCL, BPCL, and Shell and declares Indian banking and UPI apps. No victim count is published."
 regions:
+  - India
   - Multiple regions
-attribution_or_cluster: "China-linked based on LLM provider selection"
-scale_and_metrics: "Unknown number of infections as of Sep 2026"
-prevention_angle: "Install apps only from official stores; use mobile security solutions detecting runtime LLM API calls from apps; monitor for overlay attacks"
+region_notes: "India is the target of the December 2026 IndianOil build. CyberXTron says earlier RatHat activity, before this build, was aimed at users in Europe, Latin America, and South-East Asia. Those earlier regions are not a victim list for the IndianOil sample. Hong Kong hosting and a UTC+08:00 build timestamp are operator-side signals, not victim locations."
+attribution_or_cluster: "Unnamed. Zimperium's China assessment is from Chinese-language prompts. CyberXTron identifies the family and a Chinese-speaking affiliate build, and says it is not naming a threat actor."
+scale_and_metrics: "CyberXTron: 31 C2 hostnames on 27 addresses, 585 local control routes, 149 Java commands, a 30.8 MB loader APK. No infection count. The lure domain was registered 30 November 2026, 11 days before the analysis."
+prevention_angle: "Do not install a fuel-card APK from an ad. A Play update screen that asks for a VPN permission is not Play. Block indianoil[.]cc, vm7um[.]cc, aovpr[.]cc, hc9m8[.]cc, gamevixoluna[.]com, globalgamingplatform[.]com, and lyx-v80[.]shop. On a managed device, alert when a sideloaded app is granted Accessibility and wireless debugging is enabled in the same hour, and when that app calls generativelanguage.googleapis[.]com while Settings is in front. Removing the app does not remove the shell-user agent. CyberXTron says to turn off wireless debugging, remove paired devices, and factory-reset if a device owner was set."
 related_magicsword_projects: []
-source_notes: "Zimperium analysis. First documented Android malware making runtime LLM API calls for adaptive behavior."
+source_notes: "The September facts, including the unnamed assistant and the Chinese prompts, are from Bill Toulas, BleepingComputer, 17 September 2026, citing Zimperium zLabs. The Google Play Protect statement is the 21 September update on that article. The IndianOil lure, Gemini 2.5 Flash-Lite, the C2 domains, the package names, and the hashes are from CyberXTron, 12 December 2026. An earlier catalog summary of this entry said the trojan called DeepSeek and Qwen to pick a theft method. The BleepingComputer article does not name those models or that decision loop, so that wording is withdrawn. CyberXTron says the September public description was AI-assisted UI navigation, which matches the article. The full hostname and address table is in the CyberXTron report. Its mobile ATT&CK list includes T1660, T1417.001, T1636.004, T1513, and T1663. 114[.]114[.]114[.]114 appears there as a public resolver hardcoded in the agent, not as attacker infrastructure, and it is not listed as an indicator."
+last_reviewed: "2026-12-15"
 category: adversary-use-of-ai
 attribution:
-  actor_name: Unknown
+  actor_name: Unnamed operator
+  actors:
+    - name: Unnamed operator
+  country: null
   nation: Language hint
-  nation_hint: Chinese LLM providers
+  nation_hint: Chinese-speaking
   motivation: financially-motivated
-  attributed_by: Zimperium
-  confidence: medium
+  attributed_by: "Zimperium; CyberXTron"
+  confidence: low
   basis: language-or-timezone-hint
 ai_involvement_confidence: confirmed
-detections:
-  - name: Runtime LLM API monitoring
-    format: guidance
-    notes: "Monitor Android apps for unexpected API calls to DeepSeek, Qwen, or other LLM providers; alert on overlay injection attempts"
-timeline:
-  first_seen: "2026-09-01"
-  last_updated: "2026-11-05"
-  updates:
-    - date: "2026-09-16"
-      source: Zimperium
-      summary: "RatHat discovered making runtime LLM calls to adapt banking trojan behavior dynamically"
-last_reviewed: 2026-11-05
+confidence: high
 iocs:
-  domains: []
-  ips: []
-  hashes: []
-  urls: []
+  domains:
+    - indianoil[.]cc
+    - vm7um[.]cc
+    - aovpr[.]cc
+    - hc9m8[.]cc
+    - jin[.]vm7um[.]cc
+    - gamevixoluna[.]com
+    - globalgamingplatform[.]com
+    - lyx-v80[.]shop
+  ips:
+    - 45[.]148[.]60[.]162
+    - 45[.]200[.]16[.]56
+  hashes:
+    - d132370075498e87ffc35f17ae29a06e450ef3877289f36c94050bee4c6aa631
+    - e4e414e1f06fb6b13e42a3018162a1312e1fc995099b20d20a006c99a42240db
+    - 345306f87195d1e9e407d46b5988728271ce2dafd3d9d904572495a96c25a99a
+    - f3a4dae1cfddbc18733f4a8ef2c9de008c902cb73194136d0b1dd299f8f17a86
+  urls:
+    - hxxps://a7wfohti6a3huox4ft7vzx4n7u0mcafy[.]lambda-url[.]ap-south-1[.]on[.]aws/IndianOilFuelCard
 atlas_techniques:
   - id: AML.T0040
-    rationale: "Android malware uses LLM at runtime to dynamically adapt attack behavior based on device state"
+    rationale: "Both reports describe the malware sending the Accessibility tree to a model API. CyberXTron names Gemini 2.5 Flash-Lite for the IndianOil build. The September article does not name the assistant."
     source_urls:
       - https://www.bleepingcomputer.com/news/security/new-rathat-android-malware-uses-ai-to-automate-device-control/
+      - https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482
 attack_flow:
   nodes:
-    - id: install
-      title: Install malicious APK
-      description: "User installs RatHat via phishing or third-party store"
+    - id: lure
+      title: Sideloaded APK
+      description: "September reporting describes malvertising, SMS, and phishing sites. The December build uses indianoil[.]cc and an APK from AWS Lambda in Mumbai, then a fake Play update screen."
       kind: access
       source_urls:
         - https://www.bleepingcomputer.com/news/security/new-rathat-android-malware-uses-ai-to-automate-device-control/
-    - id: collect-state
-      title: Collect device state
-      description: "Trojan scans installed apps, security tools, screen content"
+        - https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482
+    - id: pair
+      title: Accessibility and wireless ADB
+      description: "The app grants itself Accessibility, turns on wireless debugging, reads the pairing code, and uploads the ADB key. The Go agent then runs as the shell user."
       kind: execution
       source_urls:
         - https://www.bleepingcomputer.com/news/security/new-rathat-android-malware-uses-ai-to-automate-device-control/
-    - id: query-llm
-      title: Query LLM for strategy
-      description: "Send device state to DeepSeek/Qwen with prompt requesting optimal attack approach"
+        - https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482
+    - id: navigate
+      title: Model fallback for Settings
+      description: "The Accessibility tree is sent as XML. The September assistant is unnamed. The IndianOil build calls Gemini 2.5 Flash-Lite only when its 38-language map misses, and reports successes back."
       kind: ai
       source_urls:
         - https://www.bleepingcomputer.com/news/security/new-rathat-android-malware-uses-ai-to-automate-device-control/
-    - id: execute-attack
-      title: Execute LLM-directed attack
-      description: "LLM responds with commands; trojan executes credential harvesting, overlay injection, or SMS interception"
+        - https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482
+    - id: control
+      title: Overlays, SMS, and a shell tunnel
+      description: "Overlays and SMS theft run through the app. The frp client keeps a tunnel after the app is removed. The IndianOil agent can also delete accounts and wipe the phone."
       kind: impact
       source_urls:
         - https://www.bleepingcomputer.com/news/security/new-rathat-android-malware-uses-ai-to-automate-device-control/
+        - https://cyberxtron.com/resources/blogs/cyberxtron-uncovers-emerging-ai-assisted-rathat-campaign-using-gemini-to-target-indian-oil-consumers--8482
   edges:
-    - source: install
-      target: collect-state
-    - source: collect-state
-      target: query-llm
-    - source: query-llm
-      target: execute-attack
+    - source: lure
+      target: pair
+    - source: pair
+      target: navigate
+    - source: navigate
+      target: control
+detections:
+  - name: No public desktop rule covers this Android build
+    format: guidance
+    notes: "security-detections-mcp returned no Android rule for the published packages, the Gemini endpoint, or the C2 hosts. Mobile ATT&CK ids in the source notes are not in the desktop Sigma, Splunk, and Elastic index. Hunt sideloaded packages com.pnzy.smqpt.dkjtxg and com.yoiloc.tbojrf, Accessibility plus wireless debugging, a VPN whose allowed apps are only the Play Store and Play services, and a process from the local tmp directory."
+timeline:
+  first_seen: "2026-09-17"
+  last_updated: "2026-12-12"
+  updates:
+    - date: "2026-09-17"
+      source: BleepingComputer
+      summary: "Bill Toulas publishes the Zimperium analysis. The AI assistant is not named. Prompts are in Chinese."
+    - date: "2026-09-21"
+      source: BleepingComputer
+      summary: "Google tells BleepingComputer that Play Protect covers known versions and that the apps are not on Google Play."
+    - date: "2026-12-12"
+      source: CyberXTron
+      summary: "IndianOil lure, Gemini 2.5 Flash-Lite fallback, and a new C2 cluster that does not overlap earlier RatHat indicators."
