@@ -1,0 +1,6 @@
+{
+  "title": "Mooncrack: LiteLLM and MCP gateway credential theft attempts",
+  "summary": "Symantec recorded Mooncrack: 267 requests from one IP against a LiteLLM/MCP honeypot (10-16 Oct 2026), then a Git-config sweep. Key spray, IMDS SSRF, MCP injection and SQLi were attempted; none executed.",
+  "environments": ["cloud", "agents", "web"],
+  "evidence": "campaign"
+}

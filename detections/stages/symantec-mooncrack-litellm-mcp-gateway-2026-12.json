@@ -1,0 +1,42 @@
+{
+  "recon": {
+    "profile": "web",
+    "note": "Look for probes of root, health, /actuator/env and chat-completion routes with frontier-model aliases from one source. A scan alone does not prove compromise.",
+    "reviewed": "2026-12-20"
+  },
+  "tokens": {
+    "profile": "identity",
+    "note": "Hunt short-window sprays of default LiteLLM bearer tokens such as sk-litellm, sk-master, sk-mooncrack, sk-1234, sk-litellm-master and sk-key against /key/list and /config.",
+    "reviewed": "2026-12-20"
+  },
+  "ssrf": {
+    "profile": "metadata",
+    "note": "Inspect /health/test_connection api_base values for 169.254.169.254 or unexpected external listeners. Symantec says the honeypot attempt did not yield credentials.",
+    "reviewed": "2026-12-20"
+  },
+  "mcp-inject": {
+    "profile": "agent-tools",
+    "note": "Log MCP tool calls to /mcp/tools/call and /mcp/tools/test, and inspect JSON fields code, python_code, tool_input and input. The honeypot did not execute the Python.",
+    "reviewed": "2026-12-20"
+  },
+  "sqli": {
+    "profile": "web",
+    "note": "Inspect Authorization Bearer values on /v1/chat/completions for UNION SELECT and the LiteLLM credential table names. Validate the header as an opaque token.",
+    "reviewed": "2026-12-20"
+  },
+  "handshake": {
+    "profile": "agent-tools",
+    "note": "Log MCP JSON-RPC initialize requests. Mooncrack declared protocol 2025-06-18 and client name mooncrack version 1.0.",
+    "reviewed": "2026-12-20"
+  },
+  "git-harvest": {
+    "profile": "web",
+    "note": "Alert on repeated /.git/config requests. After 17 October the honeypot saw a median interval of 44 minutes, 32 to 33 requests a day, totaling 399.",
+    "reviewed": "2026-12-20"
+  },
+  "no-exec": {
+    "profile": "unobserved",
+    "note": "Symantec says none of the payloads executed on the honeypot and no outbound connection to the attacker listener was made. There is no successful victim-side execution to hunt in this account.",
+    "reviewed": "2026-12-20"
+  }
+}
