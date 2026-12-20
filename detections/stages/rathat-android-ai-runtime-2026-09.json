@@ -1,14 +1,18 @@
 {
-  "install": {
-    "profile": "unassessed"
+  "lure": {
+    "profile": "android",
+    "note": "Sideloaded APK. The IndianOil build adds indianoil[.]cc and a Lambda download URL."
   },
-  "collect-state": {
-    "profile": "unassessed"
+  "pair": {
+    "profile": "android",
+    "note": "Accessibility, then wireless debugging self-pairing and a shell-user Go agent."
   },
-  "query-llm": {
-    "profile": "unassessed"
+  "navigate": {
+    "profile": "model-network",
+    "note": "Accessibility XML goes to an unnamed assistant in the September report, and to Gemini 2.5 Flash-Lite in the IndianOil build when the built-in map misses."
   },
-  "execute-attack": {
-    "profile": "unassessed"
+  "control": {
+    "profile": "android",
+    "note": "Overlays, SMS, and an frp tunnel that remains after the app is removed."
   }
 }

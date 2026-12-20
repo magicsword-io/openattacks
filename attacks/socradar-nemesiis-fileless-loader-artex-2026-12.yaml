@@ -1,0 +1,224 @@
+id: socradar-nemesiis-fileless-loader-artex-2026-12
+name: "SOCRadar: a second NemesIIS operator, ARTEX with a local DeepSeek
+  gateway, and a fileless loader on 532 IIS servers"
+date_reported: "2026-12-12"
+date_activity_start: "2026-11-27"
+date_activity_end: "2026-12-12"
+researcher: SOCRadar
+org: SOCRadar
+sources:
+  - url: https://socradar.io/blog/global-nemesiis-pandemic/
+    title: "Global NemesIIS (CVE-2026-142748) Campaign: AI-Aided Operator Hits 532
+      IIS Servers in 56 Countries"
+    publisher: SOCRadar
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "ARTEX was installed on the operator's server and called a local
+  OpenAI-compatible gateway serving deepseek-v4.1-flash. SOCRadar counts 43
+  tasks against identifiable organizations. It says the hands-on intrusions ran
+  outside the ARTEX task folders, and it does not claim the agents wrote the
+  NemesIIS scripts."
+technique_summary: "SOCRadar, 12 December 2026, describes a second NemesIIS
+  operator, separate from the U.S. government webshell operator in
+  infrawatch-socradar-us-government-nemesiis-artex-2026-12. The server sat in
+  Singapore. Open directories exposed /tmp and /root. ARTEX workspaces covered
+  70 tasks and 914 intents from 27 November to 9 December. On 8 December at
+  10:47 UTC, the day Microsoft shipped the CVE-2026-142748 patch, 20 of the
+  tasks turned to U.S. federal citizen-facing services. One task pulled an
+  inventory of 431 system accounts from a federal procurement portal without
+  authentication. On 10 December at 11:06 UTC a mass run tested 25,405 IIS
+  endpoints. Where a marker came back, a second request loaded a .NET assembly
+  inside w3wp.exe. The assembly registers a route, usually /a.aspx, that answers
+  only when a key header is present. Further headers select system info, command
+  execution, file access, or a TCP relay. Nothing from that loader is written to
+  disk. By 19:45 UTC the operator's check showed loaders on 532 hosts, 594
+  endpoints, of which 576 still answered, across 56 countries. The largest
+  endpoint counts were the United States 155, Iran 73, China 59, the United
+  Kingdom 33, and the Netherlands 29. Eighty-three endpoints were Office Online
+  Server farms. Against 23 organizations the operator went further, using the
+  loader plus SQL Server, a vCenter upload flaw, a Cisco IOS XE flaw, or stolen
+  cloud tokens, and collected domain credential databases, LSASS memory,
+  mailboxes, and cloud keys. Single archives reached 1.5 GB. SOCRadar says every
+  figure is the operator's own record. Operator notes, agent notes, and model
+  answers are in Chinese. SOCRadar says that is not enough to name a group, and
+  that it found no shared infrastructure, tooling, or victims with the first
+  operator. Link bitdefender-cynet-nemesiis-artex-fleet-2026-12 and
+  microsoft-artex-nemesiis-post-breach-secrets-2026-12 for other NemesIIS
+  activity."
+initial_access: "CVE-2026-142748 on internet-facing Windows IIS servers, plus,
+  on selected targets, SQL Server abuse, a vCenter file-upload flaw, a Cisco IOS
+  XE web UI flaw, or stolen cloud tokens. Targeted NemesIIS batches began 9
+  December 2026."
+ai_tooling_and_models:
+  - "ARTEX on the operator server"
+  - "Local OpenAI-compatible gateway serving deepseek-v4.1-flash"
+other_tooling:
+  - "Fileless .NET loader, route /a.aspx, headers X-K and X-Op"
+  - "vcshell.jsp on vCenter"
+  - "chisel and gost tunnels"
+  - "Potato-family tools and Impacket service execution"
+victims_and_sectors: "532 IIS hosts in 56 countries, and 23 organizations where
+  SOCRadar records credential or data theft or a SYSTEM pivot. Named sectors
+  include three U.S. federal civilian agencies, a federal IT and defense
+  contractor, a U.S. city agency, pharmaceutical companies, and national-level
+  bodies in four other countries. SOCRadar does not name those organizations."
+regions:
+  - United States
+  - Iran
+  - China
+  - United Kingdom
+  - Netherlands
+  - Multiple regions
+region_notes: "The country counts are loader endpoints in the operator's
+  records, led by the United States, Iran, China, the United Kingdom, and the
+  Netherlands. They are not a list of the 23 organizations with deeper
+  collection. The operator server in Singapore is attacker infrastructure."
+attribution_or_cluster: "Unnamed second operator. SOCRadar says Chinese-language
+  notes are not a group name, and that this is not the operator in the earlier
+  U.S. government webshell research."
+scale_and_metrics: "70 ARTEX tasks and 914 intents from 27 November to 9
+  December 2026. 43 tasks mapped to identifiable organizations, 20 of them U.S.
+  federal services. Mass run of 25,405 endpoints on 10 December. Loaders on 532
+  hosts. 576 of 594 endpoints still answering at 19:45 UTC. Hands-on collection
+  at 23 organizations. Archives up to 1.5 GB. Evidence window ends about 07:00
+  UTC on 12 December."
+prevention_angle: "Apply the 8 December 2026 .NET Framework updates, including
+  on Office Online Server, RD Gateway, RD Web, and Outlook Web App hosts. The
+  loader stays in the w3wp.exe process until the application pool recycles, and
+  a file scan will not see it. Search IIS logs from 4 December for the marker
+  header and for X-K or X-Op on /a.aspx. Recycle pools only after a memory image
+  if one is needed. Where a domain credential database or LSASS dump was taken,
+  reset krbtgt twice and revoke certificates issued since 4 December. Link
+  infrawatch-socradar-us-government-nemesiis-artex-2026-12 for the other
+  operator."
+related_magicsword_projects: []
+source_notes: "All counts, the DeepSeek gateway name, the fileless /a.aspx
+  loader, the header names, the four hashes, and the separation from the first
+  operator are from SOCRadar's 12 December 2026 post. SOCRadar's ATT&CK list is
+  T1190, T1505.003, T1620, T1134, T1572, T1003.006, T1003.001, T1558.003, T1649,
+  T1552.005, T1114.002, T1560.001, and T1041. SOCRadar says it did not read
+  victim files. A folder name such as one holding a domain database shows
+  collection, not the contents. The public multilingual ARTEX fork at
+  https://github.com/jiwoochris/artex-global is not named in this post. Link
+  bitdefender-cynet-nemesiis-artex-fleet-2026-12 and
+  microsoft-artex-nemesiis-post-breach-secrets-2026-12."
+last_reviewed: "2026-12-15"
+category: adversary-use-of-ai
+frameworks:
+  - artex
+attribution:
+  actor_name: Unnamed operator
+  actors:
+    - name: Unnamed operator
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-speaking
+  motivation: unknown
+  attributed_by: SOCRadar
+  confidence: low
+  basis: language-or-timezone-hint
+ai_involvement_confidence: confirmed
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes:
+    - f55da5a1644f748d0fe6b7ee101a81df3f6c061a6e45d887a31f0a33b3b2cb79
+    - 0b197845e99680fea65f703410a63b44dfee66341ca3ee240127f6d6ce27c2dc
+    - bc732ce1f66a627dc1f8c65e31e5bb032986694938a312171de3a1594af3246c
+    - 9e684735a1345c850383abfafd7856d76ae00b0cc115b54e0e6a712a39bc41ab
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "SOCRadar found ARTEX installed on the operator server, with 70 tasks
+      and 914 intents, calling a local DeepSeek gateway."
+    source_urls: &a1
+      - https://socradar.io/blog/global-nemesiis-pandemic/
+  - id: AML.T0040
+    rationale: "The agents called a local OpenAI-compatible gateway serving
+      deepseek-v4.1-flash to look up product flaws and authentication flows."
+    source_urls: *a1
+  - id: AML.T0055
+    rationale: "On 23 organizations the operator's files record domain credential
+      databases, LSASS memory, cloud keys, and mailboxes."
+    source_urls: *a1
+attack_flow:
+  nodes:
+    - id: recon
+      title: ARTEX recon before the patch
+      description: "From 27 November 2026 ARTEX tasks surveyed commercial targets,
+        then on 8 December turned to U.S. federal citizen-facing portals. One
+        task retrieved 431 system accounts without logging in."
+      kind: ai
+      source_urls: *a1
+    - id: loader
+      title: Fileless loader on 532 hosts
+      description: "On 10 December a .NET assembly was loaded into w3wp.exe and
+        registered /a.aspx. The route answers only with the key header set. The
+        loader writes nothing to disk."
+      kind: access
+      source_urls: *a1
+    - id: hands
+      title: Hands-on intrusion at 23 organizations
+      description: "Selected targets were followed with SQL Server, vCenter, a Cisco
+        IOS XE flaw, or stolen cloud tokens, then tunnels and potato-family
+        tools. SOCRadar says this work sat outside the ARTEX task folders."
+      kind: execution
+      source_urls: *a1
+    - id: collect
+      title: Credentials and mail
+      description: "Archives of domain credentials, mailboxes, and databases, up to
+        1.5 GB, were left on the operator server. SOCRadar did not read the
+        victim files."
+      kind: impact
+      source_urls: *a1
+  edges:
+    - source: recon
+      target: loader
+    - source: loader
+      target: hands
+    - source: hands
+      target: collect
+detections:
+  - name: Potential NemesIIS ASP.NET Remote Code Execution Attempt (CVE-2026-142748)
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/initial_access_potential_nemesiis_iis_aspnet_rce.toml
+    notes: "IIS access or error logs whose URL carries a VB compiler breakout and a legacy multi-dot traversal. SOCRadar says this operator's initial access on the IIS hosts was CVE-2026-142748. The rule matches that request. It does not see the fileless /a.aspx route, which is registered in memory after the exploit. Found with security-detections-mcp."
+  - name: NemesIIS ASP.NET Web Request
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/web/nemesiis_asp_net_web_request.yml
+    notes: "Web logs with a NemesIIS compiler-breakout marker and a WinSxS target or an injected VB payload. Same exploit class as the Elastic rule. Found with security-detections-mcp."
+  - name: Active Directory Replication from Non Machine Account - DcSync Indicator
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_ad_replication_non_machine_account.yml
+    notes: "Windows Security 4662 for DS-Replication-Get-Changes from an account whose name does not end in $. SOCRadar maps this operator's domain-database collection to T1003.006. The account name is unpublished. Found with security-detections-mcp."
+  - name: Windows Potato Privilege Escalation Tool Execution
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_potato_privilege_escalation_tool_execution.yml
+    notes: "Process name or original file name containing GodPotato, JuicyPotato, and the other Potato names in the search. SOCRadar describes potato-family tools on the hands-on path. A renamed binary is outside the name list. Found with security-detections-mcp."
+  - name: No public rule names the /a.aspx key header
+    format: guidance
+    notes: "The loader is in memory. security-detections-mcp has no rule for the headers X-K and X-Op, or for a route at /a.aspx. Hunt IIS logs for those headers. Capture w3wp.exe before recycling the pool. Certificate-export and 7-Zip rules returned for T1649 and T1560.001 watch different command lines than the collection SOCRadar describes, so they are not listed."
+timeline:
+  first_seen: "2026-11-27"
+  last_updated: "2026-12-12"
+  updates:
+    - date: "2026-11-27"
+      source: SOCRadar
+      summary: "First ARTEX task activity on the operator server, against commercial
+        targets."
+    - date: "2026-12-08"
+      source: SOCRadar
+      summary: "Microsoft ships the NemesIIS fix. ARTEX tasks turn to U.S. federal
+        services at 10:47 UTC."
+    - date: "2026-12-10"
+      source: SOCRadar
+      summary: "Mass run of 25,405 endpoints at 11:06 UTC. Loaders on 532 hosts. 576
+        of 594 endpoints still answer at 19:45 UTC."
+    - date: "2026-12-12"
+      source: SOCRadar
+      summary: "SOCRadar publishes. The evidence window ends about 07:00 UTC. This
+        operator is not the U.S. government webshell operator."

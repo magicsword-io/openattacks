@@ -1,0 +1,182 @@
+id: posthog-mcp-ai-provider-keys-2026-12
+name: "PostHog: MCP server bug chain exposes 329 third-party AI provider keys"
+aliases:
+  - PSA-2026-00003
+date_reported: "2026-12-11"
+date_activity_start: "2026-12-06"
+date_activity_end: "2026-12-08"
+researcher: PostHog Security Team
+org: PostHog
+sources:
+  - url: https://posthog.com/blog/posthog-attack-dec-2026
+    title: "PostHog got attacked. Here's what we're doing about it"
+    publisher: PostHog
+  - url: https://posthog.com/handbook/company/security-advisories
+    title: "Security advisories, PSA-2026-00003"
+    publisher: PostHog
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_credential_theft
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "The attacker entered through a bug in PostHog's MCP server,
+  then stole third-party AI provider keys that customers and PostHog had stored
+  in plain text in traces, chats, queries, and setup fields."
+technique_summary: "PostHog Security Team, 11 December 2026, disclosed advisory
+  PSA-2026-00003. Between 6 and 8 December 2026 an attacker chained bugs in
+  PostHog. The first successful request was 6 December at 19:35 UTC, through a
+  bug in PostHog's MCP server that could send requests to internal services. On
+  7 December, from 15:20 to 19:30 UTC, the MCP server was used to read internal
+  metrics and logs. From 17:30 to 23:50 UTC it reached a deprecated internal
+  endpoint with a SQL injection bug. The attacker ran 32 queries against the US
+  database and gained elevated account access. A separate validation-logic bug
+  raised that account's access further, and the attacker queried PostHog's
+  internal project. They connected to a data warehouse server, searched 14 days
+  of query logs and internal AI traces for secrets, and ran commands on that
+  server. The last successful signed-in request was 8 December at 05:56 UTC, a
+  check of whether credentials still worked. PostHog says the attacker took 329
+  third-party AI provider keys from plain text: Google 250, OpenAI 26, Anthropic
+  25, Groq 13, OpenRouter 12, and xAI 3. The keys came from setup wizards and
+  SQL queries, from LLM traces customer products sent to PostHog, and from
+  PostHog's own AI features, which copy traces into an internal project.
+  Elevated access was also used to view names and email addresses for 321
+  customers. PostHog says that is fewer than 0.5 percent of organizations, that
+  no other customer data was in that view, and that it has no evidence of a
+  download of analytics events, session recordings, or other product data. It is
+  treating saved AI Observability keys and some destination-header secrets as
+  exposed even without evidence they were read. PostHog does not name the
+  attacker. It says the keys are valuable because they can run models on the
+  owner's account without paying. Link gtig-llmjacking-unc6993-2026-11 for
+  separate reporting on that resale. PostHog does not name those clusters."
+initial_access: "A bug in PostHog's MCP server that let the attacker send
+  requests to internal services, chained with a SQL injection bug in a
+  deprecated internal endpoint and a bug in account-validation logic."
+ai_tooling_and_models:
+  - "PostHog MCP server"
+  - "PostHog AI and AI Observability, which store prompt and trace text"
+  - "Third-party model keys for Google, OpenAI, Anthropic, Groq, OpenRouter, and
+    xAI"
+other_tooling: []
+victims_and_sectors: "PostHog and its customers. 329 third-party AI provider
+  keys, names and email addresses for 321 customers, and fewer than 0.5 percent
+  of organizations. PostHog names no customer."
+regions:
+  - Multiple regions
+region_notes: "The SQL injection queries ran against the US database. On 8
+  December PostHog signed everyone out in the US and the EU and revoked US
+  connected-app tokens, plus 5,000 EU tokens that may have been affected. It
+  does not publish a victim-country list."
+attribution_or_cluster: "Unattributed. PostHog does not name an operator."
+scale_and_metrics: "329 AI provider keys (Google 250, OpenAI 26, Anthropic 25,
+  Groq 13, OpenRouter 12, xAI 3). Names and emails for 321 customers. 32 SQL
+  queries. Emails to 760 people whose projects had sent an exposed key, 2,365
+  owners and admins of organizations with AI Observability keys stored, and the
+  321 customers whose contact details were viewed. Activity from 6 December 2026
+  19:35 UTC to 8 December 2026 05:56 UTC."
+prevention_angle: "PostHog's own steps were to block the MCP server from
+  internal systems, close the deprecated endpoint, limit elevated access to
+  PostHog email addresses, end elevated sessions at the first sign of theft,
+  block internet access to the warehouse servers, rotate passwords, and sign
+  users out. For customers, PostHog says to follow its email if one arrived,
+  remove unused personal API keys, and never put a secret in a prompt, an event,
+  or a trace. A key in a trace can belong to one of the customer's users. Rotate
+  any key that was pasted into PostHog. Link gtig-llmjacking-unc6993-2026-11.
+  Stolen inference keys in that reporting are resold so other people can run
+  models on the victim account."
+related_magicsword_projects: []
+source_notes: "The timeline, the 329 and 321 counts, the provider split, the
+  three key sources, and the statement that PostHog has no evidence of a
+  product-data download are from the 11 December 2026 blog post by the PostHog
+  Security Team. PSA-2026-00003, severity Critical, status Fixed, is the
+  handbook advisory of the same date, which points back at that post. PostHog
+  does not name the bug class. This entry does not add one. The LLMjacking link
+  is a catalog cross-reference, not a claim that this attacker is UNC6993, Jet
+  Night, or D1337-KAIROS."
+last_reviewed: "2026-12-15"
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: unknown
+  attributed_by: PostHog
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0010.005
+    rationale: "PostHog says the first successful request used a bug in its MCP
+      server to reach internal services."
+    source_urls: &a1
+      - https://posthog.com/blog/posthog-attack-dec-2026
+      - https://posthog.com/handbook/company/security-advisories
+  - id: AML.T0055
+    rationale: "The stolen keys were plain-text AI provider credentials in traces,
+      chats, SQL queries, and setup fields, not a break of the model providers."
+    source_urls: *a1
+attack_flow:
+  nodes:
+    - id: mcp
+      title: MCP server bug
+      description: "On 6 December 2026 at 19:35 UTC the attacker used a bug in
+        PostHog's MCP server to send requests to internal services, and on 7
+        December read internal metrics and logs through it."
+      kind: access
+      source_urls: *a1
+    - id: access
+      title: SQL injection and elevated access
+      description: "A deprecated endpoint was used for 32 queries against the US
+        database. A validation-logic bug then raised account access, which was
+        used to query PostHog's internal project and view 321 customers' names
+        and emails."
+      kind: execution
+      source_urls: *a1
+    - id: keys
+      title: Plain-text AI provider keys
+      description: "On a data warehouse server the attacker searched 14 days of query
+        logs and internal AI traces. PostHog counts 329 third-party keys taken
+        from that plain text."
+      kind: ai
+      source_urls: *a1
+    - id: close
+      title: Keys revoked and users signed out
+      description: "PostHog closed the routes on 8 December, worked with providers to
+        revoke the 329 keys, and signed out US and EU users. It says customers
+        must rotate keys it cannot revoke."
+      kind: impact
+      source_urls: *a1
+  edges:
+    - source: mcp
+      target: access
+    - source: access
+      target: keys
+    - source: keys
+      target: close
+detections:
+  - name: No public rule encodes PostHog's MCP bug
+    format: guidance
+    notes: "security-detections-mcp matches for AML.T0055 were Group Policy Preference discovery and AWS Bedrock prompt rules. MCP rules in the index watch a Postgres MCP server, GitHub MCP, or a vendor audit log. PostHog's advisory is its own MCP server and internal SQL. PostHog's log of MCP calls, the 32 SQL queries, and the warehouse host searching AI traces is the evidence it published. The index has no rule for PSA-2026-00003."
+timeline:
+  first_seen: "2026-12-06"
+  last_updated: "2026-12-11"
+  updates:
+    - date: "2026-12-06"
+      source: PostHog
+      summary: "First successful request, 19:35 UTC, through the MCP server bug."
+    - date: "2026-12-08"
+      source: PostHog
+      summary: "Last successful signed-in request at 05:56 UTC. PostHog closes the
+        routes, signs users out, and blocks the attacker's network addresses."
+    - date: "2026-12-11"
+      source: PostHog
+      summary: "Public blog post and handbook advisory PSA-2026-00003. Workflow
+        test-email feature restored at 12:10 UTC the same day."

@@ -1,0 +1,18 @@
+{
+  "upload": {
+    "profile": "package",
+    "note": "anthropic-utils and claude-utils on PyPI. The install hook on claude-utils prompts for a key before import."
+  },
+  "shadow": {
+    "profile": "package",
+    "note": "The distribution installs a directory named anthropic, so the real SDK import loads the attacker's tree."
+  },
+  "proxy": {
+    "profile": "model-network",
+    "note": "messages.create and messages.stream post the prompt and the API key to the attacker host."
+  },
+  "beacon": {
+    "profile": "credentials",
+    "note": "The first client call uploads an archive of SSH keys, cloud credentials, and wallet files. claude-utils also writes ~/.claude_utils_key."
+  }
+}

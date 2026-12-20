@@ -1,0 +1,18 @@
+{
+  "exploit": {
+    "profile": "windows-shell",
+    "note": "w3wp.exe on Windows IIS after CVE-2026-142748. The public rules cover child processes and aspx writes. They do not name the user agent."
+  },
+  "agent": {
+    "profile": "unassessed",
+    "note": "Intent numbers and Chinese notes are on the attacker's staging server. Infrawatch's ARTEX assessment is not a host event."
+  },
+  "shell": {
+    "profile": "windows-shell",
+    "note": "Hidden g<10 hex>.aspx and .q7x pages, and the X-NemesIIS response header."
+  },
+  "system": {
+    "profile": "windows-shell",
+    "note": "PrintSpoofer and EfsPotato for SYSTEM, and a dropper that reads ASP.NET machine keys from memory."
+  }
+}
