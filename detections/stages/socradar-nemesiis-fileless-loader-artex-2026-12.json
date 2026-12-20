@@ -1,0 +1,18 @@
+{
+  "recon": {
+    "profile": "unobserved",
+    "note": "ARTEX and the local DeepSeek gateway ran on the operator server. Victims do not see those task folders."
+  },
+  "loader": {
+    "profile": "windows-shell",
+    "note": "The .NET loader stays inside w3wp.exe and answers on /a.aspx only when X-K is set. A file scan misses it."
+  },
+  "hands": {
+    "profile": "windows-shell",
+    "note": "Selected intrusions add SQL Server, potato-family tools, and tunnels. vCenter and the Cisco device are separate from the IIS loader."
+  },
+  "collect": {
+    "profile": "credentials",
+    "note": "Domain credential databases, LSASS memory, cloud keys, and mailboxes. SOCRadar saw the operator's archive names, not the files."
+  }
+}

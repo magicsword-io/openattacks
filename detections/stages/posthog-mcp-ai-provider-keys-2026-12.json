@@ -1,0 +1,18 @@
+{
+  "mcp": {
+    "profile": "mcp-config",
+    "note": "PostHog says a bug in its own MCP server could send requests to internal services. The bug class is not named."
+  },
+  "access": {
+    "profile": "unassessed",
+    "note": "The SQL injection was in a deprecated internal endpoint. PostHog did not publish the query text."
+  },
+  "keys": {
+    "profile": "credentials",
+    "note": "329 AI provider keys were taken from plain-text traces, chats, and SQL. The theft is visible in PostHog's own logs, not in a customer endpoint rule."
+  },
+  "close": {
+    "profile": "unassessed",
+    "note": "Revocation and sign-out are PostHog's response, not a detection on the customer host."
+  }
+}

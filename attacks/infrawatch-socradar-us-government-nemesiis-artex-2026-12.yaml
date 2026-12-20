@@ -1,0 +1,240 @@
+id: infrawatch-socradar-us-government-nemesiis-artex-2026-12
+name: "Infrawatch and SOCRadar: webshells on U.S. government IIS servers after
+  NemesIIS"
+date_reported: "2026-12-11"
+date_activity_start: "2026-12-09"
+date_activity_end: "2026-12-11"
+researcher: "Lloyd Davies, Christy Quinn; SOCRadar"
+org: "Infrawatch; SOCRadar"
+sources:
+  - url: https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+    title: "Chinese-speaking ARTEX actor gains access to over 80 U.S. government
+      servers via NemesIIS"
+    publisher: Infrawatch
+  - url: https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+    title: "U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC"
+    publisher: SOCRadar
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "Infrawatch assesses that the actor almost certainly used ARTEX
+  or a fork. The logs call numbered tasks intents, the scripts sat in the task
+  directory ARTEX uses, and helper script names matched other ARTEX folders.
+  SOCRadar, on what it treats as the same exposed server, says the intent
+  numbers and Simplified Chinese notes are consistent with an agentic framework
+  at low to moderate confidence, and that this server held no framework name,
+  configuration, or API key."
+technique_summary: "Infrawatch (Lloyd Davies and Christy Quinn, 11 December
+  2026) and SOCRadar (11 December 2026, updated 12 December) describe one
+  operator's exposed staging server after CVE-2026-142748, NemesIIS, an
+  unauthenticated remote code execution flaw in classic ASP.NET on IIS.
+  Microsoft published the patch on 8 December 2026. Infrawatch's first observed
+  exploit attempt was 9 December at 07:28 UTC. The operator's first log entry is
+  13:24 UTC the same day, a working webshell on a city server. Infrawatch says
+  that by 10 December at 02:09 UTC the operator's own register listed 123
+  working webshells on 81 U.S. government servers across 65 entities, and full
+  system control on 31 of those servers. The entities were seven federal
+  agencies, three federal courts, 10 state agencies, and 45 municipal bodies.
+  The same register had 144 webshells across 92 servers in total. Intent numbers
+  advanced by 928, from 3726 to 4654, in under 13 hours. Notes in the register
+  are partly in Chinese. SOCRadar's first count of the same class of log was 83
+  hosts at 65 organizations and SYSTEM on 25 hosts. Its 12 December update, from
+  files written through 11 December, raises that to 150 webshells on 92 hosts at
+  78 organizations, SYSTEM on 38 hosts, and code execution at 96 organizations.
+  Both say the figures are the operator's records. Webshells were hidden, about
+  1.5 KB, named g plus 10 hex digits and .aspx, or a .q7x page mapped in
+  web.config. A successful injection set the response header X-NemesIIS. The
+  exploit harness kept the user agent nemesiis-cve-2026-142748-poc. On 31
+  servers in Infrawatch's count the operator reached NT AUTHORITY\\SYSTEM with
+  public tools including EfsPotato and PrintSpoofer. SOCRadar also records
+  PrintNotifyPotato, in-memory PrintSpoofer, and GodPotato on the payload port,
+  and a dropper command that reads ASP.NET machine keys from memory. Military
+  and some federal attempts failed. Infrawatch says it disclosed the activity to
+  CISA before publication. Link bitdefender-cynet-nemesiis-artex-fleet-2026-12
+  and microsoft-artex-nemesiis-post-breach-secrets-2026-12. Those entries are
+  other NemesIIS reporting, not this operator's server."
+initial_access: "Unauthenticated code execution on internet-facing IIS servers
+  running classic ASP.NET, CVE-2026-142748. The operator cloned a public proof
+  of concept and then built variants."
+ai_tooling_and_models:
+  - "ARTEX or a fork, Infrawatch's assessment from intent numbers, the task
+    directory, and helper script names"
+other_tooling:
+  - "Hidden webshells named g plus 10 hex digits, .aspx, and pages using a .q7x
+    extension"
+  - "PrintSpoofer, served as ps64.exe and svc64.exe"
+  - "EfsPotato, PrintNotifyPotato, and GodPotato"
+  - "Loaders d.exe and mrsx.exe, test program tdrv2.exe"
+victims_and_sectors: "U.S. federal, state, and local government IIS servers,
+  plus one foreign ministry in Central Asia in Infrawatch's register. SOCRadar's
+  updated log adds a tribal government system and a government contractor where
+  code ran and no further access was recorded. No agency is named in this
+  entry."
+regions:
+  - United States
+  - Multiple regions
+region_notes: "The 81 servers in Infrawatch's table are U.S. government servers.
+  State and local servers in that set span the states Infrawatch charts, and it
+  does not list those states in text. One foreign-ministry server is in Central
+  Asia, which Infrawatch does not name. SOCRadar says the operator's records
+  cover more than 30 U.S. states. Attempted military targets are not counted as
+  compromises."
+attribution_or_cluster: "Unnamed. Infrawatch calls the operator a
+  Chinese-speaking ARTEX actor. SOCRadar says Simplified Chinese notes are not
+  enough to name a group."
+scale_and_metrics: "Infrawatch, 9 to 10 December 2026: 81 U.S. government
+  servers with a working webshell, 65 entities, 31 with system control, 928
+  intents. SOCRadar update through 11 December: 150 webshells, 92 hosts, 78
+  organizations, 38 with SYSTEM, code execution at 96 organizations. SOCRadar
+  also says the operator fingerprinted 4,944 hosts and kept target lists of more
+  than 12,000 hosts."
+prevention_angle: "Install the 8 December 2026 .NET Framework update and reboot
+  so the old runtime unloads. Search web roots for hidden .aspx and .q7x files
+  that are not part of the application, for the response header X-NemesIIS, and
+  for the user agent nemesiis-cve-2026-142748-poc. Rotate ASP.NET machine keys
+  even when no webshell is found. Hunt w3wp.exe writing those pages or spawning
+  a potato-family tool. A patch does not delete a webshell that is already
+  there. Link bitdefender-cynet-nemesiis-artex-fleet-2026-12 and
+  microsoft-artex-nemesiis-post-breach-secrets-2026-12."
+related_magicsword_projects: []
+source_notes: "The 81-server table, the 07:28 and 13:24 UTC times, the intent
+  range 3726 to 4654, the Chinese working notes, the file names, the X-NemesIIS
+  header, and the four hashes named in the task are from Infrawatch, 11 December
+  2026. SOCRadar's 11 December post, updated 12 December, is the source for the
+  92-host and 96-organization counts, the machine-key dropper, and the statement
+  that this server did not contain an ARTEX name or API key. SOCRadar's ATT&CK
+  list for this server is T1596.003, T1595, T1190, T1505.003, T1564.001, T1105,
+  T1134.001, T1620, and T1552. The two counts are both reported and are not
+  merged into one number. Infrawatch says ARTEX or a fork and does not name a
+  repository. The public multilingual fork at
+  https://github.com/jiwoochris/artex-global is the one Huntress has described
+  on the ARTEX tool page. Neither Infrawatch nor SOCRadar ties that repository
+  to this server. SOCRadar's mention of a Maryland emergency declaration is not
+  an attribution of that incident to this operator, and it is not repeated here
+  as a victim."
+last_reviewed: "2026-12-15"
+category: adversary-use-of-ai
+frameworks:
+  - artex
+attribution:
+  actor_name: Unnamed operator
+  actors:
+    - name: Unnamed operator
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-speaking
+  motivation: unknown
+  attributed_by: "Infrawatch; SOCRadar"
+  confidence: low
+  basis: language-or-timezone-hint
+ai_involvement_confidence: vendor-asserted
+confidence: medium
+iocs:
+  domains: []
+  ips: []
+  hashes:
+    - 32265dba6092b3a07215cf747b4b74b5102c71121dbc517b536d1c8a2dc6e067
+    - 5291c6505d50e3d5797084929f250adddcc36f926bbe1bcf56af46c3bdae513c
+    - ff8e50436785427fef9aff7c348a7293cbc820a13714d901e057bd7398b555af
+    - 8524fbc0d73e711e69d60c64f1f1b7bef35c986705880643dd4d5e17779e586d
+    - 1db82169abee385db44f332d5307ddc63a2f00dcc7cd6faeedfc9165daa0e93e
+    - 2aaa6cc9984ccb8c67847a985a37d8f76ddb5d77591fe21e94350296bac10519
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Infrawatch says the actor almost certainly used ARTEX or a fork,
+      from intent numbers, the task directory, and helper script names.
+      SOCRadar's confidence on this server is lower and is stated in the entry."
+    source_urls:
+      - https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+      - https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+  - id: AML.T0055
+    rationale: "SOCRadar says the dropper reads ASP.NET machine keys from process
+      memory so a later request can forge signed ViewState after the patch."
+    source_urls:
+      - https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+attack_flow:
+  nodes:
+    - id: exploit
+      title: NemesIIS on IIS
+      description: "From 9 December 2026 the operator ran CVE-2026-142748 against
+        internet-facing Windows IIS servers. Infrawatch's first sensor hit was
+        07:28 UTC. The operator's first dated webshell record is 13:24 UTC."
+      kind: access
+      source_urls:
+        - https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+        - https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+    - id: agent
+      title: Numbered intents
+      description: "Task numbers climbed by 928 in under 13 hours. Infrawatch reads
+        them as ARTEX intents. SOCRadar agrees the shape fits an agent and says
+        this server did not name the framework."
+      kind: ai
+      source_urls:
+        - https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+        - https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+    - id: shell
+      title: Hidden webshells
+      description: "Working shells were hidden pages named g plus 10 hex digits,
+        .aspx, or a .q7x extension. The X-NemesIIS response header marked a
+        successful injection."
+      kind: execution
+      source_urls:
+        - https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+    - id: system
+      title: SYSTEM and machine keys
+      description: "PrintSpoofer and EfsPotato were used for NT AUTHORITY\\SYSTEM on a
+        subset of hosts. SOCRadar's dropper can read auto-generated ASP.NET
+        machine keys from memory."
+      kind: impact
+      source_urls:
+        - https://infrawatch.com/blog/artex-us-government-servers-nemesiis
+        - https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
+  edges:
+    - source: exploit
+      target: agent
+    - source: agent
+      target: shell
+    - source: shell
+      target: system
+detections:
+  - name: Potential NemesIIS ASP.NET Remote Code Execution Attempt (CVE-2026-142748)
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/initial_access_potential_nemesiis_iis_aspnet_rce.toml
+    notes: "IIS access or error logs whose URL carries both NemesIIS invariants, a VB compiler breakout and a legacy multi-dot traversal. Infrawatch and SOCRadar say this operator's initial access was CVE-2026-142748. The rule matches the request, not the later g<10 hex>.aspx page. Found with security-detections-mcp."
+  - name: NemesIIS ASP.NET Web Request
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/web/nemesiis_asp_net_web_request.yml
+    notes: "Web logs with a NemesIIS compiler-breakout marker and a WinSxS target or an injected VB payload. Same exploit class as the Elastic rule, on Splunk's Web data model. Found with security-detections-mcp."
+  - name: HackTool - EfsPotato Named Pipe Creation
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/pipe_created/pipe_created_hktl_efspotato.yml
+    notes: "A created pipe whose name contains \\pipe\\ and does not start with \\pipe\\. The rule author ties that shape to EfsPotato. Infrawatch says EfsPotato was used for SYSTEM on this operator's servers. Found with security-detections-mcp."
+  - name: Windows Potato Privilege Escalation Tool Execution
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_potato_privilege_escalation_tool_execution.yml
+    notes: "Process name or original file name containing GodPotato, JuicyPotato, and the other Potato names in the search. SOCRadar records GodPotato on this operator's payload port. EfsPotato and PrintSpoofer are not in the name list, so a renamed ps64.exe or svc64.exe does not match. Found with security-detections-mcp."
+  - name: No public rule names this webshell pattern
+    format: guidance
+    notes: "security-detections-mcp has no rule for a hidden page named g plus 10 hex digits and .aspx, a .q7x extension, the response header X-NemesIIS, or the user agent nemesiis-cve-2026-142748-poc. The webshell file rules in the index watch .asp, .ashx, and .php under inetpub, or Exchange paths, and do not list .aspx."
+timeline:
+  first_seen: "2026-12-09"
+  last_updated: "2026-12-12"
+  updates:
+    - date: "2026-12-08"
+      source: Infrawatch
+      summary: "Microsoft publishes the patch for CVE-2026-142748."
+    - date: "2026-12-09"
+      source: Infrawatch
+      summary: "First exploit attempt on Infrawatch sensors at 07:28 UTC. Operator's
+        first webshell record at 13:24 UTC."
+    - date: "2026-12-11"
+      source: "Infrawatch; SOCRadar"
+      summary: "Both publish. Infrawatch's register shows 81 U.S. government servers.
+        SOCRadar's first count is 83 hosts."
+    - date: "2026-12-12"
+      source: SOCRadar
+      summary: "SOCRadar updates the same operator's files through 11 December to 92
+        hosts and 96 organizations with code execution."
