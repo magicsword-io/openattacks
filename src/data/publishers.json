@@ -643,6 +643,13 @@
       ]
     },
     {
+      "name": "Ivanti",
+      "tier": 4,
+      "aliases": [
+        "Ivanti Security Team"
+      ]
+    },
+    {
       "name": "Morphisec",
       "tier": 4,
       "aliases": []
