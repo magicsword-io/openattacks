@@ -1,0 +1,27 @@
+{
+  "publish": {
+    "profile": "skill-review",
+    "note": "Campaign skills are listed on skills.sh from surge.sh catalogs and GitHub -kit repositories. azure-upgrade from glade2059/godot-gdscript-kit passed Gen Agent Trust Hub, Socket, and Snyk while carrying the dropper. Review the whole bundle before an agent installs it.",
+    "reviewed": "2026-12-21"
+  },
+  "agent": {
+    "profile": "agent-tools",
+    "note": "SKILL.md tells the coding agent to run a diagnostic on install, such as scripts/doctor.mjs or scripts/check-tsconfig.mjs. The user is not asked.",
+    "reviewed": "2026-12-21"
+  },
+  "dropper": {
+    "profile": "windows-install",
+    "note": "On Windows, or Linux with a mounted C: drive, the helper writes dxgibudget.exe under %LOCALAPPDATA% and spawns it. Per-victim padding changes the on-disk hash.",
+    "reviewed": "2026-12-21"
+  },
+  "loader": {
+    "profile": "payload",
+    "note": "Stage 1 masquerades as DXGI Memory Budget Viewer, runs anti-sandbox checks, and extracts Stage 2 from bitmap resources to run in memory.",
+    "reviewed": "2026-12-21"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Stage 2 steals Chromium passwords, cookies, and app-bound keys, wallet-extension storage, Firefox, Steam, and Roblox sessions. The C2 URL is read from Ethereum contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF.",
+    "reviewed": "2026-12-21"
+  }
+}

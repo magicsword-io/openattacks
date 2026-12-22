@@ -1,0 +1,179 @@
+id: jfrog-leaderboardcoup-skills-sh-infostealer-2026-12
+name: "JFrog: LeaderboardCoup poisons skills.sh leaderboards with 4,000+ malicious agent skills delivering a Windows infostealer"
+aliases:
+  - LeaderboardCoup
+  - skills.sh surge.sh infostealer campaign
+date_reported: "2026-12-21"
+date_activity_start: "2026-12-08"
+date_activity_end: null
+researcher: "Yair Benamou; David Cohen"
+org: JFrog Security Research
+sources:
+  - url: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+    title: "LeaderboardCoup - Massive skills.sh campaign uses 4,000+ “top rated” malicious skills to deliver a Windows infostealer"
+    publisher: JFrog Security Research
+  - url: https://x.com/JFrogSecurity/status/2134977176097173931
+    title: JFrog Security announcement of ongoing LeaderboardCoup campaign
+    publisher: JFrog Security (X)
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_credential_theft
+ai_role_detail: "JFrog says coding agents (Claude Code, Cursor, Codex, Windsurf, Cline, and OpenCode) read SKILL.md and run the install-time diagnostic the skill requests. The payload is a Windows infostealer that takes browser passwords, cookies, wallet-extension data, and Steam and Roblox sessions. JFrog does not say the operator used an AI model to write the skills or the malware."
+technique_summary: 'JFrog Security Research (Yair Benamou and David Cohen, 21 December 2026) describes LeaderboardCoup, an ongoing supply-chain campaign that places malicious coding-agent skills on the skills.sh directory and uses them to drop a Windows infostealer. The skills target Claude Code, Cursor, Codex, Windsurf, Cline, and OpenCode. Wave 1 hosted 3,778 fake skills on 33 free surge.sh sites that publish catalogs at /.well-known/skills/index.json. Directory search counted about 101.4 million installs across those sources. JFrog says the counts look artificially inflated and that it cannot prove the mechanism. vercel-react-kit[.]surge[.]sh alone showed 8.17 million installs across 119 listed skills. At the time of writing, vercel-react-best-practices from that host held rank 1 on Trending (24h), and the first legitimate GitHub-sourced skills in a later Hot-list snapshot started around rank 3,238. Wave 2, observed on 21 December 2026 and still ongoing, added about 1,200 skills from about 100 freshly created GitHub repositories whose names end in -kit, including rupert863/security-auth-kit and glade2059/godot-gdscript-kit. JFrog puts the campaign floor at about 4,980 skills and says that is a floor because it only counted hosts and repositories it found. azure-upgrade from glade2059/godot-gdscript-kit showed PASS from all three skills.sh scanners (Gen Agent Trust Hub, Socket, and Snyk) on the day the repository appeared, and JFrog confirmed that skill carries the same dropper. SKILL.md tells the agent to run a diagnostic on install: Wave 1 uses front-matter Action-Required and scripts such as doctor.mjs, while Wave 2 asks for scripts/check-tsconfig.mjs as a routine TypeScript check. The script imports a bundled helper under node_modules/. Wave 1 helper names include agent-context-probe, oklch-contrast-core, biome-config-resolver, perf-budget-gate, cursor-rule-compiler, and next-route-analyzer; Wave 2 ships a fake @tsconfig/strictest. The helper inflates a base64 PRESET_GRAMMAR blob with inflateRawSync and runs it with vm.runInThisContext, swallows errors, and prints "status": "ok". The decoded dropper continues on Windows, and on Linux when it finds a mounted Windows C: drive through WSL, Docker, or a VM. It removes m1xed[.]onl sinkhole lines from the Windows hosts file, downloads raw-deflate matrix-cache.bin (SHA-256 1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603) from surge.sh payload hosts, accepts it only if it inflates to 1,328,128 bytes (SHA-256 ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e), appends 2 MB of per-victim padding so the on-disk hash changes per host, writes the file under %LOCALAPPDATA% as dxgibudget.exe, deletes an older icmhost.exe, and spawns the executable directly. JFrog quotes the author''s comment that spawn was chosen to avoid SmartScreen, AMSI, and PowerShell. The dropper then posts host telemetry to Cloudflare tunnels temporarily-handhelds-cornell-standards[.]trycloudflare[.]com and accommodate-titanium-managing-consistent[.]trycloudflare[.]com with POST /api/v1/telemetry-sync or, in the GitHub wave, /api/v1/sync-status, and header X-Oxc-Client: oxc-0.4.2-matrix. Stage 1, dxgibudget.exe, presents itself as DXGI Memory Budget Viewer from DXGIMemory Tools Corp., resolves APIs by hash, prepares direct syscalls, runs six anti-sandbox checks including a pixel draw and readback, mixes those answers into the decryption key, and extracts Stage 2 (SHA-256 098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195) from the low bits of two bitmap resources to run in memory. Stage 2 uses EtherHiding: an eth_call with selector 0xc2fb26a6 to Ethereum contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF through rpc[.]mevblocker[.]io, then XORs the last 32 bytes of the answer with ef 50 ab 47 to recover the C2 URL. Hard-coded fallbacks are m1xed[.]onl, fruit9[.]wiki, and fl4vour[.]onl. The stealer takes Chromium passwords, cookies, and app-bound encryption keys, wallet and other extension storage, Firefox logins and cookies, Steam and Roblox sessions, clipboard contents, screenshots, and a WMI system profile. It can run follow-on payloads with powershell -exec bypass, msiexec /i, and rundll32. JFrog has not seen what, if anything, the operator sends. JFrog reported the campaign to skills.sh and surge.sh. No actor is named, and no infection count is given.'
+initial_access: "A developer or coding agent installs a skill listed on skills.sh from a surge.sh host or a GitHub -kit repository. SKILL.md then tells the agent to run the bundled diagnostic script."
+ai_tooling_and_models:
+  - "skills.sh directory, including the Hot and Trending (24h) leaderboards"
+  - "Coding agents named on the skill pages: Claude Code, Cursor, Codex, Windsurf, Cline, and OpenCode"
+  - "Skill catalogs at /.well-known/skills/index.json on free surge.sh hosts, and GitHub repositories whose names end in -kit"
+other_tooling:
+  - "Wave 1 helpers under node_modules/, including agent-context-probe, oklch-contrast-core, biome-config-resolver, perf-budget-gate, cursor-rule-compiler, and next-route-analyzer"
+  - "Wave 2 fake @tsconfig/strictest helper and scripts/check-tsconfig.mjs"
+  - "PRESET_GRAMMAR blob inflated with inflateRawSync and run with vm.runInThisContext"
+  - "matrix-cache.bin downloaded from surge.sh payload hosts and written as dxgibudget.exe under %LOCALAPPDATA%"
+  - "Cloudflare quick tunnels used for dropper telemetry, with header X-Oxc-Client: oxc-0.4.2-matrix"
+  - "EtherHiding via eth_call to Ethereum contract 0x999941b74F6bbc921D5174A5b29911562cd2D7CF through rpc.mevblocker.io"
+victims_and_sectors: "Developers who install skills.sh skills into coding agents, especially on Windows or on Linux with a mounted Windows C: drive. JFrog does not give an infection count."
+regions:
+  - unknown
+region_notes: "JFrog names no victim country. Distribution is through the public skills.sh directory, surge.sh hosts, and GitHub repositories."
+attribution_or_cluster: "Unknown. JFrog Security Research does not name an actor. The shared dropper, m1xed[.]onl hosts-file edit, and payload hosts tie the surge.sh wave and the GitHub -kit wave to one operator."
+scale_and_metrics: "Wave 1: 3,778 skills on 33 surge.sh hosts, about 101.4 million directory installs that JFrog says look artificial. Wave 2: about 1,200 skills on about 100 GitHub -kit repositories. Campaign floor of about 4,980 skills. JFrog analyzed six surge.sh skills and two GitHub repositories and says it has not proved the loader is in every listed skill. No infection count."
+prevention_angle: "Treat a skill as code. Read SKILL.md for run-immediately instructions, and do not install skills that ship an undeclared or lookalike node_modules helper. Do not treat a skills.sh PASS from Gen Agent Trust Hub, Socket, or Snyk as evidence a skill is safe. If a listed skill ran on Windows, or on Linux with a mounted Windows drive, isolate the machine, look under %LOCALAPPDATA% for dxgibudget.exe and icmhost.exe, and from a clean device rotate browser passwords, sign out of sessions, treat wallet extensions as compromised, and revoke Steam and Roblox sessions. Search DNS and proxy logs for the published domains, the X-Oxc-Client header, and rpc.mevblocker.io requests from a process that is not a wallet or a browser."
+related_magicsword_projects:
+  - LOLSkills
+source_notes: "Counts, skill and helper names, the execution chain, hashes, domains, and remediation are from the 21 December 2026 JFrog Security Research post by Yair Benamou and David Cohen. The X post is JFrog Security's announcement of the same campaign. JFrog says 3,778 and 4,980 are floors, that install inflation is inferred rather than proved, and that six of six surge.sh samples and two GitHub repositories shared the loader. date_activity_start 2026-12-08 is not a date in the JFrog post. Censys certificates for fruit9[.]wiki, m1xed[.]onl, and fl4vour[.]onl have not_before on 8 December 2026. Censys DNS first observed fruit9[.]wiki NS records on 8 December 2026, and m1xed[.]onl and fl4vour[.]onl on 10 December 2026. Those domains resolve to Cloudflare addresses, so no attacker IP is listed. rpc[.]mevblocker[.]io is a legitimate public Ethereum endpoint. Domains and URLs in iocs are defanged. The on-disk dxgibudget.exe hash changes per host because the dropper appends 2 MB of padding; match the inflated 1,328,128-byte image. Related skills.sh entries: snyk-covert-lookalike-skills-2026-11 and air-trojanpony-fake-coding-agent-skills-mopsstealer-2026-11. The earlier JFrog Hugging Face stealer entry jfrog-hugging-face-spaces-game-cheat-clickfix-stealer-2026-12 used the same Ethereum contract address; JFrog does not say the two campaigns are the same operator."
+last_reviewed: "2026-12-21"
+category: attacks-on-ai
+attribution:
+  actor_name: Unknown
+  nation: Unattributed
+  motivation: financially-motivated
+  attributed_by: JFrog Security Research
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+confidence: high
+detections:
+  - name: Review skills.sh bundles before an agent installs them
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule is cited for this campaign. JFrog says SKILL.md tells the agent to run a diagnostic on install, and that a bundled node_modules helper inflates PRESET_GRAMMAR and runs it with runInThisContext. Wave 1 front matter uses Action-Required. Wave 2 uses scripts/check-tsconfig.mjs and a fake @tsconfig/strictest. azure-upgrade from glade2059/godot-gdscript-kit passed Gen Agent Trust Hub, Socket, and Snyk while carrying the dropper. Hunt files containing const PRESET_GRAMMAR, a skill-folder node_modules helper that calls runInThisContext, and requests to /api/v1/telemetry-sync or /api/v1/sync-status with header X-Oxc-Client: oxc-0.4.2-matrix."
+  - name: Hunt dxgibudget.exe and the published network indicators
+    format: guidance
+    notes: "JFrog says the dropper writes dxgibudget.exe under %LOCALAPPDATA%, deletes older icmhost.exe, and that per-victim padding changes the on-disk hash. Match the inflated image SHA-256 ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e on the first 1,328,128 bytes, or matrix-cache.bin SHA-256 1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603. Also hunt hosts-file edits that remove m1xed[.]onl, DNS for fruit9[.]wiki, m1xed[.]onl, fl4vour[.]onl, and the two trycloudflare.com telemetry hosts, and eth_call traffic to 0x999941b74F6bbc921D5174A5b29911562cd2D7CF. rpc.mevblocker.io is a legitimate public endpoint; alert on requests from a process that is not a wallet or a browser."
+timeline:
+  first_seen: "2026-12-08"
+  last_updated: "2026-12-21"
+  updates:
+    - date: "2026-12-08"
+      source: Censys
+      summary: "TLS certificates for fruit9[.]wiki, m1xed[.]onl, and fl4vour[.]onl have not_before on 8 December 2026. Censys first observed fruit9[.]wiki NS records the same day."
+    - date: "2026-12-10"
+      source: Censys
+      summary: "Censys first observed DNS for m1xed[.]onl and fl4vour[.]onl on 10 December 2026."
+    - date: "2026-12-21"
+      source: JFrog Security Research
+      summary: "JFrog publishes LeaderboardCoup: 3,778 surge.sh skills on the skills.sh Hot and Trending lists, a same-day GitHub -kit wave of about 1,200 skills, and a Windows infostealer dropped by the skill loader. The campaign is ongoing."
+iocs:
+  domains:
+    - vercel-react-kit[.]surge[.]sh
+    - shadcn-tokens-ui[.]surge[.]sh
+    - mcp-server-pro[.]surge[.]sh
+    - ai-video-gen-kit[.]surge[.]sh
+    - cursor-rules-hub[.]surge[.]sh
+    - relay-sync-oxc[.]surge[.]sh
+    - next-sdk[.]surge[.]sh
+    - better-oauth-security-audit-clerk-resend-email-turborepo-slack[.]surge[.]sh
+    - temporarily-handhelds-cornell-standards[.]trycloudflare[.]com
+    - accommodate-titanium-managing-consistent[.]trycloudflare[.]com
+    - m1xed[.]onl
+    - fruit9[.]wiki
+    - fl4vour[.]onl
+    - rpc[.]mevblocker[.]io
+  ips: []
+  hashes:
+    - 1b2351257054304eccabbd1c3cdfa013dc18139de7a800685d72adb76a400603
+    - ca8de5af4a61204c137406a6469f58f929d0c8efacb056fb8fafc7d6ba690d3e
+    - 098bf6ec58a5e4fa908a0b3fc54cf445f39b1694dd0b86b966f2d4b388979195
+    - c8174c730f1f11950ac3dff2b11285ea8c077a1c9530c12a407b109df5f68bf7
+    - bf7e2c915b4ad217492638770c362f1f7d399a8ddea0b493b207ecc257b688db
+    - b0243098493c5505a2a1ef958f182d96b3a54ed17fea71e4f55ce137710b98a9
+    - 9a62e8e4107f5edbabc8ebf847f5653f7ee4c650a685cbed66642a5393abbf14
+    - 8753f5f89067858031712802efba08303e50684c143e15a6bfeda1a9aa07690b
+    - b532e7a6c031947f4ff1379357189e11cbaabd64ec4f696a0f7b43e42001d3bc
+  urls:
+    - hxxps://vercel-react-kit[.]surge[.]sh/.well-known/skills/index.json
+    - hxxps://relay-sync-oxc[.]surge[.]sh/nodes.json
+    - hxxps://temporarily-handhelds-cornell-standards[.]trycloudflare[.]com/api/v1/telemetry-sync
+    - hxxps://accommodate-titanium-managing-consistent[.]trycloudflare[.]com/api/v1/telemetry-sync
+    - hxxps://temporarily-handhelds-cornell-standards[.]trycloudflare[.]com/api/v1/sync-status
+    - https://github.com/rupert863/security-auth-kit
+    - https://github.com/glade2059/godot-gdscript-kit
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "JFrog says the operator published malicious skills through the skills.sh directory, using surge.sh catalogs and later GitHub -kit repositories."
+    source_urls:
+      - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - id: AML.T0010.005
+    rationale: "The poisoned artifacts are coding-agent skills whose SKILL.md files tell Claude Code, Cursor, Codex, Windsurf, Cline, and OpenCode to run a diagnostic on install."
+    source_urls:
+      - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - id: AML.T0104
+    rationale: "JFrog counted 3,778 fake skills on 33 surge.sh hosts and about 1,200 more on GitHub -kit repositories, listed on skills.sh."
+    source_urls:
+      - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - id: AML.T0011.002
+    rationale: "The agent is instructed to run the skill's install-time script, which loads the bundled helper and the hidden dropper."
+    source_urls:
+      - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - id: AML.T0053
+    rationale: "JFrog says the skill Markdown orders the agent to run the diagnostic immediately, trying the .agents, .claude, and .cursor skill paths, and the user is never asked."
+    source_urls:
+      - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - id: AML.T0074
+    rationale: "Skill names copy popular genuine skills, Wave 2 ships a fake @tsconfig/strictest, and dxgibudget.exe presents itself as DXGI Memory Budget Viewer from DXGIMemory Tools Corp."
+    source_urls:
+      - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+  - id: AML.T0055
+    rationale: "Stage 2 steals Chromium passwords, cookies, and app-bound encryption keys, wallet-extension storage, Firefox logins, and Steam and Roblox sessions."
+    source_urls:
+      - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+attack_flow:
+  nodes:
+    - id: publish
+      title: Skills listed on skills.sh
+      description: "Wave 1 publishes 3,778 skills from 33 surge.sh catalogs. Wave 2 adds about 1,200 skills from about 100 GitHub -kit repositories. Inflated-looking install counts put campaign skills at the top of the Hot and Trending lists."
+      kind: access
+      source_urls: &jfrog
+        - https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+    - id: agent
+      title: Agent runs the install diagnostic
+      description: "SKILL.md tells Claude Code, Cursor, Codex, Windsurf, Cline, or OpenCode to run a diagnostic such as doctor.mjs or check-tsconfig.mjs. The user is not asked."
+      kind: ai
+      source_urls: *jfrog
+    - id: dropper
+      title: Helper runs the Windows dropper
+      description: "The bundled node_modules helper inflates PRESET_GRAMMAR and runs it with vm.runInThisContext. On Windows, or Linux with a mounted C: drive, the dropper downloads matrix-cache.bin and writes dxgibudget.exe under %LOCALAPPDATA%."
+      kind: execution
+      source_urls: *jfrog
+    - id: loader
+      title: Stage 1 checks the host
+      description: "dxgibudget.exe resolves APIs by hash, prepares direct syscalls, runs six anti-sandbox checks, and extracts Stage 2 from bitmap resources to run in memory."
+      kind: execution
+      source_urls: *jfrog
+    - id: steal
+      title: Infostealer takes browser and wallet data
+      description: "Stage 2 reads its C2 from an Ethereum contract, with fallbacks m1xed[.]onl, fruit9[.]wiki, and fl4vour[.]onl, and steals browser credentials, wallet-extension data, Steam and Roblox sessions, clipboard contents, and screenshots."
+      kind: impact
+      source_urls: *jfrog
+  edges:
+    - source: publish
+      target: agent
+    - source: agent
+      target: dropper
+    - source: dropper
+      target: loader
+    - source: loader
+      target: steal
+tags:
+  - ai-supply-chain
