@@ -1,0 +1,22 @@
+{
+  "personas": {
+    "profile": "phishing",
+    "note": "Fake recruiter, visa and relocation personas on social apps and WhatsApp. No endpoint rule names these domains.",
+    "reviewed": "2026-12-22"
+  },
+  "models": {
+    "profile": "unobserved",
+    "note": "The model calls that built the CRM, scripts and app happened on the operator's accounts. Providers disrupted those accounts.",
+    "reviewed": "2026-12-22"
+  },
+  "app": {
+    "profile": "unassessed",
+    "note": "The reporting describes a mobile app that tracks location and reads call logs and SMS. It does not name the phone platform.",
+    "reviewed": "2026-12-22"
+  },
+  "front": {
+    "profile": "social",
+    "note": "The harm is recruitment and bank fees. It is not a host alert.",
+    "reviewed": "2026-12-22"
+  }
+}

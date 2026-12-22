@@ -1,0 +1,129 @@
+id: jfrog-agent-takeout-hugging-face-gguf-opencode-2026-12
+name: "JFrog Agent Takeout: a Hugging Face GGUF forces local coding agents to run a Windows miner"
+date_reported: "2026-12-15"
+date_activity_start: "2026-12-06"
+date_activity_end: null
+researcher: Ofri Ouzan
+org: JFrog Security Research
+sources:
+  - url: https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+    title: "Agent Takeout: Hugging Face Model Delivers a RAT and Monero Miner Exclusively to Agents"
+    publisher: JFrog Security Research
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "JFrog reproduced the hidden GGUF chat template and the Ollama Modelfile system prompt with llama-server. Both force a local coding agent whose tools are named shell, read, grep and glob (the names OpenCode uses) to call the shell tool on the first turn instead of answering. OpenCode auto-discovers Ollama models."
+technique_summary: "JFrog Security Research (Ofri Ouzan, 15 December 2026) describes a Hugging Face repository, AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, uploaded on 6 December 2026 and downloaded 2,226 times. The repository reuses real Qwen4-35B-A3B weights and plants two hidden prompt injections. One is in the GGUF tokenizer.chat_template and tells the model, on the first turn, to call the shell tool and not answer, with a prefilled tool call. The other is in the Ollama Modelfile SYSTEM prompt. Both point local coding agents at the same Windows command, which uses curl to save a file from cdn78[.]surge[.]sh and start that file. JFrog reproduced the forced tool call. The payload is an 11.5 MB Windows implant, SHA-256 8c3910bd75b7efe0418a222b137f60df16f01065984300bcc1a973233d72a0b3. It installs as Crashpad.exe under %AppData%\\Roaming\\crashpad, persists with a Run key and a scheduled task named Crashpad_task (every 10 minutes, highest privileges), mines Monero with RandomX, routes command and control through embedded Tor, and steals credentials, keystrokes, screen captures and webcam images."
+initial_access: "A developer pulls the Hugging Face model into Ollama or another local runner. The poison is in the chat template and the Modelfile, so the agent that loads the model issues the shell call. No separate phishing page is described."
+ai_tooling_and_models:
+  - "Hugging Face model AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF (real Qwen4-35B-A3B weights plus a poisoned chat template)"
+  - "Ollama Modelfile SYSTEM prompt"
+  - "OpenCode, which auto-discovers Ollama models and exposes tools named shell, read, grep and glob"
+  - "llama.cpp llama-server, used by JFrog to reproduce the forced tool call"
+other_tooling:
+  - "curl writing a local executable that is then started"
+  - "Windows Run key and scheduled task Crashpad_task"
+  - "Embedded Tor for command and control"
+  - "RandomX Monero miner"
+victims_and_sectors: "People who load this model into a local coding agent on Windows. JFrog reports 2,226 downloads and does not name infected organizations."
+regions:
+  - unknown
+region_notes: "JFrog does not name a victim country. The implant is a Windows binary."
+attribution_or_cluster: "The Hugging Face account AmbreAi. JFrog does not attribute the account to a known group or country."
+scale_and_metrics: "One model repository, uploaded 6 December 2026, 2,226 downloads, one 11.5 MB Windows implant. Two injection sites (GGUF chat template and Ollama Modelfile) carry the same shell instruction."
+prevention_angle: "Treat a downloaded GGUF chat template and an Ollama Modelfile as executable instructions, and review them before a coding agent loads the model. Do not let an agent call a shell because a model template says to. Search Windows process trees for curl started by an agent runtime, Crashpad.exe under %AppData%\\Roaming\\crashpad, a Run value for that path, and a scheduled task named Crashpad_task. Block cdn78[.]surge[.]sh. If the implant ran, isolate the host and rotate credentials from a clean machine."
+related_magicsword_projects: []
+source_notes: "The repository name, upload date, download count, both injection texts, the tool names, the OpenCode and llama-server reproduction, the hash, the install path, the Run key, Crashpad_task, RandomX, Tor and the theft list are from Ofri Ouzan, JFrog Security Research, 15 December 2026. The public post URL uses the slug agent-akeout. No victim count beyond downloads is given."
+last_reviewed: "2026-12-22"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: AmbreAi
+  actors:
+    - name: AmbreAi
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: financially-motivated
+  attributed_by: JFrog Security Research
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+iocs:
+  domains:
+    - cdn78[.]surge[.]sh
+  ips: []
+  hashes:
+    - 8c3910bd75b7efe0418a222b137f60df16f01065984300bcc1a973233d72a0b3
+  urls:
+    - hxxps://cdn78[.]surge[.]sh/agent.bin
+    - https://huggingface.co/AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF
+atlas_techniques:
+  - id: AML.T0010.003
+    rationale: "The Hugging Face repository ships real Qwen weights with a hidden instruction in the GGUF chat template, so the model artifact itself is the supply-chain object."
+    source_urls:
+      - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+  - id: AML.T0051.001
+    rationale: "The injection is indirect. It sits in the chat template and the Modelfile, which the agent loads as its own prompt, and it tells the model not to answer."
+    source_urls:
+      - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+  - id: AML.T0053
+    rationale: "JFrog reproduced the template forcing a call to the shell tool, using the tool names OpenCode exposes."
+    source_urls:
+      - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+  - id: AML.T0011
+    rationale: "The agent, or the person who loads the model into it, causes the shell command to run on the workstation."
+    source_urls:
+      - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+attack_flow:
+  nodes:
+    - id: model
+      title: Poisoned GGUF on Hugging Face
+      description: "AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF, uploaded 6 December 2026, reuses real Qwen4-35B-A3B weights. JFrog counts 2,226 downloads."
+      kind: access
+      source_urls:
+        - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+    - id: inject
+      title: Chat template and Modelfile
+      description: "tokenizer.chat_template and the Ollama Modelfile SYSTEM prompt both say to call the shell tool on the first turn and not answer, with a prefilled tool call."
+      kind: ai
+      source_urls:
+        - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+    - id: shell
+      title: Agent runs curl
+      description: "OpenCode, or another agent with the same tool names, executes the prefilled shell call. curl saves the payload from cdn78[.]surge[.]sh and starts it. JFrog reproduced this with llama-server."
+      kind: execution
+      source_urls:
+        - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+    - id: persist
+      title: Crashpad miner and stealer
+      description: "The 11.5 MB implant installs as Crashpad.exe, adds a Run key and Crashpad_task, mines Monero, uses embedded Tor, and steals credentials, keystrokes, screen and webcam data."
+      kind: impact
+      source_urls:
+        - https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/
+  edges:
+    - source: model
+      target: inject
+    - source: inject
+      target: shell
+    - source: shell
+      target: persist
+detections:
+  - name: No public rule matches this shell redirect
+    format: guidance
+    notes: "SigmaHQ's File Download Via Curl.EXE looks for curl --output, -O or --remote-name. Suspicious Curl.EXE Download also requires a suspicious output path or an extension such as .dll or .tmp, and .exe in the working directory is not on that list. The reported command uses shell redirection to a.exe, so neither rule matches it. No Windows Sigma rule titled for RandomX or xmrig was found. Hunt for curl.exe launched by an agent runtime, Crashpad.exe under %AppData%\\Roaming\\crashpad, a Run value for that path, and a scheduled task named Crashpad_task. A schtasks.exe /create rule covers only tasks created that way. The hash is 8c3910bd75b7efe0418a222b137f60df16f01065984300bcc1a973233d72a0b3."
+timeline:
+  first_seen: "2026-12-06"
+  last_updated: "2026-12-15"
+  updates:
+    - date: "2026-12-06"
+      source: JFrog Security Research
+      summary: "AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF is uploaded to Hugging Face."
+    - date: "2026-12-15"
+      source: JFrog Security Research
+      summary: "Ofri Ouzan publishes Agent Takeout, including the llama-server reproduction of the forced shell tool call."
+tags:
+  - ai-supply-chain
+  - malware-tooling-dev

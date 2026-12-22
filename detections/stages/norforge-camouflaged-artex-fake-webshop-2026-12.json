@@ -1,0 +1,22 @@
+{
+  "backup": {
+    "profile": "unobserved",
+    "note": "The 122 GB backup was already in an open directory when NorForge found it. Defenders do not see that directory on their own hosts.",
+    "reviewed": "2026-12-22"
+  },
+  "recipes": {
+    "profile": "unobserved",
+    "note": "The task ledger and compiled recipes run on the operator's ARTEX instance.",
+    "reviewed": "2026-12-22"
+  },
+  "shop": {
+    "profile": "web",
+    "note": "The console is a secret path on a fake shop domain. A web access log on that host would show the gate, which victims do not operate.",
+    "reviewed": "2026-12-22"
+  },
+  "keys": {
+    "profile": "credentials",
+    "note": "Stolen or reused model API keys, and billing or callback changes, are the victim-side trace.",
+    "reviewed": "2026-12-22"
+  }
+}
