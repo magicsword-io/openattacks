@@ -1,0 +1,210 @@
+id: symantec-mooncrack-litellm-mcp-gateway-2026-12
+name: "Symantec: Mooncrack targets LiteLLM proxies and MCP gateways for AI and cloud credentials"
+aliases:
+  - Mooncrack
+  - Mooncrack AI gateway credential theft
+date_reported: "2026-12-17"
+date_activity_start: "2026-10-10"
+date_activity_end: null
+researcher: Priti More
+org: Broadcom
+sources:
+  - url: https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    title: "Mooncrack: Attacker Targets AI Gateways for Cloud Takeover and Credential Theft"
+    publisher: Symantec / Broadcom
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_credential_theft
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "The campaign targeted LiteLLM AI gateways and Model Context Protocol tool-calling interfaces to steal AI provider keys, the proxy master key, and cloud credentials. Symantec says the activity had automated elements and at least a human-in-the-loop, and that it was not a fully AI-driven attack. The honeypot returned valid completions for frontier-model aliases; the attacker did not use a named model as an operator."
+technique_summary: "Priti More (Symantec / Broadcom, SECURITY.COM, 17 December 2026) named Mooncrack after traffic to a Symantec AI honeypot, an internet-facing AI gateway. From 10 to 16 October 2026, 192.255.229[.]92, hosted by HostPapa (AS36352) in the United States, sent 267 requests aimed at LiteLLM proxies and MCP tool-calling interfaces. The apparent goal was to steal AI credentials and compromise cloud accounts. Secrets named as typical gateway holdings include OpenAI and Anthropic API keys, AWS credentials, database connection strings, and the proxy master key. On 10 October the attacker probed root and health endpoints, swept Spring Boot actuator paths such as /actuator/env, and queried chat-completion endpoints with claude-haiku-4-5, gpt-4o, claude-opus-5, claude-fable-5 and claude-opus-4-6. The honeypot LLM returned valid completions. On 11 October, within a seven-second window, the attacker sprayed /key/list and /config with bearer tokens sk-1234, sk-mooncrack, sk-litellm, sk-litellm-master, sk-master and sk-key, and made 70 requests for /.git/config. LiteLLM's /health/test_connection api_base was pointed once at the attacker's listener and once at the AWS instance metadata service 169.254.169[.]254. On 14 October, within 700 milliseconds, requests hit five MCP tool endpoints, including /mcp/tools/call and /mcp/tools/test, with Python placed in the JSON fields code, python_code, tool_input and input. The script collected environment variables and the hostname, POSTed them as JSON to hxxp://192.255.229[.]92:9999/litellm-rce, printed the data, and wrapped the network call in a try-except that suppressed errors. Immediately afterwards, three /v1/chat/completions requests about 550 milliseconds apart carried a valid minimal chat body and a UNION SELECT in the Bearer token, aimed at LiteLLM_CredentialsTable, LiteLLM_ProxyModelTable and LiteLLM_ConfigTable. On 17 October a JSON-RPC initialize declared protocol version 2025-06-18 and client mooncrack version 1.0. About 10 minutes later, /.git/config requests began at a median interval of 44 minutes, 32 to 33 a day, for 399 requests. Probing had repeated every six to eight hours, and the honeypot later appeared on a scheduled scan. None of the payloads executed, and no outbound connection to the listener was made."
+initial_access: "Internet-facing LiteLLM proxies and MCP tool-calling interfaces reached by a Symantec AI honeypot. Symantec does not name a real victim organization or a successful login."
+ai_tooling_and_models:
+  - "LiteLLM proxy / AI gateway"
+  - "Model Context Protocol (MCP) tool-calling interfaces, including /mcp/tools/call and /mcp/tools/test"
+  - "Chat-completion aliases queried on the honeypot: claude-haiku-4-5, gpt-4o, claude-opus-5, claude-fable-5, claude-opus-4-6"
+other_tooling:
+  - "Default and guessed bearer tokens: sk-1234, sk-mooncrack, sk-litellm, sk-litellm-master, sk-master, sk-key"
+  - "LiteLLM /health/test_connection api_base SSRF toward the attacker listener and AWS IMDS"
+  - "Python environment-variable collector posted to the attacker listener on port 9999"
+  - "UNION SELECT in the HTTP Authorization Bearer token against LiteLLM credential tables"
+  - "JSON-RPC MCP initialize identifying client mooncrack version 1.0, protocol 2025-06-18"
+  - "User-Agent Python/3.12 aiohttp/3.14.4"
+victims_and_sectors: "Symantec AI honeypot only. The intended targets are organizations running internet-facing LiteLLM proxies and MCP-enabled AI gateways. Symantec does not name a compromised customer."
+regions:
+  - unknown
+region_notes: "The report does not name a target country. HostPapa hosting of the source IP in the United States is attacker infrastructure, not a victim location."
+attribution_or_cluster: "Unnamed. Symantec says a single IP suggests one actor or group, and that the name Mooncrack comes from the attacker's own tooling (client mooncrack and token sk-mooncrack). No group or country is attributed."
+scale_and_metrics: "267 requests from 10 to 16 October 2026. 70 /.git/config requests on 11 October, then 399 more after the 17 October MCP handshake, at a median interval of 44 minutes (32 to 33 a day). Token spray within seven seconds. Five MCP tool-endpoint requests within 700 milliseconds. Three SQL-injection requests about 550 milliseconds apart. Probing every six to eight hours. No payload executed on the honeypot."
+prevention_angle: "Keep administrative, test and setup endpoints such as /health/test_connection, /key, /console/api and actuator paths off the public internet. Require authentication on MCP and tool endpoints, run tool execution in a sandbox with least privilege, and do not let the gateway process spawn shells. Replace default and example master keys, rotate exposed keys, and keep secrets in a secrets manager rather than environment variables. Validate the Authorization header as an opaque token, use parameterized queries, and keep LiteLLM and MCP components patched. Put the gateway behind a WAF that inspects headers and JSON bodies, and rate-limit key and admin endpoints. Enforce IMDSv2 with a hop limit of one, or block container access to the metadata address, and give the instance role minimal permissions. Allow outbound traffic only to the model providers in use. Alert on gateway processes spawning shells, interpreters connecting out or writing to temp directories, injection strings in WAF logs, and the published indicators."
+related_magicsword_projects: []
+source_notes: "All campaign facts, timings, endpoints, tokens, table names and indicators are from Priti More's 17 December 2026 SECURITY.COM report. The narrative names LiteLLM_CredentialsTable, LiteLLM_ProxyModelTable and LiteLLM_ConfigTable; the host-based IOC list spells the first two as LiteLLMCredentialsTable and LiteLLMProxyModelTable. The IOC token list is sk-mooncrack, sk-litellm-master and sk-master; the 11 October spray also used sk-1234, sk-litellm and sk-key. Three of the five MCP tool endpoints are not named. The Python script and the UNION SELECT statement are described, not published in full. The report does not give an end date for the /.git/config sweep that began on 17 October, so date_activity_end is left null. The 267-request count covers 10 to 16 October and does not include the later Git sweep. Everything observed was against the Symantec honeypot; payloads did not execute and no outbound connection to the listener was made. This is a different LiteLLM incident from sans-isc-litellm-mcp-rest-scans-2026-11 and socket-litellm-supply-chain-2026-10."
+last_reviewed: "2026-12-20"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Unknown
+  actors:
+    - name: Unknown
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Broadcom
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+iocs:
+  domains: []
+  ips:
+    - 192.255.229[.]92
+  hashes: []
+  urls:
+    - hxxp://192.255.229[.]92:9999/litellm-rce
+    - hxxp://192.255.229[.]92:9999/
+atlas_techniques:
+  - id: AML.T0006
+    rationale: "The attacker probed root, health, actuator and chat-completion routes, then repeated scans every six to eight hours and later on what appeared to be a schedule."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0007
+    rationale: "Root, health, actuator and model-alias queries were used to identify a working LiteLLM gateway behind the endpoint."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0014
+    rationale: "Chat-completion requests used frontier-model aliases, including claude-haiku-4-5, gpt-4o, claude-opus-5, claude-fable-5 and claude-opus-4-6, to confirm a working gateway."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0040
+    rationale: "The attacker queried the honeypot chat-completion endpoints; the honeypot LLM returned valid completions."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0012
+    rationale: "Default and guessed bearer tokens, including sk-litellm, sk-master and sk-mooncrack, were sprayed at /key/list and /config."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0049
+    rationale: "Requests targeted a public-facing LiteLLM gateway with IMDS SSRF through /health/test_connection, MCP Python injection, and UNION SELECT in the Authorization header."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0050
+    rationale: "On 14 October the MCP payload placed Python in code, python_code, tool_input and input so a tool runner would execute it. Symantec says the payload did not execute on the honeypot."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0053
+    rationale: "The attacker called MCP tool endpoints, including /mcp/tools/call and /mcp/tools/test, and later completed a JSON-RPC initialize as client mooncrack."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0055
+    rationale: "The campaign hunted gateway secrets: default master keys, environment variables, AWS instance-role credentials, LiteLLM credential tables, and tokens embedded in /.git/config."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  - id: AML.T0098
+    rationale: "The MCP injection was written to dump environment variables that commonly hold cloud and AI provider API keys if a tool runner executed the Python."
+    source_urls:
+      - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+attack_flow:
+  nodes:
+    - id: recon
+      title: Fingerprint the LiteLLM gateway
+      description: "On 10 October the attacker probed root and health endpoints, swept actuator paths such as /actuator/env, and queried chat completions with frontier-model aliases. The honeypot returned valid completions."
+      kind: access
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    - id: tokens
+      title: Spray default and guessed keys
+      description: "On 11 October, within seven seconds, /key/list and /config were sprayed with sk-1234, sk-mooncrack, sk-litellm, sk-litellm-master, sk-master and sk-key. The same day brought 70 /.git/config requests."
+      kind: access
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    - id: ssrf
+      title: SSRF through test_connection
+      description: "LiteLLM /health/test_connection api_base was pointed at the attacker's listener and at AWS IMDS 169.254.169[.]254. A successful metadata fetch would have exposed temporary IAM role credentials."
+      kind: execution
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    - id: mcp-inject
+      title: Python injection on MCP tools
+      description: "On 14 October, five MCP tool endpoints including /mcp/tools/call and /mcp/tools/test received Python in code, python_code, tool_input and input. The script was written to POST environment variables and the hostname to the listener on port 9999."
+      kind: ai
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    - id: sqli
+      title: UNION SELECT in the Bearer token
+      description: "Three /v1/chat/completions requests placed UNION SELECT in the Authorization Bearer token, aimed at LiteLLM_CredentialsTable, LiteLLM_ProxyModelTable and LiteLLM_ConfigTable."
+      kind: execution
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    - id: handshake
+      title: MCP initialize as mooncrack
+      description: "On 17 October a JSON-RPC initialize declared protocol 2025-06-18 and client mooncrack version 1.0, the same name as the sk-mooncrack token."
+      kind: ai
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    - id: git-harvest
+      title: Repeated /.git/config requests
+      description: "About 10 minutes after the handshake, /.git/config was requested at a median interval of 44 minutes, 32 to 33 times a day, for 399 requests, to capture remotes and embedded tokens."
+      kind: execution
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+    - id: no-exec
+      title: Payloads did not execute
+      description: "Symantec says none of the payloads executed on the honeypot and no outbound connection to the attacker's listener was made. The observed activity went no further than attempts."
+      kind: impact
+      source_urls:
+        - https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft
+  edges:
+    - source: recon
+      target: tokens
+    - source: tokens
+      target: ssrf
+    - source: ssrf
+      target: mcp-inject
+    - source: mcp-inject
+      target: sqli
+    - source: sqli
+      target: handshake
+    - source: handshake
+      target: git-harvest
+    - source: git-harvest
+      target: no-exec
+detections:
+  - name: Keep LiteLLM and MCP management routes off the public internet
+    format: guidance
+    notes: "Symantec: keep /health/test_connection, /key, /console/api and actuator endpoints off the public internet; require authentication on MCP and tool endpoints; sandbox tool execution; replace default master keys; keep secrets out of environment variables; validate Authorization as an opaque token; patch LiteLLM and MCP components; inspect headers and JSON bodies at a WAF; rate-limit key and admin endpoints; enforce IMDSv2 with hop limit one; restrict egress to model providers in use."
+  - name: Hunt Mooncrack gateway probes and published indicators
+    format: guidance
+    notes: "Alert on gateway processes spawning shells, interpreters connecting out or writing to temp directories, and injection strings in WAF logs. Published network indicators are 192.255.229[.]92 and the port-9999 listener paths /litellm-rce and /. Host-based indicators include tokens sk-mooncrack, sk-litellm-master and sk-master, URI path /litellm-rce, LiteLLM credential table names, and User-Agent Python/3.12 aiohttp/3.14.4. Also hunt the 11 October spray tokens sk-1234, sk-litellm and sk-key, UNION SELECT in Authorization, api_base values pointing at 169.254.169[.]254, MCP client name mooncrack, and repeated /.git/config requests."
+  - name: AWS IMDS Malicious Usage
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/cloudtrail/aws_cloudtrail_imds_malicious_usage.yml"
+    notes: "Mooncrack pointed LiteLLM /health/test_connection api_base at 169.254.169[.]254. This Sigma rule covers malicious IMDS credential use if a metadata fetch succeeds and the role is used. Symantec says the honeypot attempt did not succeed."
+timeline:
+  first_seen: "2026-10-10"
+  last_updated: "2026-12-17"
+  updates:
+    - date: "2026-10-10"
+      source: Symantec / Broadcom
+      summary: "First contact: root and health probes, actuator sweeps, and chat-completion queries with frontier-model aliases."
+    - date: "2026-10-11"
+      source: Symantec / Broadcom
+      summary: "Default and guessed bearer tokens sprayed at /key/list and /config within seven seconds; 70 /.git/config requests."
+    - date: "2026-10-14"
+      source: Symantec / Broadcom
+      summary: "Python injection against five MCP tool endpoints, then three UNION SELECT requests to /v1/chat/completions."
+    - date: "2026-10-16"
+      source: Symantec / Broadcom
+      summary: "End of the 267-request window. Probing had repeated every six to eight hours and later appeared scheduled."
+    - date: "2026-10-17"
+      source: Symantec / Broadcom
+      summary: "MCP initialize as client mooncrack 1.0, then a long-running /.git/config sweep totaling 399 requests. The report does not date the end of that sweep."
+    - date: "2026-12-17"
+      source: Symantec / Broadcom
+      summary: "Priti More publishes the Mooncrack analysis, mitigations and indicators."
+linked_tools: []
+tags:
+  - api-key-account-abuse
+  - cloud-credentials
+  - honeypot
+  - mcp
+  - ai-infra-intrusion
