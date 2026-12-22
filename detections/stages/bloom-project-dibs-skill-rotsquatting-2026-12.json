@@ -1,0 +1,17 @@
+{
+  "names": {
+    "profile": "skill-review",
+    "note": "Public skills and AGENTS.md, CLAUDE.md and editor rules still name packages and accounts that anyone can claim.",
+    "reviewed": "2026-12-22"
+  },
+  "register": {
+    "profile": "package",
+    "note": "Bloom's own placeholder publishes on npm, crates.io and Docker Hub. They are not an attacker drop.",
+    "reviewed": "2026-12-22"
+  },
+  "download": {
+    "profile": "package-install-execution",
+    "note": "Enterprise agents downloaded the placeholders with no repository compromise and no human click.",
+    "reviewed": "2026-12-22"
+  }
+}

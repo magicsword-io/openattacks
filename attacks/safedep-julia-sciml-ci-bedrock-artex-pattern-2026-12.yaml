@@ -1,0 +1,119 @@
+id: safedep-julia-sciml-ci-bedrock-artex-pattern-2026-12
+name: "SafeDep and the Julia Security Team: SciML CI secrets are stolen and used to probe Amazon Bedrock"
+date_reported: "2026-12-17"
+date_activity_start: "2026-12-07"
+date_activity_end: null
+researcher: "SafeDep; Julia Security Team"
+org: SafeDep
+sources:
+  - url: https://safedep.io/blog/julia-sciml-ci-compromise
+    title: "Julia SciML CI compromise: stolen secrets and an Amazon Bedrock probe"
+    publisher: SafeDep
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_credential_theft
+ai_role_secondary: attacker_uses_ai_as_operator
+ai_role_detail: "SafeDep says branch names of the form i<number> and a workflow named zz-probe.yml match the 5 December HashiCorp attack it attributes to ARTEX. SafeDep does not treat that naming as proof of one operator, and this entry does not record ARTEX as a framework used here. The Julia Security Team confirmed that Amazon Bedrock inference was the goal of the stolen AWS keys. No model transcript is published."
+technique_summary: "SafeDep (17 December 2026), with the Julia Security Team, reports a compromise of Julia SciML continuous integration. A failed Conda install during a Buildkite benchmark run in SciML/SciMLBenchmarks.jl (MultivariateHawkes) printed the full job environment into published benchmark docs. That output included BUILDKITE_PLUGIN_CRYPTIC_BASE64_AGENT_PRIVATE_KEY_SECRET, a Buildkite agent token and S3 keys. On 7 December 2026 an attacker decrypted Julia Buildkite secrets. The set included AWS IAM keys, PyPI tokens for enzyme-ad and enzyme-jax, an SSH deploy key, Cloudflare R2, HLL and a Codecov token. The deploy key was used to run GitHub Actions workflows in SciML/SciMLBenchmarksOutput on GitHub-hosted runners and on self-hosted runners labelled gpu and high-storage. Probes read runner credentials with sudo, tried a privileged container mount of the host disk looking for Kubernetes tokens, exfiltrated to the public ntfy.sh service and to buildkite-solutions/ci-only-demo, and sprayed GitHub OIDC tokens at AWS roles. CloudTrail showed the stolen AWS keys were used to attempt Amazon Bedrock inference. SafeDep notes that i<number> branch names and zz-probe.yml match the 5 December HashiCorp case and does not claim that proves one operator."
+initial_access: "Secrets printed into published benchmark output by a failed Conda install, then decrypted and reused. The deploy key then started workflows in SciML/SciMLBenchmarksOutput."
+ai_tooling_and_models:
+  - "Amazon Bedrock, which the stolen AWS keys were used to call"
+other_tooling:
+  - "Buildkite Cryptic plugin (BUILDKITE_PLUGIN_CRYPTIC_BASE64_AGENT_PRIVATE_KEY_SECRET)"
+  - "SciML/SciMLBenchmarks.jl and SciML/SciMLBenchmarksOutput"
+  - "GitHub Actions on GitHub-hosted and self-hosted gpu and high-storage runners"
+  - "GitHub OIDC tokens sprayed at AWS roles"
+  - "Public ntfy.sh and the GitHub repository buildkite-solutions/ci-only-demo"
+victims_and_sectors: "The Julia SciML organization, its Buildkite secrets, PyPI projects enzyme-ad and enzyme-jax, and the AWS account whose keys were used against Bedrock. No other victim organization is named."
+regions:
+  - unknown
+region_notes: "SafeDep does not name a country for the Julia organization or for the attacker."
+attribution_or_cluster: "Unattributed. SafeDep's ARTEX comparison is a naming similarity with the 5 December HashiCorp attack, not an identification."
+scale_and_metrics: "One published benchmark log that leaked the job environment. Secrets decrypted on 7 December 2026. Workflows on GitHub-hosted runners and two self-hosted labels. One Bedrock inference attempt recorded in CloudTrail. No count of successful inferences is given."
+prevention_angle: "Do not print CI environments into published docs. Rotate the Buildkite agent token, the Cryptic private key, AWS IAM keys, the PyPI tokens for enzyme-ad and enzyme-jax, the SSH deploy key, Cloudflare R2, HLL and the Codecov token, and remove the deploy key from SciML/SciMLBenchmarksOutput. Restrict self-hosted runners and forbid privileged containers that mount the host disk. Scope GitHub OIDC trust in AWS to one repository and one workflow. In CloudTrail, review Bedrock calls from the stolen keys. Treat i<number> branches and zz-probe.yml as a hunt clue, not as proof of a named framework."
+related_magicsword_projects: []
+source_notes: "The benchmark name, the variable name, the 7 December decryption, the secret types, the runner labels, the sudo and container probes, the exfiltration destinations, the OIDC spraying, the Bedrock CloudTrail finding and the ARTEX naming comparison are from SafeDep, 17 December 2026. The Julia Security Team is the confirming party for the Bedrock goal, as SafeDep reports it. ntfy.sh is a public notification service, not attacker-owned infrastructure, and is not listed as an IOC. This entry does not set frameworks to artex."
+last_reviewed: "2026-12-22"
+confidence: medium
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unknown
+  actors:
+    - name: Unknown
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: financially-motivated
+  attributed_by: "SafeDep; Julia Security Team"
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: vendor-asserted
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls:
+    - https://github.com/SciML/SciMLBenchmarks.jl
+    - https://github.com/SciML/SciMLBenchmarksOutput
+    - https://github.com/buildkite-plugins/cryptic-buildkite-plugin
+    - https://github.com/buildkite-solutions/ci-only-demo
+atlas_techniques:
+  - id: AML.T0040
+    rationale: "CloudTrail showed the stolen AWS keys were used to attempt Amazon Bedrock inference, which the Julia Security Team identified as the goal."
+    source_urls:
+      - https://safedep.io/blog/julia-sciml-ci-compromise
+attack_flow:
+  nodes:
+    - id: leak
+      title: Benchmark docs print the job environment
+      description: "A failed Conda install in SciML/SciMLBenchmarks.jl (MultivariateHawkes) prints the Buildkite environment, including the Cryptic private key, an agent token and S3 keys, into published docs."
+      kind: access
+      source_urls:
+        - https://safedep.io/blog/julia-sciml-ci-compromise
+    - id: decrypt
+      title: Buildkite secrets decrypted
+      description: "On 7 December 2026 the attacker decrypts AWS IAM keys, PyPI tokens, an SSH deploy key, Cloudflare R2, HLL and a Codecov token."
+      kind: execution
+      source_urls:
+        - https://safedep.io/blog/julia-sciml-ci-compromise
+    - id: runners
+      title: Workflows on SciML runners
+      description: "The deploy key runs workflows in SciML/SciMLBenchmarksOutput on GitHub-hosted and self-hosted gpu and high-storage runners. Probes use sudo, a privileged host-disk mount, ntfy.sh, a public demo repo and GitHub OIDC sprays."
+      kind: execution
+      source_urls:
+        - https://safedep.io/blog/julia-sciml-ci-compromise
+    - id: bedrock
+      title: Stolen keys call Bedrock
+      description: "CloudTrail shows the stolen AWS keys attempting Amazon Bedrock inference. SafeDep's i<number> and zz-probe.yml comparison with HashiCorp is a naming note, not proof of one operator."
+      kind: ai
+      source_urls:
+        - https://safedep.io/blog/julia-sciml-ci-compromise
+  edges:
+    - source: leak
+      target: decrypt
+    - source: decrypt
+      target: runners
+    - source: runners
+      target: bedrock
+detections:
+  - name: AWS Bedrock Foundation Model Enumeration Followed by Invocation via Long-Term Key
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/integrations/aws/discovery_bedrock_model_recon_and_invocation_via_long_term_key.toml
+    notes: "Fires when one long-term IAM user key (AKIA) calls ListFoundationModels and then invokes a model inside 15 minutes. SafeDep reports a Bedrock inference attempt from the stolen keys and does not say the caller enumerated models first, so an invoke-only event does not match. Role credentials are outside this rule."
+  - name: CI secret theft and OIDC spray have no single public rule here
+    format: guidance
+    notes: "No public Sigma or Splunk rule found in this pass matches a Buildkite environment printed into docs, zz-probe.yml, or GitHub OIDC tokens sprayed at AWS roles. Search published benchmark output for BUILDKITE_PLUGIN_CRYPTIC_BASE64_AGENT_PRIVATE_KEY_SECRET. In GitHub, review workflow runs in SciML/SciMLBenchmarksOutput from the deploy key, sudo on runners, and privileged containers that mount the host disk."
+timeline:
+  first_seen: "2026-12-07"
+  last_updated: "2026-12-17"
+  updates:
+    - date: "2026-12-07"
+      source: SafeDep
+      summary: "Attacker decrypts Julia Buildkite secrets and uses the deploy key against SciML/SciMLBenchmarksOutput."
+    - date: "2026-12-17"
+      source: "SafeDep; Julia Security Team"
+      summary: "SafeDep publishes the trace, including the Bedrock CloudTrail attempt and the unproven ARTEX naming comparison."
+tags:
+  - agentic-operations
+  - ai-supply-chain

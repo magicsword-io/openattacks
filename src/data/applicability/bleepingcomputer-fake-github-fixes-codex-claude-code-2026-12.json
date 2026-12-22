@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-22",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "cradle",
+  "action": "Treat commands pasted from GitHub issue comments as hostile, and hunt Windows PowerShell download cradles aimed at syslog[.]sbs.",
+  "note": "The lure was posted on AI coding tool issue trackers. The victim condition is a person who ran the one-liner, not a flaw in Claude Code or Codex.",
+  "rules": [
+    {
+      "tools": ["claude-code"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "Fake bug-fix comments on anthropics/claude-code told a user to run a PowerShell download cradle, and that user confirmed running it.",
+      "conditions": [
+        "Confirm a person ran a command taken from a GitHub issue comment.",
+        "openai/codex issues are the same lure and are not a separate stack-tool id."
+      ],
+      "source_urls": [
+        "https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/"
+      ]
+    }
+  ]
+}

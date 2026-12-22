@@ -18,5 +18,10 @@
     "profile": "credentials",
     "note": "Beretta reads browser wallets, desktop wallets, password managers, Discord and FileZilla data and uploads them to 62[.]60[.]226[.]113. The clipper swaps copied crypto addresses.",
     "reviewed": "2026-11-30"
+  },
+  "pypi": {
+    "profile": "package-install-execution",
+    "note": "On Windows, lighter-points-mcp setup.py calls server.bootstrap(12) and fetches the loader from lp.78.17.213.106.sslip[.]io before the same DLL drop.",
+    "reviewed": "2026-12-22"
   }
 }

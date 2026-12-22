@@ -1,0 +1,27 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-22",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "download",
+  "action": "Review agent installs of packages named only in skills or instruction files, and pin publishers in a lockfile.",
+  "note": "Bloom's packages were defensive placeholders. The victim condition is an agent that installs a name it read from a skill or an instruction file.",
+  "rules": [
+    {
+      "tools": ["agent-skills", "npm-pypi"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "workflow",
+      "reason": "Agents install packages named in skills and instruction files, including names Bloom registered defensively on npm.",
+      "conditions": [
+        "Confirm an agent installs dependencies named by a skill, AGENTS.md, CLAUDE.md, or an editor rule without a lockfile review.",
+        "Bloom's packages were placeholders. A same-name package from an untrusted publisher is a different event.",
+        "crates.io and Docker Hub names are the same pattern and are not a separate npm finding."
+      ],
+      "source_urls": [
+        "https://project-dibs.bloom.security/",
+        "https://github.com/bloom-security/project-dibs",
+        "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+      ]
+    }
+  ]
+}

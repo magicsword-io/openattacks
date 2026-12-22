@@ -1,0 +1,37 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-20",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "mcp-inject",
+  "action": "Take LiteLLM admin and test routes plus MCP tool endpoints off the public internet, replace default master keys, and require authentication on every MCP route.",
+  "rules": [
+    {
+      "tools": ["ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "Symantec says Mooncrack targeted LiteLLM gateways to steal OpenAI and Anthropic API keys, AWS credentials, database connection strings and the proxy master key, including by spraying default bearer tokens and dumping environment variables.",
+      "conditions": [
+        "Applies to internet-facing LiteLLM or similar AI gateways that hold provider or cloud credentials. Consumer chat use alone is not the reported condition.",
+        "Symantec observed the attempts on its own AI honeypot and says none of the payloads executed there."
+      ],
+      "source_urls": [
+        "https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft"
+      ]
+    },
+    {
+      "tools": ["ai-api-keys"],
+      "systems": [],
+      "mcp": true,
+      "relationship": "target",
+      "reason": "On 14 October the attacker sent Python to MCP tool endpoints including /mcp/tools/call and /mcp/tools/test, and on 17 October opened an MCP session as client mooncrack.",
+      "conditions": [
+        "Confirm that an MCP tool-calling interface is reachable. The report names LiteLLM and MCP gateways; it does not name a specific MCP client product.",
+        "mcp: true means this rule needs an existing MCP connection, not merely that an attacker installs a new one."
+      ],
+      "source_urls": [
+        "https://www.security.com/threat-intelligence/mooncrack-ai-gateway-credential-theft"
+      ]
+    }
+  ]
+}
