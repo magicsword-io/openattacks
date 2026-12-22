@@ -399,6 +399,20 @@
       "review": true
     },
     {
+      "name": "Bloom Research",
+      "tier": 3,
+      "aliases": [
+        "Bloom Security"
+      ]
+    },
+    {
+      "name": "BerriAI",
+      "tier": 3,
+      "aliases": [
+        "LiteLLM"
+      ]
+    },
+    {
       "name": "Unit 42",
       "tier": 4,
       "aliases": [
@@ -431,6 +445,11 @@
     },
     {
       "name": "Huntress",
+      "tier": 4,
+      "aliases": []
+    },
+    {
+      "name": "Hive Pro",
       "tier": 4,
       "aliases": []
     },
@@ -880,6 +899,23 @@
     },
     {
       "name": "BleepingComputer",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "SecurityWeek",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "Julia Security Team",
+      "tier": 5,
+      "aliases": [
+        "Julia Security"
+      ]
+    },
+    {
+      "name": "ThreatFox",
       "tier": 5,
       "aliases": []
     },

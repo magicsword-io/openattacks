@@ -1,0 +1,6 @@
+{
+  "title": "SafeDep: Julia SciML CI secrets used to probe Bedrock",
+  "summary": "A Buildkite log printed Julia SciML secrets. Stolen AWS keys were later used to attempt Amazon Bedrock inference. SafeDep does not prove an ARTEX operator.",
+  "environments": ["development", "cloud"],
+  "evidence": "campaign"
+}
