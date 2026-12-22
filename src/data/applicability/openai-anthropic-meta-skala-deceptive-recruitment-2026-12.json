@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-12-22",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "Claude, Codex, Grok, Gemma, Qwen and Cursor were used by the operator. A deployment of those products is not the victim condition.",
+  "rules": []
+}

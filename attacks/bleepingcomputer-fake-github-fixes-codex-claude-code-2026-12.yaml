@@ -1,0 +1,110 @@
+id: bleepingcomputer-fake-github-fixes-codex-claude-code-2026-12
+name: "BleepingComputer: fake GitHub issue fixes on Codex and Claude Code push a PowerShell loader"
+date_reported: "2026-12-19"
+date_activity_start: null
+date_activity_end: "2026-12-19"
+researcher: Ax Sharma
+org: BleepingComputer
+sources:
+  - url: https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/
+    title: GitHub fixes in OpenAI Codex, Claude Code bug reports push malware
+    publisher: BleepingComputer
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_tool_as_lure
+ai_role_secondary: null
+ai_role_detail: "The reports confirm that the comments targeted the issue trackers of AI coding tools, including openai/codex issue 69311 and anthropics/claude-code issue 118635. On the Claude Code issue, the reporter confirmed running the command and restarting Claude Desktop. Whether a model wrote the comments is not shown. Replies reused the exact error text and version from each report, including English replies to Chinese v2rayN reports, and arrived within minutes. That speed is not a published prompt log."
+technique_summary: "BleepingComputer (Ax Sharma, 19 December 2026) reports that threat actors posted 50 tailored fake bug-fix comments from 36 accounts across 45 GitHub repositories. The repositories include openai/codex (issue 69311), anthropics/claude-code (issue 118635), Bambu Studio, v2rayN and Audacity. Replies arrived within minutes and reused the exact error strings and version numbers from each report, including English replies to Chinese v2rayN reports. The comments told users to run a fragment-obfuscated PowerShell one-liner. The format string builds the host syslog[.]sbs (the pieces are the literal s, then y, then log.s, then bs) and downloads through Invoke-RestMethod into Invoke-Expression. The domain answers only when the User-Agent is PowerShell. The response is a base64 and XOR loader that downloads a ZIP from 135.126.63[.]96. The ZIP contains runtime.exe, which masquerades as Sysinternals WinObj, and the loader runs it. On anthropics/claude-code issue 118635, the issue author confirmed running the command and restarting Claude Desktop. BleepingComputer and ThreatFox attribute the delivery."
+initial_access: "A fake fix comment on a GitHub bug report. The user runs the PowerShell one-liner. No repository write access is described."
+ai_tooling_and_models:
+  - "openai/codex issue 69311, used as a place to post the fake fix"
+  - "anthropics/claude-code issue 118635, where the author confirmed running the command and restarting Claude Desktop"
+other_tooling:
+  - "PowerShell download cradle that assembles syslog[.]sbs and only receives a body for a PowerShell User-Agent"
+  - "runtime.exe in a ZIP from 135.126.63[.]96, masquerading as Sysinternals WinObj"
+victims_and_sectors: "GitHub users who followed a fake fix, including the author of anthropics/claude-code issue 118635. Other targeted projects include Bambu Studio, v2rayN and Audacity. No organization victim count is given."
+regions:
+  - unknown
+region_notes: "BleepingComputer does not name a victim country. One targeted v2rayN report was written in Chinese. That is the language of the bug report, not a victim location."
+attribution_or_cluster: "Unattributed. Thirty-six GitHub accounts posted the comments. No group or country is named."
+scale_and_metrics: "50 comments, 36 accounts, 45 repositories. One confirmed execution, on anthropics/claude-code issue 118635."
+prevention_angle: "Do not run a command pasted from a GitHub issue comment, including a comment that quotes your own error string. On Windows, alert when powershell.exe is started with a command line that both downloads (Invoke-RestMethod or irm) and calls Invoke-Expression or iex. That misses a paste into an already open console, which needs script-block logging. Block syslog[.]sbs and 135.126.63[.]96. If runtime.exe ran, isolate the host and treat the user session as stolen."
+related_magicsword_projects: []
+source_notes: "The counts, repositories, issue numbers, the format-string host, the User-Agent check, the ZIP, runtime.exe and the confirmed execution are from Ax Sharma, BleepingComputer, 19 December 2026. ThreatFox is a co-attributor of the delivery in this record. The article is the cited report. The one-liner is described, not reprinted as a command to run."
+last_reviewed: "2026-12-22"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Unknown
+  actors:
+    - name: Unknown
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: financially-motivated
+  attributed_by: "BleepingComputer; ThreatFox"
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+iocs:
+  domains:
+    - syslog[.]sbs
+  ips:
+    - 135.126.63[.]96
+  hashes: []
+  urls:
+    - https://github.com/openai/codex/issues/69311
+    - https://github.com/anthropics/claude-code/issues/118635
+atlas_techniques:
+  - id: AML.T0052
+    rationale: "The delivery is a fake bug-fix comment that tells the reporter to run a PowerShell one-liner. The comment quotes the reporter's own error text."
+    source_urls:
+      - https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/
+  - id: AML.T0010
+    rationale: "The comments were posted on the public issue trackers of AI coding tools, including openai/codex and anthropics/claude-code. The actors did not merge code into those repositories."
+    source_urls:
+      - https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/
+attack_flow:
+  nodes:
+    - id: comments
+      title: Fake fixes on 45 repositories
+      description: "Thirty-six accounts post 50 comments, including on openai/codex issue 69311 and anthropics/claude-code issue 118635. Replies arrive within minutes and quote the report's error text and version."
+      kind: access
+      source_urls:
+        - https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/
+    - id: cradle
+      title: PowerShell builds syslog[.]sbs
+      description: "The comment tells the user to run a format-string PowerShell one-liner. The host answers only a PowerShell User-Agent and returns a base64 and XOR loader."
+      kind: execution
+      source_urls:
+        - https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/
+    - id: loader
+      title: runtime.exe from a ZIP
+      description: "The loader downloads a ZIP from 135.126.63[.]96 and runs runtime.exe, which masquerades as Sysinternals WinObj. The Claude Code issue author confirmed running the command."
+      kind: impact
+      source_urls:
+        - https://www.bleepingcomputer.com/news/security/github-fixes-in-openai-codex-claude-code-bug-reports-push-malware/
+  edges:
+    - source: comments
+      target: cradle
+    - source: cradle
+      target: loader
+detections:
+  - name: PowerShell Download and Execution Cradles
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_download_iex.yml
+    notes: "Matches a new powershell.exe whose command line contains a download cmdlet (Invoke-RestMethod or irm) and Invoke-Expression or iex. The reported one-liner contains both when it is the process command line. A paste into an already open console is not a new process command line and does not match. Found in SigmaHQ."
+  - name: PowerShell User-Agent gate is not in that rule
+    format: guidance
+    notes: "The Sigma rule does not know that syslog[.]sbs answers only a PowerShell User-Agent, and it does not name runtime.exe or 135.126.63[.]96. Block the domain and the IP, and hunt for a ZIP drop of runtime.exe posing as WinObj."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-19"
+  updates:
+    - date: "2026-12-19"
+      source: BleepingComputer
+      summary: "Ax Sharma publishes the 50 comments, the syslog[.]sbs loader and the confirmed execution on the Claude Code issue."
+tags:
+  - phishing-social-eng
+  - malware-tooling-dev

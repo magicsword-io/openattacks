@@ -1,0 +1,124 @@
+id: norforge-camouflaged-artex-fake-webshop-2026-12
+name: "NorForge: a leaked ARTEX backup behind a fake webshop chased gift cards and model API keys"
+date_reported: "2026-12-14"
+date_activity_start: null
+date_activity_end: null
+researcher: Snorre
+org: NorForge
+sources:
+  - url: https://norforge.com/blog/camouflaged-artex
+    title: Camouflaged ARTEX
+    publisher: NorForge
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "NorForge recovered the operator's ARTEX task ledger and knowledge base from the open backup. The tasks and the compiled attack recipes are the evidence that an ARTEX operator ran the activity. NorForge does not name a model provider account."
+technique_summary: "NorForge (Snorre, 14 December 2026) found a 122 GB ARTEX instance backup, tar.zst archives plus a PostgreSQL dump, in an open directory at 108.181.48[.]111 port 8000. The build is a heavily modified ARM64 ARTEX that bundles new-api model-gateway source, an adapted DSH (DeepSeek Harness) red-team plugin, and about 1,400 attack recipes compiled into the ARTEX binary. Its 70 logged tasks targeted gift cards and digital codes. About a third of the tasks tried to obtain working API access to 2026 frontier models (Gemini, Claude, GPT, DeepSeek, Kimi, Qwen, GLM and Grok) through stolen keys, billing or payment-callback tampering, or reuse of upstream keys. The console was hidden behind a fake webshop at panel.daruonmarket[.]com, which hosts 217.217.97[.]179 and 64.44.205[.]186. Possible sister fronts are panel.effulgentgoods[.]shop and panel.iouuhkcc[.]com. The console was reachable through a secret gate path and token. A bulk dispatch script listed 27 target URLs. Task text and file names are Chinese."
+initial_access: "NorForge found the backup already exposed in an open directory. The post does not say how the operator first reached the gift-card sites or the model providers. The console itself sat behind a fake shop and a secret gate."
+ai_tooling_and_models:
+  - "ARTEX, a modified ARM64 build with about 1,400 compiled attack recipes"
+  - "Frontier model APIs named in the task ledger: Gemini, Claude, GPT, DeepSeek, Kimi, Qwen, GLM and Grok"
+other_tooling:
+  - "new-api model gateway source bundled in the build"
+  - "Adapted DSH (DeepSeek Harness) red-team plugin"
+  - "Fake webshop fronts and a secret gate path plus token"
+  - "Bulk dispatch script with 27 target URLs"
+victims_and_sectors: "The logged tasks target sellers of gift cards and digital codes, and the API accounts of frontier model providers. NorForge does not name a victim company."
+regions:
+  - unknown
+region_notes: "Chinese task text and file names are an operator clue, not a victim country. NorForge does not locate the gift-card targets."
+attribution_or_cluster: "Unnamed operator. NorForge's basis is Chinese task text and file names. No group name is given."
+scale_and_metrics: "122 GB backup. 70 logged tasks. About one third of those tasks tried to get working keys for 2026 frontier models. About 1,400 attack recipes compiled into the binary. 27 URLs in the bulk dispatch script."
+prevention_angle: "Treat an exposed ARTEX backup as a key-theft incident for every provider named in the task ledger, and rotate those keys. Search payment callbacks and billing changes on gift-card and digital-code shops for unexpected endpoints. Block the defanged shop hosts in the indicators. A secret path on a shop domain is not an authentication control. Model providers should alert on a new key used from an unfamiliar gateway and on billing or callback changes that the account owner did not make."
+related_magicsword_projects: []
+source_notes: "The backup size, the open directory, the ARM64 build, new-api, the DSH plugin, the recipe count, the 70 tasks, the model list, the shop hosts, the sister fronts, the gate and the 27-URL script are from Snorre, NorForge, 14 December 2026. Chinese text is NorForge's language observation and is not a country attribution. This entry does not identify the operator with any other ARTEX case."
+last_reviewed: "2026-12-22"
+confidence: high
+category: adversary-use-of-ai
+frameworks:
+  - artex
+attribution:
+  actor_name: Unnamed operator
+  actors:
+    - name: Unnamed operator
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-speaking
+  motivation: financially-motivated
+  attributed_by: NorForge
+  confidence: low
+  basis: language-or-timezone-hint
+ai_involvement_confidence: confirmed
+iocs:
+  domains:
+    - panel.daruonmarket[.]com
+    - panel.effulgentgoods[.]shop
+    - panel.iouuhkcc[.]com
+  ips:
+    - 108.181.48[.]111
+    - 217.217.97[.]179
+    - 64.44.205[.]186
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0040
+    rationale: "About a third of the logged tasks tried to obtain working API access to frontier models, including by reusing upstream keys."
+    source_urls:
+      - https://norforge.com/blog/camouflaged-artex
+  - id: AML.T0034
+    rationale: "The same tasks include billing and payment-callback tampering aimed at spending against someone else's model access."
+    source_urls:
+      - https://norforge.com/blog/camouflaged-artex
+  - id: AML.T0012
+    rationale: "Stolen keys and reused upstream keys are the access path NorForge describes for the model providers."
+    source_urls:
+      - https://norforge.com/blog/camouflaged-artex
+attack_flow:
+  nodes:
+    - id: backup
+      title: Open 122 GB ARTEX backup
+      description: "NorForge found tar.zst archives and a PostgreSQL dump in an open directory at 108.181.48[.]111 port 8000."
+      kind: access
+      source_urls:
+        - https://norforge.com/blog/camouflaged-artex
+    - id: recipes
+      title: Modified ARTEX and its ledger
+      description: "The ARM64 build bundles new-api, an adapted DSH plugin and about 1,400 compiled recipes. Seventy logged tasks are mostly gift cards and digital codes, and about a third seek frontier-model API access."
+      kind: ai
+      source_urls:
+        - https://norforge.com/blog/camouflaged-artex
+    - id: shop
+      title: Console behind a fake shop
+      description: "panel.daruonmarket[.]com hides the console. A secret gate path and token are required. Two other panel hosts may be sister fronts."
+      kind: execution
+      source_urls:
+        - https://norforge.com/blog/camouflaged-artex
+    - id: keys
+      title: Keys, billing and 27 URLs
+      description: "Tasks try stolen keys, billing or callback tampering, and upstream key reuse. A bulk dispatch script lists 27 target URLs."
+      kind: impact
+      source_urls:
+        - https://norforge.com/blog/camouflaged-artex
+  edges:
+    - source: backup
+      target: recipes
+    - source: recipes
+      target: shop
+    - source: shop
+      target: keys
+detections:
+  - name: No public rule covers this leaked ARTEX backup
+    format: guidance
+    notes: "No Sigma, Elastic or Splunk rule was found for an exposed ARTEX PostgreSQL dump, a secret gate on a shop domain, or the task-ledger pattern NorForge describes. Search proxy and DNS logs for panel.daruonmarket[.]com, panel.effulgentgoods[.]shop, panel.iouuhkcc[.]com, 108.181.48[.]111, 217.217.97[.]179 and 64.44.205[.]186. On model-provider accounts, alert on new keys, callback URL changes and bursts of gift-card or billing API calls from an unfamiliar gateway."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-14"
+  updates:
+    - date: "2026-12-14"
+      source: NorForge
+      summary: "Snorre publishes the open 122 GB backup, the modified ARM64 ARTEX build, the 70-task ledger and the fake webshop."
+tags:
+  - agentic-operations
+  - fraud-it-worker-schemes

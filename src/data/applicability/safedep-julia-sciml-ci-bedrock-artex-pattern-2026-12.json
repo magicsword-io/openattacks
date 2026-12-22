@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-22",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "bedrock",
+  "action": "Rotate the SciML Buildkite and AWS keys, and review CloudTrail for Bedrock calls from those keys.",
+  "note": "The victim-side AI condition is the stolen AWS keys calling Amazon Bedrock. The CI leak is the path in, not an AI product flaw.",
+  "rules": [
+    {
+      "tools": ["bedrock", "ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "Stolen AWS keys from the Julia Buildkite leak were used to attempt Amazon Bedrock inference.",
+      "conditions": [
+        "Confirm the AWS account is one that held the SciML Buildkite secrets.",
+        "A Bedrock API call from those keys is the victim condition. ARTEX-like workflow names are a separate, unproven link."
+      ],
+      "source_urls": ["https://safedep.io/blog/julia-sciml-ci-compromise"]
+    }
+  ]
+}

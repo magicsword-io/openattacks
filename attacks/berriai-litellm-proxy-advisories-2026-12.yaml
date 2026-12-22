@@ -1,0 +1,120 @@
+id: berriai-litellm-proxy-advisories-2026-12
+name: "BerriAI: five LiteLLM proxy advisories, including auth bypass and spend-log SQL injection"
+date_reported: "2026-12-18"
+date_activity_start: null
+date_activity_end: null
+researcher: "jakored1; paulm-ant; allenxdNZ"
+org: BerriAI
+sources:
+  - url: https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html
+    title: Critical LiteLLM Proxy Flaws Enable Auth Bypass, SQL Injection, and RCE
+    publisher: The Hacker News
+  - url: https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv
+    title: "GHSA-6g5v-v6mm-qqfv: mixed-case Content-Type auth bypass"
+    publisher: BerriAI
+  - url: https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534
+    title: "GHSA-pr9m-xfj5-j534: spend-log SQL injection"
+    publisher: BerriAI
+  - url: https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg
+    title: "GHSA-w3rf-r5cc-8jcg: spend-log SQL injection to a proxy_admin key"
+    publisher: BerriAI
+  - url: https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv
+    title: "GHSA-9wxp-g93x-vmcv: unauthenticated spend forgery"
+    publisher: BerriAI
+  - url: https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x
+    title: "GHSA-p8hg-wgxh-3m7x: unauthenticated SSRF via MCP OAuth discovery"
+    publisher: BerriAI
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "LiteLLM proxy is an open-source gateway in front of AI model APIs and MCP servers. The advisories are flaws in that gateway. BerriAI and The Hacker News do not report confirmed exploitation of these five advisories."
+technique_summary: "BerriAI disclosed five security advisories in the LiteLLM proxy on 18 December 2026. The fixes are in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. GHSA-6g5v-v6mm-qqfv (CVSS 9.9) is an authentication bypass. A mixed-case form Content-Type is parsed twice, and any virtual key can redirect provider requests, which can steal AI API keys, cause server-side requests, or read process environment variables including the master key, the database URL and cloud credentials. GHSA-pr9m-xfj5-j534 (CVSS 9.8) and GHSA-w3rf-r5cc-8jcg (CVSS 8.8) are SQL injection in the spend log. The injection can create a proxy_admin key, and a custom_code guardrail sandbox escape can run code in the proxy container. GHSA-9wxp-g93x-vmcv (CVSS 8.2) is unauthenticated spend forgery that can lock out every key. GHSA-p8hg-wgxh-3m7x (CVSS 7.5) is unauthenticated server-side request forgery through the MCP server OAuth discovery document. jakored1, paulm-ant and allenxdNZ reported the issues. The Hacker News summarized them the same day. No confirmed in-the-wild exploitation of these five advisories is reported."
+initial_access: "No intrusion is confirmed. The advisories describe unauthenticated or low-privilege flaws in a LiteLLM proxy that operators expose. Exploitation of these specific advisories is not confirmed."
+ai_tooling_and_models:
+  - "LiteLLM proxy, an open-source gateway to AI model providers and MCP servers"
+other_tooling:
+  - "Virtual keys, the spend log, custom_code guardrails and MCP OAuth discovery"
+victims_and_sectors: "Operators of LiteLLM proxy versions before 1.108.33, 1.112.9, 1.113.7 and 1.114.1. No compromised deployment of these five advisories is named."
+regions:
+  - Not applicable
+region_notes: "No confirmed exploitation, so there is no victim geography."
+attribution_or_cluster: "No human adversary. The finders are jakored1, paulm-ant and allenxdNZ, reporting through BerriAI's advisory process."
+scale_and_metrics: "Five advisories. Highest CVSS is 9.9. Four patched version lines: 1.108.33, 1.112.9, 1.113.7 and 1.114.1. Zero confirmed intrusions in the sources."
+prevention_angle: "Upgrade the LiteLLM proxy to 1.108.33, 1.112.9, 1.113.7 or 1.114.1, whichever line you run. Do not expose the proxy to the internet until that upgrade is in place. After a suspected hit, rotate the master key, provider API keys, the database URL and cloud credentials that the process environment held, and review new proxy_admin keys and spend-log rows. Restrict MCP OAuth discovery so the proxy cannot fetch arbitrary URLs."
+related_magicsword_projects: []
+source_notes: "CVSS scores, the four patched versions, the finder names and the statement that exploitation is not confirmed are from The Hacker News, 18 December 2026, and from the five GitHub advisories. This entry does not add request samples or exploit steps."
+last_reviewed: "2026-12-22"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: No human adversary
+  actors:
+    - name: No human adversary
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: unknown
+  attributed_by: "BerriAI; The Hacker News"
+  confidence: high
+  basis: no-human-adversary
+ai_involvement_confidence: confirmed
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0040
+    rationale: "The auth bypass lets a virtual key redirect provider requests and take the AI API keys the proxy uses for inference."
+    source_urls:
+      - https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv
+      - https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html
+  - id: AML.T0048
+    rationale: "The spend-log injection and the spend-forgery advisory describe admin takeover of the gateway and lockout of every key, which is harm to the operator rather than a change to a model."
+    source_urls:
+      - https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534
+      - https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv
+attack_flow:
+  nodes:
+    - id: disclose
+      title: Five advisories on 18 December
+      description: "BerriAI publishes five LiteLLM proxy advisories, patched in 1.108.33, 1.112.9, 1.113.7 and 1.114.1. The Hacker News summarizes them the same day."
+      kind: access
+      source_urls:
+        - https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html
+    - id: bypass
+      title: Auth bypass and spend-log injection
+      description: "A mixed-case form Content-Type is parsed twice. Spend-log SQL injection can create a proxy_admin key and escape a custom_code guardrail in the container. No exploitation is confirmed."
+      kind: execution
+      source_urls:
+        - https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv
+        - https://github.com/BerriAI/litellm/security/advisories/GHSA-pr9m-xfj5-j534
+        - https://github.com/BerriAI/litellm/security/advisories/GHSA-w3rf-r5cc-8jcg
+    - id: mcp
+      title: Spend forgery and MCP OAuth SSRF
+      description: "Unauthenticated spend forgery can lock out every key. Unauthenticated SSRF uses the MCP server OAuth discovery document. Both are unconfirmed in the wild."
+      kind: impact
+      source_urls:
+        - https://github.com/BerriAI/litellm/security/advisories/GHSA-9wxp-g93x-vmcv
+        - https://github.com/BerriAI/litellm/security/advisories/GHSA-p8hg-wgxh-3m7x
+  edges:
+    - source: disclose
+      target: bypass
+    - source: bypass
+      target: mcp
+detections:
+  - name: No public rule for these five advisories
+    format: guidance
+    notes: "No Sigma, Elastic or Splunk rule was found that names GHSA-6g5v-v6mm-qqfv, GHSA-pr9m-xfj5-j534, GHSA-w3rf-r5cc-8jcg, GHSA-9wxp-g93x-vmcv or GHSA-p8hg-wgxh-3m7x. Upgrade to 1.108.33, 1.112.9, 1.113.7 or 1.114.1. Hunt proxy logs for a new proxy_admin key, spend rows the operator did not create, and outbound fetches started by MCP OAuth discovery."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-18"
+  updates:
+    - date: "2026-12-18"
+      source: "BerriAI; The Hacker News"
+      summary: "BerriAI publishes the five advisories. The Hacker News reports them the same day. No in-the-wild exploitation is confirmed."
+tags:
+  - vuln-discovery-exploit
+  - ai-supply-chain

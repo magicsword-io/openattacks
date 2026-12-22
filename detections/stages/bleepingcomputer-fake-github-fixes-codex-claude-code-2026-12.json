@@ -1,0 +1,17 @@
+{
+  "comments": {
+    "profile": "phishing",
+    "note": "The lure is a GitHub issue comment that quotes the bug report. There is no attachment.",
+    "reviewed": "2026-12-22"
+  },
+  "cradle": {
+    "profile": "windows-shell",
+    "note": "PowerShell process creation with irm and iex matches the Sigma cradle rule when the one-liner is the command line.",
+    "reviewed": "2026-12-22"
+  },
+  "loader": {
+    "profile": "payload",
+    "note": "A ZIP from 135.126.63[.]96 drops runtime.exe, which masquerades as Sysinternals WinObj.",
+    "reviewed": "2026-12-22"
+  }
+}

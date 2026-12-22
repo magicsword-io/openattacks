@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-12-22",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "LiteLLM proxy is not a stack-selector product. Operators should match the patched versions in the advisory. No exploitation of these five advisories is confirmed.",
+  "rules": []
+}

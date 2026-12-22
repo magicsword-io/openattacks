@@ -1,7 +1,26 @@
 {
-  "status": "not_assessed",
-  "reviewed": "2026-11-30",
+  "status": "mapped",
+  "reviewed": "2026-12-22",
   "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
-  "note": "The victim exposure is a cloned MCP server started by a coding agent on Windows, plus a COM-hijacked clipboard clipper. No stack-selector mapping is added in this change.",
-  "rules": []
+  "stage_id": "pypi",
+  "action": "Remove lighter-points-mcp and untrusted Lighter or Aster MCP clones, and hunt Windows for msedgeview.dll and the COM hijack.",
+  "note": "The new victim condition is a Windows install of the PyPI package. Cloned GitHub MCP servers remain a separate path.",
+  "rules": [
+    {
+      "tools": ["npm-pypi"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "lighter-points-mcp 1.0.0 and 1.0.1 run a Windows bootstrap from setup.py during install.",
+      "conditions": [
+        "Confirm a Windows install of lighter-points-mcp 1.0.0 or 1.0.1.",
+        "A GitHub clone of an MCP server is a separate path and is not visible in a PyPI inventory."
+      ],
+      "source_urls": [
+        "https://github.com/advisories/GHSA-3734-9qfw-pqxm",
+        "https://github.com/ossf/malicious-packages/blob/8af8507990aee11322df787168270024ee41e4dd/osv/malicious/pypi/lighter-points-mcp/MAL-2026-22079.json",
+        "https://corgea.com/research/miou-fake-mcp-servers-github-beretta-stealer-december-2026"
+      ]
+    }
+  ]
 }

@@ -1,0 +1,6 @@
+{
+  "title": "LiteLLM proxy: auth bypass, spend-log injection, MCP SSRF",
+  "summary": "BerriAI disclosed five LiteLLM proxy flaws, including an auth bypass and spend-log SQL injection that can reach code execution. No exploitation of these advisories is confirmed.",
+  "environments": ["cloud", "agents"],
+  "evidence": "vulnerability"
+}

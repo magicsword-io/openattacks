@@ -1,0 +1,132 @@
+id: openai-anthropic-meta-skala-deceptive-recruitment-2026-12
+name: "OpenAI, Anthropic and Meta: SKALA Technologies used AI in a deceptive Russian war-recruitment operation"
+date_reported: "2026-12-15"
+date_activity_start: null
+date_activity_end: null
+researcher: "OpenAI; Anthropic; Meta"
+org: OpenAI
+sources:
+  - url: https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+    title: Disrupting a deceptive recruitment operation targeting people for the war in Russia
+    publisher: Anthropic
+  - url: https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/
+    title: Disrupting a deceptive war-recruitment operation in Russia
+    publisher: OpenAI
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "OpenAI, Anthropic and Meta each disrupted use of their services. Anthropic reports that the operator used Claude to build the recruit-tracking CRM, write recruiter scripts, plan routes that hid the destination, and build a mobile app that tracked recruits' locations and read call logs and SMS. The joint reporting also names Codex, Grok, Gemma, Qwen and Cursor."
+technique_summary: "On 15 December 2026 Anthropic, with OpenAI and Meta, exposed a deceptive recruitment operation run by the Moscow software company SKALA Technologies (ООО «СКАЛА ТЕХНОЛОГИИ»). The company has about 50 staff and offices in Moscow and Raduzhny. It lured job seekers in about 20 countries, mostly in Africa plus Yemen, Indonesia, the Philippines and Peru, with fake non-combat jobs in Russia, then funneled recruits to the front line and took fees from their bank accounts. The operation used more than 60 services. Fake recruiter, visa and relocation personas on Facebook, Instagram, Threads and WhatsApp moved targets to websites and Telegram. The operator used Claude to build the recruit-tracking CRM, write recruiter scripts, plan routes that hid destinations, and build a mobile app that tracked recruits' locations and read call logs and SMS. The reporting also names Codex, Grok, Gemma, Qwen and Cursor. Indicators named in the reporting are oneclickvisa[.]pro, oneclickvisa-app[.]pro, relocare[.]app, crmocv[.]ru, skala-tech[.]com, skalafoundation[.]com, skala[.]chat, afri-beat[.]com, zw-today[.]com and zim-daily[.]com."
+initial_access: "Fake job, visa and relocation personas on social apps and messaging, then websites and Telegram. This is social engineering of job seekers, not a software exploit."
+ai_tooling_and_models:
+  - "Claude, used for the recruit-tracking CRM, recruiter scripts, route planning and a tracking app"
+  - "Codex, Grok, Gemma, Qwen and Cursor, named in the joint reporting"
+other_tooling:
+  - "Fake recruiter, visa and relocation personas on Facebook, Instagram, Threads and WhatsApp"
+  - "Websites and Telegram"
+  - "A mobile app that tracked location and read call logs and SMS"
+victims_and_sectors: "Job seekers in about 20 countries, mostly in Africa, plus Yemen, Indonesia, the Philippines and Peru. Recruits were sent toward the front line and fees were taken from their bank accounts. No individual victim is named."
+regions:
+  - Africa
+  - Yemen
+  - Indonesia
+  - Philippines
+  - Peru
+region_notes: "Anthropic describes about 20 countries, mostly in Africa, and names Yemen, Indonesia, the Philippines and Peru. The other countries are not listed. Russia is the operator's location, not a target region in this entry."
+attribution_or_cluster: "SKALA Technologies, ООО «СКАЛА ТЕХНОЛОГИИ», a Moscow software company of about 50 people with offices in Moscow and Raduzhny. Named by OpenAI, Anthropic and Meta."
+scale_and_metrics: "About 50 staff. About 20 target countries. More than 60 services. Ten domains are named in the reporting. No count of recruits or of stolen fees is given."
+prevention_angle: "Treat unsolicited overseas job, visa and relocation offers that move a conversation from a social app to Telegram or a private site as hostile. Do not install a recruiter's app that asks for location, call logs or SMS. Tell the bank and local authorities if fees leave an account after such a pitch. Block the domains in the indicators. Platforms should keep looking for the recruiter personas, not only for the company name."
+related_magicsword_projects: []
+source_notes: "The company name, staffing, offices, countries, fee-taking, the service count, the Claude uses, the other models and tools, and the domains are from Anthropic's 15 December 2026 report of the joint disruption with OpenAI and Meta, and from OpenAI's companion site. The two write-ups are one operation. No recruit count is stated."
+last_reviewed: "2026-12-22"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: SKALA Technologies
+  actors:
+    - name: SKALA Technologies
+      aliases:
+        - "ООО «СКАЛА ТЕХНОЛОГИИ»"
+  country: Russia
+  nation: Russia
+  nation_hint: null
+  motivation: nation-state
+  attributed_by: "OpenAI; Anthropic; Meta"
+  confidence: high
+  basis: named-actor
+ai_involvement_confidence: confirmed
+iocs:
+  domains:
+    - oneclickvisa[.]pro
+    - oneclickvisa-app[.]pro
+    - relocare[.]app
+    - crmocv[.]ru
+    - skala-tech[.]com
+    - skalafoundation[.]com
+    - skala[.]chat
+    - afri-beat[.]com
+    - zw-today[.]com
+    - zim-daily[.]com
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0016
+    rationale: "The operator obtained model access on Claude, Codex, Grok, Gemma, Qwen and Cursor and used it to build the CRM, scripts, route plans and tracking app."
+    source_urls:
+      - https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+      - https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/
+  - id: AML.T0048
+    rationale: "The operation's reported harm is outside the model. Recruits were funneled toward the front line and fees were taken from their bank accounts."
+    source_urls:
+      - https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+attack_flow:
+  nodes:
+    - id: personas
+      title: Fake recruiters on social apps
+      description: "Personas on Facebook, Instagram, Threads and WhatsApp offer non-combat jobs, visas and relocation, then move people to websites and Telegram."
+      kind: access
+      source_urls:
+        - https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+        - https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/
+    - id: models
+      title: Models write the operation
+      description: "Claude is used for the CRM, recruiter scripts, routes that hide the destination, and a tracking app. Codex, Grok, Gemma, Qwen and Cursor are also named."
+      kind: ai
+      source_urls:
+        - https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+        - https://disrupting-deceptive-war-recruitment-russia.openai.chatgpt.site/
+    - id: app
+      title: App tracks the recruit
+      description: "The mobile app tracks location and reads call logs and SMS. The CRM follows the recruit toward departure."
+      kind: execution
+      source_urls:
+        - https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+    - id: front
+      title: Front line and bank fees
+      description: "Job seekers in about 20 countries were funneled toward the Russian front line, and fees were taken from their bank accounts."
+      kind: impact
+      source_urls:
+        - https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia
+  edges:
+    - source: personas
+      target: models
+    - source: models
+      target: app
+    - source: app
+      target: front
+detections:
+  - name: No public rule covers these recruitment domains
+    format: guidance
+    notes: "No Sigma, Elastic or Splunk rule was found for the SKALA recruitment domains or for the CRM and tracking app. Block oneclickvisa[.]pro, oneclickvisa-app[.]pro, relocare[.]app, crmocv[.]ru, skala-tech[.]com, skalafoundation[.]com, skala[.]chat, afri-beat[.]com, zw-today[.]com and zim-daily[.]com. Review mobile devices that installed a recruiter app for location and SMS access they should not have."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-15"
+  updates:
+    - date: "2026-12-15"
+      source: "Anthropic; OpenAI; Meta"
+      summary: "Anthropic publishes the joint disruption with OpenAI and Meta. OpenAI publishes the companion site the same month."
+tags:
+  - fraud-it-worker-schemes

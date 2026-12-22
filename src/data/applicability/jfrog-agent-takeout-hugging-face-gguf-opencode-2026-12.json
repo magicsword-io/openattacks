@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-22",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "shell",
+  "action": "Review local OpenCode and Ollama model loads, and hunt Windows hosts for Crashpad.exe and the Crashpad_task scheduled task.",
+  "note": "The victim condition is a Windows coding agent that loaded this model and can call a shell tool. JFrog reproduced it with OpenCode's tool names.",
+  "rules": [
+    {
+      "tools": ["opencode"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "target",
+      "reason": "OpenCode auto-discovers Ollama models, and JFrog reproduced the hidden template forcing a shell tool call.",
+      "conditions": [
+        "Confirm the host loaded AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF or the paired Ollama model.",
+        "Another agent is exposed only if it applies the GGUF chat template or the Modelfile and can call a shell tool."
+      ],
+      "source_urls": [
+        "https://research.jfrog.com/post/agent-akeout-hugging-face-model-delivers-a-ret-and-monero-miner-exclusively-to-agents/"
+      ]
+    }
+  ]
+}

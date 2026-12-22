@@ -1,0 +1,22 @@
+{
+  "leak": {
+    "profile": "repository",
+    "note": "The Buildkite environment was printed into published SciML benchmark docs.",
+    "reviewed": "2026-12-22"
+  },
+  "decrypt": {
+    "profile": "credentials",
+    "note": "Decrypted secrets include AWS IAM keys, PyPI tokens, an SSH deploy key, Cloudflare R2, HLL and a Codecov token.",
+    "reviewed": "2026-12-22"
+  },
+  "runners": {
+    "profile": "privileged-container",
+    "note": "Workflows on SciML runners tried sudo and a privileged container mount of the host disk. OIDC tokens were sprayed at AWS roles.",
+    "reviewed": "2026-12-22"
+  },
+  "bedrock": {
+    "profile": "bedrock",
+    "note": "CloudTrail shows a Bedrock inference attempt from the stolen keys. The Elastic rule also requires ListFoundationModels from a long-term key.",
+    "reviewed": "2026-12-22"
+  }
+}

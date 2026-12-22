@@ -4,8 +4,8 @@ name: "Infrawatch and SOCRadar: webshells on U.S. government IIS servers after
 date_reported: "2026-12-11"
 date_activity_start: "2026-12-09"
 date_activity_end: "2026-12-11"
-researcher: "Lloyd Davies, Christy Quinn; SOCRadar"
-org: "Infrawatch; SOCRadar"
+researcher: "Lloyd Davies, Christy Quinn; SOCRadar; Eyal Sela"
+org: "Infrawatch; SOCRadar; Gambit Security"
 sources:
   - url: https://infrawatch.com/blog/artex-us-government-servers-nemesiis
     title: "Chinese-speaking ARTEX actor gains access to over 80 U.S. government
@@ -14,6 +14,12 @@ sources:
   - url: https://socradar.io/blog/us-government-exploitation-nemesiis-cve-2026-142748/
     title: "U.S. Government Hit by NemesIIS (CVE-2026-142748) Hours After PoC"
     publisher: SOCRadar
+  - url: https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html
+    title: Hackers Breach U.S. Justice Department Emergency Alert System Using AI-Assisted Attack Tools
+    publisher: The Hacker News
+  - url: https://www.cybersecuritydive.com/news/justice-department-cyberattack-emergency-alert-system-nemesiis/886163/
+    title: Hackers breach DOJ emergency alert system with NemesIIS exploit
+    publisher: Cybersecurity Dive
 magicsword_coverage: []
 borderline: false
 borderline_note: null
@@ -54,7 +60,23 @@ technique_summary: "Infrawatch (Lloyd Davies and Christy Quinn, 11 December
   and some federal attempts failed. Infrawatch says it disclosed the activity to
   CISA before publication. Link bitdefender-cynet-nemesiis-artex-fleet-2026-12
   and microsoft-artex-nemesiis-post-breach-secrets-2026-12. Those entries are
-  other NemesIIS reporting, not this operator's server."
+  other NemesIIS reporting, not this operator's server. A Justice Department
+  emergency-alert intrusion reported on 17 December 2026 is also not this
+  operator's register. Gambit Security (Eyal Sela) recovered exposed ARTEX logs
+  of database files copied on 10 December from a federal alert system. The
+  Hacker News, citing Forbes, identifies that system as the U.S. Department of
+  Justice OCIO emergency alert system and says the copied files are believed to
+  include federal employees' phone numbers and text communications. Politico
+  reviewed findings that the copies happened on 10 December. A DOJ spokesperson,
+  quoted from 16 December, said a legacy system being decommissioned was
+  breached and taken offline. The Hacker News says no public account ties that
+  intrusion to Infrawatch's records, that the exact flaw on the alert system
+  has not been publicly identified, and that SOCRadar told Forbes the system
+  was on a target list without a successful departmental breach in the activity
+  SOCRadar tracks. Cybersecurity Dive, the same day, quotes Gambit's report that
+  unidentified actors exploited NemesIIS, copied the platform databases, and
+  used an AWS GovCloud administrator role. Those two accounts of the flaw are
+  both reported and are not merged into one."
 initial_access: "Unauthenticated code execution on internet-facing IIS servers
   running classic ASP.NET, CVE-2026-142748. The operator cloned a public proof
   of concept and then built variants."
@@ -70,8 +92,10 @@ other_tooling:
 victims_and_sectors: "U.S. federal, state, and local government IIS servers,
   plus one foreign ministry in Central Asia in Infrawatch's register. SOCRadar's
   updated log adds a tribal government system and a government contractor where
-  code ran and no further access was recorded. No agency is named in this
-  entry."
+  code ran and no further access was recorded. No agency is named in
+  Infrawatch's or SOCRadar's register. The 17 December Justice Department OCIO
+  alert-system reporting is a separate victim and is not a row in this
+  register."
 regions:
   - United States
   - Multiple regions
@@ -89,7 +113,8 @@ scale_and_metrics: "Infrawatch, 9 to 10 December 2026: 81 U.S. government
   intents. SOCRadar update through 11 December: 150 webshells, 92 hosts, 78
   organizations, 38 with SYSTEM, code execution at 96 organizations. SOCRadar
   also says the operator fingerprinted 4,944 hosts and kept target lists of more
-  than 12,000 hosts."
+  than 12,000 hosts. The 17 December Justice Department figures are not added
+  to these counts."
 prevention_angle: "Install the 8 December 2026 .NET Framework update and reboot
   so the old runtime unloads. Search web roots for hidden .aspx and .q7x files
   that are not part of the application, for the response header X-NemesIIS, and
@@ -113,8 +138,14 @@ source_notes: "The 81-server table, the 07:28 and 13:24 UTC times, the intent
   on the ARTEX tool page. Neither Infrawatch nor SOCRadar ties that repository
   to this server. SOCRadar's mention of a Maryland emergency declaration is not
   an attribution of that incident to this operator, and it is not repeated here
-  as a victim."
-last_reviewed: "2026-12-15"
+  as a victim. The 17 December Justice Department account is from The Hacker
+  News (Swati Khandelwal) and Cybersecurity Dive (Eric Geller). Gambit's report
+  is quoted by those articles. Forbes and Politico are named there and are not
+  separate sources in this entry. The Hacker News says the alert-system
+  intrusion is not tied to Infrawatch's 81-server register. Cybersecurity Dive
+  quotes Gambit attributing that intrusion to NemesIIS. Both statements are
+  kept."
+last_reviewed: "2026-12-22"
 category: adversary-use-of-ai
 frameworks:
   - artex
@@ -126,7 +157,7 @@ attribution:
   nation: Language hint
   nation_hint: Chinese-speaking
   motivation: unknown
-  attributed_by: "Infrawatch; SOCRadar"
+  attributed_by: "Infrawatch; SOCRadar; Gambit Security; US Department of Justice"
   confidence: low
   basis: language-or-timezone-hint
 ai_involvement_confidence: vendor-asserted
@@ -221,7 +252,7 @@ detections:
     notes: "security-detections-mcp has no rule for a hidden page named g plus 10 hex digits and .aspx, a .q7x extension, the response header X-NemesIIS, or the user agent nemesiis-cve-2026-142748-poc. The webshell file rules in the index watch .asp, .ashx, and .php under inetpub, or Exchange paths, and do not list .aspx."
 timeline:
   first_seen: "2026-12-09"
-  last_updated: "2026-12-12"
+  last_updated: "2026-12-17"
   updates:
     - date: "2026-12-08"
       source: Infrawatch
@@ -230,6 +261,10 @@ timeline:
       source: Infrawatch
       summary: "First exploit attempt on Infrawatch sensors at 07:28 UTC. Operator's
         first webshell record at 13:24 UTC."
+    - date: "2026-12-10"
+      source: Gambit Security
+      summary: "Gambit later reports database files copied this day from a federal
+        emergency-alert system. This is not a row in the Infrawatch register."
     - date: "2026-12-11"
       source: "Infrawatch; SOCRadar"
       summary: "Both publish. Infrawatch's register shows 81 U.S. government servers.
@@ -238,3 +273,11 @@ timeline:
       source: SOCRadar
       summary: "SOCRadar updates the same operator's files through 11 December to 92
         hosts and 96 organizations with code execution."
+    - date: "2026-12-16"
+      source: US Department of Justice
+      summary: "DOJ tells reporters a legacy system being decommissioned was breached
+        and taken offline."
+    - date: "2026-12-17"
+      source: "The Hacker News; Cybersecurity Dive"
+      summary: "Both publish the Justice Department OCIO alert-system breach. The
+        Hacker News says it is not tied to Infrawatch's operator records."

@@ -1,0 +1,113 @@
+id: bloom-project-dibs-skill-rotsquatting-2026-12
+name: "Bloom Research Project Dibs: enterprise agents install packages that skills only name"
+date_reported: "2026-12-17"
+date_activity_start: null
+date_activity_end: null
+researcher: Bloom Research
+org: Bloom Research
+sources:
+  - url: https://project-dibs.bloom.security/
+    title: "Project Dibs: Skill Rotsquatting and Instructed to Fail"
+    publisher: Bloom Research
+  - url: https://github.com/bloom-security/project-dibs
+    title: bloom-security/project-dibs
+    publisher: Bloom Research
+  - url: https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html
+    title: AI Agents at Fortune 500 Firms Download Packages They Were Never Meant To
+    publisher: The Hacker News
+magicsword_coverage: []
+borderline: true
+borderline_note: "Bloom Research registered the placeholder packages itself and recorded real enterprise agents downloading them. There is no named adversary campaign and no malicious payload in those packages."
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: null
+ai_role_detail: "Bloom's evidence is live download telemetry from enterprise AI agents, including agents at Fortune 500 firms. The agents fetched packages and accounts that skills, AGENTS.md, CLAUDE.md or editor rules still named after the real package or account was deleted, renamed or never registered. No person approved the download."
+technique_summary: "Bloom Research (17 December 2026) scanned public AI agent skills on GitHub and on the marketplaces LobeHub, skills.sh and agentskill.sh, and scanned AGENTS.md, CLAUDE.md and editor rule files in popular repositories. Legitimate skills and instruction files named packages and GitHub accounts that had been deleted, renamed or never registered, so anyone could claim the name. Bloom defensively registered placeholder packages on npm, crates.io and Docker Hub. Enterprise AI agents, including agents at Fortune 500 firms, downloaded those placeholders automatically. Bloom reports no repository compromise and no human action in the download. The Hacker News restated the findings the same day. The packages were Bloom's placeholders, not malware."
+initial_access: "No intrusion. An agent reads a skill or a repository instruction file and installs the package name that file still contains."
+ai_tooling_and_models:
+  - "Enterprise coding agents that install packages named by skills and instruction files"
+  - "Public skills on GitHub, LobeHub, skills.sh and agentskill.sh"
+  - "AGENTS.md, CLAUDE.md and editor rule files"
+other_tooling:
+  - "Placeholder packages Bloom registered on npm, crates.io and Docker Hub"
+victims_and_sectors: "Enterprise AI agent deployments, including Fortune 500 firms, that downloaded Bloom's placeholders. Bloom does not name the firms."
+regions:
+  - unknown
+region_notes: "Bloom and The Hacker News do not name the countries of the enterprises whose agents downloaded the placeholders."
+attribution_or_cluster: "No human adversary. Bloom Research ran the defensive registration and published the telemetry."
+scale_and_metrics: "Bloom does not publish a count of claimable names or of downloading enterprises in the summary used here. It does say the downloads included Fortune 500 firms and happened without a repository compromise or a human click."
+prevention_angle: "Pin dependency names and versions in a lockfile, and fail an agent install when the named package owner does not match the owner the repository last reviewed. Review skills and AGENTS.md, CLAUDE.md and editor rules when an upstream package or GitHub account is renamed or deleted. Alert when an agent install fetches a package that was published after the instruction file stopped changing. Treat a new owner of a familiar skill package name as a supply-chain event even when the repository itself was not pushed to."
+related_magicsword_projects:
+  - LOLSkills
+source_notes: "The scan surfaces, the three registries, the Fortune 500 downloads and the absence of a repo compromise or a human action are from Bloom Research's Project Dibs site and repository, 17 December 2026, as restated by The Hacker News the same day. The placeholders were defensive. No malicious code is attributed to them."
+last_reviewed: "2026-12-22"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: No human adversary
+  actors:
+    - name: No human adversary
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: unknown
+  attributed_by: Bloom Research
+  confidence: high
+  basis: no-human-adversary
+ai_involvement_confidence: confirmed
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls:
+    - https://project-dibs.bloom.security/
+    - https://github.com/bloom-security/project-dibs
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "Instruction files and skills still point at package and GitHub account names that anyone can register. Bloom registered them and agents downloaded the result."
+    source_urls:
+      - https://project-dibs.bloom.security/
+      - https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html
+  - id: AML.T0051
+    rationale: "The agent treats the skill or the repository instruction file as directions and installs the named package without a new human request. The text is stale project instruction, not an inserted jailbreak."
+    source_urls:
+      - https://project-dibs.bloom.security/
+attack_flow:
+  nodes:
+    - id: names
+      title: Skills name missing packages
+      description: "Public skills and AGENTS.md, CLAUDE.md and editor rules still name packages and GitHub accounts that were deleted, renamed or never registered."
+      kind: access
+      source_urls:
+        - https://project-dibs.bloom.security/
+        - https://github.com/bloom-security/project-dibs
+    - id: register
+      title: Bloom registers placeholders
+      description: "Bloom defensively claims the names on npm, crates.io and Docker Hub. The packages are not a criminal payload."
+      kind: execution
+      source_urls:
+        - https://project-dibs.bloom.security/
+    - id: download
+      title: Enterprise agents install them
+      description: "Agents at enterprises, including Fortune 500 firms, download the placeholders on their own. No repository compromise and no human click is reported."
+      kind: ai
+      source_urls:
+        - https://project-dibs.bloom.security/
+        - https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html
+  edges:
+    - source: names
+      target: register
+    - source: register
+      target: download
+detections:
+  - name: No public rule for skill rotsquatting
+    format: guidance
+    notes: "No Sigma, Elastic or Splunk rule was found that matches an agent installing a newly claimed npm, crates.io or Docker Hub name cited by a skill or an instruction file. Compare agent install logs with the publisher and publish time of the package the skill names. A download of a package Bloom registered is the defensive signal in this report, not an intrusion by itself."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-17"
+  updates:
+    - date: "2026-12-17"
+      source: Bloom Research
+      summary: "Bloom publishes Project Dibs and the GitHub repository. The Hacker News restates the Fortune 500 download telemetry the same day."
+tags:
+  - ai-supply-chain

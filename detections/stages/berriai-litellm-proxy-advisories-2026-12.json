@@ -1,0 +1,17 @@
+{
+  "disclose": {
+    "profile": "unassessed",
+    "note": "The event on 18 December 2026 is disclosure, not a confirmed intrusion.",
+    "reviewed": "2026-12-22"
+  },
+  "bypass": {
+    "profile": "credentials",
+    "note": "The auth bypass and spend-log injection can expose provider keys and create a proxy_admin key. No public rule names the advisories.",
+    "reviewed": "2026-12-22"
+  },
+  "mcp": {
+    "profile": "web",
+    "note": "Unauthenticated spend forgery and MCP OAuth discovery SSRF are request-path flaws on the proxy.",
+    "reviewed": "2026-12-22"
+  }
+}
