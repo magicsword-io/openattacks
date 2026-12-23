@@ -505,6 +505,16 @@
       "aliases": ["PyInstaller"]
     },
     {
+      "name": "PyMilvus",
+      "url": "https://github.com/milvus-io/pymilvus",
+      "aliases": ["PyMilvus"],
+      "reviewed": "2026-12-23",
+      "source_urls": [
+        "https://github.com/milvus-io/pymilvus",
+        "https://research.jfrog.com/post/pymilvus-pypi-compromise/"
+      ]
+    },
+    {
       "name": "pysoxy",
       "url": "https://github.com/MisterDaneel/pysoxy",
       "aliases": ["pysoxy"]

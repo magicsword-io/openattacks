@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "exploits",
+  "action": "Patch internet-facing PAN-OS, F5 BIG-IP, FortiManager, LiteLLM, and Artifactory, and keep management interfaces off the public internet.",
+  "note": "ARTEX and Hermes were attacker tooling. Victim conditions are the exposed products Hunt.io says the agents targeted.",
+  "rules": [
+    {
+      "tools": ["ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "target",
+      "reason": "Hunt.io recovered LiteLLM discovery and probe scripts against national-laboratory AI deployments.",
+      "conditions": [
+        "Confirm a LiteLLM deployment was internet-reachable.",
+        "Hunt.io recovered probe scripts. Saved output does not establish a successful LiteLLM compromise."
+      ],
+      "source_urls": [
+        "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers"
+      ]
+    }
+  ]
+}

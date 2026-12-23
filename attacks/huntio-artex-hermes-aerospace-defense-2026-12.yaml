@@ -1,0 +1,144 @@
+id: huntio-artex-hermes-aerospace-defense-2026-12
+name: "Hunt.io: autonomous ARTEX and Hermes agents target U.S. and European aerospace and defense suppliers"
+aliases:
+  - Hunt.io ARTEX and Hermes aerospace campaign
+  - Autonomous AI agents targeting aerospace and defense suppliers
+date_reported: "2026-12-21"
+date_activity_start: "2026-07-30"
+date_activity_end: "2026-11-26"
+researcher: Hunt.io
+org: Hunt.io
+sources:
+  - url: https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+    title: Autonomous AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers
+    publisher: Hunt.io
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "Hunt.io recovered ARTEX and a Hermes autonomous pentest pipeline. Hermes ran through the Claude Code client as the harness, pointed at DeepSeek and Grok backends. Agents ranked targets, launched exploit workers, judged results, and queued the next run. A human seeded targets and overrode model refusals. Targets included a U.S. defense contractor's internal AI assistant and U.S. national laboratory AI deployments."
+technique_summary: "Hunt.io (21 December 2026) reports that its AttackCapture platform uncovered four exposed attacker workspaces at 130.94.114[.]30, 64.94.85[.]174, 203.25.119[.]71, and 96.44.157[.]145. The workspaces ran ARTEX and a Hermes autonomous pentest pipeline. Hunt.io says AI agents ran most of the attack loop: ranking targets, launching exploit workers, judging results, and queuing the next run. A human seeded target lists and at least once overrode a model that refused a target. Exploit material covered PAN-OS CVE-2024-3400, F5 BIG-IP CVE-2022-1388, FortiManager CVE-2024-47575, LiteLLM CVE-2026-12795 and CVE-2026-59822, and JFrog Artifactory. Hunt.io says reviewed logs do not establish successful exploitation of CVE-2024-3400 or CVE-2022-1388, and the operator's own note says FortiManager RCE was not confirmed. Confirmed compromise includes admin access on 138 of about 320 Artifactory servers tested on 30-31 July 2026, including a European aerospace manufacturer's server. Other targeting included 130 U.S. and European defense and aerospace suppliers, a recording of a major U.S. defense contractor's internal AI assistant sign-in screen, and AI deployments at three U.S. national laboratories. Hunt.io disclosed the findings in advance to CISA and national CERTs. Simplified Chinese scripts, asset spreadsheets, Mandarin provenance notes, Chinese confirmation keywords in AGENTS.md, and an Accept-Language: zh-CN callback from 128.14.226[.]191 are recorded as a language hint. No actor is named."
+initial_access: "Hunt.io describes exposed attacker workspaces and automated exploitation attempts against internet-facing products. Confirmed access includes admin sessions on exposed Artifactory servers. Successful exploitation of the named PAN-OS, F5, and FortiManager CVEs is not established in the reviewed logs."
+ai_tooling_and_models:
+  - "ARTEX autonomous pentest framework on 96.44.157[.]145, backed by DeepSeek"
+  - "Hermes agent pipeline on 203.25.119[.]71, run through the Claude Code client against DeepSeek and Grok backends"
+  - "LiteLLM instances targeted by discovery and probe scripts, including CVE-2026-12795 and CVE-2026-59822"
+frameworks:
+  - artex
+other_tooling:
+  - "Exposed workspaces 130.94.114[.]30, 64.94.85[.]174, 203.25.119[.]71, and 96.44.157[.]145"
+  - "Exploit material for PAN-OS CVE-2024-3400, F5 BIG-IP CVE-2022-1388, and FortiManager CVE-2024-47575"
+  - "JFrog Artifactory sweep covering about 320 hosts"
+  - "Operator browser callback from 128.14.226[.]191 with Accept-Language: zh-CN"
+victims_and_sectors: "U.S. and European aerospace and defense suppliers, a major U.S. defense contractor's internal AI assistant, U.S. national laboratory AI deployments, and a European aerospace manufacturer's Artifactory server. Hunt.io withholds names where files show compromise, exposed data, or an operator claim of access."
+regions:
+  - United States
+  - Europe
+  - Multiple regions
+region_notes: "Hunt.io names U.S. and European defense, aerospace, and national-research targets. Workspace hosting locations are attacker infrastructure, not victim geography."
+attribution_or_cluster: "Unattributed. Hunt.io does not name an actor. Simplified Chinese artifacts and the zh-CN callback are recorded as a language hint only."
+scale_and_metrics: "Four exposed workspaces. ARTEX targeted 130 U.S. and European defense and aerospace organizations, with findings at 26. Artifactory sweep tested about 320 hosts and gained admin access on 138. One Hermes run enumerated 457 assets, flagged 120 scanner findings, and harvested 1,000 employee emails from public sources."
+prevention_angle: "Patch PAN-OS, F5 BIG-IP, FortiManager, LiteLLM, and Artifactory, and keep management interfaces off the public internet. Hunt the published workspace IPs and the zh-CN callback address. Review Artifactory admin accounts created or used without a matching change ticket. Treat recovered ARTEX and Hermes panels as attacker infrastructure, not as proof that every listed CVE succeeded."
+related_magicsword_projects: []
+source_notes: "Workspace IPs, framework names, CVE material, Artifactory counts, targeting, language artifacts, and the CISA/CERT pre-disclosure are from the 21 December 2026 Hunt.io post. Hunt.io distinguishes targeting from confirmed compromise. Domains and IPs in iocs are defanged. Hosting ASNs are hunting pivots, not victim locations."
+last_reviewed: "2026-12-23"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed ARTEX and Hermes operator
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-speaking
+  motivation: unknown
+  attributed_by: Hunt.io
+  confidence: low
+  basis: language-or-timezone-hint
+ai_involvement_confidence: confirmed
+detections:
+  - name: Palo Alto GlobalProtect CVE-2024-3400 Command Injection
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules-emerging-threats/2024/Exploits/CVE-2024-3400/paloalto_globalprotect_exploit_cve_2024_3400_command_injection.yml"
+    notes: "PAN-OS telemetry. Hunt.io recovered CVE-2024-3400 material. The reviewed logs do not establish successful exploitation."
+  - name: Palo Alto GlobalProtect CVE-2024-3400 Command Injection File Creation
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules-emerging-threats/2024/Exploits/CVE-2024-3400/file_event_paloalto_globalprotect_exploit_cve_2024_3400_command_inject_file_creation.yml"
+    notes: "PAN-OS file events associated with CVE-2024-3400 command injection. Hunt.io recovered related test artifacts, not confirmed command execution."
+  - name: F5 BIG-IP TM Utility Bash API Request
+    format: sigma
+    url: "https://github.com/SigmaHQ/sigma/blob/master/rules/web/webserver_generic/web_f5_tm_utility_bash_api_request.yml"
+    notes: "Web logs for /mgmt/tm/util/bash, the F5 endpoint Hunt.io lists with the CVE-2022-1388 script. Presence of the script does not establish a successful bypass."
+  - name: Hunt LiteLLM, FortiManager, Artifactory, and the recovered workspaces
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers LiteLLM CVE-2026-12795 or CVE-2026-59822, FortiManager CVE-2024-47575, or the Artifactory admin sweep. Hunt the four workspace IPs, 128.14.226[.]191, LiteLLM SSO debug probes, FortiManager management exposure, and unexpected Artifactory admin access. Hunt.io says FortiManager RCE was not confirmed."
+timeline:
+  first_seen: "2026-07-30"
+  last_updated: "2026-12-21"
+  updates:
+    - date: "2026-07-30"
+      source: Hunt.io
+      summary: "Artifactory sweep dated 30-31 July 2026 tests about 320 hosts and records admin access on 138, including a European aerospace manufacturer."
+    - date: "2026-08-04"
+      source: Hunt.io
+      summary: "Hermes pipeline run against a network test and measurement company enumerates 457 assets and 120 scanner findings."
+    - date: "2026-11-26"
+      source: Hunt.io
+      summary: "AttackCapture first observes the ARTEX workspace at 96.44.157[.]145."
+    - date: "2026-12-21"
+      source: Hunt.io
+      summary: "Hunt.io publishes the four workspaces after advance disclosure to CISA and national CERTs."
+iocs:
+  domains: []
+  ips:
+    - 130.94.114[.]30
+    - 64.94.85[.]174
+    - 203.25.119[.]71
+    - 96.44.157[.]145
+    - 128.14.226[.]191
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0048
+    rationale: "Hunt.io recovered ARTEX and Hermes workspaces where agents ranked targets, launched exploit workers, judged results, and queued the next run against aerospace and defense suppliers."
+    source_urls:
+      - https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+  - id: AML.T0103
+    rationale: "The recovered operation used ARTEX and a Hermes agent pipeline, with a human seeding targets and overriding model refusals."
+    source_urls:
+      - https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+attack_flow:
+  nodes:
+    - id: workspaces
+      title: Four exposed workspaces recovered
+      description: "Hunt.io AttackCapture recovered workspaces at 130.94.114[.]30, 64.94.85[.]174, 203.25.119[.]71, and 96.44.157[.]145."
+      kind: access
+      source_urls: &huntio
+        - https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+    - id: agents
+      title: ARTEX and Hermes run the attack loop
+      description: "Agents ranked targets, launched exploit workers, judged results, and queued the next run. A human seeded targets and overrode model refusals."
+      kind: ai
+      source_urls: *huntio
+    - id: exploits
+      title: Exploit workers hit edge and AI products
+      description: "Recovered material covers PAN-OS CVE-2024-3400, F5 BIG-IP CVE-2022-1388, FortiManager CVE-2024-47575, LiteLLM CVEs, and JFrog Artifactory. Several CVE successes are unconfirmed."
+      kind: execution
+      source_urls: *huntio
+    - id: compromise
+      title: Artifactory admin access and defense targeting
+      description: "Confirmed compromise includes admin access on 138 Artifactory servers, including a European aerospace manufacturer. Other files show targeting of defense suppliers, a contractor AI assistant, and national-lab AI deployments."
+      kind: impact
+      source_urls: *huntio
+  edges:
+    - source: workspaces
+      target: agents
+    - source: agents
+      target: exploits
+    - source: exploits
+      target: compromise
+tags:
+  - agentic-operations
+  - vuln-discovery-exploit
+linked_tools: []

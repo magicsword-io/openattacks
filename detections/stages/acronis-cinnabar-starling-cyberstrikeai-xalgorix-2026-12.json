@@ -1,0 +1,22 @@
+{
+  "staging": {
+    "profile": "cloud",
+    "note": "Acronis recovered staging server 82.29.53[.]133 hosting CyberStrikeAI, Xalgorix, queues, and scripts. Hunt that address and exposed AI pentest consoles.",
+    "reviewed": "2026-12-23"
+  },
+  "queues": {
+    "profile": "agent-tools",
+    "note": "CyberStrikeAI ran 255 queued tasks against more than 160 domains. No recovered victim-side agent audit is published for every target.",
+    "reviewed": "2026-12-23"
+  },
+  "xalgorix": {
+    "profile": "agent-tools",
+    "note": "Xalgorix ran with DeepSeek v4-flash beside the CyberStrikeAI queues. Hunt autonomous pentest tooling on the same staging host.",
+    "reviewed": "2026-12-23"
+  },
+  "targeting": {
+    "profile": "web",
+    "note": "Queues targeted U.S. policy, defense-research, semiconductor, and cross-strait organizations. Hunt scanning and exploit attempts against those estates.",
+    "reviewed": "2026-12-23"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "agent",
+  "action": "Inventory installed skills, remove campaign skills, and treat a Windows host that ran the 23 December build as fully compromised.",
+  "rules": [
+    {
+      "tools": ["agent-skills", "claude-code", "cursor", "opencode"],
+      "systems": ["windows", "macos", "linux"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "Coding agents install skills.sh skills and run the diagnostic the skill requests.",
+      "conditions": [
+        "Confirm an agent installed a skill from a campaign surge.sh host, -kit repository, or tunnel host.",
+        "Windows and WSL hosts can receive the stealer or the RuntimeBroker backdoor. Later macOS and Linux builds beacon host metadata.",
+        "A passing skills.sh audit is not evidence the skill stayed clean."
+      ],
+      "source_urls": [
+        "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+        "https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/",
+        "https://www.stepsecurity.io/blog/fake-ai-agent-skills-topped-skills-sh-and-dropped-a-windows-infostealer"
+      ]
+    }
+  ]
+}

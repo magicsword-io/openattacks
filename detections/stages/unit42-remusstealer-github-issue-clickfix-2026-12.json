@@ -1,0 +1,27 @@
+{
+  "reply": {
+    "profile": "phishing",
+    "note": "Automated GitHub issue replies present PowerShell ClickFix commands as tailored bug fixes on AI-coding and desktop repositories. Hunt the comment content and the paste into the Run dialog, not a mail gateway.",
+    "reviewed": "2026-12-23"
+  },
+  "stager": {
+    "profile": "windows-shell",
+    "note": "Six rotating .sbs hosts return HTTP 204 to browsers and serve PowerShell only to script clients. Alert on iex/irm with -f domain splits to those hosts.",
+    "reviewed": "2026-12-23"
+  },
+  "stage1": {
+    "profile": "windows-install",
+    "note": "Stage-1 writes data.zip under %LOCALAPPDATA%\\Microsoft\\Windows\\Caches\\<8-hex>\\, extracts with ZipFile::ExtractToDirectory, runs runtime.exe, and deletes the ZIP. Correlate with the published X-Auth-Token and Chrome/159.0.0.0 User-Agent.",
+    "reviewed": "2026-12-23"
+  },
+  "remus": {
+    "profile": "credentials",
+    "note": "Unpacked Stage-2 RemusStealer contacts debugfix.onl and other .onl/.tattoo/.wiki C2 domains. Unit 42 observed connections across multiple organizations.",
+    "reviewed": "2026-12-23"
+  },
+  "extension": {
+    "profile": "extension",
+    "note": "Dropped Chromium extension ID cfmepkojgnkahbmgablgdahdomjdppgf polls webmail Atom feeds and POSTs raw MIME to m1xed.onl/m. Prefer extension allowlists and Secure Preferences integrity checks over a hash-only hunt.",
+    "reviewed": "2026-12-23"
+  }
+}

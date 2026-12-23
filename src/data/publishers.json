@@ -226,7 +226,9 @@
       "aliases": [
         "Microsoft Threat Analysis Center",
         "MTAC",
-        "Microsoft Threat Analysis Center (MTAC)"
+        "Microsoft Threat Analysis Center (MTAC)",
+        "Microsoft Security Research",
+        "Microsoft Defender Experts"
       ]
     },
     {
@@ -659,6 +661,13 @@
       "tier": 4,
       "aliases": [
         "IBM"
+      ]
+    },
+    {
+      "name": "Ivanti",
+      "tier": 4,
+      "aliases": [
+        "Ivanti Security Team"
       ]
     },
     {

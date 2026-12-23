@@ -1,0 +1,27 @@
+{
+  "waz-activity": {
+    "profile": "cloud",
+    "note": "First suspicious activity was in the WAZ ITSM cloud region. Exact foothold commands are not published; hunt unusual cloud identity and service use in that landscape.",
+    "reviewed": "2026-12-23"
+  },
+  "artex-abuse": {
+    "profile": "agent-tools",
+    "note": "Ivanti names ARTEX among AI tooling that abused legitimate ITSM functionality. Microsoft assesses Storm-3429 used an AOF for the follow-on Entra ID activity. No recovered agent tool-call audit is published.",
+    "reviewed": "2026-12-23"
+  },
+  "multi-env-spread": {
+    "profile": "identity",
+    "note": "Suspicious login activity initially originating from Hong Kong, China, and Singapore as environments beyond WAZ were touched.",
+    "reviewed": "2026-12-23"
+  },
+  "suspend-rotate": {
+    "profile": "credentials",
+    "note": "Harvested credentials were reused on a limited number of customer environments. Each organization must rotate its own Ivanti-related Entra ID application secrets.",
+    "reviewed": "2026-12-23"
+  },
+  "storm-graph": {
+    "profile": "identity",
+    "note": "Storm-3429 signed in as Ivanti integration applications, enumerated tenants through Graph, searched mailboxes, added application secrets and certificates, and retrieved storage and AKS credentials.",
+    "reviewed": "2026-12-23"
+  }
+}

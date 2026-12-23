@@ -1,0 +1,22 @@
+{
+  "bot-push": {
+    "profile": "repository",
+    "note": "sre-ci-robot pushed unsigned commit 89eb3cd directly to master after probing PR #4035 from probe-inject. Hunt default-branch pushes that bypass review.",
+    "reviewed": "2026-12-23"
+  },
+  "trusted-publish": {
+    "profile": "package",
+    "note": "Release v3.0.6 triggered the project's Trusted Publishing workflow. Inventory pymilvus 3.0.6 and TestPyPI 3.1.0rc122 without importing the package.",
+    "reviewed": "2026-12-23"
+  },
+  "import-collect": {
+    "profile": "credentials",
+    "note": "import pymilvus starts a daemon thread that reads environment variables, shell history, cloud and Git credentials, and AI coding assistant configs including Claude Code, Codex, Gemini CLI, OpenCode, and OpenClaw.",
+    "reviewed": "2026-12-23"
+  },
+  "crash": {
+    "profile": "exfil",
+    "note": "The published build crashed on the ~/.kube unpack bug before urlopen. Any connection to 131.162.125[.]176:8080/collect means a different working payload.",
+    "reviewed": "2026-12-23"
+  }
+}

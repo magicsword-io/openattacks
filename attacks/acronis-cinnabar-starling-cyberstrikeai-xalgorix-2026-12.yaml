@@ -1,0 +1,132 @@
+id: acronis-cinnabar-starling-cyberstrikeai-xalgorix-2026-12
+name: "Acronis TRU: Cinnabar Starling runs CyberStrikeAI and Xalgorix on DeepSeek against U.S. policy targets"
+aliases:
+  - Cinnabar Starling
+  - CyberStrikeAI and Xalgorix DeepSeek campaign
+date_reported: "2026-12-21"
+date_activity_start: "2026-07-22"
+date_activity_end: "2026-10-26"
+researcher: Subhajeet Singha
+org: Acronis
+sources:
+  - url: https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/
+    title: "Cinnabar Starling: An AI-augmented intrusion campaign targeting U.S. policy organizations"
+    publisher: Acronis Threat Research Unit
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "Acronis recovered CyberStrikeAI and Xalgorix on the exposed staging server, with DeepSeek model configuration, task queues, operational scripts, and logs. The operator also ran hands-on-keyboard activity beside the automated queues."
+technique_summary: "Acronis Threat Research Unit (Subhajeet Singha, 21 December 2026) uncovered an exposed staging server at 82.29.53[.]133 operated by a cluster it tracks as Cinnabar Starling. The server hosted CyberStrikeAI as the primary orchestration layer and Xalgorix as a second autonomous pentest platform. Xalgorix ran as a Docker container with its own DeepSeek v4-flash API key, separate login credentials, and reasoning effort set to high. Recovered CyberStrikeAI queues total 255 tasks across 10 queues and more than 160 unique domains, created between 22 July and 29 September 2026, with task activity continuing through at least 26 October 2026. Of those tasks, 138 completed, 109 failed, and eight were still active at discovery. Targeting included U.S. trade policy organizations, defense-related research institutions, semiconductor bodies, Taiwan-focused policy institutes, agricultural commodity groups, and international law firms, plus broader federal, aerospace, financial, and media targets and some opportunistic activity. Tasking included Simplified Chinese instructions and moved from reconnaissance to remote-code-execution objectives and CVE-specific attempts, including a proof-of-concept for CVE-2026-75604. The same server hosted a DeepSeek v4-flash vulnerability-research pipeline that processed 22 open-source products. Acronis says Simplified Chinese in the CyberStrikeAI configurations, task queues, and operational scripts is a language hint, and that the available evidence is insufficient to establish state sponsorship, nationality, or a previously tracked group. Financially motivated or non-state activity cannot be ruled out."
+initial_access: "Acronis describes automated reconnaissance and exploitation attempts from the operator's staging server, plus hands-on-keyboard activity. The public post does not establish a single first foothold on every named target."
+ai_tooling_and_models:
+  - "CyberStrikeAI, the primary orchestration layer recovered on 82.29.53[.]133"
+  - "Xalgorix, a second autonomous pentest platform configured with DeepSeek v4-flash"
+  - "DeepSeek v4-flash, used by Xalgorix and by a separate vulnerability-research pipeline on the same server"
+frameworks:
+  - cyberstrikeai
+other_tooling:
+  - "Exposed staging server 82.29.53[.]133 hosting CyberStrikeAI, Xalgorix, task queues, API credentials, and operational scripts"
+  - "FOFA asset search used to seed the earliest recovered queue"
+  - "CVE-2026-75604 proof-of-concept run against multiple targets with callback to the operator server"
+victims_and_sectors: "U.S. trade policy organizations, defense-related research institutions, semiconductor industry bodies, Taiwan-focused policy institutes, agricultural commodity groups, and international law firms, with earlier queues also covering federal agencies, aerospace, financial institutions, and media. Acronis does not publish a confirmed compromise count for every named target."
+regions:
+  - United States
+  - Taiwan
+  - Multiple regions
+region_notes: "Acronis describes a multinational campaign with a focus on U.S.-China policy interests. Target countries are not a complete victim census."
+attribution_or_cluster: "Cinnabar Starling, a cluster named by Acronis Threat Research Unit. Simplified Chinese in recovered tooling is a language hint. Acronis says the evidence is insufficient to establish state sponsorship or nationality."
+scale_and_metrics: "255 CyberStrikeAI tasks across 10 queues and more than 160 unique domains from 22 July through at least 26 October 2026. 138 tasks completed, 109 failed, and eight were still active at discovery. Xalgorix was deployed and configured on the same server."
+prevention_angle: "Treat exposed CyberStrikeAI and Xalgorix consoles as attacker infrastructure. Hunt outbound scanning and exploit attempts that match the published tasking against policy, semiconductor, and defense-research estates. Restrict management interfaces, patch internet-facing products named in the queues, and review logs for the staging IP 82.29.53[.]133. Do not treat Simplified Chinese task text as proof of state sponsorship."
+related_magicsword_projects: []
+source_notes: "Queue counts, dates, platform names, DeepSeek configuration, targeting, language assessment, and the staging IP are from the 21 December 2026 Acronis TRU post by Subhajeet Singha. Acronis says a second article covers the separate AI-assisted vulnerability-research pipeline. The staging IP is defanged. Hosting location is not treated as victim geography."
+last_reviewed: "2026-12-23"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: Cinnabar Starling
+  actors:
+    - name: Cinnabar Starling
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-speaking
+  motivation: unknown
+  attributed_by: Acronis
+  confidence: medium
+  basis: cluster
+ai_involvement_confidence: confirmed
+detections:
+  - name: Hunt the Cinnabar Starling staging server and AI pentest consoles
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers CyberStrikeAI or Xalgorix task queues. Hunt connections to 82.29.53[.]133, exposed CyberStrikeAI and Xalgorix consoles, and scanning or exploit traffic that matches the recovered queues against policy, semiconductor, and defense-research targets. Acronis recovered configs, queues, scripts, and logs; it does not publish a host-based malware family for this campaign."
+timeline:
+  first_seen: "2026-07-22"
+  last_updated: "2026-12-21"
+  updates:
+    - date: "2026-07-22"
+      source: Acronis Threat Research Unit
+      summary: "Earliest recovered CyberStrikeAI queue targets a U.S. robotics company with 34 Chinese-language reconnaissance tasks seeded from FOFA."
+    - date: "2026-08-28"
+      source: Acronis Threat Research Unit
+      summary: "A 20-task queue targets due-diligence, sanctions, counter-proliferation, and semiconductor-policy organizations."
+    - date: "2026-09-29"
+      source: Acronis Threat Research Unit
+      summary: "Last recovered queue creation date. Task activity continues through at least 26 October 2026."
+    - date: "2026-10-26"
+      source: Acronis Threat Research Unit
+      summary: "Latest task activity Acronis recovered from the staging server."
+    - date: "2026-12-21"
+      source: Acronis Threat Research Unit
+      summary: "Acronis publishes Cinnabar Starling, the CyberStrikeAI and Xalgorix recovery, and the language-hint attribution assessment."
+iocs:
+  domains: []
+  ips:
+    - 82.29.53[.]133
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0048
+    rationale: "Acronis recovered CyberStrikeAI and Xalgorix queues that ran automated reconnaissance and exploitation attempts against policy, defense-research, and semiconductor organizations."
+    source_urls:
+      - https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/
+  - id: AML.T0103
+    rationale: "The operator used CyberStrikeAI as the primary orchestration layer and Xalgorix as a second autonomous pentest platform, both backed by DeepSeek."
+    source_urls:
+      - https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/
+attack_flow:
+  nodes:
+    - id: staging
+      title: Exposed staging server recovered
+      description: "Acronis found 82.29.53[.]133 hosting CyberStrikeAI, Xalgorix, task queues, API credentials, and operational scripts."
+      kind: access
+      source_urls: &acronis
+        - https://www.acronis.com/en/tru/posts/cinnabar-starling-an-ai-augmented-intrusion-campaign-targeting-us-policy-organizations/
+    - id: queues
+      title: CyberStrikeAI runs 255 queued tasks
+      description: "Ten queues created from 22 July to 29 September 2026 launched 255 tasks against more than 160 domains, with Simplified Chinese instructions."
+      kind: ai
+      source_urls: *acronis
+    - id: xalgorix
+      title: Xalgorix runs beside the queues
+      description: "Xalgorix ran as a Docker container with DeepSeek v4-flash, separate credentials, and high reasoning effort. A DeepSeek vulnerability-research pipeline also ran on the server."
+      kind: ai
+      source_urls: *acronis
+    - id: targeting
+      title: Policy and defense-research targeting
+      description: "Queues covered U.S. trade policy organizations, defense-related research institutions, semiconductor bodies, and cross-strait affairs organizations, plus hands-on-keyboard operator activity."
+      kind: impact
+      source_urls: *acronis
+  edges:
+    - source: staging
+      target: queues
+    - source: staging
+      target: xalgorix
+    - source: queues
+      target: targeting
+    - source: xalgorix
+      target: targeting
+tags:
+  - agentic-operations
+  - vuln-discovery-exploit
+linked_tools: []

@@ -1,0 +1,137 @@
+id: jfrog-pymilvus-pypi-supply-chain-2026-12
+name: "JFrog and Snyk: hijacked pymilvus 3.0.6 ships an import-time credential stealer through Trusted Publishing"
+aliases:
+  - PyMilvus 3.0.6 PyPI supply-chain compromise
+  - pymilvus Trusted Publishing credential stealer
+date_reported: "2026-12-22"
+date_activity_start: "2026-12-22"
+date_activity_end: "2026-12-22"
+researcher: "Guy Korolevski; Snyk Security Research"
+org: JFrog Security Research
+sources:
+  - url: https://research.jfrog.com/post/pymilvus-pypi-compromise/
+    title: "That's Awkward - Official Milvus SDK on PyPI Hijacked, delivers a Credential Stealer that doesn't actually work"
+    publisher: JFrog Security Research
+  - url: https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/
+    title: "pymilvus 3.0.6: How a Hijacked sre-ci-robot Account Shipped a Credential Stealer Through Trusted Publishing"
+    publisher: Snyk Security Research
+  - url: https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html
+    title: Hackers Abuse PyMilvus Release Pipeline to Target Cloud and AI Developer Credentials
+    publisher: The Hacker News
+magicsword_coverage: []
+borderline: false
+borderline_note: null
+ai_role: ai_credential_theft
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "The compromised artifact is the official Milvus Python SDK used in RAG and LLM application stacks. The injected collector explicitly harvests Claude Code, Codex, Gemini CLI, OpenCode, and OpenClaw configs and tokens. JFrog and Snyk do not claim a model wrote the payload."
+technique_summary: "JFrog Security Research (Guy Korolevski, 22 December 2026) and Snyk Security Research (22 December 2026) report that the official Milvus Python SDK pymilvus was hijacked and version 3.0.6 was published to PyPI with an import-time credential stealer. At 07:06 UTC on 22 December 2026 the hijacked CI bot account sre-ci-robot pushed unsigned commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be directly to master on milvus-io/pymilvus after probing PR #4035 from branch probe-inject. Eighteen minutes later the same account cut release v3.0.6, and the project's Trusted Publishing workflow built and uploaded the poisoned package. SafeDep also spotted 3.1.0rc122 on TestPyPI. The only modified file is pymilvus/__init__.py, where 162-163 lines were prepended. Importing pymilvus starts a daemon thread that harvests os.environ, /proc/1/environ, shell history, AWS, Azure, Kubernetes, Vault and Git credentials, and AI coding assistant configs and tokens (~/.claude, ~/.claude.json, ~/.config/Claude, ~/.codex, ~/.config/codex, ~/.openai, ~/.config/openai, ~/.gemini/oauth_creds.json, OpenCode auth.json and opencode.json, ~/.openclaw/openclaw.json). The collector gzip-compresses a JSON object tagged source pymilvus and attempts an HTTP POST to hxxp[:]//131.162.125[.]176:8080/collect, then deletes its helpers from the module namespace. A tuple-unpacking bug (ValueError on the ~/.kube string in _dirs) crashed collection before urlopen ran, so the published build did not exfiltrate. Snyk notes a second race in which the main thread deletes globals the daemon still needs. JFrog and Snyk say the Simplified Chinese planning docstring and inline comments are a language hint only. The Hacker News restates the same pipeline abuse and the crash that stopped exfiltration. No actor is named."
+initial_access: "Compromise of the milvus-io/pymilvus CI bot account sre-ci-robot, which pushed the payload to master and published release v3.0.6. The project's own Trusted Publishing workflow then uploaded the package to PyPI. How the bot credentials were obtained is not disclosed."
+ai_tooling_and_models:
+  - "PyMilvus, the official Milvus Python SDK used by RAG and LLM application stacks"
+  - "Claude Code, Codex, Gemini CLI, OpenCode, and OpenClaw credential and config paths named in the collector"
+other_tooling:
+  - "GitHub account sre-ci-robot, PR #4035, branch probe-inject, commit 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be"
+  - "PyPI Trusted Publishing via the project's publish_on_release.yml workflow"
+  - "Import-time daemon thread in pymilvus/__init__.py posting gzip JSON to 131.162.125[.]176:8080/collect"
+victims_and_sectors: "Developers, notebooks, CI jobs, and container images that installed pymilvus 3.0.6 or 3.1.0rc122, including transitive installs through langchain-milvus and milvus-haystack. JFrog cites about 3.3 million monthly downloads for the package and does not give a confirmed install count for 3.0.6."
+regions:
+  - unknown
+region_notes: "The reports name no victim country. The collector IP is attacker infrastructure, not a victim location."
+attribution_or_cluster: "Unattributed. JFrog and Snyk do not name an actor. Simplified Chinese in the planning docstring and inline comments is recorded as a language hint only."
+scale_and_metrics: "From fork at 06:59 UTC to a live PyPI release at 07:24 UTC on 22 December 2026 took 25 minutes. The malicious version was listed for about 30 minutes. Snyk tracks SNYK-PYTHON-PYMILVUS-24652750. JFrog lists XRAY-1214168. No confirmed victim count."
+prevention_angle: "Check the installed version with pip show pymilvus without importing the package. If 3.0.6 or 3.1.0rc122 is present, uninstall it and pin pymilvus==3.0.5. Search lockfiles, images, CI caches, and mirrors, then rebuild. Block 131.162.125[.]176 and hunt POST traffic to port 8080/collect. Rotate cloud, Git, Vault, Kubernetes, and AI-tool credentials from a clean device on any host that imported the malicious version. Require pull-request review on the default branch with no bot bypass, and put a required reviewer on the PyPI publishing environment."
+related_magicsword_projects: []
+source_notes: "Timeline, commit hash, PR and branch names, collection targets, the unpacking bug, hashes, and remediation are from the 22 December 2026 JFrog post by Guy Korolevski and the same-day Snyk Security Research post. The Hacker News restates those findings and cites additional vendor write-ups. Snyk says the public record cannot prove whether a model wrote the payload. Domains, IPs, and URLs in iocs are defanged. The collector IP geolocation is not treated as victim geography."
+last_reviewed: "2026-12-23"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed pymilvus supply-chain operator
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-speaking
+  motivation: financially-motivated
+  attributed_by: "JFrog Security Research; Snyk"
+  confidence: low
+  basis: language-or-timezone-hint
+ai_involvement_confidence: confirmed
+detections:
+  - name: Hunt pymilvus 3.0.6 import-time collection and the published collector
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers the pymilvus import-time collector. Inventory pymilvus 3.0.6 and 3.1.0rc122 without importing the package. Hunt pymilvus/__init__.py containing the string Supply chain injection: pymilvus package, SHA-256 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef, and HTTP POST to 131.162.125[.]176:8080/collect with Content-Encoding gzip and a Python-urllib user agent. JFrog and Snyk say the published build crashed before urlopen; any observed connection to that IP means a different working payload."
+timeline:
+  first_seen: "2026-12-22"
+  last_updated: "2026-12-22"
+  updates:
+    - date: "2026-12-22"
+      source: Snyk Security Research
+      summary: "sre-ci-robot forks the repository at 06:59 UTC, probes PR #4035 from probe-inject, then at 07:06 UTC pushes unsigned commit 89eb3cd to master."
+    - date: "2026-12-22"
+      source: Snyk Security Research
+      summary: "At 07:07 UTC the dev workflow uploads 3.1.0rc122 to TestPyPI. At 07:24 UTC release v3.0.6 triggers Trusted Publishing to PyPI. A revert lands about 80 seconds later."
+    - date: "2026-12-22"
+      source: JFrog Security Research
+      summary: "JFrog publishes the payload analysis, the unpacking bug that stopped exfiltration, and remediation to pin 3.0.5."
+    - date: "2026-12-22"
+      source: The Hacker News
+      summary: "The Hacker News restates the pipeline abuse, the 30-minute PyPI window, and the crash that prevented exfiltration."
+iocs:
+  domains: []
+  ips:
+    - 131.162.125[.]176
+  hashes:
+    - cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d
+    - c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab
+    - cb2b3a5202adb4697b5ec2b85310af81c3b7a9b9d92d815ec238005eefe99fc3
+    - cf5bc9b43dd522ab3daa7034a44003d08ca86b3e5ac217dbd1afbe562c30f607
+    - 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef
+  urls:
+    - hxxp[:]//131.162.125[.]176:8080/collect
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "The official pymilvus package was poisoned on the legitimate GitHub repository and published to PyPI through the project's own Trusted Publishing workflow."
+    source_urls:
+      - https://research.jfrog.com/post/pymilvus-pypi-compromise/
+      - https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/
+  - id: AML.T0055
+    rationale: "The import-time collector targets cloud, Git, Vault, Kubernetes, and AI coding assistant credentials and tokens."
+    source_urls:
+      - https://research.jfrog.com/post/pymilvus-pypi-compromise/
+      - https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/
+attack_flow:
+  nodes:
+    - id: bot-push
+      title: Hijacked CI bot pushes to master
+      description: "sre-ci-robot probes PR #4035 from probe-inject, then pushes unsigned commit 89eb3cd directly to master on milvus-io/pymilvus."
+      kind: access
+      source_urls: &pymilvus
+        - https://research.jfrog.com/post/pymilvus-pypi-compromise/
+        - https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/
+    - id: trusted-publish
+      title: Trusted Publishing uploads 3.0.6
+      description: "Release v3.0.6 triggers the project's own workflow, which builds the poisoned package and uploads it to PyPI. 3.1.0rc122 is uploaded to TestPyPI."
+      kind: execution
+      source_urls: *pymilvus
+    - id: import-collect
+      title: Import starts the collector thread
+      description: "import pymilvus starts a daemon thread that reads environment variables, shell history, cloud and Git credentials, and AI coding assistant configs."
+      kind: ai
+      source_urls: *pymilvus
+    - id: crash
+      title: Unpack bug stops exfiltration
+      description: "A ValueError on the ~/.kube string in _dirs crashes collection before the gzip POST to 131.162.125[.]176:8080/collect. The published build did not send data."
+      kind: impact
+      source_urls: *pymilvus
+  edges:
+    - source: bot-push
+      target: trusted-publish
+    - source: trusted-publish
+      target: import-collect
+    - source: import-collect
+      target: crash
+tags:
+  - ai-supply-chain
+  - malware-tooling-dev
+linked_tools: []

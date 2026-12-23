@@ -1,0 +1,6 @@
+{
+  "title": "Ivanti ITSM incident and Storm-3429 Entra ID abuse",
+  "summary": "Ivanti suspended ITSM cloud after an ARTEX-aided incident. Microsoft tracks Storm-3429 using exposed integration credentials for Graph reconnaissance, mailbox search, and Azure credential access.",
+  "environments": ["cloud", "business"],
+  "evidence": "campaign"
+}

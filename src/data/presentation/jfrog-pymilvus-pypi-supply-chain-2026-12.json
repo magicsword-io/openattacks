@@ -1,0 +1,6 @@
+{
+  "title": "Hijacked pymilvus 3.0.6 ships an import-time credential stealer",
+  "summary": "A hijacked CI bot published pymilvus 3.0.6 through Trusted Publishing. Import starts a credential collector; a bug stopped the published build from sending data.",
+  "environments": ["development", "linux", "cloud", "agents"],
+  "evidence": "campaign"
+}
