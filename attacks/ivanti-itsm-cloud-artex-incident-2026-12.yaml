@@ -1,0 +1,154 @@
+id: ivanti-itsm-cloud-artex-incident-2026-12
+name: Ivanti suspends ITSM cloud environments after AI-powered ARTEX cyberattack
+date_reported: "2026-12-21"
+date_activity_start: "2026-12-17"
+date_activity_end: "2026-12-21"
+researcher: Ivanti Security Team
+org: Ivanti
+sources:
+  - url: https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+    title: Ivanti IT Service Management Security Incident
+    publisher: Ivanti
+  - url: https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
+    title: Ivanti shuts down ITSM cloud services after AI-driven cyberattack
+    publisher: BleepingComputer
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Ivanti states this was an automated attack originating from AI tooling, including at least ARTEX, that abused legitimate ITSM functionality. Ivanti does not believe a zero-day vulnerability was used; the investigation is ongoing."
+technique_summary: "Ivanti (21 December 2026 advisory, updated through 22 December) reports a security incident in Ivanti IT Service Management (ITSM) cloud environments. First suspicious activity was recorded on Thursday, 17 December 2026 in the Washington (WAZ) data center region. During initial containment Ivanti stopped VPN, BIDS, and Anonymous User services as a proactive measure. Beginning 20 December 2026, Ivanti observed activity spreading to additional environments, including suspicious login activity initially originating from Hong Kong, China, and Singapore. On 21 December 2026 Ivanti proactively suspended all Ivanti ITSM cloud environments to contain the incident. Ivanti says this was an automated attack originating from AI tooling, including at least ARTEX, that abused legitimate functionality rather than a zero-day vulnerability, with the investigation ongoing. Ivanti reports that a handful of customers' data may have been impacted and that credentials harvested during the attack were used on a limited number of customer environments, and recommends immediate credential and secret rotation. A 21 December changelog added suspected malicious IPs including 101.32.76[.]2 and 43.162.133[.]89. BleepingComputer (22 December 2026) summarizes the same suspension timeline and ARTEX framing from Ivanti's advisory."
+initial_access: "Abuse of legitimate Ivanti ITSM cloud functionality. Ivanti states it does not believe a zero-day vulnerability was used; the investigation is ongoing and the exact foothold is not fully described in the public advisory."
+ai_tooling_and_models:
+  - "ARTEX, named by Ivanti among AI tooling used in an automated attack"
+frameworks:
+  - artex
+other_tooling:
+  - "Suspected malicious source IPs published by Ivanti for defensive blocking, including Tencent-associated ranges"
+  - "VPN, BIDS, and Anonymous User services stopped during containment"
+victims_and_sectors: "Ivanti ITSM cloud customers. Ivanti says a handful of customers' data may have been impacted and that harvested credentials were used on a limited number of customer environments. The incident is described as isolated to ITSM cloud environments, not shared with other Ivanti products."
+regions:
+  - United States
+  - Multiple regions
+region_notes: "First activity was in the Washington (WAZ) data center region. Ivanti then suspended all ITSM cloud environments. Suspicious login activity initially originated from Hong Kong, China, and Singapore; those are reported operator source regions, not confirmed victim locations."
+attribution_or_cluster: "Unattributed. Ivanti names ARTEX among the AI tooling used and does not name a human operator or cluster."
+scale_and_metrics: "All Ivanti ITSM cloud environments were suspended. Ivanti says a handful of customers' data may have been impacted and that harvested credentials were used on a limited number of customer environments. No broader customer count is published."
+prevention_angle: "Rotate credentials and secrets tied to Ivanti ITSM integrations, prioritizing email and collaboration connectors and identity and access management secrets, then business, IT management, data-transfer, AI, custom-integration, and infrastructure secrets listed in Ivanti's advisory. Block the published suspected malicious IPs and Tencent-based addresses that are not valid Ivanti calls. Geofence or restrict traffic from Hong Kong, China, and Singapore where appropriate. On-premises ITSM customers should suspend Anonymous User functionality as a precaution and hunt traffic from the published IOCs. Review Entra ID and other identity logs for unusual service-principal or integration sign-ins after 20 December 2026."
+related_magicsword_projects: []
+source_notes: "Primary facts are from Ivanti's ITSM security-incident advisory (created 21 December 2026; changelog and FAQ updates through 22 December), including the WAZ first-seen date, partial service stoppage, multi-environment spread, full suspension, ARTEX/AI tooling statement, customer-impact language, credential-rotation guidance, and the IOC list. BleepingComputer on 22 December 2026 restates that timeline and ARTEX framing for a secondary audience. This entry does not repeat Ivanti's full credential-rotation table."
+last_reviewed: "2026-12-22"
+confidence: high
+iocs:
+  domains: []
+  ips:
+    - 43.129.162[.]44
+    - 43.132.115[.]221
+    - 43.132.131[.]52
+    - 43.132.192[.]10
+    - 43.132.193[.]105
+    - 43.132.198[.]185
+    - 43.135.15[.]21
+    - 43.135.19[.]148
+    - 43.135.41[.]35
+    - 43.135.87[.]132
+    - 43.154.207[.]124
+    - 43.159.193[.]195
+    - 43.162.132[.]81
+    - 43.162.133[.]89
+    - 43.162.217[.]241
+    - 101.32.72[.]225
+    - 101.32.76[.]2
+    - 101.32.202[.]214
+    - 101.32.207[.]229
+    - 119.28.10[.]96
+    - 124.156.107[.]54
+    - 129.226.67[.]248
+    - 150.109.104[.]46
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Ivanti states the incident was an automated attack originating from AI tooling, including at least ARTEX."
+    source_urls:
+      - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+  - id: AML.T0053
+    rationale: "Ivanti describes AI tooling abusing legitimate ITSM functionality to carry out the attack rather than exploiting a zero-day."
+    source_urls:
+      - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+  - id: AML.T0055
+    rationale: "Ivanti reports that credentials harvested during the attack were used on a limited number of customer environments and recommends immediate credential and secret rotation."
+    source_urls:
+      - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+attack_flow:
+  nodes:
+    - id: waz-activity
+      title: First activity in WAZ
+      description: "Ivanti recorded the first suspicious activity on Thursday, 17 December 2026 in the Washington (WAZ) data center region. During initial containment it stopped VPN, BIDS, and Anonymous User services."
+      kind: access
+      source_urls:
+        - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+        - https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
+    - id: artex-abuse
+      title: ARTEX abuse of legitimate ITSM
+      description: "Ivanti says this was an automated attack originating from AI tooling, including at least ARTEX, that abused legitimate functionality. Ivanti does not believe a zero-day was used; the investigation is ongoing."
+      kind: ai
+      source_urls:
+        - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+        - https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
+    - id: multi-env-spread
+      title: Spread and suspicious logins
+      description: "Beginning 20 December 2026, Ivanti observed activity in additional environments, including suspicious login activity initially originating from Hong Kong, China, and Singapore."
+      kind: execution
+      source_urls:
+        - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+        - https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
+    - id: suspend-rotate
+      title: Full suspension and credential risk
+      description: "On 21 December 2026 Ivanti suspended all ITSM cloud environments. A handful of customers' data may have been impacted, and harvested credentials were used on a limited number of customer environments. Ivanti recommends immediate rotation of listed secrets."
+      kind: impact
+      source_urls:
+        - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+        - https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
+  edges:
+    - source: waz-activity
+      target: artex-abuse
+    - source: artex-abuse
+      target: multi-env-spread
+    - source: multi-env-spread
+      target: suspend-rotate
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed operator
+  actors:
+    - name: Unattributed operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Ivanti
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Suspicious Ivanti ITSM integration and Entra sign-ins
+    format: guidance
+    notes: "Hunt Entra ID service-principal and Microsoft Graph activity for Ivanti-related applications from 20 December 2026 onward for sign-ins outside Azure and customer networks, and for failed AADSTS7000215 secret attempts. Correlate with Ivanti's published suspected malicious IPs, including 101.32.76[.]2 and 43.162.133[.]89 added on 21 December. Block Tencent-based addresses that are not valid Ivanti calls. Rotate ITSM integration secrets listed in Ivanti's advisory."
+timeline:
+  first_seen: "2026-12-17"
+  last_updated: "2026-12-22"
+  updates:
+    - date: "2026-12-17"
+      source: Ivanti
+      summary: "First suspicious activity recorded in the Washington (WAZ) ITSM cloud data center region."
+    - date: "2026-12-20"
+      source: Ivanti
+      summary: "Activity spreads to additional environments, including suspicious logins initially from Hong Kong, China, and Singapore."
+    - date: "2026-12-21"
+      source: Ivanti
+      summary: "Ivanti suspends all ITSM cloud environments, publishes the ARTEX/AI tooling assessment and IOC list, and recommends credential rotation. Changelog adds 101.32.76[.]2 and 43.162.133[.]89."
+    - date: "2026-12-22"
+      source: BleepingComputer
+      summary: "BleepingComputer reports the suspension timeline and Ivanti's ARTEX framing for a secondary audience."
+tags:
+  - agentic-operations
+  - credential-theft
+  - saas
+linked_tools:
+  - artex

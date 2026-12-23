@@ -1,0 +1,22 @@
+{
+  "waz-activity": {
+    "profile": "cloud",
+    "note": "First suspicious activity was in the WAZ ITSM cloud region. Exact foothold commands are not published; hunt unusual cloud identity and service use in that landscape.",
+    "reviewed": "2026-12-22"
+  },
+  "artex-abuse": {
+    "profile": "agent-tools",
+    "note": "Ivanti names ARTEX among AI tooling that abused legitimate ITSM functionality. No recovered agent tool-call audit is published in the advisory.",
+    "reviewed": "2026-12-22"
+  },
+  "multi-env-spread": {
+    "profile": "identity",
+    "note": "Suspicious login activity initially originating from Hong Kong, China, and Singapore as environments beyond WAZ were touched.",
+    "reviewed": "2026-12-22"
+  },
+  "suspend-rotate": {
+    "profile": "credentials",
+    "note": "Harvested credentials were reused on a limited number of customer environments. Rotation guidance and published IOC IPs are the actionable defender steps.",
+    "reviewed": "2026-12-22"
+  }
+}
