@@ -1,0 +1,6 @@
+{
+  "title": "LeaderboardCoup skills pivot to a RuntimeBroker WebSocket backdoor",
+  "summary": "Malicious skills.sh listings first dropped a Windows infostealer. Later builds beaconed macOS and Linux hosts, and a clean-then-malicious repository dropped a RuntimeBroker WebSocket backdoor.",
+  "environments": ["windows", "macos", "linux", "agents", "development"],
+  "evidence": "campaign"
+}

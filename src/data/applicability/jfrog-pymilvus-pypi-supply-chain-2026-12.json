@@ -1,0 +1,26 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "import-collect",
+  "action": "Check pymilvus with pip show without importing it, and pin 3.0.5 if 3.0.6 or 3.1.0rc122 is installed.",
+  "note": "The victim condition is a Python environment that installed and imported the poisoned official SDK.",
+  "rules": [
+    {
+      "tools": ["npm-pypi", "claude-code", "gemini", "opencode", "ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "Importing pymilvus 3.0.6 starts a collector for cloud, Git, and AI coding-assistant credentials.",
+      "conditions": [
+        "Confirm pymilvus 3.0.6 or 3.1.0rc122 was installed.",
+        "The published build crashed before exfiltration. A connection to 131.162.125[.]176 means a different payload.",
+        "Rotate AI tool tokens only if the host imported the malicious version and held those secrets."
+      ],
+      "source_urls": [
+        "https://research.jfrog.com/post/pymilvus-pypi-compromise/",
+        "https://snyk.io/blog/pymilvus-pypi-compromise-credential-stealer/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "storm-graph",
+  "action": "Rotate customer-owned Ivanti integration secrets in Entra ID and hunt service-principal sign-ins from the published IPs.",
+  "note": "ARTEX and the assessed AOF were attacker tooling. The victim condition is an Ivanti ITSM integration application registered in the organization's own tenant.",
+  "rules": [
+    {
+      "tools": ["ai-api-keys"],
+      "systems": [],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "Microsoft observed Storm-3429 use exposed Ivanti integration credentials to sign in, enumerate Graph, search mailboxes, and retrieve Azure credentials.",
+      "conditions": [
+        "Confirm the tenant registered an Ivanti ITSM email, SSO, or Entra ID Connector application and stored its secret in Ivanti ITSM.",
+        "Ivanti cannot rotate customer-owned application secrets.",
+        "Scripted user agents alone do not identify Storm-3429."
+      ],
+      "source_urls": [
+        "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US",
+        "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/"
+      ]
+    }
+  ]
+}

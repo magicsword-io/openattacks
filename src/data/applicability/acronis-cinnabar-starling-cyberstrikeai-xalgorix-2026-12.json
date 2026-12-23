@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-12-23",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "CyberStrikeAI, Xalgorix, and DeepSeek were attacker tooling on 82.29.53[.]133. Using those products is not a victim condition.",
+  "rules": []
+}

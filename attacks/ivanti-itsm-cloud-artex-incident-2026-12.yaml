@@ -1,9 +1,9 @@
 id: ivanti-itsm-cloud-artex-incident-2026-12
-name: Ivanti suspends ITSM cloud environments after AI-powered ARTEX cyberattack
+name: Ivanti suspends ITSM cloud after ARTEX-aided attack; Microsoft tracks Storm-3429 Graph abuse
 date_reported: "2026-12-21"
 date_activity_start: "2026-12-17"
-date_activity_end: "2026-12-21"
-researcher: Ivanti Security Team
+date_activity_end: "2026-12-22"
+researcher: "Ivanti Security Team; Microsoft Security Research; Microsoft Defender Experts"
 org: Ivanti
 sources:
   - url: https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
@@ -12,29 +12,34 @@ sources:
   - url: https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
     title: Ivanti shuts down ITSM cloud services after AI-driven cyberattack
     publisher: BleepingComputer
+  - url: https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+    title: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access
+    publisher: Microsoft Threat Intelligence
 borderline: false
 ai_role: attacker_uses_ai_as_operator
-ai_role_detail: "Ivanti states this was an automated attack originating from AI tooling, including at least ARTEX, that abused legitimate ITSM functionality. Ivanti does not believe a zero-day vulnerability was used; the investigation is ongoing."
-technique_summary: "Ivanti (21 December 2026 advisory, updated through 22 December) reports a security incident in Ivanti IT Service Management (ITSM) cloud environments. First suspicious activity was recorded on Thursday, 17 December 2026 in the Washington (WAZ) data center region. During initial containment Ivanti stopped VPN, BIDS, and Anonymous User services as a proactive measure. Beginning 20 December 2026, Ivanti observed activity spreading to additional environments, including suspicious login activity initially originating from Hong Kong, China, and Singapore. On 21 December 2026 Ivanti proactively suspended all Ivanti ITSM cloud environments to contain the incident. Ivanti says this was an automated attack originating from AI tooling, including at least ARTEX, that abused legitimate functionality rather than a zero-day vulnerability, with the investigation ongoing. Ivanti reports that a handful of customers' data may have been impacted and that credentials harvested during the attack were used on a limited number of customer environments, and recommends immediate credential and secret rotation. A 21 December changelog added suspected malicious IPs including 101.32.76[.]2 and 43.162.133[.]89. BleepingComputer (22 December 2026) summarizes the same suspension timeline and ARTEX framing from Ivanti's advisory."
-initial_access: "Abuse of legitimate Ivanti ITSM cloud functionality. Ivanti states it does not believe a zero-day vulnerability was used; the investigation is ongoing and the exact foothold is not fully described in the public advisory."
+ai_role_detail: "Ivanti states this was an automated attack originating from AI tooling, including at least ARTEX, that abused legitimate ITSM functionality. Microsoft assesses that Storm-3429 used an agentic offensive framework (AOF) to automate follow-on Entra ID service-principal sign-ins. Neither vendor publishes a recovered framework console for the customer-tenant activity."
+technique_summary: "Ivanti (21 December 2026 advisory, updated through 22 December) reports a security incident in Ivanti IT Service Management (ITSM) cloud environments. First suspicious activity was recorded on Thursday, 17 December 2026 in the Washington (WAZ) data center region. During initial containment Ivanti stopped VPN, BIDS, and Anonymous User services as a proactive measure. Beginning 20 December 2026, Ivanti observed activity spreading to additional environments, including suspicious login activity initially originating from Hong Kong, China, and Singapore. On 21 December 2026 Ivanti proactively suspended all Ivanti ITSM cloud environments to contain the incident. Ivanti says this was an automated attack originating from AI tooling, including at least ARTEX, that abused legitimate functionality rather than a zero-day vulnerability, with the investigation ongoing. Ivanti reports that a handful of customers' data may have been impacted and that credentials harvested during the attack were used on a limited number of customer environments, and recommends immediate credential and secret rotation. A 21 December changelog added suspected malicious IPs including 101.32.76[.]2 and 43.162.133[.]89. BleepingComputer (22 December 2026) summarizes the same suspension timeline and ARTEX framing from Ivanti's advisory. Microsoft Security Research and Defender Experts (22 December 2026) track the follow-on abuse of exposed Ivanti ITSM cloud integration credentials as Storm-3429. Microsoft assesses that Storm-3429 used an agentic offensive framework to automate Entra ID service-principal sign-ins with python-requests/2.31.0, Python-urllib/3.12, and curl/7.88.1 from rotating cloud IPs. The actor enumerated users, roles, apps, and managed devices via Microsoft Graph, searched mailboxes for passwords and secrets, added client secrets and certificates to other Entra ID apps for persistence, and retrieved Azure storage account keys and AKS cluster credentials. The earliest successful service-principal sign-in Microsoft observed was 18 December 2026 at 08:13 UTC to an Ivanti Entra ID Connector application."
+initial_access: "Abuse of legitimate Ivanti ITSM cloud functionality, followed by use of customer-shared integration credentials stored with Ivanti. Ivanti states it does not believe a zero-day vulnerability was used. Microsoft says Storm-3429 signed in as customer-registered Ivanti applications with client secrets, with no user sign-in or MFA prompt."
 ai_tooling_and_models:
   - "ARTEX, named by Ivanti among AI tooling used in an automated attack"
+  - "Agentic offensive framework (AOF), which Microsoft assesses Storm-3429 used to automate the follow-on Entra ID activity"
 frameworks:
   - artex
 other_tooling:
-  - "Suspected malicious source IPs published by Ivanti for defensive blocking, including Tencent-associated ranges"
+  - "Suspected malicious source IPs published by Ivanti and Microsoft for defensive blocking, including Tencent-associated ranges"
   - "VPN, BIDS, and Anonymous User services stopped during containment"
-victims_and_sectors: "Ivanti ITSM cloud customers. Ivanti says a handful of customers' data may have been impacted and that harvested credentials were used on a limited number of customer environments. The incident is described as isolated to ITSM cloud environments, not shared with other Ivanti products."
+  - "Scripted clients with user agents python-requests/2.31.0, Python-urllib/3.12, and curl/7.88.1"
+victims_and_sectors: "Ivanti ITSM cloud customers and the Microsoft Entra ID tenants that registered Ivanti integration applications. Ivanti says a handful of customers' data may have been impacted and that harvested credentials were used on a limited number of customer environments. Microsoft observed Graph reconnaissance, mailbox search, added application credentials, and Azure storage and AKS credential access in affected tenants. The incident is described as isolated to ITSM cloud environments, not shared with other Ivanti products."
 regions:
   - United States
   - Multiple regions
 region_notes: "First activity was in the Washington (WAZ) data center region. Ivanti then suspended all ITSM cloud environments. Suspicious login activity initially originated from Hong Kong, China, and Singapore; those are reported operator source regions, not confirmed victim locations."
-attribution_or_cluster: "Unattributed. Ivanti names ARTEX among the AI tooling used and does not name a human operator or cluster."
+attribution_or_cluster: "Storm-3429, the cluster Microsoft tracks for the follow-on abuse of exposed Ivanti ITSM integration credentials. Ivanti names ARTEX among the AI tooling used and does not name a human operator. Microsoft does not assign a nation in the 22 December post."
 scale_and_metrics: "All Ivanti ITSM cloud environments were suspended. Ivanti says a handful of customers' data may have been impacted and that harvested credentials were used on a limited number of customer environments. No broader customer count is published."
-prevention_angle: "Rotate credentials and secrets tied to Ivanti ITSM integrations, prioritizing email and collaboration connectors and identity and access management secrets, then business, IT management, data-transfer, AI, custom-integration, and infrastructure secrets listed in Ivanti's advisory. Block the published suspected malicious IPs and Tencent-based addresses that are not valid Ivanti calls. Geofence or restrict traffic from Hong Kong, China, and Singapore where appropriate. On-premises ITSM customers should suspend Anonymous User functionality as a precaution and hunt traffic from the published IOCs. Review Entra ID and other identity logs for unusual service-principal or integration sign-ins after 20 December 2026."
+prevention_angle: "Rotate credentials and secrets tied to Ivanti ITSM integrations, prioritizing email and collaboration connectors and identity and access management secrets, then business, IT management, data-transfer, AI, custom-integration, and infrastructure secrets listed in Ivanti's advisory. Each organization must rotate or disable its own Ivanti-related Entra ID applications; Ivanti cannot do that for customer tenants. Hunt service-principal sign-ins from the published IPs with python-requests/2.31.0, Python-urllib/3.12, or curl/7.88.1, Graph enumeration, mailbox searches for passwords and secrets, newly added application secrets or certificates, and storage-account key or AKS credential reads. Block the published suspected malicious IPs and Tencent-based addresses that are not valid Ivanti calls. On-premises ITSM customers should suspend Anonymous User functionality as a precaution."
 related_magicsword_projects: []
-source_notes: "Primary facts are from Ivanti's ITSM security-incident advisory (created 21 December 2026; changelog and FAQ updates through 22 December), including the WAZ first-seen date, partial service stoppage, multi-environment spread, full suspension, ARTEX/AI tooling statement, customer-impact language, credential-rotation guidance, and the IOC list. BleepingComputer on 22 December 2026 restates that timeline and ARTEX framing for a secondary audience. This entry does not repeat Ivanti's full credential-rotation table."
-last_reviewed: "2026-12-22"
+source_notes: "Ivanti facts are from the ITSM security-incident advisory (created 21 December 2026; changelog and FAQ updates through 22 December). BleepingComputer restates that timeline. Storm-3429 tradecraft, AOF assessment, user agents, Graph and mailbox activity, persistence, Azure credential access, and the Microsoft IOC list are from the 22 December 2026 Microsoft Security Blog by Microsoft Security Research and Defender Experts. Microsoft says the scripted user agents are common and not unique to this actor. IPs in iocs are defanged. 129.226.67[.]248 is listed by Ivanti; Microsoft lists the other Storm-3429 sign-in addresses."
+last_reviewed: "2026-12-23"
 confidence: high
 iocs:
   domains: []
@@ -61,6 +66,7 @@ iocs:
     - 119.28.10[.]96
     - 124.156.107[.]54
     - 129.226.67[.]248
+    - 129.226.120[.]225
     - 150.109.104[.]46
   hashes: []
   urls: []
@@ -74,9 +80,14 @@ atlas_techniques:
     source_urls:
       - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
   - id: AML.T0055
-    rationale: "Ivanti reports that credentials harvested during the attack were used on a limited number of customer environments and recommends immediate credential and secret rotation."
+    rationale: "Ivanti reports that credentials harvested during the attack were used on a limited number of customer environments. Microsoft observed Storm-3429 use those integration secrets to sign in, search mailboxes, and retrieve Azure storage and AKS credentials."
     source_urls:
       - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
+      - https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
+  - id: AML.T0048
+    rationale: "Microsoft assesses that Storm-3429 used an agentic offensive framework to automate Entra ID service-principal sign-ins and follow-on Graph reconnaissance."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
 attack_flow:
   nodes:
     - id: waz-activity
@@ -107,6 +118,12 @@ attack_flow:
       source_urls:
         - https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US
         - https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/
+    - id: storm-graph
+      title: Storm-3429 Graph and mailbox abuse
+      description: "Microsoft tracks Storm-3429 signing in as Ivanti integration applications, enumerating tenants through Graph, searching mailboxes, adding application secrets and certificates, and retrieving storage and AKS credentials."
+      kind: execution
+      source_urls:
+        - https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/
   edges:
     - source: waz-activity
       target: artex-abuse
@@ -114,22 +131,48 @@ attack_flow:
       target: multi-env-spread
     - source: multi-env-spread
       target: suspend-rotate
+    - source: suspend-rotate
+      target: storm-graph
 category: adversary-use-of-ai
 attribution:
-  actor_name: Unattributed operator
+  actor_name: Storm-3429
   actors:
-    - name: Unattributed operator
+    - name: Storm-3429
   country: null
   nation: Unattributed
   motivation: unknown
-  attributed_by: Ivanti
-  confidence: low
-  basis: no-attribution
+  attributed_by: Microsoft Threat Intelligence; Ivanti
+  confidence: medium
+  basis: cluster
 ai_involvement_confidence: vendor-asserted
 detections:
-  - name: Suspicious Ivanti ITSM integration and Entra sign-ins
+  - name: Entra ID Service Principal Sign-in from Unusual Source ASN
+    format: elastic
+    url: "https://github.com/elastic/detection-rules/blob/main/rules/integrations/azure/initial_access_entra_id_service_principal_signin_unusual_source_asn.toml"
+    notes: "Entra ID sign-in logs. Microsoft observed Storm-3429 service-principal sign-ins from rotating cloud IPs outside normal Ivanti and customer networks."
+  - name: Azure Service Principal Authentication
+    format: splunk
+    url: "https://github.com/splunk/security_content/blob/develop/detections/cloud/azure_ad_service_principal_authentication.yml"
+    notes: "Azure AD / Entra ID. Hunt Ivanti-related application sign-ins after 18 December 2026, including python-requests, Python-urllib, and curl user agents."
+  - name: Azure Service Principal Enumeration
+    format: splunk
+    url: "https://github.com/splunk/security_content/blob/develop/detections/cloud/azure_ad_service_principal_enumeration.yml"
+    notes: "Azure AD / Entra ID. Microsoft observed Graph enumeration of users, roles, applications, and service principals after the Ivanti integration sign-ins."
+  - name: Service Principal Credentials Added to Entra ID Application
+    format: elastic
+    url: "https://github.com/elastic/detection-rules/blob/main/rules/integrations/azure/persistence_entra_id_service_principal_credentials_added.toml"
+    notes: "Entra ID audit logs. Microsoft observed Storm-3429 add client secrets and certificates to other applications, then sign in with them."
+  - name: Azure AD Service Principal New Client Credentials
+    format: splunk
+    url: "https://github.com/splunk/security_content/blob/develop/detections/cloud/azure_ad_service_principal_new_client_credentials.yml"
+    notes: "Azure AD / Entra ID. Same persistence behavior as the Elastic credentials-added rule."
+  - name: Azure Storage Account Keys Accessed
+    format: elastic
+    url: "https://github.com/elastic/detection-rules/blob/main/rules/integrations/azure/credential_access_azure_storage_account_keys_accessed.toml"
+    notes: "Azure activity logs. Microsoft observed retrieval of storage account keys where the compromised applications had Azure resource access."
+  - name: Microsoft Storm-3429 hunting guidance
     format: guidance
-    notes: "Hunt Entra ID service-principal and Microsoft Graph activity for Ivanti-related applications from 20 December 2026 onward for sign-ins outside Azure and customer networks, and for failed AADSTS7000215 secret attempts. Correlate with Ivanti's published suspected malicious IPs, including 101.32.76[.]2 and 43.162.133[.]89 added on 21 December. Block Tencent-based addresses that are not valid Ivanti calls. Rotate ITSM integration secrets listed in Ivanti's advisory."
+    notes: "Microsoft publishes hunting queries for Ivanti-related service-principal sign-ins, Graph reconnaissance, mailbox search, added application credentials, Key Vault list operations, and storage or AKS credential access. Correlate with the published IPs. User agents python-requests/2.31.0, Python-urllib/3.12, and curl/7.88.1 are common and are not unique to Storm-3429. Rotate customer-owned Ivanti application secrets; Ivanti cannot rotate them."
 timeline:
   first_seen: "2026-12-17"
   last_updated: "2026-12-22"
@@ -137,6 +180,12 @@ timeline:
     - date: "2026-12-17"
       source: Ivanti
       summary: "First suspicious activity recorded in the Washington (WAZ) ITSM cloud data center region."
+    - date: "2026-12-18"
+      source: Microsoft Threat Intelligence
+      summary: "Earliest successful Storm-3429 service-principal sign-in Microsoft observed, at 08:13 UTC, to an Ivanti Entra ID Connector application."
+    - date: "2026-12-19"
+      source: Microsoft Threat Intelligence
+      summary: "A broader sign-in wave starts at 22:16 UTC from a rotating cloud IP pool and continues into 20 December."
     - date: "2026-12-20"
       source: Ivanti
       summary: "Activity spreads to additional environments, including suspicious logins initially from Hong Kong, China, and Singapore."
@@ -146,9 +195,11 @@ timeline:
     - date: "2026-12-22"
       source: BleepingComputer
       summary: "BleepingComputer reports the suspension timeline and Ivanti's ARTEX framing for a secondary audience."
+    - date: "2026-12-22"
+      source: Microsoft Threat Intelligence
+      summary: "Microsoft attributes the follow-on Entra ID abuse to Storm-3429, assesses AOF automation, and publishes Graph, mailbox, persistence, and Azure credential tradecraft."
 tags:
   - agentic-operations
-  - credential-theft
-  - saas
+  - cloud-credentials
 linked_tools:
   - artex

@@ -1,0 +1,22 @@
+{
+  "workspaces": {
+    "profile": "cloud",
+    "note": "Hunt.io recovered four exposed workspaces at 130.94.114[.]30, 64.94.85[.]174, 203.25.119[.]71, and 96.44.157[.]145.",
+    "reviewed": "2026-12-23"
+  },
+  "agents": {
+    "profile": "agent-tools",
+    "note": "ARTEX and Hermes agents ranked targets, launched exploit workers, judged results, and queued the next run. A human seeded targets and overrode refusals.",
+    "reviewed": "2026-12-23"
+  },
+  "exploits": {
+    "profile": "web",
+    "note": "Recovered material covers PAN-OS CVE-2024-3400, F5 BIG-IP CVE-2022-1388, FortiManager CVE-2024-47575, LiteLLM CVEs, and Artifactory. Several CVE successes are unconfirmed.",
+    "reviewed": "2026-12-23"
+  },
+  "compromise": {
+    "profile": "credentials",
+    "note": "Confirmed compromise includes admin access on 138 Artifactory servers. Other files show targeting of defense suppliers, a contractor AI assistant, and national-lab AI deployments.",
+    "reviewed": "2026-12-23"
+  }
+}

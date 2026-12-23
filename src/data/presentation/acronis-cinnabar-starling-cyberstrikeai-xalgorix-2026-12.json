@@ -1,0 +1,6 @@
+{
+  "title": "Cinnabar Starling runs CyberStrikeAI and Xalgorix on DeepSeek",
+  "summary": "Acronis recovered an exposed staging server running CyberStrikeAI and Xalgorix against U.S. policy, defense-research, and semiconductor targets.",
+  "environments": ["cloud", "web", "agents"],
+  "evidence": "campaign"
+}

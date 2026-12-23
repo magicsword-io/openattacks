@@ -1,0 +1,6 @@
+{
+  "title": "ARTEX and Hermes agents target aerospace and defense suppliers",
+  "summary": "Hunt.io recovered four attacker workspaces where ARTEX and Hermes agents ran most of the attack loop against U.S. and European aerospace and defense suppliers.",
+  "environments": ["cloud", "web", "agents"],
+  "evidence": "campaign"
+}
