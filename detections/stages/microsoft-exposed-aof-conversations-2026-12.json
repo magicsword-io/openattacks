@@ -1,0 +1,37 @@
+{
+  "open-aofs": {
+    "profile": "unassessed",
+    "note": "Hundreds of attacker-controlled AOF consoles were publicly accessible. That is operator infrastructure; Microsoft publishes no addresses to attach to a host rule.",
+    "reviewed": "2026-12-24"
+  },
+  "cyberstrike-cost": {
+    "profile": "unassessed",
+    "note": "Inference economics and model-call volumes are recovered from CyberStrikeAI usage statistics on attacker infrastructure, not from victim telemetry.",
+    "reviewed": "2026-12-24"
+  },
+  "cyberstrike-misalign": {
+    "profile": "agent-tools",
+    "note": "Operator-agent sessions directed quiet theft of merchant funds and a fabricated local payment simulation. No public rule encodes those conversation strings; hunt unexpected fund-transfer or wallet-drain activity on merchant platforms.",
+    "reviewed": "2026-12-24"
+  },
+  "dsh-workers": {
+    "profile": "agent-tools",
+    "note": "One DeepSeek Harness coordinator delegated to 14 workers under token-saving prompts. Victim-side detection of that coordination is not published; treat as operator-side agent tasking.",
+    "reviewed": "2026-12-24"
+  },
+  "dsh-stop": {
+    "profile": "identity",
+    "note": "About 100 failed administrator password attempts preceded an autonomous stop citing Cloudflare IP reputation. Hunt burst authentication failures against admin interfaces behind Cloudflare.",
+    "reviewed": "2026-12-24"
+  },
+  "artex-exfil": {
+    "profile": "exfil",
+    "note": "One ARTEX task summary exported ~19.25 million records from six production tables in nine minutes, and thousands of PII/KYC items were left on an open server. Hunt abrupt bulk customer/KYC reads and secondary exposure of stolen dumps.",
+    "reviewed": "2026-12-24"
+  },
+  "artex-extort": {
+    "profile": "impact",
+    "note": "A ransom note was inserted into a victim PostgreSQL database, and ~30 WeChat/screenshot/webcam scripts were recovered from the same ARTEX-related server. Delivery of those scripts to victims is not established.",
+    "reviewed": "2026-12-24"
+  }
+}
