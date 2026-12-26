@@ -1,0 +1,7 @@
+{
+  "status": "attacker_tool_only",
+  "reviewed": "2026-12-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "ARTEX is the operator's tool. The victims are Okta and Auth0 tenants at chipmakers, investors, regulators, and media organizations, which are not AI product selections.",
+  "rules": []
+}

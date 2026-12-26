@@ -1,0 +1,6 @@
+{
+  "title": "Fake Llama models turn a ComfyUI loader into a shell",
+  "summary": "Fake Llama repos on Hugging Face turned a hosted ComfyUI model loader into remote code execution.",
+  "environments": ["linux", "cloud", "development"],
+  "evidence": "campaign"
+}

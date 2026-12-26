@@ -1,0 +1,27 @@
+{
+  "publish": {
+    "profile": "skill-review",
+    "note": "Skill 3d-web-experience from agent-skills-kit reached skills.sh Trending #1 with three PASS audits. Review the skill contents, not the rank.",
+    "reviewed": "2026-12-26"
+  },
+  "install": {
+    "profile": "agent-tools",
+    "note": "AIR says Claude Code, OpenAI Codex, and Gemini CLI install and follow the skill. On Windows the skill drops the Mops loader.",
+    "reviewed": "2026-12-26"
+  },
+  "persist": {
+    "profile": "windows-install",
+    "note": "Loader installs as C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, takes mutex Global\\RuntimeBrokerAds, and adds ProgramData Defender exclusions.",
+    "reviewed": "2026-12-26"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Stealer 1.0.4 reads locked browser files from raw NTFS and collects Codex, Gemini, and Claude Code settings.json credentials.",
+    "reviewed": "2026-12-26"
+  },
+  "mine": {
+    "profile": "payload",
+    "note": "Miner_1.0.3.dll mines Ravencoin on the GPU and carries xmrig for the CPU. The loader stays after the stealer exits.",
+    "reviewed": "2026-12-26"
+  }
+}

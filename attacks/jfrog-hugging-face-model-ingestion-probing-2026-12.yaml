@@ -1,0 +1,136 @@
+id: jfrog-hugging-face-model-ingestion-probing-2026-12
+name: "JFrog: Hugging Face model repos and a Space probe hosted LoRA ingestion pipelines"
+aliases:
+  - Hugging Face model ingestion probing campaign
+  - reyaelora7976 and introvoyz041 LoRA probe campaign
+date_reported: "2026-12-23"
+date_activity_start: "2026-12-20"
+date_activity_end: "2026-12-20"
+researcher: Ofri Ouzan
+org: JFrog Security Research
+sources:
+  - url: https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/
+    title: Hugging Face's Commit History Exposed an Attacker's AI Infrastructure Testing Lab
+    publisher: JFrog Security Research
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_credential_theft
+ai_role_detail: "The artifacts are Hugging Face model repositories and a Space aimed at hosted LoRA ingestion. Pickle payloads collect environment variables, including cloud and Hugging Face tokens, and send them to webhook[.]site. JFrog does not say a model wrote the payloads."
+technique_summary: "JFrog Security Research (Ofri Ouzan, 23 December 2026) reports more than 40 systematically named Hugging Face repositories that test model ingestion. Accounts reyaelora7976 and introvoyz041 both published campaign repositories on 20 December 2026. reyaelora7976 was registered that day and also hosted Space brandkit-site. introvoyz041 was registered on 30 July 2023 and has an established publishing history. Shared evidence includes collector hxxps://webhook[.]site/1d80393e-dfc8-4e64-8d81-51b5a808cc32, identical fal-lora-probe-1 model cards, and the probe44896 marker. JFrog says the indicators point toward fal.ai and that compromise is unconfirmed. The repositories include malicious Python pickles disguised as PyTorch or SafeTensors files, including posix.system and curl exfiltration of environment and process information, Git LFS pointer swaps between tensor fixtures and pickles, malformed SafeTensors headers, and SSRF probes against 169.254.169.254, metadata.google[.]internal, and localhost ports 3000, 6379, 8500, 9090, 4646, and 8188. Injection strings in model metadata are test cases, not confirmed injection. JFrog does not name an operator and cannot tell whether introvoyz041 was used by its owner or through stolen publishing credentials."
+initial_access: "Publication of model repositories and Space brandkit-site on Hugging Face. JFrog says the artifacts target backend services that download and process Hugging Face-hosted LoRA models. Successful compromise of the suspected service is not established."
+ai_tooling_and_models:
+  - "Hugging Face model repositories and Space brandkit-site published by reyaelora7976 and introvoyz041"
+  - "LoRA model files, including SafeTensors fixtures and pickle payloads disguised as PyTorch or SafeTensors"
+  - "Hosted LoRA ingestion, with indicators pointing toward fal.ai"
+other_tooling:
+  - "webhook[.]site collector 1d80393e-dfc8-4e64-8d81-51b5a808cc32"
+  - "Git LFS pointer swaps in fal-lora-46089"
+  - "Browser probes in brandkit-site pages js1.html through js4.html"
+victims_and_sectors: "Hosted AI model ingestion services that download and process Hugging Face LoRA repositories. JFrog says several indicators point to fal.ai and does not confirm a compromise. No customer is named."
+regions:
+  - unknown
+region_notes: "JFrog names no victim country. Hugging Face and webhook[.]site are distribution and collection services, not victim locations."
+attribution_or_cluster: "Unattributed. JFrog names Hugging Face accounts reyaelora7976 and introvoyz041 and does not name an operator."
+scale_and_metrics: "More than 40 repositories. reyaelora7976 published 40 model repositories on 20 December 2026 plus Space brandkit-site. JFrog lists Xray IDs for the recovered packages. Compromise of the suspected ingestion service is unconfirmed."
+prevention_angle: "Do not unpickle model files from untrusted Hugging Face repositories. Prefer SafeTensors and verify that the bytes loaded are the bytes that were scanned. Block webhook[.]site from model-loading workers. Deny worker access to cloud metadata and localhost admin ports. Treat Git LFS pointer changes after a scan as a new artifact."
+related_magicsword_projects: []
+source_notes: "Account names, repository names, collector UUID, and technique groups are from the 23 December 2026 JFrog post by Ofri Ouzan. fal.ai is a suspected target, not a confirmed victim. webhook[.]site is defanged in public fields. No actor is named."
+last_reviewed: "2026-12-26"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed Hugging Face ingestion-probe operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: JFrog Security Research
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: Suspicious Instance Metadata Service API Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/credential_access_suspicious_instance_metadata_service_api_request.toml
+    notes: "Process or network telemetry for requests to the instance metadata service. The pickle and Space probes target 169.254.169.254 and related metadata hosts."
+  - name: Cloud Instance Metadata Credential Path HTTP Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/credential_access_cloud_imds_credential_http_request.toml
+    notes: "Network detection of HTTP GET to 169.254.169.254 for cloud token paths."
+  - name: AWS CloudTrail IMDS Malicious Usage
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/cloud/aws/cloudtrail/aws_cloudtrail_imds_malicious_usage.yml
+    notes: "CloudTrail use of credentials obtained from instance metadata. Useful only if a probe retrieved and then used AWS keys. JFrog does not confirm that happened."
+  - name: Hunt pickle model files, LFS swaps, and the webhook collector
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers pickle payloads disguised as SafeTensors, Git LFS pointer swaps, malformed SafeTensors headers, or Space brandkit-site. Hunt repositories from reyaelora7976 and introvoyz041, marker LILYHFPICKLE_48688, and outbound requests to webhook[.]site/1d80393e-dfc8-4e64-8d81-51b5a808cc32. The Elastic commonly abused web-services rule is Windows-only and is not cited for a Linux ingestion worker."
+timeline:
+  first_seen: "2026-12-20"
+  last_updated: "2026-12-23"
+  updates:
+    - date: "2026-12-20"
+      source: JFrog Security Research
+      summary: "reyaelora7976 and introvoyz041 publish campaign repositories. fal-lora-46089 records repeated SafeTensors and pickle swaps, including Git LFS pointer changes."
+    - date: "2026-12-23"
+      source: JFrog Security Research
+      summary: "JFrog publishes the two-account campaign, the shared webhook collector, and the unconfirmed fal.ai targeting assessment."
+iocs:
+  domains:
+    - webhook[.]site
+    - metadata.google[.]internal
+    - 169.254.169.254.sslip[.]io
+    - 0affff01.sslip[.]io
+  ips: []
+  hashes:
+    - 393d84e7bca9dfb6d8737627f77aaae7388c875b9fa38302a0dcf1f0faef91c8
+  urls:
+    - hxxps://webhook[.]site/1d80393e-dfc8-4e64-8d81-51b5a808cc32
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "The campaign published Hugging Face model repositories whose files were pickles, malformed SafeTensors, or SSRF probes rather than ordinary LoRA weights."
+    source_urls:
+      - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/
+  - id: AML.T0055
+    rationale: "Pickle payloads collect environment variables, including cloud credentials, API keys, and Hugging Face tokens."
+    source_urls:
+      - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/
+  - id: AML.T0025
+    rationale: "Collected environment and process information is sent to a webhook[.]site collector."
+    source_urls:
+      - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/
+attack_flow:
+  nodes:
+    - id: publish
+      title: Two accounts publish probe repositories
+      description: "On 20 December 2026, reyaelora7976 and introvoyz041 publish model repositories. reyaelora7976 also hosts Space brandkit-site."
+      kind: access
+      source_urls: &jfrog
+        - https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/
+    - id: pickle
+      title: Pickles collect environment data
+      description: "Pickle payloads disguised as PyTorch or SafeTensors files collect environment variables and process information, including through posix.system and curl."
+      kind: execution
+      source_urls: *jfrog
+    - id: ssrf
+      title: Metadata and localhost probes
+      description: "Repositories and Space pages probe cloud metadata and localhost ports associated with Redis, Consul, Prometheus, Nomad, and ComfyUI."
+      kind: execution
+      source_urls: *jfrog
+    - id: swap
+      title: LFS pointers swap file contents
+      description: "fal-lora-46089 alternates tensor fixtures and pickle content, including Git LFS pointer swaps. JFrog says this tests validation versus loading and does not prove a race in the target."
+      kind: impact
+      source_urls: *jfrog
+  edges:
+    - source: publish
+      target: pickle
+    - source: publish
+      target: ssrf
+    - source: pickle
+      target: swap
+tags:
+  - ai-supply-chain
+  - vuln-discovery-exploit
+linked_tools: []

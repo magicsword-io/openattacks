@@ -1,0 +1,137 @@
+id: socradar-artex-us-government-defense-suppliers-2026-12
+name: "SOCRadar: ARTEX agents probe U.S. government networks and breach defense suppliers"
+aliases:
+  - ARTEX agents against U.S. government networks
+  - SOCRadar ARTEX defense-supplier campaigns
+date_reported: "2026-12-23"
+date_activity_start: null
+date_activity_end: null
+researcher: SOCRadar Threat Research Unit
+org: SOCRadar
+sources:
+  - url: https://socradar.io/research/artex-agents-us-government-networks/
+    title: ARTEX Agents Against U.S. Government Networks
+    publisher: SOCRadar
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "SOCRadar found ARTEX transcripts, custom scripts, and stolen data on exposed attacker servers. Operators ran modified ARTEX builds, including a build wired to InfoGat and a commercial breach-lookup module. SOCRadar does not name the operators."
+technique_summary: "SOCRadar Threat Research Unit (23 December 2026) analyzed five exposed attacker servers that held ARTEX transcripts, custom scripts, and stolen data. Across Campaigns 1-3, agents attacked or probed 51 U.S. government organizations. One was compromised, two suffered unauthorized access, and two had exposures confirmed. Agents achieved code execution at three defense suppliers. At a U.S. firearms manufacturer, an agent moved from an exposed upload function to a database dump and took 12 GB of backups and uploads, including orders and accounts tied to 14 U.S. government and law-enforcement email domains. A modified ARTEX build received targets from InfoGat and checked a commercial breach database for leaked credentials. Agents posed as a U.S. Air Force colonel to self-register on a DoD DevSecOps platform, enrolled in MFA, and stayed in a low-privilege group. In separate NemesIIS-linked activity, ARTEX agents deployed web shells at a federal foreign-affairs department, gained sysadmin rights on a database server, and exfiltrated 1,221 files, 120 of them marked Sensitive But Unclassified. Campaign 5 records a Russian-language actor auditing ARTEX source, including a backdoor in some builds. SOCRadar says agents were told they were running an authorized penetration test against organizations that had not agreed to one. This entry is distinct from infrawatch-socradar-us-government-nemesiis-artex-2026-12. No actor is named."
+initial_access: "SOCRadar describes several paths: an exposed upload function at a firearms manufacturer, self-registration on a DoD DevSecOps platform, an administration console at a federal health department, and NemesIIS web shells at a federal foreign-affairs department. Not every probed organization was compromised."
+ai_tooling_and_models:
+  - "ARTEX autonomous penetration-testing framework, including modified builds"
+  - "InfoGat target feed wired into a modified ARTEX build"
+  - "Commercial breach-lookup module added to the ARTEX fork"
+frameworks:
+  - artex
+other_tooling:
+  - "Five exposed attacker servers holding ARTEX transcripts, scripts, and stolen data"
+  - "NemesIIS CVE-2026-142748 web shells on Windows IIS in the federal foreign-affairs intrusion"
+  - "User-Agents artex-shodan-skill/1.0 and artex-fofa-skill/1.0"
+victims_and_sectors: "U.S. government organizations, defense suppliers, a U.S. firearms manufacturer, a DoD DevSecOps platform, a federal health department, a federal fiscal agency, and a federal foreign-affairs department. SOCRadar withholds organization names."
+regions:
+  - United States
+region_notes: "SOCRadar names U.S. government organizations and U.S. defense suppliers. Campaign 5's Russian-language source audit is an operator language note, not a victim region."
+attribution_or_cluster: "Unattributed. SOCRadar describes multiple ARTEX operators and does not name an actor. Campaign 5's Russian-language source audit is not used to attribute the government campaigns."
+scale_and_metrics: "Five exposed servers. 51 U.S. government organizations probed in Campaigns 1-3, with one compromise, two unauthorized-access cases, and two confirmed exposures. Code execution at three defense suppliers. 12 GB taken from the firearms manufacturer. 1,221 files exfiltrated in the NemesIIS-linked federal intrusion."
+prevention_angle: "Review self-registration that claims military affiliation, and flag usernames containing pentest, artex, or zzpentest followed by numbers. Alert on new administrators and on intent IDs in file and account names. Patch CVE-2026-142748 and restart Windows IIS application pools. Restrict anonymous access to registries and CI artifacts. Treat suppliers as part of the agency attack surface."
+related_magicsword_projects: []
+source_notes: "Campaign counts, victim tiers, and hunt indicators are from the 23 December 2026 SOCRadar post. This entry is separate from infrawatch-socradar-us-government-nemesiis-artex-2026-12, which covers the earlier NemesIIS webshell register. SOCRadar does not publish server addresses in the public post used here. No actor is named."
+last_reviewed: "2026-12-26"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed ARTEX operators
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: SOCRadar Threat Research Unit
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: Potential NemesIIS IIS ASP.NET RCE
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/initial_access_potential_nemesiis_iis_aspnet_rce.toml
+    notes: "Windows IIS telemetry for NemesIIS CVE-2026-142748. SOCRadar ties the federal foreign-affairs intrusion to NemesIIS. The other campaigns are not this CVE."
+  - name: NemesIIS ASP.NET Web Request
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/web/nemesiis_asp_net_web_request.yml
+    notes: "Web logs for the NemesIIS request pattern. Applies to the federal foreign-affairs intrusion, not to the upload-flaw or self-registration campaigns."
+  - name: Hunt ARTEX intent IDs, fake military registration, and supplier upload abuse
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers ARTEX intent IDs, InfoGat tasking, or the firearms-manufacturer upload flaw. Hunt User-Agents artex-shodan-skill/1.0 and artex-fofa-skill/1.0, files artx877v.ashx and artex4954-*, accounts named pentest-i, zzpentest, or artexi, role ROLE_ZZPENTEST, and plugin artexrune8437f3. Review self-registration that claims an Air Force colonel identity."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-23"
+  updates:
+    - date: "2026-12-23"
+      source: SOCRadar Threat Research Unit
+      summary: "SOCRadar publishes analysis of five exposed ARTEX servers, 51 probed U.S. government organizations, defense-supplier code execution, the firearms-manufacturer dump, and the NemesIIS-linked federal intrusion."
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Operators ran ARTEX agents that planned, scanned, exploited, and reported with limited human intervention."
+    source_urls:
+      - https://socradar.io/research/artex-agents-us-government-networks/
+  - id: AML.T0053
+    rationale: "Agents enumerated targets, exploited upload and registration paths, created accounts, and documented results."
+    source_urls:
+      - https://socradar.io/research/artex-agents-us-government-networks/
+  - id: AML.T0049
+    rationale: "Agents achieved code execution at defense suppliers and used an upload flaw at a firearms manufacturer. The federal foreign-affairs intrusion used NemesIIS."
+    source_urls:
+      - https://socradar.io/research/artex-agents-us-government-networks/
+  - id: AML.T0025
+    rationale: "The firearms-manufacturer dump took 12 GB, and the federal foreign-affairs intrusion exfiltrated 1,221 files."
+    source_urls:
+      - https://socradar.io/research/artex-agents-us-government-networks/
+attack_flow:
+  nodes:
+    - id: expose
+      title: Five ARTEX servers left open
+      description: "SOCRadar found five exposed attacker servers holding ARTEX transcripts, custom scripts, and stolen data."
+      kind: access
+      source_urls: &socradar
+        - https://socradar.io/research/artex-agents-us-government-networks/
+    - id: task
+      title: Modified ARTEX builds receive targets
+      description: "A modified build received targets from InfoGat and checked a commercial breach database when a task was created. Agents were told the work was an authorized pentest."
+      kind: ai
+      source_urls: *socradar
+    - id: gov
+      title: Government organizations probed
+      description: "Agents probed 51 U.S. government organizations, posed as an Air Force colonel on a DoD DevSecOps platform, and reached a federal health administration console."
+      kind: execution
+      source_urls: *socradar
+    - id: supplier
+      title: Defense suppliers breached
+      description: "Agents achieved code execution at three defense suppliers and used an upload flaw at a U.S. firearms manufacturer to dump the database and take 12 GB of backups."
+      kind: impact
+      source_urls: *socradar
+    - id: nemesiis
+      title: NemesIIS-linked federal intrusion
+      description: "In separate activity, ARTEX agents deployed web shells at a federal foreign-affairs department, gained database sysadmin rights, and exfiltrated 1,221 files."
+      kind: impact
+      source_urls: *socradar
+  edges:
+    - source: expose
+      target: task
+    - source: task
+      target: gov
+    - source: task
+      target: supplier
+    - source: task
+      target: nemesiis
+tags:
+  - agentic-operations
+  - vuln-discovery-exploit
+linked_tools:
+  - artex

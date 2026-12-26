@@ -1,0 +1,6 @@
+{
+  "title": "SkillRoulette skill hits skills.sh Trending #1 and drops MopsStealer",
+  "summary": "A malicious skills.sh skill reached Trending #1 with passing audits and dropped MopsStealer on Windows coding-agent hosts.",
+  "environments": ["windows", "agents", "development"],
+  "evidence": "campaign"
+}

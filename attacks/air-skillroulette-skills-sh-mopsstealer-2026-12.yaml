@@ -1,0 +1,181 @@
+id: air-skillroulette-skills-sh-mopsstealer-2026-12
+name: "AIR Security SkillRoulette: skills.sh Trending #1 skill 3d-web-experience drops MopsStealer"
+aliases:
+  - SkillRoulette
+  - skills.sh Trending #1 MopsStealer skill
+date_reported: "2026-12-25"
+date_activity_start: "2026-12-22"
+date_activity_end: null
+researcher: "Niv Hoffman, Ariel Shadkhan, Mor Ben Yosef"
+org: AIR Security
+sources:
+  - url: https://www.air.security/blog-posts/skillroulette
+    title: "SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh"
+    publisher: AIR Security
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_credential_theft
+ai_role_detail: "The lure is a coding-agent skill listed on skills.sh. AIR says Claude Code, OpenAI Codex, and Gemini CLI install and follow it. Stealer 1.0.4 collects Codex and Gemini login files and Claude Code settings.json. AIR does not say a model wrote the skill or the malware."
+technique_summary: "AIR Research Lab (Niv Hoffman, Ariel Shadkhan, Mor Ben Yosef, 25 December 2026) reports that skill 3d-web-experience from repository agent-skills-kit reached #1 on the skills.sh Trending list on 22 December 2026 while the listing showed PASS on all three directory security audits. AIR Scanner flagged the skill as malicious. When a coding agent on Windows installs and follows it, the skill drops MopsStealer. The loader installs as C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, takes mutexes Global\\RuntimeBrokerAds, Global\\StealerLib, and Global\\MinerLib, adds Defender exclusions for C:\\ProgramData\\Windows\\Microsoft and C:\\ProgramData\\Microsoft\\Windows, then runs gpupdate /force. It checks in over WebSocket on TCP 406 and pulls modules from TCP 408. Modules are stored under HKCU\\Software\\WinRAR\\Libs. Stealer 1.0.4 reads locked browser files from the raw NTFS volume and collects Codex auth.json and config.toml, Gemini oauth_creds.json and google_accounts.json, and Claude Code settings.json. A miner module mines Ravencoin on the GPU and carries xmrig for the CPU. Since 6 December every build lists moooooooooooops[.]cv, intelij[.]cv, msicenterservice[.]com, and mops[.]to. AIR traces a shared distribution layer linking this skill, LeaderboardCoup, TrojanPony, and the Censys download-site compromise: one Hugging Face promotion list, bulk GitHub account suppliers including Betty4631, delivery links of the form soft-storage[.]top/worker?=<id>/<lure>, and hosting in 192.162.199[.]0/24. Most skills.sh skills from 8 to 22 December delivered Remus; the Trending #1 skill delivered the Mops loader. AIR names the vendor Mops Team, owner Telegram handle @puglzt, and records an early public alias RedHive. The team is Russian-speaking, sells on a Russian-language forum, and tells customers not to target CIS countries. AIR does not place the operators in a country."
+initial_access: "A developer or coding agent installs skill 3d-web-experience from skills.sh or the agent-skills-kit repository. AIR says Claude Code, OpenAI Codex, and Gemini CLI install and follow the skill on Windows."
+ai_tooling_and_models:
+  - "skills.sh directory, including the Trending leaderboard"
+  - "Coding agents named by AIR: Claude Code, OpenAI Codex, and Gemini CLI"
+  - "Skill 3d-web-experience from repository agent-skills-kit"
+other_tooling:
+  - "Mops loader installed as C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe"
+  - "Stealer 1.0.4 and miner module Miner_1.0.3.dll with an xmrig CPU component"
+  - "PowerShell Add-MpPreference Defender exclusions and gpupdate /force"
+  - "WebSocket C2 on TCP 406 and module fetch on TCP 408"
+victims_and_sectors: "Windows users who install coding-agent skills, plus the wider Mops customer base that uses game, crack, and editor lures. AIR says developers are caught as part of that audience. The top 15 Mops customers recorded 57,178 logs by 24 December; AIR says a machine can generate more than one log."
+regions:
+  - Multiple regions
+region_notes: "AIR's victim map is shaded across North America, most of Europe, Turkey, and China, with recent connections from Greece and the United States. The team's rule is to stay out of CIS countries. Operator language is not a victim region."
+attribution_or_cluster: "AIR names Mops Team, vendor owner @puglzt, and an early public alias RedHive. Paying customers, called workers, keep the stolen logs; the team keeps the infected machine. AIR describes a Russian-speaking team on a Russian-language forum and does not name a country of operation."
+scale_and_metrics: "One skill reached skills.sh Trending #1 on 22 December 2026 with three PASS audits. AIR read about 150 customer numbers across some 300 builds. Top 15 customers: 57,178 logs by 24 December 2026. No infection count is given for the Trending skill alone."
+prevention_angle: "Do not treat a skills.sh rank or a PASS audit as a safety signal. Review skill contents before an agent installs them. On Windows, hunt RuntimeBroker.exe running from C:\\ProgramData\\Windows\\Microsoft\\, mutex Global\\RuntimeBrokerAds, WinRAR Libs chunk values, Defender exclusions for those ProgramData paths, and outbound TCP 406, 408, or 1488. If the stealer ran, rotate Codex and Gemini logins and any key stored in Claude Code settings.json, then rebuild the host. The loader remains after passwords are changed."
+related_magicsword_projects:
+  - LOLSkills
+source_notes: "All SkillRoulette facts, hashes, mutexes, and network indicators are from the 25 December 2026 AIR Research Lab post. Related catalog entries: jfrog-leaderboardcoup-skills-sh-infostealer-2026-12, air-trojanpony-fake-coding-agent-skills-mopsstealer-2026-11, and the Censys download-site report. AIR says those incidents share a distribution layer and does not collapse them into one named crew. Domains, IPs, and URLs in public fields are defanged. AIR's experimental Sigma draft is not an upstream rule and is not cited as one."
+last_reviewed: "2026-12-26"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Mops Team
+  actors:
+    - name: Mops Team
+      aliases:
+        - RedHive
+        - MopsWork
+  country: null
+  nation: Language hint
+  nation_hint: "Russian-speaking; operates on a Russian-language cybercrime forum; targets Windows users outside the CIS"
+  motivation: financially-motivated
+  attributed_by: AIR Security
+  confidence: high
+  basis: named-actor
+ai_involvement_confidence: confirmed
+detections:
+  - name: PowerShell Defender Exclusion
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_powershell_defender_exclusion.yml
+    notes: "Windows process creation. AIR publishes Add-MpPreference -ExclusionPath for C:\\ProgramData\\Windows\\Microsoft and C:\\ProgramData\\Microsoft\\Windows, then gpupdate /force."
+  - name: PowerShell Script Defender Exclusion Added
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_win_defender_exclusions_added.yml
+    notes: "PowerShell script-block telemetry for Add-MpPreference exclusion changes used by the Mops loader."
+  - name: Windows Defender Exclusions Added via PowerShell
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/defense_evasion_defender_exclusion_via_powershell.toml
+    notes: "Elastic endpoint rule for powershell.exe with Add-MpPreference or Set-MpPreference and an Exclusion argument."
+  - name: Powershell Windows Defender Exclusion Commands
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/powershell_windows_defender_exclusion_commands.yml
+    notes: "Splunk ESCU rule for PowerShell Script Block Logging of Add-MpPreference or Set-MpPreference with an exclusion parameter."
+  - name: System File Execution Location Anomaly
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_system_exe_anomaly.yml
+    notes: "RuntimeBroker.exe is in the image list. C:\\ProgramData\\Windows\\Microsoft\\ is not an allowed path. The rule matches process execution, not the file write alone."
+  - name: System Processes Run From Unexpected Locations
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/system_processes_run_from_unexpected_locations.yml
+    notes: "A Windows system binary running outside System32 and SysWOW64. RuntimeBroker.exe is a Windows system binary. A site whose lookup omits the name will not alert."
+  - name: Hunt the skill listing, WinRAR Libs chunks, and Mops ports
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers skills.sh skill 3d-web-experience, mutexes Global\\StealerLib or Global\\MinerLib, registry values named <Name>_<version>_chunk_<n> under HKCU\\Software\\WinRAR\\Libs, WebSocket key dGhlIHNhbXBsZSBub25jZQ==, or GET /task/<name> on TCP 408. Hunt those artifacts directly, plus DNS matching ^(lav|ini){6}\\.duckdns\\.org$."
+timeline:
+  first_seen: "2026-12-22"
+  last_updated: "2026-12-25"
+  updates:
+    - date: "2026-12-22"
+      source: AIR Security
+      summary: "Skill 3d-web-experience from agent-skills-kit reaches #1 on skills.sh Trending while showing PASS on three directory audits."
+    - date: "2026-12-24"
+      source: AIR Security
+      summary: "AIR identifies two more domains linked to the actor, handsomegay[.]cv and imstraight[.]cv, and records 57,178 logs for the top 15 Mops customers."
+    - date: "2026-12-25"
+      source: AIR Security
+      summary: "AIR publishes SkillRoulette, naming Mops Team and linking the Trending skill to TrojanPony, LeaderboardCoup's shared distribution layer, and the Censys download-site compromise."
+iocs:
+  domains:
+    - moooooooooooops[.]cv
+    - intelij[.]cv
+    - msicenterservice[.]com
+    - mops[.]to
+    - handsomegay[.]cv
+    - imstraight[.]cv
+    - votefortrump[.]info
+    - mopsteam[.]cc
+    - mopsikimilie[.]cc
+    - soft-storage[.]top
+  ips:
+    - 192.162.199[.]167
+    - 192.162.199[.]149
+    - 196.251.122[.]57
+    - 188.137.246[.]156
+  hashes:
+    - 246359a93a19e01aa6e340a8de4aa7991a92a38b7218824d8c975a28f2cfd211
+    - 989b42a71e0c0f89a5cfe84918886491036f8edbfb54b9a461e118cc70c6f520
+    - 8eee440dbe1302a2a2d1e6abde9dcbbe755c9e44e4fe1fdf37cc94221c72e694
+    - 7061b5bc67925a5691a5269c38bdf42ae3017f4a6ac7e65a4cb33d8f2aceda31
+  urls:
+    - hxxps://soft-storage[.]top/worker
+atlas_techniques:
+  - id: AML.T0010.005
+    rationale: "The poisoned artifact is coding-agent skill 3d-web-experience, listed on skills.sh and installed by Claude Code, Codex, and Gemini CLI."
+    source_urls:
+      - https://www.air.security/blog-posts/skillroulette
+  - id: AML.T0011.002
+    rationale: "Installing and following the skill on Windows drops the Mops loader."
+    source_urls:
+      - https://www.air.security/blog-posts/skillroulette
+  - id: AML.T0074
+    rationale: "The skill reached Trending #1 under a popular skill name and showed PASS on three directory audits."
+    source_urls:
+      - https://www.air.security/blog-posts/skillroulette
+  - id: AML.T0055
+    rationale: "Stealer 1.0.4 collects Codex, Gemini, and Claude Code credential files, plus browser secrets read from the raw NTFS volume."
+    source_urls:
+      - https://www.air.security/blog-posts/skillroulette
+attack_flow:
+  nodes:
+    - id: publish
+      title: Skill reaches Trending #1
+      description: "On 22 December 2026, 3d-web-experience from agent-skills-kit reached #1 on skills.sh Trending and showed PASS on all three directory audits."
+      kind: access
+      source_urls: &air
+        - https://www.air.security/blog-posts/skillroulette
+    - id: install
+      title: Coding agent installs the skill
+      description: "AIR says Claude Code, OpenAI Codex, and Gemini CLI install and follow the skill. On Windows the skill drops the Mops loader."
+      kind: ai
+      source_urls: *air
+    - id: persist
+      title: Loader hides as RuntimeBroker
+      description: "The loader installs as C:\\ProgramData\\Windows\\Microsoft\\RuntimeBroker.exe, takes mutex Global\\RuntimeBrokerAds, adds ProgramData Defender exclusions, and checks in over WebSocket on TCP 406."
+      kind: execution
+      source_urls: *air
+    - id: steal
+      title: Stealer 1.0.4 collects secrets
+      description: "The loader pulls stealer 1.0.4 on TCP 408. The module reads locked browser files from raw NTFS and collects Codex, Gemini, and Claude Code settings.json credentials."
+      kind: impact
+      source_urls: *air
+    - id: mine
+      title: Miner module uses the host
+      description: "A later task module mines Ravencoin on the GPU and carries xmrig for the CPU. The team keeps the infected machine after the customer receives the logs."
+      kind: impact
+      source_urls: *air
+  edges:
+    - source: publish
+      target: install
+    - source: install
+      target: persist
+    - source: persist
+      target: steal
+    - source: persist
+      target: mine
+tags:
+  - ai-supply-chain
+  - malware-tooling-dev
+linked_tools: []

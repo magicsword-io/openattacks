@@ -1,0 +1,6 @@
+{
+  "title": "Hugging Face repos probe hosted LoRA model ingestion",
+  "summary": "Two Hugging Face accounts published model files and a Space that probed hosted LoRA ingestion pipelines.",
+  "environments": ["cloud", "development"],
+  "evidence": "campaign"
+}

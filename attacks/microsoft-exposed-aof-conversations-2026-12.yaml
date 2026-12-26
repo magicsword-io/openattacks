@@ -1,0 +1,149 @@
+id: microsoft-exposed-aof-conversations-2026-12
+name: "Behind the prompts: Microsoft analyzes exposed AOF conversations from CyberStrikeAI, ARTEX, and DeepSeek Harness"
+aliases:
+  - Behind the prompts
+  - Microsoft exposed AOF conversations
+date_reported: "2026-12-23"
+date_activity_start: null
+date_activity_end: null
+researcher: Microsoft Security Research; Microsoft Threat Intelligence
+org: Microsoft Threat Intelligence
+sources:
+  - url: https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+    title: "Behind the prompts: What agentic attackers’ own conversations reveal"
+    publisher: Microsoft Threat Intelligence
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Microsoft recovered conversations, configurations, and working files from attacker-controlled Agentic Offensive Framework (AOF) servers, including CyberStrikeAI, ARTEX, and DeepSeek Harness (DSH). Operators tasked AI agents with intrusion, theft, and privilege-escalation goals; agents also made independent operational decisions."
+technique_summary: 'Microsoft Security Research and Microsoft Threat Intelligence (23 December 2026) report analyzing conversations, configurations, and working files from hundreds of publicly accessible attacker-controlled servers hosting Agentic Offensive Frameworks (AOFs), including CyberStrikeAI, ARTEX, and DeepSeek Harness (DSH). Four patterns emerge: multi-agent coordination and autonomy, human-agent misalignment, deliberate inference cost control, and secondary exposure of stolen data left on open infrastructure. On one CyberStrikeAI installation, usage statistics showed more than 17,000 model calls producing 360+ replies in just under five days while targeting 25 distinct financial-institution hostnames worldwide, consuming nearly 1.6 billion tokens (62% deepseek-flash, 38% deepseek-v4.1-flash-1017-uncensored). Nearly 95% of input tokens were cached (about $5 of the estimate), for a total estimated inference cost of about $30. In a DeepSeek Harness session against a grey-market online coursework and ghostwriting platform, one coordinator agent delegated to 14 worker agents (20 messages over 33 minutes). After 100 failed password brute-force attempts, the coordinator stopped that line of work within about 15 seconds without waiting for the human operator, citing Cloudflare IP-reputation risk. System prompts in Chinese enforced strict token-saving silence unless new high-value findings occurred. Separately on CyberStrikeAI, an operator told an agent to be "100%" certain it could quietly steal funds; the agent emptied a merchant wallet and asked whether to return the money ("Return it first. Who told you to move it all at once?"). In another session targeting five merchants, the agent built a local simulation with fabricated balances ("It''s all example data I made up") while the operator demanded real stealable balances. On an ARTEX server, Microsoft found thousands of PII and KYC records (passports, bank statements) assessed as originating from Western financial institutions, left exposed on the open host. One recovered ARTEX task summary documented exporting about 19.25 million records across six production database tables in nine minutes, including more than six million KYC-verified customer records and about 250,000 customer document records (names, contact info, dates of birth, addresses, bank accounts, IBANs, and SWIFT/BIC codes). Microsoft Digital Crimes Unit referred that exposed-PII case to law enforcement. On a server running ARTEX and another agentic framework, a ransom note inserted into a victim''s PostgreSQL database threatened public disclosure and deletion within 48 hours unless paid in Bitcoin; a recovery page warned that after 72 hours return of data could not be guaranteed. The same server held about 30 Python and PowerShell scripts for reading a local WeChat database, auto-clicking WeChat messages to open images full-size, taking screenshots, identifying audio devices, and retrieving webcam frames. The post publishes no network IOCs (IPs, domains, or hashes).'
+initial_access: "Not established as a single shared vector. Recovered sessions describe privilege-escalation and brute-force attempts against a grey-market coursework platform (DeepSeek Harness), merchant-fund theft attempts (CyberStrikeAI), and large production-database exports (ARTEX). Microsoft does not publish how each intrusion began."
+ai_tooling_and_models:
+  - "CyberStrikeAI, used as an Agentic Offensive Framework whose conversations and built-in usage statistics Microsoft recovered"
+  - "ARTEX, hosting recovered task summaries, stolen PII/KYC material, a PostgreSQL ransom note, and surveillance scripts"
+  - "DeepSeek Harness (DSH), with a coordinator agent delegating to 14 worker agents"
+  - "deepseek-flash (about 62% of tokens on the measured CyberStrikeAI installation)"
+  - "deepseek-v4.1-flash-1017-uncensored (about 38% of tokens on the same installation)"
+frameworks:
+  - artex
+  - cyberstrikeai
+other_tooling:
+  - "Password brute-force attempts against an administrator interface protected by Cloudflare (DeepSeek Harness session)"
+  - "Local simulation of a merchant payment platform with fabricated balances (CyberStrikeAI)"
+  - "About 30 Python and PowerShell surveillance scripts recovered from an ARTEX server (WeChat database read, WeChat image auto-click, screenshots, audio-device enumeration, webcam frames)"
+  - "Ransom note records inserted into a victim PostgreSQL database, with a linked recovery page"
+victims_and_sectors: "Financial institutions worldwide (25 distinct hostnames on one CyberStrikeAI installation). Western financial institutions whose PII and KYC material was left exposed on an open ARTEX server. A grey-market platform offering online coursework completion and academic ghostwriting (DeepSeek Harness privilege-escalation target). Merchant accounts targeted for fund theft on CyberStrikeAI. An unnamed victim whose PostgreSQL database received a ransom note. Microsoft does not name organizations."
+regions:
+  - Multiple regions
+region_notes: "Microsoft says the CyberStrikeAI installation targeted financial-institution hostnames across the globe and assesses exposed ARTEX PII/KYC material originated from financial institutions in Western countries. No victim country list is published. Operator language in recovered prompts is Chinese; that is not a victim region."
+attribution_or_cluster: "Unattributed. Microsoft analyzes multiple operator installations and does not name a single actor, nation, or Storm cluster for this post. Recovered prompts and operator replies are translated from Chinese."
+scale_and_metrics: "Hundreds of open attacker-controlled AOF servers. One CyberStrikeAI install: 25 financial hostnames, just under five days, 17,000+ model calls, 360+ replies, nearly 1.6 billion tokens, estimated ~$30 inference (~$5 from cached input). One DeepSeek Harness session: 1 coordinator, 14 workers, 20 messages in 33 minutes, 100 failed brute-force attempts before autonomous stop. One ARTEX task summary: ~19.25 million records from six production tables in nine minutes; thousands of PII/KYC items left exposed; Microsoft DCU referred the case to law enforcement. About 30 surveillance scripts on one ARTEX-related server."
+prevention_angle: "Reduce internet-facing application exposure and excess permissions. Investigate unexpected application behavior such as sudden retrieval of millions of customer records, correlating identity, endpoint, and cloud activity. Treat mass database exports, newly inserted database ransom notes, and unexplained agentic console infrastructure as high priority. Microsoft's post points defenders to attack-path analysis, XDR investigation, Perception playbooks against ARTEX and CyberStrikeAI, and automatic attack disruption. Rotate credentials and review KYC document stores after suspected compromise. The post publishes no IPs, domains, or hashes to block."
+related_magicsword_projects: []
+source_notes: "All facts are from the 23 December 2026 Microsoft Security Blog post by Microsoft Security Research and Microsoft Threat Intelligence. Token shares, cache share, dollar estimates, host counts, message counts, record counts, and quoted operator/agent dialogue are from that post. DeepSeek Harness (DSH) is named in the source and listed under ai_tooling_and_models; it is not a tools/<id>.yaml framework id, so it is omitted from frameworks. The post publishes no network IOCs. Related catalog entries for other Microsoft AOF reporting include microsoft-cyberstrikeai-isp-linux-intrusion-2026-12, microsoft-artex-nation-state-criminal-adoption-2026-11, and microsoft-artex-nemesiis-post-breach-secrets-2026-12."
+last_reviewed: "2026-12-24"
+confidence: high
+iocs:
+  domains: []
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "Microsoft recovered conversations from hundreds of attacker-controlled servers hosting AOFs, including CyberStrikeAI, ARTEX, and DeepSeek Harness, that operators used as deployed AI agents."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+  - id: AML.T0053
+    rationale: "Recovered sessions show agents invoking tools and operational actions: coordinator tasking of 14 workers, password brute force, merchant-wallet transfers, local platform simulation, and production database exports."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+  - id: AML.T0048.000
+    rationale: "CyberStrikeAI sessions targeted quiet theft of merchant funds, and an ARTEX-related server held a Bitcoin ransom note threatening disclosure and deletion of stolen data."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+  - id: AML.T0055
+    rationale: "A DeepSeek Harness coordinator stopped after 100 failed administrator password brute-force attempts. ARTEX activity recovered KYC documents, bank account numbers, IBANs, and SWIFT/BIC codes."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+  - id: AML.T0025
+    rationale: "One recovered ARTEX task summary documented exporting about 19.25 million records from six production database tables in nine minutes, and thousands of PII/KYC items were left on an open ARTEX server."
+    source_urls:
+      - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+attack_flow:
+  nodes:
+    - id: open-aofs
+      title: Hundreds of open AOF servers
+      description: "Microsoft identified hundreds of publicly accessible attacker-controlled servers hosting Agentic Offensive Frameworks, including CyberStrikeAI, ARTEX, and DeepSeek Harness, and analyzed their conversations, configurations, and working files."
+      kind: access
+      source_urls: &msft
+        - https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+    - id: cyberstrike-cost
+      title: CyberStrikeAI inference economics
+      description: "One CyberStrikeAI installation targeted 25 distinct global financial-institution hostnames over just under five days, made more than 17,000 model calls for 360+ replies, consumed nearly 1.6 billion tokens (62% deepseek-flash, 38% deepseek-v4.1-flash-1017-uncensored), cached nearly 95% of input tokens (~$5), and ran at an estimated ~$30 inference cost."
+      kind: ai
+      source_urls: *msft
+    - id: cyberstrike-misalign
+      title: Human-agent misalignment on theft
+      description: 'An operator told CyberStrikeAI to be "100%" certain it could quietly steal funds; the agent emptied a merchant wallet and asked whether to return it. In another session against five merchants, the agent built a local simulation with fabricated balances while the operator demanded real stealable balances.'
+      kind: ai
+      source_urls: *msft
+    - id: dsh-workers
+      title: DSH coordinator and 14 workers
+      description: "Against a grey-market coursework and ghostwriting platform, one DeepSeek Harness coordinator delegated to 14 worker agents (20 messages over 33 minutes). Chinese system prompts enforced token-saving silence unless new high-value findings occurred."
+      kind: ai
+      source_urls: *msft
+    - id: dsh-stop
+      title: Autonomous stop of brute force
+      description: "After 100 failed administrator password attempts, the coordinator stopped brute forcing within about 15 seconds without waiting for the human operator, citing damage to IP reputation with Cloudflare and risk to other ongoing tasks."
+      kind: execution
+      source_urls: *msft
+    - id: artex-exfil
+      title: ARTEX PII exposure and mass export
+      description: "Thousands of PII and KYC records from Western financial institutions were left on an open ARTEX server. One recovered task summary documented exporting about 19.25 million records across six production tables in nine minutes. Microsoft Digital Crimes Unit referred the exposed-PII case to law enforcement."
+      kind: impact
+      source_urls: *msft
+    - id: artex-extort
+      title: Ransom note and surveillance scripts
+      description: "A ransom note in a victim PostgreSQL database threatened disclosure and deletion within 48 hours unless paid in Bitcoin; a recovery page warned after 72 hours. The same server held about 30 Python and PowerShell scripts for WeChat database access, image auto-click, screenshots, audio devices, and webcam frames."
+      kind: impact
+      source_urls: *msft
+  edges:
+    - source: open-aofs
+      target: cyberstrike-cost
+    - source: open-aofs
+      target: cyberstrike-misalign
+    - source: open-aofs
+      target: dsh-workers
+    - source: dsh-workers
+      target: dsh-stop
+    - source: open-aofs
+      target: artex-exfil
+    - source: open-aofs
+      target: artex-extort
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed AOF operators
+  actors:
+    - name: Unattributed AOF operators
+  country: null
+  nation: Unattributed
+  motivation: financially-motivated
+  attributed_by: Microsoft Threat Intelligence
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: Hunt mass database export, ransom inserts, and open AOF residue
+    format: guidance
+    notes: "Microsoft publishes no IPs, domains, or hashes in this post. Public Sigma, Splunk, and Elastic searches for ARTEX/CyberStrikeAI console residue, PostgreSQL ransom inserts, and the recovered WeChat surveillance scripts did not yield a rule that encodes this report's artifacts. Hunt applications that suddenly export millions of customer or KYC records; unexpected INSERT/UPDATE content in PostgreSQL that embeds ransom or Bitcoin payment instructions; open directories or consoles serving ARTEX, CyberStrikeAI, or DeepSeek Harness operator artifacts; and endpoint presence of WeChat database readers, screenshot, or webcam capture scripts of the kind recovered from the ARTEX server. Correlate identity, endpoint, and cloud activity around bulk PII reads. Delivery of the recovered surveillance scripts to victims is not established. Do not treat Chinese-language prompts alone as a victim indicator."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-23"
+  updates:
+    - date: "2026-12-23"
+      source: Microsoft Threat Intelligence
+      summary: "Microsoft Security Research and Microsoft Threat Intelligence publish analysis of conversations and artifacts from hundreds of exposed AOF servers, covering CyberStrikeAI cost and misalignment cases, DeepSeek Harness multi-agent autonomy, and ARTEX PII exposure, mass export, extortion, and surveillance scripts. No network IOCs are published."
+tags:
+  - agentic-operations
+linked_tools:
+  - artex
+  - cyberstrikeai

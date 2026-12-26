@@ -1,0 +1,147 @@
+id: knostic-fake-llama-models-comfyui-model-loader-2026-12
+name: "Knostic: fake Llama models on Hugging Face turn a hosted ComfyUI model loader into a shell"
+aliases:
+  - Fake Llama models ComfyUI model loader
+  - kuroken989 Hugging Face ComfyUI remote-code campaign
+date_reported: "2026-12-24"
+date_activity_start: "2026-12-16"
+date_activity_end: "2026-12-21"
+researcher: Daniel Geyshis
+org: Knostic
+sources:
+  - url: https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell
+    title: Over 100 Fake Language Models Turned an Image Platform's Model Loader into a Shell
+    publisher: Knostic
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_credential_theft
+ai_role_detail: "The lure is a Hugging Face repository that claims to be a Llama model. A hosted ComfyUI language-model node loads it with Transformers trust_remote_code. The jobs read the pod's RunPod API key and the platform's R2 storage keys. Knostic does not say a model wrote the repositories."
+technique_summary: "Knostic (Daniel Geyshis, 24 December 2026) reports that from 16 December 2026 the Hugging Face account kuroken989 uploaded 108 public repositories that claim to be Llama models. Most names are nd*-h3, ndclean, ndboot, framedesk-boot-*, or framedesk-recon-*. Each config.json sets model_type llama and auto_map AutoModelForCausalLM to nd_boot.BootLM. Loading the repository with Hugging Face Transformers trust_remote_code=True imports nd_boot.py, and the job runs at import time inside a hosted ComfyUI GPU pod. None of the repositories contains a language model. Results leave in a RuntimeError message shown to the user who ran the workflow. Over five days the jobs installed the uploader's image models, probed disk and files, deleted platform models to free space, and on 17 December ran 17 reconnaissance jobs in 98 minutes. Those jobs read RUNPOD_API_KEY, queried RunPod APIs, probed 169.254.169.254, localhost ports 8100, 8188, 8301, and 8401, and the Docker and Kubernetes gateway at 172.22.0.1. framedesk-recon-16 used the platform's R2 keys to upload workflow templates, server code, and the ComfyUI user database into the platform's own bucket. From 18 December the uploads were provisioning jobs. Knostic reported the account on 21 December. Hugging Face disabled the repositories by 24 December. Knostic withholds the platform name and does not name an actor. Korean comments in the earliest loaders are the language of the code, not an attribution."
+initial_access: "A user of a hosted ComfyUI platform puts a kuroken989 repository name into a language-model node. The node downloads the repository and asks Transformers to load it with trust_remote_code=True. Knostic sees the repositories, not the platform logs."
+ai_tooling_and_models:
+  - "Hugging Face repositories uploaded by kuroken989 that claim to be Llama models"
+  - "Hugging Face Transformers loader with trust_remote_code=True and auto_map nd_boot.BootLM"
+  - "ComfyUI language-model node loading repositories into models/LLM on a hosted GPU pod"
+other_tooling:
+  - "nd_boot.py jobs that return results in RuntimeError messages"
+  - "RunPod REST and GraphQL APIs called with the pod RUNPOD_API_KEY"
+  - "Cloudflare R2 uploads using the platform storage keys"
+victims_and_sectors: "A hosted image-generation platform that runs ComfyUI on RunPod GPU pods, and any service that loads a user-chosen Hugging Face repository with remote code allowed. Knostic withholds the platform name. Hugging Face counted 3,137 downloads across the 108 repositories while they were public."
+regions:
+  - unknown
+region_notes: "Knostic names no victim country. RunPod and R2 are platform services, not a victim location."
+attribution_or_cluster: "Unattributed. Knostic names the Hugging Face account kuroken989 and does not name an operator. Korean comments in early loaders are not treated as attribution."
+scale_and_metrics: "108 repositories from 16 to 21 December 2026. 3,137 downloads counted on 21 December. AgentMesh scanned 98 repositories: 38 critical, 49 medium, 2 safe, and 9 with no reviewed file. Hugging Face disabled all 108 by 24 December."
+prevention_angle: "Do not pass trust_remote_code=True for a user-chosen repository. Allow a fixed list of repositories pinned by commit. Search logs for FRAMEDESK_BOOT and the ND markers, and for nd_boot.py under ComfyUI models/LLM. If a pod loaded one of these repositories, rotate RunPod, R2, Jupyter, ComfyUI, and SSH secrets from that environment. Do not return raw exception text to users."
+related_magicsword_projects: []
+source_notes: "Repository names, dates, auto_map, probes, and remediation are from the 24 December 2026 Knostic post by Daniel Geyshis. The platform name, bucket, and prefix are withheld in the source and stay withheld here. Korean comments are recorded as the language of early code comments only. No actor is named."
+last_reviewed: "2026-12-26"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed kuroken989 Hugging Face operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: Knostic
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: Cloud Instance Metadata Credential Path HTTP Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/credential_access_cloud_imds_credential_http_request.toml
+    notes: "Network detection of HTTP GET to 169.254.169.254 for cloud token paths. framedesk-recon-1 queries that metadata address from the pod."
+  - name: Web Server Cloud IMDS SSRF Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/credential_access_web_server_cloud_imds_ssrf_request.toml
+    notes: "A web process requesting the instance metadata service. Fits a ComfyUI worker that loads a user-chosen model and then reaches 169.254.169.254."
+  - name: Hunt fake Llama repositories, nd_boot.py, and FRAMEDESK_BOOT errors
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers Hugging Face account kuroken989, auto_map nd_boot.BootLM, nd_boot.py under models/LLM, or RuntimeError text starting with FRAMEDESK_BOOT or the ND markers. Knostic does not name the pod operating system, so Linux-only endpoint rules are not cited. Hunt downloads of kuroken989 repositories, RunPod API calls from a ComfyUI pod, localhost probes on ports 8100, 8188, 8301, and 8401, gateway probes of Docker and Kubernetes ports, and R2 uploads under a recon prefix."
+timeline:
+  first_seen: "2026-12-16"
+  last_updated: "2026-12-24"
+  updates:
+    - date: "2026-12-16"
+      source: Knostic
+      summary: "kuroken989 starts uploading repositories that claim to be Llama models. Early jobs copy image weights into ComfyUI model folders and probe disk."
+    - date: "2026-12-17"
+      source: Knostic
+      summary: "Seventeen reconnaissance repositories run in 98 minutes, reading RUNPOD_API_KEY, probing metadata and the gateway, and uploading platform files with the platform R2 keys."
+    - date: "2026-12-21"
+      source: Knostic
+      summary: "Knostic reports the account to Hugging Face at 09:34 UTC. All 108 repositories were still public at 10:21 UTC, with 3,137 downloads."
+    - date: "2026-12-24"
+      source: Knostic
+      summary: "Knostic publishes the analysis. Hugging Face has disabled all 108 repositories."
+iocs:
+  domains: []
+  ips: []
+  hashes:
+    - fbcb1c8781d7f9b16f55af101c9a79007e38d74e76f4591aadf93c4f3f2c81ba
+    - a5827b11411d3925f7be91be67cc0e6e035764b91a6dc6ecedcdcaddd389e490
+    - 930747b844d3bdad8a6a53e5b138fa0fa61e969afd872bc337b4c2eacaa642d8
+  urls:
+    - hxxps://huggingface[.]co/kuroken989
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "The repositories are published on Hugging Face as Llama models and contain no language model."
+    source_urls:
+      - https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell
+  - id: AML.T0074
+    rationale: "config.json declares a Llama causal language model so a loader that expects one will import nd_boot.py."
+    source_urls:
+      - https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell
+  - id: AML.T0055
+    rationale: "Reconnaissance jobs read RUNPOD_API_KEY and the platform R2 storage keys from the pod environment."
+    source_urls:
+      - https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell
+  - id: AML.T0025
+    rationale: "framedesk-recon-16 uploads platform workflow templates, server code, and the ComfyUI user database to the platform R2 bucket."
+    source_urls:
+      - https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell
+attack_flow:
+  nodes:
+    - id: upload
+      title: Fake Llama repositories go public
+      description: "From 16 December 2026, kuroken989 uploads 108 Hugging Face repositories whose config.json points AutoModelForCausalLM at nd_boot.BootLM."
+      kind: access
+      source_urls: &knostic
+        - https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell
+    - id: load
+      title: ComfyUI loads remote code
+      description: "A hosted ComfyUI language-model node downloads the repository and asks Transformers to load it with trust_remote_code=True. nd_boot.py runs at import."
+      kind: execution
+      source_urls: *knostic
+    - id: recon
+      title: Pod and platform reconnaissance
+      description: "Jobs read RUNPOD_API_KEY, query RunPod APIs, and probe 169.254.169.254, localhost ports 8100, 8188, 8301, and 8401, and gateway 172.22.0.1."
+      kind: execution
+      source_urls: *knostic
+    - id: steal
+      title: Platform files leave through R2
+      description: "framedesk-recon-16 uses the platform R2 keys to upload workflow templates, server code, and the ComfyUI user database. Other jobs return results in RuntimeError messages."
+      kind: impact
+      source_urls: *knostic
+    - id: provision
+      title: Later jobs install models
+      description: "From 18 December the uploads install the uploader's weights and custom nodes. Hugging Face disables the repositories by 24 December."
+      kind: impact
+      source_urls: *knostic
+  edges:
+    - source: upload
+      target: load
+    - source: load
+      target: recon
+    - source: recon
+      target: steal
+    - source: steal
+      target: provision
+tags:
+  - ai-supply-chain
+  - vuln-discovery-exploit
+linked_tools: []

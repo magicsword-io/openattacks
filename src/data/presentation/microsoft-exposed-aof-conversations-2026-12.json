@@ -1,0 +1,6 @@
+{
+  "title": "Microsoft analyzes exposed AOF conversations",
+  "summary": "Microsoft recovered conversations from open CyberStrikeAI, ARTEX, and DeepSeek Harness servers, including costly agent runs and exposed stolen data.",
+  "environments": ["cloud", "agents"],
+  "evidence": "analysis"
+}

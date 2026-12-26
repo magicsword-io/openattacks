@@ -1,0 +1,22 @@
+{
+  "publish": {
+    "profile": "package",
+    "note": "reyaelora7976 and introvoyz041 published probe repositories on 20 December 2026. reyaelora7976 also hosted Space brandkit-site.",
+    "reviewed": "2026-12-26"
+  },
+  "pickle": {
+    "profile": "credentials",
+    "note": "Pickle payloads disguised as PyTorch or SafeTensors collect environment variables and process information.",
+    "reviewed": "2026-12-26"
+  },
+  "ssrf": {
+    "profile": "metadata",
+    "note": "Probes target cloud metadata and localhost ports. fal.ai is a suspected target; compromise is unconfirmed.",
+    "reviewed": "2026-12-26"
+  },
+  "swap": {
+    "profile": "repository",
+    "note": "fal-lora-46089 swaps SafeTensors fixtures and pickle content, including Git LFS pointer changes.",
+    "reviewed": "2026-12-26"
+  }
+}

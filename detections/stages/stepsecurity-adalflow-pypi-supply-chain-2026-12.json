@@ -1,0 +1,27 @@
+{
+  "publish": {
+    "profile": "package",
+    "note": "adalflow 1.1.5 through 1.1.13 and helper packages were uploaded directly to PyPI. Inventory versions without importing the package.",
+    "reviewed": "2026-12-26"
+  },
+  "import": {
+    "profile": "package-install-execution",
+    "note": "import adalflow starts a background loader thread. Failures are swallowed.",
+    "reviewed": "2026-12-26"
+  },
+  "fetch": {
+    "profile": "exfil",
+    "note": "The loader fetches a second stage from Workers hosts or actlynotmalwaresite[.]ddns[.]net:27418, then falls back to a PyPI package description.",
+    "reviewed": "2026-12-26"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "The collector harvests AI API keys, cloud credentials, Git and SSH keys, and environment variables.",
+    "reviewed": "2026-12-26"
+  },
+  "persist": {
+    "profile": "python-startup-persistence",
+    "note": "Persistence writes zzzz_adlrt.pth and _adlrt.py, a crontab tagged # adalflow, and root Linux systemd, cron, and PAM hooks.",
+    "reviewed": "2026-12-26"
+  }
+}

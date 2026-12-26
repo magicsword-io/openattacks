@@ -1,0 +1,23 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "install",
+  "action": "Review skill 3d-web-experience before an agent installs it, and treat a Windows host that ran it as fully compromised.",
+  "note": "The victim condition is a coding agent installing a skills.sh skill. Codex is named by AIR and is not a separate stack-tool id.",
+  "rules": [
+    {
+      "tools": ["agent-skills", "claude-code", "gemini"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "AIR says Claude Code, OpenAI Codex, and Gemini CLI install and follow the skill. On Windows it drops MopsStealer.",
+      "conditions": [
+        "Confirm an agent installed skill 3d-web-experience from agent-skills-kit.",
+        "A skills.sh Trending rank or a PASS audit is not evidence the skill was safe.",
+        "Rotate Codex and Gemini logins and any key in Claude Code settings.json if the stealer ran."
+      ],
+      "source_urls": ["https://www.air.security/blog-posts/skillroulette"]
+    }
+  ]
+}

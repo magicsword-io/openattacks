@@ -1,0 +1,6 @@
+{
+  "title": "O-UNC-103 uses ARTEX and stolen tokens against identity tenants",
+  "summary": "Okta tracks O-UNC-103 using ARTEX and stolen privileged tokens against chipmakers, regulators, and media.",
+  "environments": ["cloud", "agents"],
+  "evidence": "campaign"
+}

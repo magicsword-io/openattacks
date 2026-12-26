@@ -1,0 +1,27 @@
+{
+  "upload": {
+    "profile": "package",
+    "note": "kuroken989 uploaded 108 Hugging Face repositories that claim to be Llama models and contain no language model.",
+    "reviewed": "2026-12-26"
+  },
+  "load": {
+    "profile": "payload",
+    "note": "ComfyUI loads the repository with Transformers trust_remote_code=True. nd_boot.py runs at import inside the pod.",
+    "reviewed": "2026-12-26"
+  },
+  "recon": {
+    "profile": "metadata",
+    "note": "Recon jobs read RUNPOD_API_KEY and probe 169.254.169.254, localhost ports, and gateway 172.22.0.1.",
+    "reviewed": "2026-12-26"
+  },
+  "steal": {
+    "profile": "exfil",
+    "note": "Results leave in RuntimeError messages. framedesk-recon-16 uploads platform files with the platform R2 keys.",
+    "reviewed": "2026-12-26"
+  },
+  "provision": {
+    "profile": "payload",
+    "note": "From 18 December the jobs install the uploader's weights and custom nodes on the pod.",
+    "reviewed": "2026-12-26"
+  }
+}
