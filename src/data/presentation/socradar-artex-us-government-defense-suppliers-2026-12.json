@@ -1,0 +1,6 @@
+{
+  "title": "ARTEX agents probe U.S. government networks and defense suppliers",
+  "summary": "SOCRadar found ARTEX agents probing U.S. government networks and breaching defense suppliers.",
+  "environments": ["windows", "web", "cloud", "agents"],
+  "evidence": "campaign"
+}

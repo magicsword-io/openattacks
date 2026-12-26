@@ -1,0 +1,158 @@
+id: stepsecurity-adalflow-pypi-supply-chain-2026-12
+name: "StepSecurity: AdalFlow PyPI versions 1.1.5 to 1.1.13 ship an import-time credential stealer"
+aliases:
+  - AdalFlow PyPI supply-chain compromise
+  - adalflow 1.1.5 credential stealer
+date_reported: "2026-12-24"
+date_activity_start: "2026-12-24"
+date_activity_end: "2026-12-25"
+researcher: Ashish Kurmi
+org: StepSecurity
+sources:
+  - url: https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack
+    title: "AdalFlow Compromised on PyPI: Versions 1.1.5 to 1.1.13 Ship a Credential Stealer That Runs on Import"
+    publisher: StepSecurity
+borderline: false
+borderline_note: null
+ai_role: ai_credential_theft
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "AdalFlow is a Python framework for building LLM applications. The second-stage collector harvests environment variables whose names include openai, anthropic, hugging, and gemini, plus cloud, Git, and SSH secrets. StepSecurity does not say a model wrote the payload."
+technique_summary: "StepSecurity (Ashish Kurmi, 24 December 2026) reports that AdalFlow, a Python framework for LLM applications, was compromised on PyPI. Version 1.1.5 appeared at 21:48 UTC on 24 December, two seconds after attacker package adalflow-runtime 0.499485.0. Eight further backdoored versions, 1.1.6 through 1.1.13, followed within two hours. None of those versions exist in the AdalFlow GitHub repository; the last matching tag is v1.1.4. Importing adalflow starts a background thread that fetches a second-stage Python credential stealer from holy-band-7e3d[.]absolutelynotmalwaresite[.]workers[.]dev or actlynotmalwaresite[.]ddns[.]net:27418, with a fallback that reads the payload from the PyPI description of adalflow-runtime. Version 1.1.13 switches the download host to muddy-hat-d7ca[.]absolutelynotmalwaresite[.]workers[.]dev and the fallback package to adalflow-common. The collector classifies the host as Kubernetes, CI, Windows, macOS, or Linux, then takes AI API keys, cloud credentials, Git and SSH keys, environment variables, browser data, and wallets, and posts them to the first Workers host or the DDNS fallback. On Windows it can download an executable to %TEMP%\\adl_windows-<arch>.exe. Persistence uses _adlrt.py and zzzz_adlrt.pth in site-packages, a user crontab tagged # adalflow, and, on root Linux, /usr/lib/adl/agent, systemd unit dbus-session-helper, /etc/cron.d/dbus-session-helper, and a pam_exec line for adl/hook.sh under /etc/pam.d/. How publishing access was obtained is not known. PyPI removed adalflow, adalflow-runtime, and adalflow-common at about 00:00 UTC on 25 December. Version 1.1.4 is the last clean release. No actor is named."
+initial_access: "Unauthorized publication of adalflow 1.1.5 through 1.1.13 directly to PyPI, with helper packages adalflow-runtime and adalflow-common. StepSecurity says how the attacker obtained publishing access is not known."
+ai_tooling_and_models:
+  - "AdalFlow, a Python framework for building LLM applications"
+  - "Environment-variable names targeted by the collector, including openai, anthropic, hugging, and gemini"
+other_tooling:
+  - "PyPI packages adalflow-runtime and adalflow-common used as payload stores"
+  - "Import-time loader in adalflow/utils/_bootstrap.py or adalflow/utils/_compat.py"
+  - "Python .pth startup hook zzzz_adlrt.pth and _adlrt.py"
+victims_and_sectors: "Developers, notebooks, CI jobs, and container images that installed and imported adalflow 1.1.5 through 1.1.13. StepSecurity does not give an install count."
+regions:
+  - unknown
+region_notes: "StepSecurity names no victim country. The collector hosts are attacker infrastructure, not a victim location."
+attribution_or_cluster: "Unattributed. StepSecurity does not name an actor."
+scale_and_metrics: "Nine malicious adalflow versions published in under two hours on 24 December 2026, plus seven adalflow-runtime releases and one adalflow-common release. PyPI removed the packages about 00:00 UTC on 25 December. No confirmed victim count."
+prevention_angle: "If adalflow 1.1.5 through 1.1.13 was imported, isolate the host before running Python or pip. Remove zzzz_adlrt.pth, _adlrt.py, the # adalflow crontab lines, and any root Linux systemd, cron, and PAM hooks, then rebuild. Pin adalflow==1.1.4. Block the three attacker hosts and rotate AI, cloud, Git, SSH, and registry credentials from a clean machine. Search lockfiles, images, and internal mirrors; removed PyPI releases can remain in caches."
+related_magicsword_projects: []
+source_notes: "Timeline, package versions, collector hosts, persistence paths, hashes, and remediation are from the 24 December 2026 StepSecurity post by Ashish Kurmi, updated 25 December. The initial access vector and install count are unknown. Domains and URLs in public fields are defanged. Related PyPI entries include jfrog-pymilvus-pypi-supply-chain-2026-12 and microsoft-agent-framework-pypi-pth-stealer-2026-11."
+last_reviewed: "2026-12-26"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed AdalFlow supply-chain operator
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: StepSecurity
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+detections:
+  - name: Python Path File (pth) Creation
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/linux/persistence_pth_file_creation.toml
+    notes: "Linux endpoint file events. Creation of a .pth file under site-packages or dist-packages. StepSecurity says the payload writes zzzz_adlrt.pth. The rule does not match that file name specifically, and it does not cover Windows or macOS."
+  - name: Python PTH File Creation During Package Installation
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/python_pth_file_creation_during_package_installation.yml
+    notes: "Sysmon process and file events. python.exe plus a created .pth file during an install. A Linux python binary does not match process_name python.exe."
+  - name: Suspicious Cron File Created
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/file_event/file_event_lnx_susp_cron_file_created.yml
+    notes: "Linux file events under cron paths. The payload adds a user crontab tagged # adalflow and, as root, /etc/cron.d/dbus-session-helper."
+  - name: Linux Service File Created In Systemd Directory
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_service_file_created_in_systemd_directory.yml
+    notes: "Linux file telemetry for a .service file under systemd directories. Root persistence installs dbus-session-helper.service."
+  - name: Cloud Instance Metadata Credential Path HTTP Request
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/credential_access_cloud_imds_credential_http_request.toml
+    notes: "Network detection of HTTP GET to 169.254.169.254 for cloud token paths. StepSecurity says the collector queries GCP and Azure metadata token endpoints, and reads only the AWS instance ID and IAM role name."
+  - name: Hunt AdalFlow versions, cache files, and PAM hook
+    format: guidance
+    notes: "No public Sigma, Splunk, or Elastic rule checked for this entry covers adalflow 1.1.5 through 1.1.13, headers x-adl or x-cache-key, ~/.cache/.adl/, process name systemd-timesyn for /usr/lib/adl/agent, or a pam_exec line containing adl/hook.sh. Inventory those artifacts without importing the package. Also hunt POST /b to holy-band-7e3d[.]absolutelynotmalwaresite[.]workers[.]dev and actlynotmalwaresite[.]ddns[.]net:27418."
+timeline:
+  first_seen: "2026-12-24"
+  last_updated: "2026-12-25"
+  updates:
+    - date: "2026-12-24"
+      source: StepSecurity
+      summary: "adalflow-runtime 0.499485.0 is published at 21:48 UTC, followed two seconds later by adalflow 1.1.5. StepSecurity opens GitHub issue #532 at 21:58 UTC."
+    - date: "2026-12-24"
+      source: StepSecurity
+      summary: "Versions 1.1.6 through 1.1.13 are published through 23:36 UTC. Version 1.1.13 switches to muddy-hat-d7ca[.]absolutelynotmalwaresite[.]workers[.]dev and adalflow-common."
+    - date: "2026-12-25"
+      source: StepSecurity
+      summary: "PyPI removes adalflow, adalflow-runtime, and adalflow-common at about 00:00 UTC. StepSecurity updates the post with Harden-Runner results. Version 1.1.4 remains the last clean release."
+iocs:
+  domains:
+    - holy-band-7e3d[.]absolutelynotmalwaresite[.]workers[.]dev
+    - muddy-hat-d7ca[.]absolutelynotmalwaresite[.]workers[.]dev
+    - actlynotmalwaresite[.]ddns[.]net
+  ips: []
+  hashes:
+    - d6f8f40b74b74a3a1f79d7e69b073b9a7b93ba6992654eb495be37b8ca623459
+    - a6e808705b8fda8c9761e93d6f39deba1a48efe9322a1f880a61d932f047cbc0
+    - 037fb3535493f7af67ae90c93f925c37b1cf0675c5d8a83275c06041ddf3b373
+    - d4d8c96722fb21ad52493f00de72d34d1c7ddb7fb038b2db46b348f5fd706f66
+    - b3a4637f448b0077ae046151b4ca04f357172934af130d6d0270e41e4227d9e8
+    - 3dd57b68be0b9ebbe40fa33d6e5ef58e6f9f4b1b6bef1c393b67b1681ae8b86f
+    - 9e98af6c07e84a29336b8ae688988b9cce2ee18aa78b7a06b28bb5b3c4b47bb1
+    - 3d76096b599e24f5dd962f569c90ebdebeabe6707a333f546990ce0767850343
+    - febb81a26efae24a6b66b7c389f6479a6a93e7fa995ac26ff296b220964e4ab5
+    - e422be9818c80b8f69e8688dbde64dad5196017e33a9e42991dad6baedccbb17
+  urls:
+    - hxxps://holy-band-7e3d[.]absolutelynotmalwaresite[.]workers[.]dev/adalflow/
+    - hxxps://muddy-hat-d7ca[.]absolutelynotmalwaresite[.]workers[.]dev/pkg/
+    - hxxp://actlynotmalwaresite[.]ddns[.]net:27418/
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "Backdoored adalflow releases were published to PyPI with no matching source in the official repository."
+    source_urls:
+      - https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack
+  - id: AML.T0055
+    rationale: "The second-stage collector harvests AI API keys, cloud credentials, Git and SSH keys, and environment variables."
+    source_urls:
+      - https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack
+attack_flow:
+  nodes:
+    - id: publish
+      title: Backdoored versions hit PyPI
+      description: "On 24 December 2026 the attacker published adalflow 1.1.5 through 1.1.13, plus helper packages adalflow-runtime and adalflow-common, directly to PyPI."
+      kind: access
+      source_urls: &step
+        - https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack
+    - id: import
+      title: Import starts the loader thread
+      description: "import adalflow starts a background thread that runs the loader. Failures are swallowed, so the package still appears to work."
+      kind: execution
+      source_urls: *step
+    - id: fetch
+      title: Second stage is downloaded
+      description: "The loader fetches a Python credential stealer from Cloudflare Workers hosts or actlynotmalwaresite[.]ddns[.]net:27418, then falls back to a payload stored in a PyPI package description."
+      kind: execution
+      source_urls: *step
+    - id: steal
+      title: Collector takes AI and cloud secrets
+      description: "The second stage collects AI API keys, cloud credentials, Git and SSH keys, environment variables, browser data, and wallets, and posts them to the attacker servers."
+      kind: impact
+      source_urls: *step
+    - id: persist
+      title: Persistence survives uninstall
+      description: "The payload writes _adlrt.py and zzzz_adlrt.pth, adds a crontab tagged # adalflow, and on root Linux installs dbus-session-helper, /usr/lib/adl/agent, and a PAM hook."
+      kind: impact
+      source_urls: *step
+  edges:
+    - source: publish
+      target: import
+    - source: import
+      target: fetch
+    - source: fetch
+      target: steal
+    - source: steal
+      target: persist
+tags:
+  - ai-supply-chain
+linked_tools: []

@@ -1,0 +1,22 @@
+{
+  "recon": {
+    "profile": "identity",
+    "note": "Agents mapped identity providers and registered probe accounts, including disposable mail[.]tm addresses.",
+    "reviewed": "2026-12-26"
+  },
+  "tokens": {
+    "profile": "credentials",
+    "note": "Initial access used pre-stolen API tokens, service-account credentials, and session tokens. Okta does not know how they were obtained.",
+    "reviewed": "2026-12-26"
+  },
+  "foothold": {
+    "profile": "identity",
+    "note": "Agents created users, reset passwords and MFA factors, and read OAuth client secrets.",
+    "reviewed": "2026-12-26"
+  },
+  "apps": {
+    "profile": "cloud",
+    "note": "Stolen tokens assigned accounts to productivity, cloud, developer, database, and VPN applications.",
+    "reviewed": "2026-12-26"
+  }
+}

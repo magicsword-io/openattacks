@@ -1,0 +1,7 @@
+{
+  "status": "not_assessed",
+  "reviewed": "2026-12-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "note": "The victim surface is a hosted ComfyUI loader that fetches a user-chosen Hugging Face repository with remote code allowed. ComfyUI is not a stack-selector product.",
+  "rules": []
+}

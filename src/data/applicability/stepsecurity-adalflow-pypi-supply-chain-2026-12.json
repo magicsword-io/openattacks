@@ -1,0 +1,25 @@
+{
+  "status": "mapped",
+  "reviewed": "2026-12-26",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "steal",
+  "action": "Check the installed adalflow version without importing it, and pin 1.1.4 if 1.1.5 through 1.1.13 is present.",
+  "note": "The victim condition is a Python environment that installed and imported a backdoored AdalFlow release.",
+  "rules": [
+    {
+      "tools": ["npm-pypi", "ai-api-keys"],
+      "systems": ["windows", "macos", "linux"],
+      "mcp": false,
+      "relationship": "credential",
+      "reason": "Importing adalflow 1.1.5 through 1.1.13 starts a collector for AI API keys, cloud credentials, and developer secrets.",
+      "conditions": [
+        "Confirm adalflow 1.1.5 through 1.1.13, adalflow-runtime, or adalflow-common was present.",
+        "Uninstalling the package does not remove zzzz_adlrt.pth persistence.",
+        "Rotate AI and cloud credentials only if the environment imported an affected version."
+      ],
+      "source_urls": [
+        "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+      ]
+    }
+  ]
+}

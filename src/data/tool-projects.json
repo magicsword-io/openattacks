@@ -1,6 +1,16 @@
 {
   "projects": [
     {
+      "name": "AdalFlow",
+      "url": "https://github.com/SylphAI-Inc/AdalFlow",
+      "aliases": ["AdalFlow"],
+      "reviewed": "2026-12-26",
+      "source_urls": [
+        "https://github.com/SylphAI-Inc/AdalFlow",
+        "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack"
+      ]
+    },
+    {
       "name": "AdaptixC2",
       "url": "https://github.com/Adaptix-Framework/AdaptixC2",
       "aliases": ["AdaptixC2"]
@@ -128,12 +138,15 @@
     },
     {
       "name": "ComfyUI",
-      "url": "https://github.com/comfyanonymous/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
       "aliases": ["ComfyUI"],
       "source_urls": [
         "https://github.com/comfyanonymous/ComfyUI",
-        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html"
-      ]
+        "https://blogs.jpcert.or.jp/en/2026/12/ai_resource_hijacking.html",
+        "https://github.com/Comfy-Org/ComfyUI",
+        "https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell"
+      ],
+      "reviewed": "2026-12-26"
     },
     {
       "name": "Cursor",
@@ -307,6 +320,16 @@
       "aliases": ["Hugging Face", "Hugging Face API"]
     },
     {
+      "name": "Hugging Face Transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "aliases": ["Hugging Face Transformers"],
+      "reviewed": "2026-12-26",
+      "source_urls": [
+        "https://github.com/huggingface/transformers",
+        "https://www.knostic.ai/blog/fake-llama-models-comfyui-model-loader-shell"
+      ]
+    },
+    {
       "name": "Impacket",
       "url": "https://github.com/fortra/impacket",
       "aliases": ["Impacket"]
@@ -451,6 +474,16 @@
       ]
     },
     {
+      "name": "PentestCode",
+      "url": "https://github.com/s0ld13rr/pentestcode",
+      "aliases": ["PentestCode"],
+      "reviewed": "2026-12-26",
+      "source_urls": [
+        "https://github.com/s0ld13rr/pentestcode",
+        "https://censys.com/blog/agentic-offensive-framework-rom-game-mod-malware/"
+      ]
+    },
+    {
       "name": "PHP",
       "url": "https://github.com/php/php-src",
       "aliases": ["PHP"]
@@ -535,6 +568,17 @@
       "name": "revsocks",
       "url": "https://github.com/kost/revsocks",
       "aliases": ["revsocks"]
+    },
+    {
+      "name": "safetensors",
+      "url": "https://github.com/safetensors/safetensors",
+      "aliases": ["safetensors"],
+      "reviewed": "2026-12-26",
+      "source_urls": [
+        "https://github.com/huggingface/safetensors",
+        "https://github.com/safetensors/safetensors",
+        "https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/"
+      ]
     },
     {
       "name": "sequa-mcp",

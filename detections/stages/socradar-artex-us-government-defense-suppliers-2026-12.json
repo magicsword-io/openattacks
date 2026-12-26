@@ -1,0 +1,27 @@
+{
+  "expose": {
+    "profile": "unassessed",
+    "note": "Five attacker servers held ARTEX transcripts. That is operator infrastructure, not a victim host event.",
+    "reviewed": "2026-12-26"
+  },
+  "task": {
+    "profile": "agent-tools",
+    "note": "Modified ARTEX builds received targets from InfoGat and were told the work was an authorized pentest.",
+    "reviewed": "2026-12-26"
+  },
+  "gov": {
+    "profile": "identity",
+    "note": "Agents probed U.S. government organizations and self-registered on a DoD DevSecOps platform under a false Air Force colonel identity.",
+    "reviewed": "2026-12-26"
+  },
+  "supplier": {
+    "profile": "web",
+    "note": "Agents achieved code execution at defense suppliers and used an upload flaw at a firearms manufacturer to dump its database.",
+    "reviewed": "2026-12-26"
+  },
+  "nemesiis": {
+    "profile": "windows-shell",
+    "note": "The federal foreign-affairs intrusion used NemesIIS web shells, database sysadmin rights, and exfiltration of 1,221 files.",
+    "reviewed": "2026-12-26"
+  }
+}

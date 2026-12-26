@@ -1,0 +1,6 @@
+{
+  "title": "Backdoored AdalFlow 1.1.5-1.1.13 runs a credential stealer on import",
+  "summary": "Backdoored AdalFlow 1.1.5-1.1.13 on PyPI ran an import-time credential stealer aimed at AI and cloud keys.",
+  "environments": ["development", "linux", "windows", "macos", "cloud"],
+  "evidence": "campaign"
+}

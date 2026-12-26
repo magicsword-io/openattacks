@@ -1,0 +1,142 @@
+id: okta-o-unc-103-artex-identity-tokens-2026-12
+name: "Okta: O-UNC-103 uses ARTEX agents and pre-stolen privileged tokens against chipmakers, AI investors, regulators, and media"
+aliases:
+  - O-UNC-103 ARTEX identity campaign
+  - State-aligned ARTEX operator targeting chipmakers and newsmakers
+date_reported: "2026-12-17"
+date_activity_start: null
+date_activity_end: null
+researcher: "Alex Tilley, Brett Winterford, Katie Nickels"
+org: Okta
+sources:
+  - url: https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+    title: State-aligned ARTEX operator targets chipmakers and newsmakers
+    publisher: Okta Threat Intelligence
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_secondary: null
+ai_role_detail: "Okta Threat Intelligence says cluster O-UNC-103 uses agentic offensive frameworks, including ARTEX, together with pre-stolen privileged API tokens, service-account credentials, and session tokens. Okta does not say a model chose the targets."
+technique_summary: "Okta Threat Intelligence (Alex Tilley, Brett Winterford, Katie Nickels, 17 December 2026) tracks active cluster O-UNC-103. The cluster uses ARTEX agents, running from CTG Server Limited AS152194 and Hostinger Operations UAB AS47583 addresses, with pre-stolen privileged API tokens, service-account credentials, and session tokens. Agents map identity providers, abuse self-service registration, test OAuth misconfigurations, and take over Okta and Auth0 tenants. Targets include U.S. semiconductor designers and foundries, datacenter software and rare-earth suppliers, AI and quantum investment vehicles, U.S. federal regulators, think tanks, telecoms, and U.S. and U.K. media. Okta assesses the cluster as likely aligned with PRC interests, based on that targeting. The most common feature of compromise was possession of highly privileged credentials. Okta has no visibility into how those secrets were obtained. After access, agents created users, reset passwords and MFA factors, and read OAuth client secrets. In one intrusion, reconnaissance and fraudulent accounts ran for 36 hours before first access. Okta notes TTP overlap with CrowdStrike reporting on VAPOR PANDA and says it cannot specifically attribute O-UNC-103 to any entity. Indicators are available only to Okta customer security contacts, so this entry lists none. The activity remained active as of December 2026."
+initial_access: "Agents abused previously obtained secrets or tokens: Active Directory service-account passwords, long-lived management API tokens, interactive session tokens, and machine-to-machine client secrets. Okta did not observe large-scale phishing, stuffing, or password spray against the Okta or Auth0 endpoints of these targets."
+ai_tooling_and_models:
+  - "ARTEX agents used by cluster O-UNC-103"
+  - "Okta and Auth0 tenants targeted after identity reconnaissance"
+frameworks:
+  - artex
+other_tooling:
+  - "CTG Server Limited AS152194 addresses associated with browser automation and ARTEX services"
+  - "Hostinger Operations UAB AS47583 datacenter address"
+  - "Disposable mail[.]tm addresses and probe-style accounts containing zzz, i, or pentest"
+victims_and_sectors: "U.S. semiconductor designers, foundries, and hardware suppliers; datacenter software and rare-earth suppliers; AI and quantum investment vehicles; U.S. federal regulators; think tanks and political organizations; telecoms; professional services; research institutions; and media organizations in the United States and United Kingdom. Okta does not name the organizations."
+regions:
+  - United States
+  - United Kingdom
+region_notes: "Okta says the targeting is concentrated in U.S. semiconductor and media industries, with media organizations in the United States and United Kingdom. Hosting ASNs are attacker infrastructure, not victim geography."
+attribution_or_cluster: "Okta tracks the activity as cluster O-UNC-103 and assesses it as likely aligned with the interests of the People's Republic of China. Okta cannot specifically attribute the cluster to any entity. Overlap with VAPOR PANDA reporting is noted and is not treated as a confirmed identity."
+scale_and_metrics: "Multiple organizations in each named sector. Two IP addresses provided key infrastructure for most targets. One intrusion showed 36 hours of reconnaissance before first access. Okta publishes no victim count. Indicators are customer-only."
+prevention_angle: "Block self-service registration from disposable email domains, including mail[.]tm. Require phishing-resistant MFA, including for service accounts. Replace long-lived management API tokens with constrained OAuth service integrations. Alert on MFA factor resets, new API tokens, OAuth client-secret reads, and application access the user is not assigned. Constrain token use by client and IP."
+related_magicsword_projects: []
+source_notes: "Cluster name, targeting, identity TTPs, and the PRC-alignment assessment are from the 17 December 2026 Okta Threat Intelligence post by Alex Tilley, Brett Winterford, and Katie Nickels. Okta withholds network IOCs for customer security contacts. mail[.]tm is listed as a disposable registration domain and is defanged. country remains null because Okta assesses alignment, not a confirmed country of operation."
+last_reviewed: "2026-12-26"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: O-UNC-103
+  actors:
+    - name: O-UNC-103
+  country: null
+  nation: China
+  motivation: nation-state
+  attributed_by: Okta Threat Intelligence
+  confidence: medium
+  basis: cluster
+ai_involvement_confidence: confirmed
+detections:
+  - name: Attempted Bypass of Okta MFA
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/integrations/okta/credential_access_attempted_bypass_of_okta_mfa.toml
+    notes: "Okta system-log detection for MFA bypass attempts. Okta says unintended MFA bypass conditions appeared in some compromises. The most common feature was a stolen privileged credential."
+  - name: Multiple User Agent OS Authentication
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/integrations/okta/credential_access_multiple_user_agent_os_authentication.toml
+    notes: "Okta sessions whose user-agent operating system changes. Okta observed agent sessions started on one operating system and completed on another within seconds."
+  - name: Attempt to Reset MFA Factors for Okta User Account
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/integrations/okta/persistence_attempt_to_reset_mfa_factors_for_okta_user_account.toml
+    notes: "Okta audit of MFA factor resets. After access, agents reset passwords and MFA factors on other privileged accounts."
+  - name: Attempt to Create Okta API Token
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/integrations/okta/persistence_attempt_to_create_okta_api_token.toml
+    notes: "Okta audit of API token creation. Agents abused existing management API tokens. This rule covers new token creation, not use of a pre-stolen token."
+  - name: Okta New API Token Created
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/application/okta_new_api_token_created.yml
+    notes: "Splunk rule for Okta API token creation. It does not detect use of a token stolen before the intrusion."
+  - name: Okta Admin Role Assigned to User or Group
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/identity/okta/okta_admin_role_assigned_to_user_or_group.yml
+    notes: "Okta admin-role assignment. Useful if an agent grants admin after foothold. Okta's post emphasizes stolen privileged tokens more than new role grants."
+  - name: Hunt disposable registration, stolen tokens, and Auth0 probe accounts
+    format: guidance
+    notes: "No public rule checked for this entry covers O-UNC-103, ARTEX identity reconnaissance, or Auth0 probe accounts. Hunt self-service registration from mail[.]tm, probe addresses containing zzz, i, or pentest, management API calls from CTG Server Limited AS152194 or Hostinger AS47583, OAuth client-secret reads, and application access the user is not assigned. Okta publishes IOCs only to customer security contacts."
+timeline:
+  first_seen: null
+  last_updated: "2026-12-17"
+  updates:
+    - date: "2026-12-17"
+      source: Okta Threat Intelligence
+      summary: "Okta publishes the O-UNC-103 advisory, describing ARTEX use, pre-stolen privileged tokens, semiconductor and media targeting, and a likely PRC-alignment assessment. The cluster remains active."
+iocs:
+  domains:
+    - mail[.]tm
+  ips: []
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0103
+    rationale: "O-UNC-103 uses ARTEX agents to carry out identity reconnaissance and tenant takeover."
+    source_urls:
+      - https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+  - id: AML.T0053
+    rationale: "Agents mapped identity providers, registered probe accounts, tested OAuth grants, and assigned applications after access."
+    source_urls:
+      - https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+  - id: AML.T0055
+    rationale: "Compromises used pre-stolen privileged API tokens, service-account credentials, and session tokens."
+    source_urls:
+      - https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+attack_flow:
+  nodes:
+    - id: recon
+      title: Agents map identity providers
+      description: "Agents map service providers, identity providers, and connections. Where self-service registration exists, they create probe accounts, sometimes from mail[.]tm, and test OAuth misconfigurations."
+      kind: ai
+      source_urls: &okta
+        - https://www.okta.com/blog/threat-intelligence/state-aligned-artex-operator-targets-chipmakers-and-newsmakers/
+    - id: tokens
+      title: Pre-stolen privileged tokens are used
+      description: "Initial access uses service-account passwords, long-lived management API tokens, session tokens, or machine-to-machine client secrets. Okta does not know how those secrets were obtained."
+      kind: access
+      source_urls: *okta
+    - id: foothold
+      title: Agents create users and reset MFA
+      description: "After access, agents create users, reset passwords and MFA factors, and read OAuth client secrets for persistence."
+      kind: execution
+      source_urls: *okta
+    - id: apps
+      title: Stolen tokens assign applications
+      description: "Stolen API tokens assign accounts to Office 365, cloud consoles, developer tools, databases, and VPN applications. Some attempts fail because the user is not assigned."
+      kind: impact
+      source_urls: *okta
+  edges:
+    - source: recon
+      target: tokens
+    - source: tokens
+      target: foothold
+    - source: foothold
+      target: apps
+tags:
+  - agentic-operations
+linked_tools:
+  - artex
