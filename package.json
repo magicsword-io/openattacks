@@ -14,6 +14,10 @@
     "start": "astro dev --host 0.0.0.0",
     "validate": "node scripts/validate.mjs && node scripts/build-simulations.mjs --check && node scripts/build-detections.mjs --check",
     "check:links": "node scripts/check-source-links.mjs",
+    "logos:manifest": "node scripts/build-logo-manifest.mjs",
+    "logos:fetch": "node scripts/fetch-logos.mjs && npm run logos:manifest",
+    "logos:check": "node scripts/check-logos.mjs",
+    "last30:png": "node scripts/generate-last-30-days.mjs",
     "test:validation": "node --test tests/validation.test.mjs tests/source-links.test.mjs",
     "check": "astro check",
     "build": "npm run validate && npm run llm:build -- --quiet && npm run labs:bundle && npm run skill:zip && astro build",
@@ -31,7 +35,7 @@
     "labs:bundle": "node scripts/build-lab-bundle.mjs",
     "format:data": "prettier --write \"attacks/*.yaml\" schema.yaml \"src/data/presentation/*.json\" \"src/data/applicability/*.json\" src/data/tool-projects.json",
     "format:data:check": "prettier --check \"attacks/*.yaml\" schema.yaml \"src/data/presentation/*.json\" \"src/data/applicability/*.json\" src/data/tool-projects.json",
-    "fix": "node scripts/sort-tool-projects.mjs && npm run format:data -- --log-level warn && npm run detections:build && npm run simulations:build"
+    "fix": "node scripts/sort-tool-projects.mjs && npm run format:data -- --log-level warn && npm run detections:build && npm run simulations:build && npm run logos:manifest"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",

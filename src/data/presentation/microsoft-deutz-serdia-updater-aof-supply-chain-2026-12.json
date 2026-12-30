@@ -1,0 +1,10 @@
+{
+  "title": "DEUTZ SerDia updater pushes an agent-revised credential stealer",
+  "summary": "A compromised DEUTZ SerDia updater delivered an agent-revised credential stealer to hundreds of organizations in an AOF-assisted supply-chain campaign.",
+  "environments": ["windows", "business"],
+  "evidence": "campaign",
+  "logo": null,
+  "card_title": "DEUTZ",
+  "impact": "Supply chain",
+  "card_kind": "incident"
+}

@@ -89,7 +89,7 @@ jobs:
         run: |
           echo "pushed=false" >> "$GITHUB_OUTPUT"
           # The patch came from PR code: accept only the files npm run fix may write.
-          bad=$(git apply --numstat "$PATCH" | cut -f3 | grep -Ev '^(attacks/[^/]+\.yaml|schema\.yaml|src/data/(presentation|applicability)/[^/]+\.json|src/data/tool-projects\.json|detections/catalog\.json|simulations/catalog\.json)$' || true)
+          bad=$(git apply --numstat "$PATCH" | cut -f3 | grep -Ev '^(attacks/[^/]+\.yaml|schema\.yaml|src/data/(presentation|applicability)/[^/]+\.json|src/data/tool-projects\.json|src/data/logo-manifest\.ts|detections/catalog\.json|simulations/catalog\.json)$' || true)
           if [ -n "$bad" ]; then
             echo "::error::Refusing autofix patch that touches: $bad"
             exit 1
@@ -129,6 +129,18 @@ jobs:
       - run: npm run validate
       - run: npm run test:validation
       - run: npm run check
+      - name: Check bundled logos
+        run: npm run logos:check
+      - run: npx playwright install --with-deps chromium
+      - name: Generate last-30-days PNG
+        run: npm run last30:png
+      - name: Upload last-30-days graphic
+        uses: actions/upload-artifact@v4
+        with:
+          name: last-30-days-${{ github.event.pull_request.number || github.sha }}
+          path: public/last-30-days.png
+          if-no-files-found: error
+          retention-days: 7
       - run: npm run build
       - name: Upload built site
         uses: actions/upload-artifact@v4
@@ -138,7 +150,6 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - run: npm test
-      - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - name: Preserve browser failure reports
         if: failure()

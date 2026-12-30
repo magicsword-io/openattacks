@@ -1,0 +1,10 @@
+{
+  "title": "PostHog MCP bug chain exposes third-party AI provider keys",
+  "summary": "A PostHog MCP server bug chain exposed hundreds of third-party AI provider keys belonging to customers.",
+  "environments": ["cloud", "agents"],
+  "evidence": "vulnerability",
+  "logo": "posthog",
+  "card_title": "PostHog MCP",
+  "impact": "Key exposure",
+  "card_kind": "incident"
+}

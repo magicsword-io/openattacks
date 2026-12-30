@@ -1,0 +1,353 @@
+---
+/**
+ * Reusable rolling last-30-days attack card grid.
+ * Staged here for the /last-30-days/ preview; safe to embed on the landing page later.
+ */
+import { href, roles, type Attack } from "../lib/catalog";
+import { present } from "../lib/presentation";
+import {
+  selectLast30Days,
+  buildCards,
+  formatRangeLabel,
+  formatRangeFooter,
+  gridColumns,
+} from "../lib/last-30-days";
+
+interface Props {
+  attacks: Attack[];
+  asOf?: string;
+  limit?: number;
+  downloadHref?: string;
+  showDownload?: boolean;
+  /** When false, skip the section title/description (page hero owns them). */
+  showHeader?: boolean;
+}
+
+const {
+  attacks,
+  asOf,
+  limit = 30,
+  downloadHref = href("last-30-days.png"),
+  showDownload = true,
+  showHeader = true,
+} = Astro.props;
+
+const presentations = Object.fromEntries(
+  attacks.map((attack) => [attack.id, present(attack)]),
+);
+const { selected, range, totalInWindow, totalQualified } = selectLast30Days(
+  attacks,
+  {
+    asOf,
+    limit,
+    presentations,
+    confirmedOnly: true,
+  },
+);
+const cards = buildCards(selected, presentations, roles, href());
+const cols = gridColumns(cards.length);
+const rangeLabel = formatRangeLabel(range);
+const rangeFooter = formatRangeFooter(range);
+---
+
+<section
+  class:list={["last30", !showHeader && "last30-embedded"]}
+  style={`--last30-cols: ${cols}`}
+  {...(showHeader
+    ? { "aria-labelledby": "last30-title" }
+    : {
+        "aria-label": `${cards.length} confirmed AI incidents and affected orgs, last 30 days`,
+      })}
+  data-last30-count={cards.length}
+  data-last30-window={totalInWindow}
+  data-last30-qualified={totalQualified}
+>
+  {
+    showHeader && (
+      <header class="last30-header">
+        <div class="last30-intro">
+          <span class="eyebrow">CONFIRMED INCIDENTS</span>
+          <h2 id="last30-title">
+            {cards.length} confirmed AI incidents & affected orgs · last 30 days
+          </h2>
+          <p>
+            Real-world org / SaaS breaches and live ecosystem / supply-chain
+            compromises from {rangeFooter}. Research blogs, telemetry posts, and
+            unexploited tooling are filtered out.
+          </p>
+        </div>
+        <div class="last30-meta">
+          <div class="last30-date">
+            <span class="last30-date-label">Report window</span>
+            <span class="last30-date-value mono">{rangeLabel}</span>
+          </div>
+          {showDownload && (
+            <a class="button button-primary" href={downloadHref} download>
+              Download PNG
+            </a>
+          )}
+        </div>
+      </header>
+    )
+  }
+
+  <ul class="last30-legend" aria-label="Entry types">
+    <li><span class="kind-dot kind-incident"></span> Org incident</li>
+    <li>
+      <span class="kind-dot kind-ecosystem"></span> Ecosystem / supply chain
+    </li>
+  </ul>
+
+  {
+    cards.length === 0 ? (
+      <p class="last30-empty">No catalog entries fall in this 30-day window.</p>
+    ) : (
+      <ol class="last30-grid">
+        {cards.map((card) => (
+          <li>
+            <a
+              class="last30-card"
+              href={href(`attacks/${card.id}/`)}
+              data-attack-id={card.id}
+              data-card-kind={card.kind.id}
+            >
+              <div class="last30-tile" aria-hidden="true">
+                <span class="last30-badge">
+                  {String(card.index).padStart(2, "0")}
+                </span>
+                <span class={`last30-kind kind-${card.kind.id}`}>
+                  {card.kind.short}
+                </span>
+                {card.logo.path ? (
+                  <img
+                    class="last30-logo"
+                    src={card.logo.path}
+                    alt=""
+                    loading="lazy"
+                    width="96"
+                    height="96"
+                  />
+                ) : (
+                  <span class="last30-monogram">{card.monogram}</span>
+                )}
+              </div>
+              <h3>{card.title}</h3>
+              <p>{card.subtitle}</p>
+            </a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  <p class="last30-footnote">
+    {cards.length} confirmed incidents of {totalInWindow} catalog entries in
+    the window · Not a severity ranking · Logos mark the affected org or
+    platform
+  </p>
+</section>
+
+<style>
+  .last30 {
+    --last30-tile: #0c1220;
+    --last30-badge: var(--accent);
+    --kind-incident: #f97316;
+    --kind-ecosystem: #38bdf8;
+    --kind-tooling: #a78bfa;
+    --kind-research: #94a3b8;
+    margin: 0 0 2.5rem;
+  }
+  .last30-embedded {
+    margin-top: 0;
+  }
+  .last30-embedded .last30-legend {
+    margin-top: 0.25rem;
+  }
+  .last30-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .last30-intro {
+    max-width: 42rem;
+  }
+  .last30-intro h2 {
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    margin-bottom: 0.55rem;
+  }
+  .last30-intro p {
+    color: var(--muted);
+    margin: 0;
+  }
+  .last30-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+  }
+  .last30-date {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .last30-date-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .last30-date-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .last30-legend {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .last30-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .kind-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--kind-research);
+  }
+  .kind-dot.kind-incident {
+    background: var(--kind-incident);
+  }
+  .kind-dot.kind-ecosystem {
+    background: var(--kind-ecosystem);
+  }
+  .kind-dot.kind-tooling {
+    background: var(--kind-tooling);
+  }
+  .kind-dot.kind-research {
+    background: var(--kind-research);
+  }
+  .last30-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--last30-cols), minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+  .last30-card {
+    display: block;
+    color: inherit;
+  }
+  .last30-card:hover {
+    color: inherit;
+  }
+  .last30-card:hover .last30-tile {
+    outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+  .last30-card:hover h3 {
+    color: var(--accent);
+  }
+  .last30-tile {
+    position: relative;
+    aspect-ratio: 1.55 / 1;
+    background: var(--last30-tile);
+    border-radius: 4px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    transition: outline-color 0.18s;
+  }
+  .last30-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-width: 2rem;
+    height: 1.35rem;
+    padding: 0 0.4rem;
+    background: var(--last30-badge);
+    color: var(--on-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    letter-spacing: 0.02em;
+  }
+  .last30-kind {
+    position: absolute;
+    top: 0.35rem;
+    right: 0.4rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #e4e4e7;
+    opacity: 0.9;
+  }
+  .last30-kind.kind-incident {
+    color: var(--kind-incident);
+  }
+  .last30-kind.kind-ecosystem {
+    color: var(--kind-ecosystem);
+  }
+  .last30-kind.kind-tooling {
+    color: var(--kind-tooling);
+  }
+  .last30-kind.kind-research {
+    color: var(--kind-research);
+  }
+  .last30-logo {
+    width: 42%;
+    height: 42%;
+    object-fit: contain;
+  }
+  .last30-monogram {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #e4e4e7;
+    letter-spacing: -0.04em;
+  }
+  .last30-card h3 {
+    margin: 0.65rem 0 0.15rem;
+    font-size: 0.98rem;
+    line-height: 1.25;
+    transition: color 0.18s;
+  }
+  .last30-card p {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .last30-footnote,
+  .last30-empty {
+    margin: 1.25rem 0 0;
+    color: var(--subtle);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 1100px) {
+    .last30-grid {
+      grid-template-columns: repeat(min(4, var(--last30-cols)), minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 820px) {
+    .last30-grid {
+      grid-template-columns: repeat(min(3, var(--last30-cols)), minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .last30-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

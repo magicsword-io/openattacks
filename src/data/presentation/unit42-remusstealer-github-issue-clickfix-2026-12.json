@@ -1,0 +1,10 @@
+{
+  "title": "Automated GitHub issue replies deliver RemusStealer via ClickFix",
+  "summary": "Unit 42 tracks multi-wave ClickFix campaigns where automated GitHub issue replies push RemusStealer against AI-coding repository maintainers.",
+  "environments": ["windows", "development"],
+  "evidence": "campaign",
+  "logo": "github",
+  "card_title": "RemusStealer ClickFix",
+  "impact": "Issue lure",
+  "card_kind": "ecosystem"
+}

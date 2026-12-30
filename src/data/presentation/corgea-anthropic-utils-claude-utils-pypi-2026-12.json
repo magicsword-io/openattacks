@@ -1,0 +1,10 @@
+{
+  "title": "Corgea: anthropic-utils and claude-utils shadow the Anthropic SDK",
+  "summary": "Corgea finds anthropic-utils and claude-utils packages shadowing the Anthropic PyPI SDK to steal API keys.",
+  "environments": ["development", "linux"],
+  "evidence": "campaign",
+  "logo": "pypi",
+  "card_title": "anthropic-utils",
+  "impact": "Typosquat",
+  "card_kind": "ecosystem"
+}

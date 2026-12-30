@@ -5,9 +5,23 @@ import HeaderActionDialog from "./HeaderActionDialog.astro";
 import IncidentReportForm from "./IncidentReportForm.astro";
 import TimelineChart from "./TimelineChart.astro";
 import { getAttacks, href, formatDate } from "../lib/catalog";
+import { present } from "../lib/presentation";
+import { selectLast30Days } from "../lib/last-30-days";
 import { siteUpdated } from "../lib/site-updated";
 const { showTimeline = false } = Astro.props;
 const attacks = await getAttacks();
+const presentations = Object.fromEntries(
+  attacks.map((attack) => [attack.id, present(attack)]),
+);
+const { selected: last30 } = selectLast30Days(attacks, {
+  presentations,
+  confirmedOnly: true,
+});
+const last30Count = last30.length;
+const last30Label =
+  last30Count === 1
+    ? "Last 30 days (1 incident)"
+    : `Last 30 days (${last30Count} incidents)`;
 ---
 
 <Layout
@@ -32,6 +46,17 @@ const attacks = await getAttacks();
             <span class="live-dot" aria-hidden="true"></span>
             Updated <time datetime={siteUpdated}>{formatDate(siteUpdated)}</time>
           </span>
+          {
+            last30Count > 0 && (
+              <a
+                class="catalog-last30"
+                href={href("last-30-days/")}
+                data-last30-count={last30Count}
+              >
+                {last30Label}
+              </a>
+            )
+          }
         </div>
         <div class="catalog-intro-links">
           <a class="button" href={href("stack/")}>

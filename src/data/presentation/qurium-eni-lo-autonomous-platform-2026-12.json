@@ -1,0 +1,10 @@
+{
+  "title": "Qurium: ENI autonomous AI attack platform behind Kyiv Independent",
+  "summary": "Qurium attributes the Kyiv Independent intrusion to ENI, an autonomous AI attack platform operated by LO.",
+  "environments": ["windows", "business"],
+  "evidence": "analysis",
+  "logo": null,
+  "card_title": "Kyiv Independent",
+  "impact": "Autonomous AOF",
+  "card_kind": "incident"
+}

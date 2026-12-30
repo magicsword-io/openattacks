@@ -1,0 +1,10 @@
+{
+  "title": "Elastic: suspected agentic sessions kept Defend alerting for 36 hours",
+  "summary": "Elastic reports suspected agentic attack sessions on eight hosts that kept Elastic Defend alerting for 36 hours.",
+  "environments": ["windows", "agents"],
+  "evidence": "finding",
+  "logo": "elasticsearch",
+  "card_title": "Agentic sessions",
+  "impact": "Telemetry",
+  "card_kind": "research"
+}

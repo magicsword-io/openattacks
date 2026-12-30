@@ -1,0 +1,150 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Last30DaysGrid from "../components/Last30DaysGrid.astro";
+import { getAttacks, href } from "../lib/catalog";
+import { present } from "../lib/presentation";
+import {
+  selectLast30Days,
+  formatRangeFooter,
+  formatRangeLabel,
+} from "../lib/last-30-days";
+
+const attacks = await getAttacks();
+const presentations = Object.fromEntries(
+  attacks.map((attack) => [attack.id, present(attack)]),
+);
+const { selected, range, totalInWindow, totalQualified } = selectLast30Days(
+  attacks,
+  { presentations, confirmedOnly: true },
+);
+const rangeFooter = formatRangeFooter(range);
+const rangeLabel = formatRangeLabel(range);
+const pngHref = href("last-30-days.png");
+---
+
+<Layout
+  title="Confirmed AI incidents · last 30 days · OpenAttacks"
+  description={`${selected.length} confirmed AI incidents and affected orgs in the last 30 days (${rangeFooter}).`}
+  active="catalog"
+  canonicalPath={href("last-30-days/")}
+>
+  <div class="container last30-page">
+    <header class="page-heading last30-page-hero">
+      <div class="last30-page-intro">
+        <span class="eyebrow">SOCIAL GRAPHIC PREVIEW</span>
+        <h1>
+          {selected.length} confirmed AI incidents & affected orgs · last 30
+          days
+        </h1>
+        <p>
+          Org / SaaS breaches and live ecosystem / supply-chain compromises
+          only. Research blogs and unexploited tooling stay out of the graphic.{" "}
+          {totalQualified} confirmed of {totalInWindow} catalog entries in{" "}
+          {rangeFooter}.
+        </p>
+        <div class="last30-page-actions">
+          <a class="button button-primary" href={pngHref} download>
+            Download PNG
+          </a>
+          <a class="text-link" href={href("catalog/")}>Browse the full catalog</a>
+        </div>
+      </div>
+      <div class="last30-page-window">
+        <span class="last30-page-window-label">Report window</span>
+        <span class="last30-page-window-value mono">{rangeLabel}</span>
+      </div>
+    </header>
+
+    <Last30DaysGrid attacks={attacks} showDownload={false} showHeader={false} />
+
+    <aside class="last30-poster-preview">
+      <div class="section-title">
+        <div>
+          <span class="eyebrow">SHARE ARTIFACT</span>
+          <h2>Generated poster</h2>
+        </div>
+        <a class="text-link" href={pngHref} download>
+          Download last-30-days.png
+        </a>
+      </div>
+      <figure>
+        <img
+          src={pngHref}
+          alt={`OpenAttacks ${selected.length} confirmed AI incidents poster for ${rangeFooter}`}
+          width="1200"
+          height="800"
+          loading="lazy"
+        />
+        <figcaption>
+          Regenerated with <code>npm run last30:png</code>. Card count is
+          dynamic: only confirmed incidents and ecosystem compromises. Logos
+          use brand colors; missing marks fall back to org-faithful monograms.
+        </figcaption>
+      </figure>
+    </aside>
+  </div>
+</Layout>
+
+<style>
+  .last30-page-hero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem 2rem;
+  }
+  .last30-page-intro {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+  .last30-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 1.25rem;
+  }
+  .last30-page-window {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    flex: 0 0 auto;
+    padding-bottom: 0.15rem;
+  }
+  .last30-page-window-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .last30-page-window-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .last30-poster-preview {
+    margin: 3rem 0 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .last30-poster-preview figure {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    background: var(--panel);
+    border: 1px solid var(--line-soft);
+  }
+  .last30-poster-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #f4f4f5;
+  }
+  .last30-poster-preview figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  .last30-poster-preview code {
+    font-family: var(--mono);
+    font-size: 0.82em;
+  }
+</style>

@@ -1,0 +1,10 @@
+{
+  "title": "SOCRadar: NemesIIS operator with ARTEX and a fileless IIS loader",
+  "summary": "SOCRadar tracks a NemesIIS operator using ARTEX with a local DeepSeek gateway and a fileless loader across hundreds of IIS servers.",
+  "environments": ["windows", "cloud"],
+  "evidence": "campaign",
+  "logo": null,
+  "card_title": "NemesIIS IIS",
+  "impact": "Mass webshells",
+  "card_kind": "incident"
+}

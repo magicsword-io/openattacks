@@ -1,0 +1,10 @@
+{
+  "title": "Unit 42: Spectral LLM-driven Windows agent to .NET implant",
+  "summary": "Unit 42 analyzes Spectral, an LLM-driven Windows agent that progresses from PowerShell to a .NET implant.",
+  "environments": ["windows"],
+  "evidence": "analysis",
+  "logo": null,
+  "card_title": "Spectral agent",
+  "impact": "LLM implant",
+  "card_kind": "research"
+}

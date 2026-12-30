@@ -731,6 +731,11 @@ test("homepage shows the dot timeline above the searchable catalog and offers op
   await expect(
     hero.getByRole("link", { name: "Report an incident" }),
   ).toHaveClass("button");
+  const last30 = hero.locator("a.catalog-last30");
+  await expect(last30).toBeVisible();
+  await expect(last30).toHaveAttribute("href", /\/last-30-days\/$/);
+  await expect(last30).toHaveAttribute("data-last30-count", /^\d+$/);
+  await expect(last30).toHaveText(/Last 30 days \(\d+ incidents?\)/);
   await stack.click();
   await expect(page).toHaveURL(/\/stack\/$/);
   await page.getByRole("checkbox", { name: "Cursor", exact: true }).check();

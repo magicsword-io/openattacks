@@ -1,0 +1,10 @@
+{
+  "title": "JPCERT/CC tracks short-lived agentic offensive framework servers",
+  "summary": "JPCERT/CC midterm report tracks short-lived agentic offensive framework servers that attack within hours and go dark in days.",
+  "environments": ["cloud", "agents"],
+  "evidence": "finding",
+  "logo": null,
+  "card_title": "AOF servers",
+  "impact": "Telemetry",
+  "card_kind": "research"
+}
