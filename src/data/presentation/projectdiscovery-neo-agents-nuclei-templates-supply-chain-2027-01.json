@@ -1,0 +1,10 @@
+{
+  "title": "ProjectDiscovery red-team agents ship a signed stealer in Nuclei Templates",
+  "summary": "SafeDep and StepSecurity report a leaked CI token that shipped a credential-stealing Nuclei Templates release and secret-logging GitHub Actions; ProjectDiscovery blames its own agents.",
+  "environments": [
+    "linux",
+    "windows",
+    "macos"
+  ],
+  "evidence": "campaign"
+}
