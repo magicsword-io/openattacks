@@ -1,0 +1,11 @@
+id: root-lolzawy
+name: root@lolzawy
+nation: Unattributed
+motivation: financially-motivated
+description: "Lupovis recovered Hermes logs from an IoT botnet builder whose agent host was root@lolzawy. The operator scanned for NAS devices, camera recorders and routers, exploited them, and installed the gotoschool payload. Lupovis treats this operator as unrelated to the other Hermes operators in the same report."
+sources:
+  - url: https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+    title: What criminals type into their AI agents
+    publisher: Lupovis
+linked_attacks:
+  - lupovis-hermes-criminal-operators-2026-12

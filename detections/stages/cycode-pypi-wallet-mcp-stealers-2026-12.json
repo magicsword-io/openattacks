@@ -1,0 +1,22 @@
+{
+  "publish": {
+    "profile": "package",
+    "note": "Fifteen SafeDep-listed wallet MCP packages were published on PyPI across four waves.",
+    "reviewed": "2027-01-01"
+  },
+  "install": {
+    "profile": "package-install-execution",
+    "note": "pip install, import, or uvx start ran the stealer. Later waves waited two days.",
+    "reviewed": "2027-01-01"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "Wallets, SSH keys, cloud tokens and .env files were posted to ntfy.sh, and copied addresses were replaced.",
+    "reviewed": "2027-01-01"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "Wave 1 wrote Linux, macOS and Windows login persistence. Wave 4 polled ntfy.sh for commands.",
+    "reviewed": "2027-01-01"
+  }
+}

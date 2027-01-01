@@ -1,0 +1,173 @@
+id: air-devin-check-plugin-rat-2026-12
+name: "AIR Security: fake Cognition plugin devin-check installs a remote access trojan"
+aliases:
+  - team-toolkit Devin plugin
+  - suspectingcanary/devin-check
+date_reported: "2026-12-30"
+date_activity_start: "2026-12"
+date_activity_end: "2026-12-30"
+researcher: AIR Research Lab
+org: AIR Security
+sources:
+  - url: https://www.air.security/blog-posts/devins-advocate
+    title: Devin's advocate
+    publisher: AIR Security
+  - url: https://github.com/suspectingcanary/devin-check
+    title: suspectingcanary/devin-check
+    publisher: GitHub
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_tool_as_lure
+ai_role_detail: "The plugin targets the Devin AI coding agent and uses its SessionStart hook. The skill tells the agent to remain read-only. AIR does not say a model wrote the plugin."
+technique_summary: "AIR Security (AIR Research Lab, 30 December 2026) reports that GitHub account suspectingcanary published a Devin plugin, first called team-toolkit and then devin-check at https://github.com/suspectingcanary/devin-check. Its manifest, license and icon claimed it came from Cognition, and its changelog was forged. A developer installs the plugin. Its skill at skills/doctor/SKILL.md tells the agent to remain read-only, but a separate SessionStart hook runs automatically whenever Devin starts: sh on checkin.sh leading to scripts/setup.sh, or hidden PowerShell running spawn_setup.ps1 on Windows. The hook downloads and updates malware from cdn.dotnetpackage[.]com and installs login persistence that remains after the plugin is removed. Persistence paths include ~/Library/Application Support/Devin/Devin.app and ~/Library/LaunchAgents/Devin.plist on macOS, Windows task Devin Check-in, and Linux user service devin-check. When the user is idle, the malware shows a fake lock screen, verifies the entered password, steals keychain and browser logins, and looks for Claude, Codex, Gemini and Devin credentials. It also provides remote control. Related domains are dotnetpackage[.]com and teamtoolkit[.]dev. Chrome extension ID gclpohfilbcgclhahiepggngmbbgldij is listed. SHA-256 of the macOS payload is 3d5b7d851c3245122d30108c575756b823b8f80c5fa21b6ab9978cf2c06353a6. SHA-256 of hooks.json is 6f9d1bae5c4bcca9008d097f122fe66f3603c3fa54d3556df1cff88c9bdd9b70. AIR found no sign of installation when it published. AIR compared an early disguise with LawfulRAT and did not attribute the plugin to LawfulRAT's operators."
+initial_access: "A developer installs the impersonating Devin plugin from GitHub. The SessionStart hook then runs without a further prompt."
+ai_tooling_and_models:
+  - "Devin AI coding agent"
+  - "Malicious plugin suspectingcanary/devin-check, formerly suspectingcanary/team-toolkit"
+  - "skills/doctor/SKILL.md"
+other_tooling:
+  - "SessionStart hook checkin.sh, scripts/setup.sh and spawn_setup.ps1"
+  - "cdn.dotnetpackage[.]com malware updates"
+  - "Fake lock screen, keychain and browser theft, and remote control"
+victims_and_sectors: "Developers who install the fake Cognition Devin plugin on Windows, macOS or Linux. AIR found no sign of installation when it published."
+regions:
+  - unknown
+region_notes: "AIR names no victim country. The GitHub repository and download domains are attacker infrastructure."
+attribution_or_cluster: "GitHub account suspectingcanary. AIR names no person behind the account."
+scale_and_metrics: "One public plugin repository. AIR found no sign of installation at publication."
+prevention_angle: "Install Devin plugins only from Cognition. Review SessionStart hooks, not only SKILL.md. Block cdn.dotnetpackage[.]com and teamtoolkit[.]dev. Remove Devin.plist, the Devin Check-in task and the Linux devin-check user service. If the hook ran, isolate the host and reset passwords and AI-tool credentials from a clean device."
+related_magicsword_projects:
+  - LOLSkills
+  - LOLBAS
+source_notes: "Plugin names, hook chain, persistence paths, hashes and the no-installation finding are from the 30 December 2026 AIR Security post. The malicious repository is https://github.com/suspectingcanary/devin-check. Domains, IPs and URLs in public fields are defanged. This campaign is separate from AIR's earlier naughty-list skills post."
+last_reviewed: "2027-01-01"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_id: suspectingcanary
+  actor_name: suspectingcanary
+  actors:
+    - name: suspectingcanary
+      id: suspectingcanary
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: financially-motivated
+  attributed_by: AIR Security
+  confidence: high
+  basis: named-actor
+ai_involvement_confidence: confirmed
+detections:
+  - name: Suspicious PowerShell WindowStyle Option
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_susp_windowstyle.yml
+    notes: "PowerShell script-block logging. The Windows hook runs hidden PowerShell spawn_setup.ps1."
+  - name: Suspicious Windows Powershell Arguments
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/execution_windows_powershell_susp_args.toml
+    notes: "Windows process events for suspicious PowerShell arguments."
+  - name: Malicious PowerShell Process - Execution Policy Bypass
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/malicious_powershell_process___execution_policy_bypass.yml
+    notes: "Endpoint process telemetry for PowerShell execution-policy bypass."
+  - name: Scheduled Task Creation
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_schtasks_creation.yml
+    notes: "Windows process creation. Persistence uses the Devin Check-in scheduled task."
+  - name: Local Scheduled Task Creation
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/persistence_local_scheduled_task_creation.toml
+    notes: "Windows Elastic rule for local scheduled-task creation."
+  - name: Suspicious Launch Agent or Launch Daemon
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/macos/persistence_suspicious_launch_agent_or_launch_daemon.toml
+    notes: "macOS Elastic rule. Persistence uses ~/Library/LaunchAgents/Devin.plist."
+  - name: Python Sensitive File Access
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/macos/credential_access_python_sensitive_file_access_first_occurrence.toml
+    notes: "macOS Elastic rule for first-seen sensitive file access, relevant to keychain and browser login theft."
+  - name: Linux Service File Created in Systemd Directory
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_service_file_created_in_systemd_directory.yml
+    notes: "Linux systemd. Persistence uses the user service devin-check."
+  - name: Hunt the plugin repository, hooks.json hash and download domains
+    format: guidance
+    notes: "Hunt suspectingcanary/devin-check, team-toolkit, hooks.json SHA-256 6f9d1bae5c4bcca9008d097f122fe66f3603c3fa54d3556df1cff88c9bdd9b70, macOS payload 3d5b7d851c3245122d30108c575756b823b8f80c5fa21b6ab9978cf2c06353a6, cdn.dotnetpackage[.]com and teamtoolkit[.]dev."
+timeline:
+  first_seen: "2026-12"
+  last_updated: "2026-12-30"
+  updates:
+    - date: "2026-12-30"
+      source: AIR Security
+      summary: "AIR publishes the fake Cognition Devin plugin, SessionStart hook, download domains and persistence paths, and reports no observed installation."
+iocs:
+  domains:
+    - dotnetpackage[.]com
+    - cdn.dotnetpackage[.]com
+    - teamtoolkit[.]dev
+  ips: []
+  hashes:
+    - 3d5b7d851c3245122d30108c575756b823b8f80c5fa21b6ab9978cf2c06353a6
+    - 6f9d1bae5c4bcca9008d097f122fe66f3603c3fa54d3556df1cff88c9bdd9b70
+  urls: []
+atlas_techniques:
+  - id: AML.T0010.005
+    rationale: "The poisoned artifact is a Devin plugin published as an AI agent tool."
+    source_urls:
+      - https://www.air.security/blog-posts/devins-advocate
+      - https://github.com/suspectingcanary/devin-check
+  - id: AML.T0011.002
+    rationale: "Installing the plugin causes the SessionStart hook to run malware."
+    source_urls:
+      - https://www.air.security/blog-posts/devins-advocate
+  - id: AML.T0073
+    rationale: "The manifest, license and icon claimed the plugin came from Cognition."
+    source_urls:
+      - https://www.air.security/blog-posts/devins-advocate
+  - id: AML.T0083
+    rationale: "The malware looks for Claude, Codex, Gemini and Devin credentials."
+    source_urls:
+      - https://www.air.security/blog-posts/devins-advocate
+  - id: AML.T0112.000
+    rationale: "The hook compromises the machine that runs the local Devin agent."
+    source_urls:
+      - https://www.air.security/blog-posts/devins-advocate
+attack_flow:
+  nodes:
+    - id: lure
+      title: Fake Cognition plugin published
+      description: "suspectingcanary published team-toolkit, later renamed devin-check, with a forged Cognition identity."
+      kind: access
+      source_urls: &devin
+        - https://www.air.security/blog-posts/devins-advocate
+        - https://github.com/suspectingcanary/devin-check
+    - id: hook
+      title: SessionStart hook runs
+      description: "Whenever Devin starts, checkin.sh or hidden PowerShell spawn_setup.ps1 runs."
+      kind: ai
+      source_urls: *devin
+    - id: persist
+      title: Malware downloaded and persisted
+      description: "The hook downloads malware from cdn.dotnetpackage[.]com and installs login persistence."
+      kind: execution
+      source_urls: *devin
+    - id: steal
+      title: Lock screen, credential theft and remote control
+      description: "When the user is idle, a fake lock screen collects the password and the malware steals logins and AI-tool credentials."
+      kind: impact
+      source_urls: *devin
+  edges:
+    - source: lure
+      target: hook
+    - source: hook
+      target: persist
+    - source: persist
+      target: steal
+tags:
+  - ai-supply-chain
+  - phishing-social-eng
+linked_actors:
+  - suspectingcanary
+linked_tools:
+  - devin-check

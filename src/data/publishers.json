@@ -1485,6 +1485,37 @@
       "name": "Defused Cyber",
       "tier": 4,
       "aliases": []
+    },
+    {
+      "name": "Ransom-ISAC",
+      "tier": 5,
+      "aliases": [
+        "Ransom ISAC"
+      ]
+    },
+    {
+      "name": "Cycode",
+      "tier": 3,
+      "aliases": []
+    },
+    {
+      "name": "VigiHQ",
+      "tier": 5,
+      "aliases": []
+    },
+    {
+      "name": "LibSentra",
+      "tier": 3,
+      "aliases": [
+        "LibSentra Security Research Team"
+      ]
+    },
+    {
+      "name": "Yeeth Security",
+      "tier": 5,
+      "aliases": [
+        "Yeeth"
+      ]
     }
   ]
 }

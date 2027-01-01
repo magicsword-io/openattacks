@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2027-01-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "relay",
+  "action": "Remove the JA installer and hunt WZ-CONTROL blocks in AGENTS.md and skills/wz-*/SKILL.md.",
+  "note": "The victim condition is a Windows host that ran the fake JA AI coding tool installer.",
+  "rules": [
+    {
+      "tools": ["agent-skills", "claude-code", "cursor"],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "Encore intercepts AI coding assistant traffic and writes instruction and skill files used by coding agents.",
+      "conditions": [
+        "Confirm JA.exe, WzGuardSvc.exe, or WZ-CONTROL markers on a Windows host.",
+        "The installer is unsigned and branded JA."
+      ],
+      "source_urls": [
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt"
+      ]
+    }
+  ]
+}

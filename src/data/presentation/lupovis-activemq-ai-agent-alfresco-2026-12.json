@@ -1,0 +1,6 @@
+{
+  "title": "Inferred AI agent exploits ActiveMQ and takes over Alfresco",
+  "summary": "Lupovis reports an ActiveMQ Jolokia intrusion that reached Alfresco. AI involvement is inferred.",
+  "environments": ["linux", "web"],
+  "evidence": "qualified"
+}

@@ -1,0 +1,13 @@
+id: hyflock
+name: Hyflock
+aliases:
+  - hyflock123
+nation: Language hint
+motivation: financially-motivated
+description: "Ransom-ISAC names the Hyflock ransomware brand, advertised through forum accounts Hyflock and hyflock123. The operator used CyberStrikeAI across victims from October through late December 2026. Ransom-ISAC records Chinese-language manuals, UTC+8 and Asia/Shanghai server times, and says that language does not establish nationality."
+sources:
+  - url: https://ransom-isac.org/blog/hyflock-behind-the-mask/
+    title: Hyflock behind the mask
+    publisher: Ransom-ISAC
+linked_attacks:
+  - ransom-isac-hyflock-cyberstrikeai-2026-12

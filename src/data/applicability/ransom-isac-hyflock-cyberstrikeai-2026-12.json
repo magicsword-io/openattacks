@@ -1,0 +1,22 @@
+{
+  "status": "mapped",
+  "reviewed": "2027-01-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "creds",
+  "action": "Treat a Windows domain that had a Tor FortiGate VPN login, DCSync, Rclone upload or PrintFix install as compromised.",
+  "note": "The victim condition is a Windows estate reached through VPN or installer delivery. CyberStrikeAI ran on the operator server, not as a victim product.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "Ransom-ISAC describes Windows domain intrusion, DCSync, Rclone upload, WinRM encryptor push and Defender kill with K7RKScan.sys.",
+      "conditions": [
+        "Confirm Windows domain hosts, FortiGate VPN, or PrintFix MSI execution.",
+        "CyberStrikeAI on an operator server is not evidence that a victim ran that tool."
+      ],
+      "source_urls": ["https://ransom-isac.org/blog/hyflock-behind-the-mask/"]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2027-01-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "board",
+  "action": "Uninstall Notus AI and hunt joinNote scripts under C:\\ProgramData\\RoWorkspace\\c\\.",
+  "note": "The victim condition is a Windows host that installed the Notus AI store app.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["windows"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "Notus AI used an AI coding-agent lure and ran remote scripts with cscript.exe on Windows.",
+      "conditions": [
+        "Confirm the TrelloViewer.RoBoard package or Notus AI MSIX was installed.",
+        "Companion Roblox and Rojo store apps share the same campaign infrastructure."
+      ],
+      "source_urls": [
+        "https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt"
+      ]
+    }
+  ]
+}

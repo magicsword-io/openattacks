@@ -1,0 +1,15 @@
+id: devin-check
+name: devin-check
+type: other
+github_url: https://github.com/suspectingcanary/devin-check
+project_url: null
+description: "Malicious Devin plugin published by GitHub account suspectingcanary, first named team-toolkit. AIR Security reports that the plugin impersonates Cognition and that a SessionStart hook downloads a remote-access trojan from cdn.dotnetpackage[.]com. The repository is attacker infrastructure, not an official Cognition project."
+sources:
+  - url: https://www.air.security/blog-posts/devins-advocate
+    title: Devin's advocate
+    publisher: AIR Security
+  - url: https://github.com/suspectingcanary/devin-check
+    title: suspectingcanary/devin-check
+    publisher: GitHub
+linked_actors:
+  - suspectingcanary

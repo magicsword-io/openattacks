@@ -1,0 +1,251 @@
+id: ransom-isac-hyflock-cyberstrikeai-2026-12
+name: "Ransom-ISAC: Hyflock ransomware operator runs Windows intrusions through CyberStrikeAI"
+aliases:
+  - Hyflock CyberStrikeAI ransomware operation
+  - Hyflock behind the mask
+date_reported: "2026-12-30"
+date_activity_start: "2026-10"
+date_activity_end: "2026-12"
+researcher: Ellis Stannard and Tristan Luikey
+org: Ransom-ISAC
+sources:
+  - url: https://ransom-isac.org/blog/hyflock-behind-the-mask/
+    title: Hyflock behind the mask
+    publisher: Ransom-ISAC
+  - url: https://medium.com/@vecert/analysis-hyflock-ransomware-prepares-for-lateral-movement-to-escalate-into-industrial-control-ot-85b0878fcbce
+    title: Analysis Hyflock ransomware prepares for lateral movement to escalate into industrial control OT
+    publisher: VECERT
+  - url: https://github.com/a-wakeel/cyberstrikeai
+    title: CyberStrikeAI
+    publisher: GitHub
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Ransom-ISAC found an exposed CyberStrikeAI project directory on the operator server. Project scripts carry the CyberStrikeAI workspace path. Ransom-ISAC found no agent task history and rates autonomous AI operation as probable. The working platform is confirmed."
+technique_summary: "Ransom-ISAC (Ellis Stannard and Tristan Luikey, 30 December 2026) found an exposed CyberStrikeAI project directory on 46.151.182[.]234. Open directories sat on ports 8899 and 8777, with an export page on 3355. The script hd.py served the project folder .../workspace/projects/8f6a919a-... on port 8899. The operator used CyberStrikeAI across victims from October through late December 2026, including government victims GOV-1 and GOV-2 in Mexico. At those government victims the operator signed in to a FortiGate SSL-VPN through Tor with a valid account, stole domain passwords, took Veeam backup credentials and ran DCSync. The operator uploaded files with Rclone, deleted storage-array volumes with del.ps1 calling SMcli.exe, and killed Microsoft Defender using the vulnerable K7 driver K7RKScan.sys loaded by m2m2.exe and SysUtil-K7.exe. Delivery files included a.hta, a.msi, a2.msi and a.ps1. A fake PrintFix 1.0.0.0 MSI carried the victim's name as manufacturer. Installing it ran p6.exe as SYSTEM, which started a hidden cmd.exe and C:\\Users\\Public\\sy.bat. The script a.ps1 read cmd.txt from an internal SMB share and executed its contents. The encryptor was pushed over WinRM or SMB. Ransom-ISAC found no log showing an encrypted file, and reports data theft, destruction and ransom notes printed to an office printer. Chinese operating manuals and scripts, UTC+8 and Asia/Shanghai server times support a Chinese-speaking language hint. Ransom-ISAC says that does not establish nationality. VECERT first published the server on 26 December 2026. This operation is distinct from elastic-cyberstrikeai-aws-cloudtrail-2026-11."
+initial_access: "At the government victims, a FortiGate SSL-VPN sign-in through Tor with a valid account. Ransom-ISAC also recovered fake PrintFix MSI installers and HTA and PowerShell delivery files from the operator directory."
+ai_tooling_and_models:
+  - "CyberStrikeAI (https://github.com/a-wakeel/cyberstrikeai), project path .../workspace/projects/8f6a919a-..."
+  - "hd.py, which served the CyberStrikeAI project folder on port 8899"
+frameworks:
+  - cyberstrikeai
+other_tooling:
+  - "Rclone for file upload"
+  - "WinRM and SMB for encryptor push"
+  - "PrintFix 1.0.0.0 MSI, p6.exe, hidden cmd.exe, and C:\\Users\\Public\\sy.bat"
+  - "a.hta, a.msi, a2.msi, a.ps1"
+  - "K7RKScan.sys loaded by m2m2.exe and SysUtil-K7.exe"
+  - "del.ps1 calling SMcli.exe to delete storage-array volumes"
+  - "Mshta.exe, Msiexec.exe and Cmd.exe"
+victims_and_sectors: "Six organizations in the operator files: GOV-1 and GOV-2 (Mexico government), TECH-1, MFG-1, FIN-1 and UNK-1. Ransom-ISAC reports data theft, destruction and printed ransom notes. No encrypted-file log was found."
+regions:
+  - Mexico
+  - China
+  - Multiple regions
+region_notes: "GOV-1 and GOV-2 are Mexico government victims. MFG-1 is in China. Other victims are coded without a published country. The operator server address is attacker infrastructure, not a victim location."
+attribution_or_cluster: "Hyflock ransomware affiliate or operator. The brand was advertised through forum accounts Hyflock and hyflock123. Ransom-ISAC records a Chinese-speaking language hint and says it does not establish nationality."
+scale_and_metrics: "Six organizations in the recovered operator files. The open directory on port 8899 listed 2,973 entries. Activity ran from October through late December 2026."
+prevention_angle: "Restrict FortiGate SSL-VPN accounts and block Tor logins. Hunt DCSync from non-machine accounts, Rclone uploads, WinRM child processes, quiet MSI installs, and loads of K7RKScan.sys. Treat PrintFix installers that name the victim as manufacturer as hostile. Isolate hosts that ran a.ps1, p6.exe or sy.bat, and rotate domain, VPN and Veeam credentials."
+related_magicsword_projects:
+  - LOLDrivers
+  - LOLBAS
+source_notes: "Intrusion sequence, CyberStrikeAI project path, PrintFix chain, K7 driver, hashes and victim codes are from the 30 December 2026 Ransom-ISAC report. VECERT first published the server on 26 December 2026. Ransom-ISAC found no operational-technology impact. Domains, IPs and URLs in public fields are defanged. Related catalog entries elastic-cyberstrikeai-aws-cloudtrail-2026-11 and kaspersky-cyberstrikeai-schools-2026 describe different CyberStrikeAI operations."
+last_reviewed: "2027-01-01"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_id: hyflock
+  actor_name: Hyflock
+  aliases:
+    - hyflock123
+  actors:
+    - name: Hyflock
+      id: hyflock
+      aliases:
+        - hyflock123
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-speaking
+  motivation: financially-motivated
+  attributed_by: Ransom-ISAC
+  confidence: medium
+  basis: named-actor
+ai_involvement_confidence: confirmed
+detections:
+  - name: PUA Rclone Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_pua_rclone_execution.yml
+    notes: "Windows process creation. Matches rclone.exe. The operator uploaded stolen files with Rclone."
+  - name: Rclone Config File Creation
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/file/file_event/file_event_win_rclone_config_files.yml
+    notes: "Windows file events for rclone.conf. Useful when Rclone is configured before upload."
+  - name: Rclone Cloud Upload
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/exfiltration_rclone_cloud_upload.toml
+    notes: "Windows Elastic rule for rclone upload to cloud storage."
+  - name: Detect Rclone Command-Line Usage
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/detect_rclone_command_line_usage.yml
+    notes: "Endpoint process telemetry for rclone command lines."
+  - name: Active Directory Replication from Non-Machine Account
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/security/win_security_ad_replication_non_machine_account.yml
+    notes: "Domain-controller Security logs. The operator ran DCSync after stealing domain passwords."
+  - name: Potential Credential Dumping via DCSync
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/credential_access_dcsync_newterm_subjectuser.toml
+    notes: "Windows Elastic DCSync rule for a new subject user."
+  - name: Windows AD Replication Request Initiated by User Account
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_ad_replication_request_initiated_by_user_account.yml
+    notes: "Splunk rule for directory replication requested by a user account."
+  - name: Vulnerable Driver Load
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/driver_load/driver_load_win_vuln_drivers.yml
+    notes: "Windows driver-load events. The operator loaded K7RKScan.sys to kill Defender."
+  - name: Msiexec Quiet Install
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_msiexec_install_quiet.yml
+    notes: "Windows process creation for quiet msiexec installs, matching the PrintFix MSI path."
+  - name: Elevated MSI Spawned Shell
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_elavated_msi_spawned_shell.yml
+    notes: "Windows process creation. PrintFix ran p6.exe as SYSTEM, which started a hidden cmd.exe."
+  - name: Mshta HTTP Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_mshta_http.yml
+    notes: "Windows process creation for mshta fetching HTTP content. a.hta is a recovered delivery file."
+  - name: WinRM Suspicious Child Process
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_winrm_susp_child_process.yml
+    notes: "Windows process creation. The encryptor was pushed over WinRM or SMB."
+  - name: WinRS Local Command Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_winrs_local_command_execution.yml
+    notes: "Windows process creation for winrs local command execution."
+  - name: Windows Defender Tamper Registry
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_windows_defender_tamper.yml
+    notes: "Windows registry. The encryptor set Defender policy keys after the K7 kill chain."
+  - name: Mshta
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Mshta/
+    notes: "LOLBAS tracks Mshta.exe, used with a.hta."
+  - name: Msiexec
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Msiexec/
+    notes: "LOLBAS tracks Msiexec.exe, used to install the PrintFix MSI."
+  - name: Cmd
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Cmd/
+    notes: "LOLBAS tracks Cmd.exe. PrintFix started a hidden cmd.exe."
+  - name: Hunt Hyflock hashes, the operator server, and PrintFix artifacts
+    format: guidance
+    notes: "Hunt 46.151.182[.]234, PrintFix MSI hashes, a.ps1, K7RKScan.sys, and CyberStrikeAI project path 8f6a919a. LOLDrivers tracks both K7RKScan.sys builds."
+timeline:
+  first_seen: "2026-10"
+  last_updated: "2026-12-30"
+  updates:
+    - date: "2026-10"
+      source: Ransom-ISAC
+      summary: "Operator files show CyberStrikeAI use against FIN-1 in October 2026."
+    - date: "2026-11-30"
+      source: Ransom-ISAC
+      summary: "GOV-1 and GOV-2 intrusions begin with a FortiGate SSL-VPN sign-in through Tor and theft of domain passwords."
+    - date: "2026-12-05"
+      source: Ransom-ISAC
+      summary: "The encryptor is pushed to hosts in GOV-2 and runs on one GOV-1 domain controller. No log shows an encrypted file."
+    - date: "2026-12-26"
+      source: VECERT
+      summary: "VECERT publishes the Hyflock operator server."
+    - date: "2026-12-30"
+      source: Ransom-ISAC
+      summary: "Ransom-ISAC publishes the exposed CyberStrikeAI workspace, victim sequence, PrintFix chain and K7 driver use."
+iocs:
+  domains: []
+  ips:
+    - 46.151.182[.]234
+  hashes:
+    - 0e7cc2b2a5a658dea5548bdbf745d670c7cc8f29f2cd1cb9291202b1a9866928
+    - 1ff3cfb23be5ec39b000edb047b21d368113e306a7afdb4ae5c0fa47858aa866
+    - dbdfa8b4fa34e7eb1d1f5467ac674993692d2031255ffcc2907f607388c66ec3
+    - b16e217cdca19e00c1b68bdfb28ead53b20adeabd6edcd91542f9fbf48942877
+    - 5c6ce55a85f5d4640bd1485a72d0812bc4f5188ee966c5fe334248a7175d9040
+    - 2d36de88c1da1a7252541df39b4e36f4955ed62de1aa31a62eed4bb80ae84237
+    - cc1b2d62b20fa97ccffa1806f11f07c7db2cf1d0886d96681c0e8799c299ad42
+    - 257d018c2c79799378e455f82c878d6d0f1c0943a8aebfd5ba29745d46c8d2d1
+    - 712722c2c8d1e4ea2cca5ad29d2a2cc326958155e9cf82ed9b9c0bd0bc8f6f05
+    - 588339841e867725e4cea4680dabcc6593e7bd42d0463bfc64997d64e015eae1
+  urls:
+    - hxxp://46.151.182[.]234:8899/
+atlas_techniques:
+  - id: AML.T0016.001
+    rationale: "The operator obtained CyberStrikeAI as the working intrusion platform. The catalog has Software Tools; AI Agent Tools is not in this ATLAS snapshot."
+    source_urls:
+      - https://ransom-isac.org/blog/hyflock-behind-the-mask/
+      - https://github.com/a-wakeel/cyberstrikeai
+  - id: AML.T0012
+    rationale: "The operator signed in to a FortiGate SSL-VPN with a valid account."
+    source_urls:
+      - https://ransom-isac.org/blog/hyflock-behind-the-mask/
+  - id: AML.T0103
+    rationale: "CyberStrikeAI was deployed as the operator's working project environment."
+    source_urls:
+      - https://ransom-isac.org/blog/hyflock-behind-the-mask/
+  - id: AML.T0090
+    rationale: "The operator stole domain passwords and ran DCSync."
+    source_urls:
+      - https://ransom-isac.org/blog/hyflock-behind-the-mask/
+  - id: AML.T0025
+    rationale: "Stolen files were uploaded with Rclone."
+    source_urls:
+      - https://ransom-isac.org/blog/hyflock-behind-the-mask/
+  - id: AML.T0107
+    rationale: "The operator loaded K7RKScan.sys to kill Microsoft Defender."
+    source_urls:
+      - https://ransom-isac.org/blog/hyflock-behind-the-mask/
+attack_flow:
+  nodes:
+    - id: vpn
+      title: FortiGate VPN sign-in
+      description: "The operator signed in to a FortiGate SSL-VPN through Tor with a valid account at the government victims."
+      kind: access
+      source_urls: &hyflock
+        - https://ransom-isac.org/blog/hyflock-behind-the-mask/
+    - id: platform
+      title: CyberStrikeAI workspace
+      description: "Project scripts carry the CyberStrikeAI path .../workspace/projects/8f6a919a-..., served by hd.py on 46.151.182[.]234 port 8899."
+      kind: ai
+      source_urls: *hyflock
+    - id: creds
+      title: Domain passwords and DCSync
+      description: "The operator stole domain passwords, took Veeam backup credentials and ran DCSync."
+      kind: execution
+      source_urls: *hyflock
+    - id: persist
+      title: PrintFix, a.ps1 and Defender kill
+      description: "PrintFix MSI ran p6.exe as SYSTEM. a.ps1 polled an SMB share. K7RKScan.sys killed Defender."
+      kind: execution
+      source_urls: *hyflock
+    - id: impact
+      title: Theft, destruction and ransom notes
+      description: "Rclone uploaded files, del.ps1 deleted storage volumes, and ransom notes were printed. No encrypted-file log was found."
+      kind: impact
+      source_urls: *hyflock
+  edges:
+    - source: vpn
+      target: platform
+    - source: platform
+      target: creds
+    - source: creds
+      target: persist
+    - source: persist
+      target: impact
+tags:
+  - agentic-operations
+  - malware-tooling-dev
+linked_actors:
+  - hyflock
+linked_tools:
+  - cyberstrikeai

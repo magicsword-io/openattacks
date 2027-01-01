@@ -1,0 +1,152 @@
+id: lupovis-activemq-ai-agent-alfresco-2026-12
+name: "Lupovis: inferred AI agent exploits ActiveMQ and takes over an Alfresco document system"
+aliases:
+  - ActiveMQ AI agent Alfresco intrusion
+  - CVE-2026-34197 Alfresco takeover
+date_reported: "2026-12-29"
+date_activity_start: "2026-12-26"
+date_activity_end: "2026-12-26"
+researcher: Xavier Bellekens
+org: Lupovis
+sources:
+  - url: https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118
+    title: ActiveMQ AI agent Alfresco before CVE-2026-149118
+    publisher: Lupovis
+borderline: true
+borderline_note: "Lupovis infers an AI coding agent from consistent output markers, trimmed output and scripts written for each obstacle. No model or prompt was recovered. AI involvement is vendor-asserted."
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Lupovis infers an AI coding agent from consistent output markers, trimmed output and scripts written for each obstacle. No model or prompt was recovered."
+technique_summary: "Lupovis (Xavier Bellekens, 29 December 2026) reports that on 26 December 2026 an unnamed operator scanned for exposed databases and secret files, logged in to an ActiveMQ console with admin:admin, and used CVE-2026-34197 through Jolokia to make the broker load k3210.xml from the operator's server, opening a reverse shell. The attack did not use the later CVE-2026-149118. Inside the Linux container, the intruder mapped the Docker network, wrote database clients, logged in to PostgreSQL with the default alfresco / alfresco login, and used COPY ... TO PROGRAM for another shell. The operator overwrote Alfresco password hashes, bypassed email-based two-factor authentication by changing the token table, and obtained an Alfresco session that could query people and documents. Operator server 103.22.183[.]71 hosted payloads on port 8000. Reverse shells used ports 8888, 8891 and 8892. Files included amq_jolokia_rce.py, k3210.xml, k3210b.xml, revshell_listener.py, PgTest.java, PgQ.java, pgq.sh and flow.pl. Commands end with echo M and six digits. Tools were delivered with base64 decoding. Lupovis named no actor."
+initial_access: "Login to an exposed ActiveMQ console with admin:admin, then CVE-2026-34197 through Jolokia to load k3210.xml from the operator server."
+ai_tooling_and_models:
+  - "Inferred AI coding agent. Lupovis recovered no model name or prompt."
+other_tooling:
+  - "ActiveMQ Jolokia CVE-2026-34197"
+  - "amq_jolokia_rce.py, k3210.xml, k3210b.xml, revshell_listener.py"
+  - "PostgreSQL default alfresco login and COPY ... TO PROGRAM"
+  - "PgTest.java, PgQ.java, pgq.sh, flow.pl"
+  - "base64-decoded tool delivery"
+victims_and_sectors: "An Alfresco document system reached through an exposed ActiveMQ broker. Lupovis does not name the victim organization."
+regions:
+  - unknown
+region_notes: "Lupovis names no victim country. 103.22.183[.]71 is attacker infrastructure."
+attribution_or_cluster: "Unattributed. Lupovis reported the intrusion and named no actor."
+scale_and_metrics: "One documented intrusion on 26 December 2026. The operator enumerated Alfresco users and documents."
+prevention_angle: "Change ActiveMQ default admin credentials, restrict Jolokia, and patch CVE-2026-34197. Change the Alfresco PostgreSQL default login, disable COPY TO PROGRAM for application roles, and protect Alfresco token tables. Hunt Java child processes, Python HTTP servers on port 8000, and reverse shells to 8888, 8891 and 8892."
+related_magicsword_projects: []
+source_notes: "Intrusion path, files, ports and the CVE distinction are from the 29 December 2026 Lupovis report. AI involvement is inferred. Domains, IPs and URLs in public fields are defanged."
+last_reviewed: "2027-01-01"
+confidence: medium
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unnamed ActiveMQ and Alfresco operator
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: unknown
+  attributed_by: Lupovis
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: vendor-asserted
+detections:
+  - name: Suspicious Java Child Processes
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_java_children.yml
+    notes: "Linux process creation. ActiveMQ is a Java broker. Jolokia RCE and later Java database clients can spawn unexpected children."
+  - name: Python HTTP Server Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_http_server_execution.yml
+    notes: "Linux process creation. The operator served payloads on port 8000."
+  - name: Python Reverse Shell
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_reverse_shell.yml
+    notes: "Linux process creation. Reverse shells used ports 8888, 8891 and 8892."
+  - name: Python Base64 Encoded Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_base64_encoded_execution.yml
+    notes: "Linux process creation. Tools were delivered with base64 decoding."
+  - name: Remote Code Execution via PostgreSQL
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/linux/execution_remote_code_execution_via_postgresql.toml
+    notes: "Linux Elastic rule for PostgreSQL spawning a shell, matching COPY ... TO PROGRAM."
+  - name: PostgreSQL COPY PROGRAM Command
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/network/execution_postgresql_copy_program_command.toml
+    notes: "Network Elastic rule for PostgreSQL COPY PROGRAM."
+  - name: Hunt ActiveMQ Jolokia, k3210.xml and Alfresco hash changes
+    format: guidance
+    notes: "Hunt 103.22.183[.]71, payload port 8000, reverse-shell ports 8888, 8891 and 8892, files amq_jolokia_rce.py and k3210.xml, default ActiveMQ and Alfresco logins, and Alfresco token-table changes."
+timeline:
+  first_seen: "2026-12-26"
+  last_updated: "2026-12-29"
+  updates:
+    - date: "2026-12-26"
+      source: Lupovis
+      summary: "The operator logs in to ActiveMQ with admin:admin, exploits CVE-2026-34197, and reaches the Alfresco document system."
+    - date: "2026-12-29"
+      source: Lupovis
+      summary: "Lupovis publishes the intrusion path and infers an AI coding agent from output markers and per-obstacle scripts."
+iocs:
+  domains: []
+  ips:
+    - 103.22.183[.]71
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0006
+    rationale: "The operator scanned for exposed databases and secret files."
+    source_urls:
+      - https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118
+  - id: AML.T0049
+    rationale: "The operator exploited ActiveMQ through Jolokia using CVE-2026-34197."
+    source_urls:
+      - https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118
+  - id: AML.T0050
+    rationale: "Reverse shells, Python listeners and PostgreSQL COPY TO PROGRAM executed commands."
+    source_urls:
+      - https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118
+  - id: AML.T0102
+    rationale: "Lupovis infers that an AI coding agent wrote scripts for each obstacle."
+    source_urls:
+      - https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118
+  - id: AML.T0036
+    rationale: "The operator obtained an Alfresco session that could query people and documents."
+    source_urls:
+      - https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118
+attack_flow:
+  nodes:
+    - id: scan
+      title: Exposed services scanned
+      description: "The operator scanned for exposed databases and secret files."
+      kind: access
+      source_urls: &amq
+        - https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118
+    - id: jolokia
+      title: ActiveMQ Jolokia RCE
+      description: "admin:admin login and CVE-2026-34197 made the broker load k3210.xml and open a reverse shell."
+      kind: execution
+      source_urls: *amq
+    - id: postgres
+      title: PostgreSQL COPY TO PROGRAM
+      description: "Inside the Linux container the operator used the default alfresco login and COPY TO PROGRAM for another shell."
+      kind: execution
+      source_urls: *amq
+    - id: alfresco
+      title: Alfresco session takeover
+      description: "Password hashes and the two-factor token table were changed, and people and documents were queried."
+      kind: impact
+      source_urls: *amq
+  edges:
+    - source: scan
+      target: jolokia
+    - source: jolokia
+      target: postgres
+    - source: postgres
+      target: alfresco
+tags:
+  - agentic-operations
+  - vuln-discovery-exploit
+  - malware-tooling-dev
+linked_tools: []

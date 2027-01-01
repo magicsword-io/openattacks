@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2027-01-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "jolokia",
+  "action": "Change default ActiveMQ and Alfresco credentials and hunt Jolokia RCE and PostgreSQL COPY TO PROGRAM on Linux.",
+  "note": "The victim condition is a Linux host running exposed ActiveMQ and Alfresco. AI involvement is inferred.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["linux"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "Lupovis describes a Linux container intrusion from ActiveMQ Jolokia into PostgreSQL and Alfresco.",
+      "conditions": [
+        "Confirm ActiveMQ, PostgreSQL or Alfresco on Linux.",
+        "AI involvement is vendor-asserted; the intrusion path does not depend on that inference."
+      ],
+      "source_urls": [
+        "https://www.lupovis.io/blog/activemq-ai-agent-alfresco-before-cve-2026-149118"
+      ]
+    }
+  ]
+}

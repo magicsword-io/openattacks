@@ -1,0 +1,6 @@
+{
+  "title": "Hyflock ransomware operator runs intrusions through CyberStrikeAI",
+  "summary": "Ransom-ISAC found an exposed CyberStrikeAI workspace used by a Hyflock operator against government and other victims.",
+  "environments": ["windows", "agents"],
+  "evidence": "campaign"
+}

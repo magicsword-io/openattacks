@@ -1,0 +1,6 @@
+{
+  "title": "Fake Llama models on Hugging Face send host data",
+  "summary": "LibSentra reports twelve asmrsplat fw-canary repositories that execute at model load and send host data to one server.",
+  "environments": ["linux", "development", "cloud"],
+  "evidence": "finding"
+}

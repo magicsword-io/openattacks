@@ -1,0 +1,27 @@
+{
+  "vpn": {
+    "profile": "identity",
+    "note": "The operator signed in to a FortiGate SSL-VPN through Tor with a valid account.",
+    "reviewed": "2027-01-01"
+  },
+  "platform": {
+    "profile": "agent-tools",
+    "note": "CyberStrikeAI was the working platform. Project scripts carry the workspace path served by hd.py.",
+    "reviewed": "2027-01-01"
+  },
+  "creds": {
+    "profile": "windows-dcsync",
+    "note": "The operator stole domain passwords, took Veeam credentials and ran DCSync.",
+    "reviewed": "2027-01-01"
+  },
+  "persist": {
+    "profile": "windows-install",
+    "note": "PrintFix MSI, a.ps1 SMB polling, and K7RKScan.sys Defender kill ran on Windows hosts.",
+    "reviewed": "2027-01-01"
+  },
+  "impact": {
+    "profile": "exfil",
+    "note": "Rclone uploaded files, storage volumes were deleted, and ransom notes were printed. No encrypted-file log was found.",
+    "reviewed": "2027-01-01"
+  }
+}
