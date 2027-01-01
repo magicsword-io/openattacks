@@ -52,7 +52,7 @@ attribution:
   country: null
   nation: Unattributed
   motivation: unknown
-  attributed_by: ProjectDiscovery
+  attributed_by: SafeDep
   confidence: low
   basis: no-human-adversary
 ai_involvement_confidence: vendor-asserted
