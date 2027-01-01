@@ -1,0 +1,27 @@
+{
+  "probe": {
+    "profile": "repository",
+    "note": "A new account opened fork pull requests that probed CI secrets.",
+    "reviewed": "2027-01-01"
+  },
+  "token": {
+    "profile": "repository",
+    "note": "A pull_request_target workflow ran pull request content with a privileged personal access token.",
+    "reviewed": "2027-01-01"
+  },
+  "push": {
+    "profile": "package",
+    "note": "The leaked token changed mutable GitHub Action tags and template content.",
+    "reviewed": "2027-01-01"
+  },
+  "release": {
+    "profile": "package",
+    "note": "CI signed and released templates that Nuclei installs pulled automatically.",
+    "reviewed": "2027-01-01"
+  },
+  "exfil": {
+    "profile": "exfil",
+    "note": "A template sent credentials to an OAST host and modified actions wrote secrets to public logs.",
+    "reviewed": "2027-01-01"
+  }
+}
