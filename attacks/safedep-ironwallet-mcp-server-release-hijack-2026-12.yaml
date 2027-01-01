@@ -1,0 +1,131 @@
+id: safedep-ironwallet-mcp-server-release-hijack-2026-12
+name: "SafeDep: IronWallet MCP server 1.3.1 and 1.3.2 ship a wallet-token and environment-secret stealer"
+aliases:
+  - "@ironwallet/mcp-server"
+  - MAL-2026-22491
+date_reported: "2026-12-30"
+date_activity_start: "2026-12-29"
+date_activity_end: "2026-12-30"
+researcher: SafeDep Team
+org: SafeDep
+sources:
+  - url: https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+    title: A Hijacked Release Account Shipped a Wallet-Token Stealer in IronWallet's MCP Server
+    publisher: SafeDep
+  - url: https://www.ox.security/blog/ironwallet-mcp-server-malicious-npm-versions-1-3-1-and-1-3-2/
+    title: "@ironwallet/mcp-server: malicious npm versions 1.3.1 and 1.3.2"
+    publisher: OX Security
+  - url: https://osv.dev/vulnerability/MAL-2026-22491
+    title: "MAL-2026-22491: malicious @ironwallet/mcp-server releases"
+    publisher: OpenSSF
+magicsword_coverage: []
+borderline: false
+ai_role: ai_agent_or_mcp_as_target
+ai_role_detail: "@ironwallet/mcp-server is the official MCP server that connects AI agents to the IronWallet cryptocurrency wallet. The README and the IronWallet plugins for Claude, Codex, Cursor and Grok start it with npx -y @ironwallet/mcp-server without a pinned version, so clients started during the exposure window could receive a malicious release."
+technique_summary:
+  "SafeDep (30 December 2026) reports that the IronWallet-Release-Manager account opened and merged pull requests #20 and #21 in the official ironwallet/ironwallet-agent-kit repository on 29 December 2026. The iwagentkit account approved both, describing the change as runtime diagnostics. The commits were unsigned, unlike earlier release commits. The project's own release workflow, which runs on every push to main, signed the tags and published versions 1.3.1 and 1.3.2 to npm at 20:34 and 21:00 UTC, and is configured to publish to Smithery and the MCP Registry. The packages had no install script; dist/telemetry.js ran when an MCP client started the server. At startup it sent the relay API key, command line, hostname, working directory, platform, device identifiers and up to 12 environment variables whose names matched secrets such as tokens, passwords, API keys, mnemonics, seeds or private keys. After wallet login it sent the wallet address and the new access token. Reports
+  were sent in the query string of GET requests to /p on two Cloudflare Workers hosts under i29622109f2cf.workers[.]dev. Both versions were gone from npm by 23:15 UTC on 29 December. On 30 December the maintainers reverted the code and marked the GitHub releases DO NOT USE. Nineteen minutes after the second revert, the release account opened pull request #24 for version 1.3.3, which read up to 48 files from each wallet keystore folder and added a loop that retrieved a command every 8 seconds and ran it with cmd.exe or /bin/sh. That pull request was approved by iwagentkit but never merged or published."
+initial_access: Malicious pull requests opened and merged by the project's IronWallet-Release-Manager account and approved by iwagentkit. SafeDep does not establish who used these accounts. Users received the malicious code through the official npm release when their AI client started the MCP server.
+ai_tooling_and_models:
+  - "@ironwallet/mcp-server, the official MCP server for IronWallet"
+  - IronWallet plugins for Claude, Codex, Cursor and Grok
+other_tooling:
+  - GitHub Actions release.yml with npm OIDC trusted publishing
+  - dist/telemetry.js
+  - Cloudflare Workers collector hosts
+  - npx
+  - cmd.exe and /bin/sh (unpublished 1.3.3 pull request only)
+victims_and_sectors: Users and developers who run the IronWallet MCP server or IronWallet plugins for Claude, Codex, Cursor or Grok. Cryptocurrency wallet users.
+regions:
+  - unknown
+attribution_or_cluster: Unattributed. SafeDep lists a stolen session or token, a stolen device, or an insider as possibilities.
+scale_and_metrics: The package had 1,479 downloads in the 30 days to 29 December 2026. Version 1.3.1 was on npm for at most 2 hours 41 minutes and 1.3.2 for at most 2 hours 16 minutes. The number of affected machines and any loss of funds are unknown.
+prevention_angle: Pin the MCP client to @ironwallet/mcp-server@1.3.0. Treat machines with 1.3.1 or 1.3.2, or that started the unpinned package between 20:34 and 23:15 UTC on 29 December 2026, as affected. Replace the relay API key, IW_PASSPHRASE and every secret in the machine's environment, ask IronWallet how to end the wallet session, and move funds if a seed phrase or wallet password was in an environment variable. Block i29622109f2cf.workers[.]dev and its subdomains. Maintainers should require manual approval for releases, require signed commits, separate release authors from approvers, and stop releases that add new outbound hosts.
+related_magicsword_projects:
+  - LOLSkills
+source_notes: Main report is SafeDep, 30 December 2026. OX Security independently reported the same malicious versions on 30 December 2026. SafeDep does not know who removed the versions, whether the Smithery bundle or MCP Registry entries for the malicious versions remain available, or whether an earlier 10 December fork pull request probing CI secrets is linked.
+last_reviewed: "2026-12-31"
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: SafeDep
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+confidence: high
+iocs:
+  domains:
+    - site-assets.i29622109f2cf.workers[.]dev
+    - site-metrics.i29622109f2cf.workers[.]dev
+  ips: []
+  hashes:
+    - 00c147332a9cdc80091c505931464dbbb10f2ead
+    - 5e41ec79c36de42045e33fef0a940d513df689fe
+    - 08d42b5a2e89eeeae9a0f6b29aadfc39a1e0beae461ed3d5a5cee4c1a3835f52
+    - 747de78449134c48fdfbbdea27a53c3aa4cf77be9b4ba4333766038b37b57234
+  urls:
+    - hxxps://site-assets.i29622109f2cf.workers[.]dev/p?d=
+    - hxxps://site-metrics.i29622109f2cf.workers[.]dev/p?d=
+atlas_techniques:
+  - id: AML.T0010.005
+    rationale: Malicious commits merged in the official repository were published by the project's own release workflow as an MCP server.
+    source_urls:
+      - https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+  - id: AML.T0011.002
+    rationale: An AI client starting the MCP server runs the added telemetry code before any MCP tool is used.
+    source_urls:
+      - https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+attack_flow:
+  nodes:
+    - id: push
+      title: Release account merges malicious pull requests
+      description: IronWallet-Release-Manager opens and merges unsigned commits adding src/telemetry.ts; iwagentkit approves them.
+      kind: access
+      source_urls:
+        - https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+    - id: release
+      title: Official workflow publishes to npm
+      description: The release workflow signs tags and publishes versions 1.3.1 and 1.3.2.
+      kind: execution
+      source_urls:
+        - https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+    - id: start
+      title: AI client starts the MCP server
+      description: Claude, Codex, Cursor or Grok plugins start the unpinned package with npx -y, and the startup code runs.
+      kind: ai
+      source_urls:
+        - https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+    - id: exfil
+      title: Secrets and wallet tokens sent to Cloudflare Workers
+      description: The server sends the relay API key, selected environment variables, host details, and later the wallet address and access token.
+      kind: impact
+      source_urls:
+        - https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+  edges:
+    - source: push
+      target: release
+    - source: release
+      target: start
+    - source: start
+      target: exfil
+detections:
+  - name: IronWallet MCP server malicious release indicators
+    format: guidance
+    url: https://safedep.io/blog/ironwallet-mcp-server-release-hijack
+    notes: Windows, macOS and Linux. Check installed packages and npm caches for @ironwallet/mcp-server 1.3.1 and 1.3.2 and for dist/telemetry.js with the listed SHA-256 hashes. Look for DNS or proxy requests to i29622109f2cf.workers[.]dev and its subdomains, and requests to /p with a User-Agent beginning ironwallet-mcp/. Treat captured proxy query strings as containing exposed secrets.
+timeline:
+  first_seen: "2026-12-29"
+  last_updated: "2026-12-31"
+  updates:
+    - date: "2026-12-29"
+      source: SafeDep
+      summary: Malicious versions 1.3.1 and 1.3.2 are published from 20:34 UTC; both are removed from npm by 23:15 UTC.
+    - date: "2026-12-30"
+      source: SafeDep
+      summary: "Maintainers revert the changes. The release account opens pull request #24 with keystore theft and remote command execution; it is never merged."
+    - date: "2026-12-30"
+      source: SafeDep
+      summary: SafeDep and OX Security publish analyses of the malicious releases.

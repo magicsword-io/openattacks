@@ -1,0 +1,22 @@
+{
+  "push": {
+    "profile": "repository",
+    "note": "The release account merged unsigned malicious commits into the official repository.",
+    "reviewed": "2026-12-31"
+  },
+  "release": {
+    "profile": "package",
+    "note": "The official release workflow published malicious versions to npm.",
+    "reviewed": "2026-12-31"
+  },
+  "start": {
+    "profile": "mcp-config",
+    "note": "AI clients start the unpinned MCP server with npx -y.",
+    "reviewed": "2026-12-31"
+  },
+  "exfil": {
+    "profile": "exfil",
+    "note": "Startup and wallet authorization send secrets to Cloudflare Workers collector hosts.",
+    "reviewed": "2026-12-31"
+  }
+}
