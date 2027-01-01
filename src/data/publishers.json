@@ -385,6 +385,11 @@
       "review": true
     },
     {
+      "name": "Cycode",
+      "tier": 3,
+      "aliases": []
+    },
+    {
       "name": "NebuSec",
       "tier": 3,
       "aliases": []

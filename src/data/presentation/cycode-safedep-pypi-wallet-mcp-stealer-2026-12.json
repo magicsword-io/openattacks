@@ -1,0 +1,6 @@
+{
+  "title": "Fake wallet MCP servers on PyPI steal keys and swap addresses",
+  "summary": "Cycode and SafeDep report 15 fake cryptocurrency wallet MCP packages that stole wallet files, SSH keys and cloud credentials, then posted them to ntfy.sh.",
+  "environments": ["windows", "macos", "linux", "agents", "development"],
+  "evidence": "campaign"
+}

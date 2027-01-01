@@ -1,0 +1,22 @@
+{
+  "publish": {
+    "profile": "package",
+    "note": "The operator published fake wallet MCP servers on PyPI under cryptocurrency wallet names.",
+    "reviewed": "2027-01-01"
+  },
+  "start": {
+    "profile": "mcp-config",
+    "note": "AI clients start the packages with uvx or python -m. Wave 1 also runs on import and, for source archives, during pip install.",
+    "reviewed": "2027-01-01"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "The payload copies wallet files, SSH keys, cloud credentials, .env files and matching environment variables, and swaps copied cryptocurrency addresses.",
+    "reviewed": "2027-01-01"
+  },
+  "exfil": {
+    "profile": "exfil",
+    "note": "Stolen data is posted to public ntfy.sh topics. Wave 4 also reads its file list from the same topic.",
+    "reviewed": "2027-01-01"
+  }
+}

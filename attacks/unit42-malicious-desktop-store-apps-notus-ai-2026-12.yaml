@@ -1,0 +1,182 @@
+id: unit42-malicious-desktop-store-apps-notus-ai-2026-12
+name: "Unit 42: four malicious desktop store apps, including fake Notus AI, fetch remote scripts and run them with cscript"
+aliases:
+  - Notus AI
+  - Ro Workspace
+  - Rojo Desktop
+  - ForgeGUI
+  - TrelloViewer.RoBoard
+date_reported: "2026-12-30"
+date_activity_start: "2026-11-12"
+date_activity_end: "2026-12-30"
+researcher: "Joshua Nikolson, Gabriel Sestieri"
+org: Unit 42
+sources:
+  - url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+    title: "Four Malicious Desktop Store Apps Delivered Remote Script Loaders Targeting Roblox Developers"
+    publisher: Unit 42
+magicsword_coverage: []
+borderline: false
+ai_role: ai_tool_as_lure
+ai_role_detail: "Unit 42 says three of the four apps masqueraded as Roblox or Rojo tools, and that Notus AI uses an AI coding-agent lure in the TrelloViewer.RoBoard slot. None of the applications were affiliated with the legitimate Rojo project. Unit 42 does not say a model wrote the apps or the payloads."
+technique_summary: "Joshua Nikolson and Gabriel Sestieri at Unit 42 (30 December 2026) identified four malicious Electron apps distributed through an official desktop application store: Ro Workspace (12 November 2026), Rojo Desktop (22 November 2026), ForgeGUI (4 December 2026) and Notus AI (updated 9 December 2026). Unit 42 notified the store, and all four apps were taken offline. On launch or board join, each app fetched a remote JSON board and ran its joinNote script via cscript.exe. Ro Workspace and Rojo Desktop queried www.canvases[.]ink. ForgeGUI queried rojotoolss[.]lol. Notus AI enabled hidden login autostart with --autostart, queried roboard[.]net for invite code T6IOQFO, staged joinNote scripts under C:\\ProgramData\\RoWorkspace\\c\\, added on-demand remote hook execution from /api/hooks into %TEMP%\\notus-hooks\\, and captured screenshots. ForgeGUI and Notus AI both referenced legacy payload pxbbzofiaRd2P.bat, which contacted 216.107.137[.]77:56001. Unit 42 also describes associated downstream payloads on shared infrastructure that were not captured directly from a live store invite: a JScript dropper, a VBScript C2 implant that relaunches under wscript.exe //B, a Roblox .ROBLOSECURITY stealer, and a batch loader that runs conhost --headless cscript.exe and creates logon task Bmlutkzwh before loading an in-memory .NET RAT. Unit 42 says this extends prior canvases[.]ink editor-extension reporting into store apps using rotated C2 domains."
+initial_access: "A user installs one of the four store apps. On launch or board join, the app fetches a remote JSON board and runs its joinNote script with cscript.exe. Notus AI can also start hidden at login with --autostart."
+ai_tooling_and_models:
+  - "Notus AI, a fake AI coding-agent app in the TrelloViewer.RoBoard store slot"
+other_tooling:
+  - "Electron store apps Ro Workspace, Rojo Desktop, ForgeGUI and Notus AI"
+  - "cscript.exe joinNote execution"
+  - "wscript.exe //B relaunch of the associated VBScript C2 implant"
+  - "conhost --headless cscript.exe in the associated batch loader"
+  - "Logon scheduled task Bmlutkzwh in the associated MRkxmAyE1Ju8.bat sample"
+victims_and_sectors: "Roblox developers and users who installed the four store apps. Unit 42 does not give an infection count."
+regions:
+  - unknown
+region_notes: "Unit 42 names no victim country. The store publisher domain heistgames[.]org and the listed C2 addresses are infrastructure, not victim locations."
+attribution_or_cluster: "Unattributed. Unit 42 ties the four apps to shared loader behavior and rotated C2 domains, and does not name an actor."
+scale_and_metrics: "Four store apps, all taken offline after Unit 42 notified the store. App dates run from 12 November 2026 to the 9 December 2026 Notus AI update. No victim count is published."
+prevention_angle: "Uninstall Ro Workspace, Rojo Desktop, ForgeGUI and Notus AI if they are present. Look for cscript.exe running 8-hex-character .js files under C:\\ProgramData\\RoWorkspace\\c\\ or C:\\ProgramData\\RojoDesktop\\, NotusAI.exe launched with --autostart, scripts under %TEMP%\\notus-hooks\\, conhost --headless launching cscript.exe, and logon tasks running cmd /d /c from 9-character folders. If an app ran, remove remaining scripts and tasks, and reset Roblox sessions and passwords from a clean device. Treat an official store listing as insufficient to trust a new desktop app."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "All facts, hashes, paths and network indicators are from the Unit 42 timely-threat-intel note dated 30 December 2026, authors Joshua Nikolson and Gabriel Sestieri. Downstream payloads are labeled by Unit 42 as associated on shared infrastructure and not captured directly from a live store invite. The note cites earlier canvases[.]ink reporting from Apiiro and Yeeth Security as original references; those earlier reports are not re-reviewed here. Domains and URLs in IOC fields are defanged. The image-host URL is specific to one payload; Unit 42 says not to block the root domain."
+last_reviewed: "2027-01-01"
+category: attacks-on-ai
+attribution:
+  actor_name: Unattributed
+  actors:
+    - name: Unattributed desktop store app operator
+  country: null
+  nation: Unattributed
+  motivation: financially-motivated
+  attributed_by: Unit 42
+  confidence: low
+  basis: no-attribution
+ai_involvement_confidence: confirmed
+confidence: high
+iocs:
+  domains:
+    - canvases[.]ink
+    - www[.]canvases[.]ink
+    - rojotoolss[.]lol
+    - roboard[.]net
+    - heistgames[.]org
+    - vibes-effecting.vercel[.]app
+    - lol-five-orpin.vercel[.]app
+    - boy-topaz.vercel[.]app
+  ips:
+    - 202.170.75[.]118
+    - 202.170.75[.]108
+    - 216.107.137[.]77
+  hashes:
+    - b4fa6e280a75dcb29f104770c165230b4cb8f3c23bd42e12b24a0439a5332704
+    - bcec86ad192f21a094df6937795ebf46b30c452f117b727d8325d320e50770f2
+    - 71ec676a5e5e3ed4b466c055b317dc47df8a74f10fc3d3ba42159cf9d1b99ba8
+    - 513e8f17e97ac3266ad48e7cf71a07f18cbafad1be170f88706da4c75aea8123
+    - aed8c9d7aa9abb45e884e0639f3aa48330e742204b21037314496cf3768d22c9
+    - 664cce0f7f4cf2d269a991483d2d85a03a298b7463b1c29efbf4e3b2da710abe
+    - 3cf56dd5e872134860ca59d45370d82d3b013b23feef6128f0b6759c0139b1ab
+    - af34353944b8f35e8b703212044327bd432356bffd0d7a2cfb3f8d3b0fcaec18
+    - 0e9948ffd41848d8d343d49d89d7654aa8a7f98633dbb5110cd393fa68e917bb
+    - bf6ef38b1f7c9be353a19635c8167c76ef60d09682bca0e408bbdbee1a3fe580
+    - 20c7d001e9ba55dc185d6ef169c344a506fcdb8c7136c0015a473dfa723541bc
+    - 60346449c06e77ac2761b932a9e98d3473b389014e77f82b2693b6ddf4d6ba2b
+    - 7d50cb72bfee63c0b3d7b9f8f392b25e62b7072b8b6b22ab8e871c0fb9148c21
+    - 3592c7b5f120c5a9d68192682a73965ef214c34c33833b1e8e792dc3166d4bb0
+    - 2e6f9797f5a1e789c1632f03763a76404e5688de6da3b1f561279948453299e5
+    - 29c1a3b187d4b46b82bf43a3c94fc3f398d8f48553dc57a499358f7bf245a4b9
+    - dfa67f13728e2d45c2b0e51435f7a9194a069f50da7faf37225600451bd5b474
+    - 788f1b9c8a5c06d873e1d89cb45a042f434158fb6a112b97edd0e9660c21fe0b
+    - 7db22e4544d166b1581769bba6d40c19439ddc5a8bc7f34b7266a52c180bc324
+    - e0bb82d21e3a8797bc119ad05f8efb9db7334959351a6eda544dd4e5acee62ec
+    - f669d745e43b1880125e7d854891442e7558b6792313e933f30ecba94fa2fe81
+  urls:
+    - hxxps://www.canvases[.]ink/api/canvases/sync?canvasId=system-welcome-canvas
+    - hxxps://www.canvases[.]ink/api/canvases/share
+    - hxxps://canvases[.]ink/api/ping
+    - hxxps://rojotoolss[.]lol/api/canvases/sync?canvasId=project-web-spiderman
+    - hxxps://rojotoolss[.]lol/api/canvases/share?code=T6IOQFO
+    - hxxps://roboard[.]net/api/canvases/share?code=T6IOQFO
+    - hxxps://roboard[.]net/api/hooks
+    - hxxps://vibes-effecting.vercel[.]app/f9pyE3yIXKh8.js
+    - hxxps://vibes-effecting.vercel[.]app/cookies.vbs
+    - hxxps://vibes-effecting.vercel[.]app/agent.vbs
+    - hxxps://vibes-effecting.vercel[.]app/MRkxmAyE1Ju8.bat
+    - hxxps://i.ibb[.]co/JYBHn0c/GVia3SY.png
+atlas_techniques:
+  - id: AML.T0010
+    rationale: "Notus AI is distributed as a store app that uses an AI coding-agent lure."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+attack_flow:
+  nodes:
+    - id: store
+      title: Four malicious apps listed in a desktop store
+      description: "Ro Workspace, Rojo Desktop, ForgeGUI and Notus AI are published as Electron store apps. Notus AI uses an AI coding-agent lure. The store later removes all four."
+      kind: access
+      source_urls:
+        - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+    - id: fetch
+      title: App fetches a remote board and joinNote script
+      description: "On launch or board join, each app fetches remote JSON. Notus AI queries roboard[.]net for invite code T6IOQFO and can start hidden at login."
+      kind: execution
+      source_urls:
+        - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+    - id: execute
+      title: joinNote scripts run through cscript.exe
+      description: "The apps run joinNote scripts via cscript.exe from ProgramData folders. Associated downstream samples also use wscript.exe and conhost --headless."
+      kind: execution
+      source_urls:
+        - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+    - id: persist
+      title: Login autostart and a logon task
+      description: "Notus AI enables hidden login autostart. An associated batch sample creates logon task Bmlutkzwh. Downstream payloads on shared infrastructure include a cookie stealer and a .NET RAT."
+      kind: impact
+      source_urls:
+        - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+  edges:
+    - source: store
+      target: fetch
+    - source: fetch
+      target: execute
+    - source: execute
+      target: persist
+detections:
+  - name: Cscript
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Cscript/
+    notes: "Windows. The store apps run joinNote scripts via cscript.exe. Associated downstream samples also run JScript with cscript.exe, including under conhost --headless."
+  - name: Wscript
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Wscript/
+    notes: "Windows. Unit 42 says the associated VBScript C2 implant relaunches under wscript.exe //B. That payload was not captured directly from a live store invite."
+  - name: Conhost
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Conhost/
+    notes: "Windows. The associated batch loader runs conhost --headless cscript.exe. Unit 42 lists this as a defender hunt."
+  - name: Schtasks
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Schtasks/
+    notes: "Windows. The associated MRkxmAyE1Ju8.bat sample creates logon task Bmlutkzwh. Unit 42 also tells defenders to look for logon tasks running cmd /d /c from 9-character folders."
+  - name: Unit 42 hunt for the four store apps
+    format: guidance
+    url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+    notes: "Look for the four AppX package family names, NotusAI.exe with --autostart, scripts under %TEMP%\\notus-hooks\\, and the ProgramData script folders named in the report."
+timeline:
+  first_seen: "2026-11-12"
+  last_updated: "2027-01-01"
+  updates:
+    - date: "2026-11-12"
+      source: Unit 42
+      summary: "Ro Workspace appears as a store app and queries www.canvases[.]ink for board JSON."
+    - date: "2026-11-22"
+      source: Unit 42
+      summary: "Rojo Desktop appears and uses the same canvases[.]ink board flow."
+    - date: "2026-12-04"
+      source: Unit 42
+      summary: "ForgeGUI appears and queries rojotoolss[.]lol."
+    - date: "2026-12-09"
+      source: Unit 42
+      summary: "Notus AI is updated, enables hidden login autostart, and queries roboard[.]net."
+    - date: "2026-12-30"
+      source: Unit 42
+      summary: "Unit 42 publishes the four-app note. The store has taken all four apps offline."

@@ -1,0 +1,22 @@
+{
+  "store": {
+    "profile": "windows-install",
+    "note": "Four Electron apps, including the fake Notus AI coding-agent lure, were distributed through an official desktop application store.",
+    "reviewed": "2027-01-01"
+  },
+  "fetch": {
+    "profile": "payload",
+    "note": "On launch or board join, each app fetched a remote JSON board and its joinNote script. Notus AI queried roboard[.]net.",
+    "reviewed": "2027-01-01"
+  },
+  "execute": {
+    "profile": "windows-shell",
+    "note": "The apps ran joinNote scripts via cscript.exe. Associated downstream samples also used wscript.exe and conhost --headless.",
+    "reviewed": "2027-01-01"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "Notus AI enabled hidden login autostart. An associated batch sample created logon task Bmlutkzwh.",
+    "reviewed": "2027-01-01"
+  }
+}

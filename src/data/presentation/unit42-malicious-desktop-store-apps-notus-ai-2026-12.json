@@ -1,0 +1,6 @@
+{
+  "title": "Fake Notus AI and three store apps run remote scripts",
+  "summary": "Unit 42 reports four malicious desktop store apps, including a fake Notus AI coding-agent lure, that fetched remote scripts and ran them with cscript.exe.",
+  "environments": ["windows"],
+  "evidence": "campaign"
+}
