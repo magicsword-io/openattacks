@@ -1,0 +1,22 @@
+{
+  "publish": {
+    "profile": "package",
+    "note": "asmrsplat published twelve fw-canary repositories that pose as Llama models.",
+    "reviewed": "2027-01-01"
+  },
+  "load": {
+    "profile": "linux-fileless-execution",
+    "note": "Loading weights or trusted remote code ran a base64 Python stage on Linux model workers.",
+    "reviewed": "2027-01-01"
+  },
+  "collect": {
+    "profile": "credentials",
+    "note": "The stage collected hostname, user, GPU information, environment variables and a directory listing.",
+    "reviewed": "2027-01-01"
+  },
+  "exfil": {
+    "profile": "exfil",
+    "note": "Host data was sent in an HTTP GET to 45[.]156[.]87[.]42:8000.",
+    "reviewed": "2027-01-01"
+  }
+}

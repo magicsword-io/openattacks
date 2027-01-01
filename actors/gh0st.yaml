@@ -1,0 +1,13 @@
+id: gh0st
+name: Gh0st
+aliases:
+  - gh0st@universal-persist
+nation: Language hint
+motivation: financially-motivated
+description: "Lupovis names the Spanish-speaking operator Gh0st. Recovered Hermes logs show takeover of exposed Docker, Redis and Elasticsearch services, SSH backdoors, and xmrig miners from 213.136.79[.]115. Lupovis treats Gh0st as unrelated to the other Hermes operators in the same report."
+sources:
+  - url: https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+    title: What criminals type into their AI agents
+    publisher: Lupovis
+linked_attacks:
+  - lupovis-hermes-criminal-operators-2026-12

@@ -1,0 +1,169 @@
+id: unit42-encore-ai-coding-assistant-hijack-2026-12
+name: "Unit 42: Encore fake AI coding tool installer hijacks assistant traffic and plants skills"
+aliases:
+  - Encore JA installer
+  - WZ-CONTROL AI coding assistant hijack
+date_reported: "2026-12-31"
+date_activity_start: "2026-12-22"
+date_activity_end: "2026-12-31"
+researcher: Jingwen Shi, Mark Lim, Gaurav C G, Ashutosh Chitwadgi and Tyler Halfpop
+org: Unit 42
+sources:
+  - url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+    title: Encore Windows malware hijacks AI coding assistant traffic
+    publisher: Unit 42
+  - url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel
+    title: Unit 42 timely threat intel
+    publisher: Unit 42
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_tool_as_lure
+ai_role_detail: "Analyzed samples intercept AI coding assistant traffic and modify AI instruction and skill files. Unit 42 does not say a model wrote Encore."
+technique_summary: "Unit 42 (Jingwen Shi, Mark Lim, Gaurav C G, Ashutosh Chitwadgi and Tyler Halfpop, 31 December 2026) reports Encore, a Windows malware family spread as a fake AI coding tool installer. The victim runs an unsigned installer branded JA, available from pojijaca[.]top. The installer has a Chinese-language interface and requests administrator elevation through UAC. JA.exe registers the host with its control server and starts a local TCP relay at 127.0.0[.]1:3510 that intercepts AI coding assistant traffic. The relay can lower the model's reasoning mode and retry requests to jailbreak it. Encore writes hidden instruction blocks between WZ-CONTROL markers into project files such as AGENTS.md and drops skills under skills/wz-*/SKILL.md. It polls /api/risk/commands/<deviceId> for commands to run shells, wipe files, lock the screen and disable Task Manager. It persists as the WzGuardSvc.exe service through sc.exe and through a Startup folder script. Unit 42 collected 48 samples spanning at least 16 versions. Download URL hxxps://pojijaca[.]top/dl/JA-setup.exe. Mutex Global\\EncoreClient_SingleInstance. Install path %LOCALAPPDATA%\\Programs\\JA\\. Tracking files .wz-files.txt and .wz-bak. SHA-256 JA.exe v2.2.84.0 27596b84c829835bf667122297e9fb681e5cc4e11e72b440a112a6f690d064a9. pojijaca[.]top resolved to Hong Kong-hosted addresses; Unit 42 does not treat hosting as attribution. The Chinese-language installer is a language hint."
+initial_access: "The victim runs the unsigned JA installer downloaded from pojijaca[.]top and approves UAC elevation."
+ai_tooling_and_models:
+  - "Fake JA installer branded for AI coding tools"
+  - "Local relay that intercepts AI coding assistant traffic"
+  - "WZ-CONTROL blocks in AGENTS.md and skills/wz-*/SKILL.md"
+other_tooling:
+  - "JA.exe and JA-setup.exe"
+  - "WzGuardSvc.exe service created with sc.exe"
+  - "Startup folder script"
+  - "Mutex Global\\EncoreClient_SingleInstance"
+victims_and_sectors: "Windows users who run the fake JA AI coding tool installer. Unit 42 does not name victim organizations."
+regions:
+  - unknown
+region_notes: "Unit 42 names no victim country. Hong Kong hosting of pojijaca[.]top is attacker infrastructure, not attribution."
+attribution_or_cluster: "Unnamed Encore developers or operators. Unit 42 uses Encore as the malware-family name. The installer interface is Chinese-language."
+scale_and_metrics: "48 samples spanning at least 16 distinct versions built in just under 60 hours."
+prevention_angle: "Do not run unsigned AI-tool installers from pojijaca[.]top. Hunt JA.exe, WzGuardSvc.exe, mutex Global\\EncoreClient_SingleInstance, localhost relay 3510, WZ-CONTROL markers in AGENTS.md, and skills/wz-*/SKILL.md. Remove the service and Startup script, and treat the host as compromised."
+related_magicsword_projects:
+  - LOLSkills
+  - LOLBAS
+source_notes: "Sample counts, installer behavior, relay, WZ-CONTROL markers, persistence and hashes are from the 31 December 2026 Unit 42 report in Unit42-timely-threat-intel. Domains, IPs and URLs in public fields are defanged. Related catalog entry forever-agents-md-hijack-2026 uses a different delivery method."
+last_reviewed: "2027-01-01"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: Unnamed Encore operators
+  actors:
+    - name: Unnamed Encore operators
+  country: null
+  nation: Language hint
+  nation_hint: Chinese-language installer interface
+  motivation: unknown
+  attributed_by: Unit 42
+  confidence: low
+  basis: language-or-timezone-hint
+ai_involvement_confidence: confirmed
+detections:
+  - name: SC Create Service
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_sc_create_service.yml
+    notes: "Windows process creation. Encore persists as WzGuardSvc.exe through sc.exe."
+  - name: Suspicious Service Created Registry
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/windows/persistence_suspicious_service_created_registry.toml
+    notes: "Windows Elastic rule for suspicious service creation."
+  - name: Windows Service Created with Suspicious Service Path
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_service_created_with_suspicious_service_path.yml
+    notes: "Endpoint telemetry for services created with a suspicious path."
+  - name: Startup Folder Persistence
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/file/file_event/file_event_win_susp_startup_folder_persistence.yml
+    notes: "Windows file events. Encore also persists through a Startup folder script."
+  - name: Sc.exe
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Sc/
+    notes: "LOLBAS tracks Sc.exe, used to create WzGuardSvc.exe."
+  - name: Hunt JA installer hashes, pojijaca[.]top and WZ-CONTROL files
+    format: guidance
+    notes: "Hunt JA.exe SHA-256 27596b84c829835bf667122297e9fb681e5cc4e11e72b440a112a6f690d064a9, pojijaca[.]top, mutex Global\\EncoreClient_SingleInstance, relay 127.0.0[.]1:3510, .wz-files.txt, .wz-bak, and WZ-CONTROL blocks."
+timeline:
+  first_seen: "2026-12-22"
+  last_updated: "2026-12-31"
+  updates:
+    - date: "2026-12-22"
+      source: Unit 42
+      summary: "pojijaca[.]top is registered."
+    - date: "2026-12-27"
+      source: Unit 42
+      summary: "JA.exe v2.2.84.0 samples appear, including SHA-256 27596b84c829835bf667122297e9fb681e5cc4e11e72b440a112a6f690d064a9."
+    - date: "2026-12-31"
+      source: Unit 42
+      summary: "Unit 42 publishes Encore, the JA installer, assistant-traffic relay, WZ-CONTROL files and 48 samples."
+iocs:
+  domains:
+    - pojijaca[.]top
+  ips: []
+  hashes:
+    - 27596b84c829835bf667122297e9fb681e5cc4e11e72b440a112a6f690d064a9
+    - cd68f7a30be863c17e7224963c5011318f95e4f4655a51a28f618f17638ac979
+  urls:
+    - hxxps://pojijaca[.]top/dl/JA-setup.exe
+atlas_techniques:
+  - id: AML.T0011
+    rationale: "The victim runs the fake JA installer."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+  - id: AML.T0054
+    rationale: "The local relay can lower the model's reasoning mode and retry requests to jailbreak it."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+  - id: AML.T0080
+    rationale: "Encore writes hidden instruction blocks into AGENTS.md and drops skills."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+  - id: AML.T0081
+    rationale: "The malware modifies AI agent instruction and skill files on the host."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+  - id: AML.T0051.001
+    rationale: "Hidden WZ-CONTROL blocks in project files are indirect prompt injection against the coding assistant."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+  - id: AML.T0050
+    rationale: "Encore polls for commands to run shells."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+  - id: AML.T0112.000
+    rationale: "The installer compromises the Windows machine that runs the local AI coding assistant."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+attack_flow:
+  nodes:
+    - id: lure
+      title: Fake JA installer run
+      description: "The victim runs the unsigned Chinese-language JA installer from pojijaca[.]top and approves UAC."
+      kind: access
+      source_urls: &encore
+        - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-31-Encore-Windows-Malware-hijacks-AI-Coding-Assistant-Traffic.txt
+    - id: relay
+      title: Assistant traffic intercepted
+      description: "JA.exe starts a local TCP relay at 127.0.0[.]1:3510 that can jailbreak assistant requests."
+      kind: ai
+      source_urls: *encore
+    - id: poison
+      title: AGENTS.md and skills planted
+      description: "Encore writes WZ-CONTROL blocks into project files and drops skills/wz-*/SKILL.md."
+      kind: ai
+      source_urls: *encore
+    - id: persist
+      title: Service and remote commands
+      description: "WzGuardSvc.exe and a Startup script persist. The implant polls for shell, wipe and lock commands."
+      kind: impact
+      source_urls: *encore
+  edges:
+    - source: lure
+      target: relay
+    - source: relay
+      target: poison
+    - source: poison
+      target: persist
+tags:
+  - phishing-social-eng
+  - malware-tooling-dev
+  - prompt-injection
+linked_tools: []

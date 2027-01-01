@@ -1,0 +1,24 @@
+{
+  "status": "mapped",
+  "reviewed": "2027-01-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "load",
+  "action": "Do not load asmrsplat/fw-canary repositories, and isolate a Linux worker that loaded them.",
+  "note": "The victim condition is a Linux model-loading worker or developer that loaded an untrusted Hugging Face model.",
+  "rules": [
+    {
+      "tools": [],
+      "systems": ["linux"],
+      "mcp": false,
+      "relationship": "environment",
+      "reason": "LibSentra reports pickle and remote-code payloads that execute when the fake Llama files are loaded.",
+      "conditions": [
+        "Confirm an asmrsplat/fw-canary repository was downloaded or loaded.",
+        "LibSentra reported no downloads and based its findings on static analysis."
+      ],
+      "source_urls": [
+        "https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2"
+      ]
+    }
+  ]
+}

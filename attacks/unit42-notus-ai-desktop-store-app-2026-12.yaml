@@ -1,0 +1,172 @@
+id: unit42-notus-ai-desktop-store-app-2026-12
+name: "Unit 42: Notus AI fake coding agent in an official desktop app store runs remote scripts"
+aliases:
+  - TrelloViewer.RoBoard Notus AI
+  - canvases.ink desktop store apps
+date_reported: "2026-12-30"
+date_activity_start: "2026-11-12"
+date_activity_end: "2026-12-30"
+researcher: Joshua Nikolson and Gabriel Sestieri
+org: Unit 42
+sources:
+  - url: https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+    title: Malicious desktop store apps
+    publisher: Unit 42
+  - url: https://apiiro.com/blog/blank-canvas
+    title: Blank canvas
+    publisher: Apiiro
+  - url: https://yeethsecurity.com/blog/2026-11-03-Server-Is-The-Extension
+    title: Server is the extension
+    publisher: Yeeth Security
+borderline: false
+borderline_note: null
+ai_role: ai_tool_as_lure
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "Notus AI used an AI coding-agent lure. Unit 42 documents the store listing and remote script execution. Unit 42 does not say a model wrote the app."
+technique_summary: "Unit 42 (Joshua Nikolson and Gabriel Sestieri, 30 December 2026) reports that attackers published Electron apps through an official desktop application store. Notus AI, under the TrelloViewer.RoBoard listing, used an AI coding-agent lure. Companion apps Ro Workspace, Rojo Desktop and ForgeGUI posed as Roblox and Rojo tools. When the user installs and launches Notus AI, the app enables hidden autostart with --autostart and fetches a remote JSON board from roboard[.]net. It saves the board's joinNote script under C:\\ProgramData\\RoWorkspace\\c\\ and runs it with cscript.exe. Notus AI also retrieves remote hooks from /api/hooks to execute scripts from %TEMP%\\notus-hooks\\ and captures screenshots. Store product ID 9P4ZQVK86RVH; package family TrelloViewer.RoBoard_wjy2cqwgseg2r. SHA-256 Notus AI MSIX bf6ef38b1f7c9be353a19635c8167c76ef60d09682bca0e408bbdbee1a3fe580; loader roboard.js 20c7d001e9ba55dc185d6ef169c344a506fcdb8c7136c0015a473dfa723541bc. Shared infrastructure hosted a VBScript command implant, a Roblox cookie stealer and a .NET remote access trojan. Unit 42 did not capture those downstream payloads directly from a live store invite. Hosting server 202.170.75[.]108 served heistgames[.]org. Prior C2 216.107.137[.]77:56001 was contacted by pxbbzofiaRd2P.bat. The decrypted .NET RAT reached 202.170.75[.]118:56001. Publisher domain heistgames[.]org. Earlier editor-extension reporting used canvases[.]ink. The store removed the apps after Unit 42 notified it. This is a different campaign from checkpoint-roblox-extension-infostealers-agents-md-2026-12."
+initial_access: "The user installs Notus AI from an official desktop application store listing that uses an AI coding-agent lure."
+ai_tooling_and_models:
+  - "Notus AI store app using an AI coding-agent lure"
+other_tooling:
+  - "Electron store apps Ro Workspace, Rojo Desktop, ForgeGUI and Notus AI"
+  - "cscript.exe joinNote execution"
+  - "Remote JSON boards from roboard[.]net and /api/hooks"
+  - "Hidden autostart with --autostart"
+victims_and_sectors: "Windows users who installed Notus AI or the companion Roblox and Rojo store apps. Unit 42 does not name victim organizations."
+regions:
+  - unknown
+region_notes: "Unit 42 names no victim country. Store publisher and C2 addresses are attacker infrastructure."
+attribution_or_cluster: "Unnamed operators of the canvases[.]ink campaign. Store publisher domain heistgames[.]org. Unit 42 clusters Notus AI with the companion apps by shared code and infrastructure."
+scale_and_metrics: "Four store apps. The store removed them after Unit 42 notified it."
+prevention_angle: "Remove Notus AI and the companion store apps. Hunt C:\\ProgramData\\RoWorkspace\\c\\, %TEMP%\\notus-hooks\\, --autostart, roboard[.]net, heistgames[.]org and canvases[.]ink. Treat a host that ran joinNote as compromised and reset browser and Roblox sessions."
+related_magicsword_projects:
+  - LOLBAS
+source_notes: "App names, store IDs, hashes, domains and infrastructure are from the 30 December 2026 Unit 42 report. Apiiro and Yeeth Security published earlier editor-extension reporting on canvases[.]ink. Unit 42 lists 202.170.75[.]108 as the hosting server, 216.107.137[.]77:56001 as prior C2, and 202.170.75[.]118:56001 as the .NET RAT C2. Domains, IPs and URLs in public fields are defanged."
+last_reviewed: "2027-01-01"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_name: canvases.ink campaign operators
+  actors:
+    - name: Unnamed canvases.ink campaign operators
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: financially-motivated
+  attributed_by: Unit 42
+  confidence: high
+  basis: cluster
+ai_involvement_confidence: confirmed
+detections:
+  - name: Wscript or Cscript Suspicious Child Processes
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wscript_cscript_susp_child_processes.yml
+    notes: "Windows process creation. Notus AI runs joinNote with cscript.exe."
+  - name: Wscript or Cscript Uncommon Extension Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wscript_cscript_uncommon_extension_exec.yml
+    notes: "Windows process creation for cscript or wscript running uncommon extensions."
+  - name: JScript Execution Using Cscript App
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/jscript_execution_using_cscript_app.yml
+    notes: "Endpoint telemetry for cscript JScript execution."
+  - name: Wscript or Cscript Suspicious Child Process
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/wscript_or_cscript_suspicious_child_process.yml
+    notes: "Endpoint telemetry for suspicious cscript or wscript children."
+  - name: Cscript
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Cscript/
+    notes: "LOLBAS tracks Cscript.exe, used to run joinNote."
+  - name: Wscript
+    format: lolbas
+    url: https://lolbas-project.github.io/lolbas/Binaries/Wscript/
+    notes: "LOLBAS tracks Wscript.exe, listed with the script-host activity in this campaign."
+  - name: Hunt Notus AI hashes, store IDs and roboard[.]net
+    format: guidance
+    notes: "Hunt MSIX bf6ef38b1f7c9be353a19635c8167c76ef60d09682bca0e408bbdbee1a3fe580, roboard.js 20c7d001e9ba55dc185d6ef169c344a506fcdb8c7136c0015a473dfa723541bc, product 9P4ZQVK86RVH, roboard[.]net, heistgames[.]org, canvases[.]ink, 202.170.75[.]108, 202.170.75[.]118 and 216.107.137[.]77."
+timeline:
+  first_seen: "2026-11-12"
+  last_updated: "2026-12-30"
+  updates:
+    - date: "2026-11-03"
+      source: Yeeth Security
+      summary: "Yeeth Security publishes earlier editor-extension reporting related to the canvases[.]ink campaign."
+    - date: "2026-11-12"
+      source: Unit 42
+      summary: "Ro Workspace appears and queries canvases[.]ink for board JSON."
+    - date: "2026-12-09"
+      source: Unit 42
+      summary: "Notus AI is updated, enables hidden autostart, and queries roboard[.]net."
+    - date: "2026-12-30"
+      source: Unit 42
+      summary: "Unit 42 publishes the four store apps, including the Notus AI coding-agent lure, and the store removes them."
+iocs:
+  domains:
+    - roboard[.]net
+    - heistgames[.]org
+    - canvases[.]ink
+    - rojotoolss[.]lol
+  ips:
+    - 202.170.75[.]108
+    - 202.170.75[.]118
+    - 216.107.137[.]77
+  hashes:
+    - bf6ef38b1f7c9be353a19635c8167c76ef60d09682bca0e408bbdbee1a3fe580
+    - 20c7d001e9ba55dc185d6ef169c344a506fcdb8c7136c0015a473dfa723541bc
+    - 60346449c06e77ac2761b932a9e98d3473b389014e77f82b2693b6ddf4d6ba2b
+  urls:
+    - hxxps://roboard[.]net/api/canvases/share?code=T6IOQFO
+    - hxxps://roboard[.]net/api/hooks
+atlas_techniques:
+  - id: AML.T0010.001
+    rationale: "The malicious app was published through an official desktop application store."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+  - id: AML.T0011.001
+    rationale: "The delivery artifact is a malicious store package."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+  - id: AML.T0074
+    rationale: "Notus AI used an AI coding-agent lure under the TrelloViewer.RoBoard listing."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+  - id: AML.T0050
+    rationale: "joinNote scripts ran with cscript.exe, and remote hooks executed from %TEMP%\\notus-hooks\\."
+    source_urls:
+      - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+attack_flow:
+  nodes:
+    - id: store
+      title: Store listing installed
+      description: "The user installs Notus AI from an official desktop store listing that uses an AI coding-agent lure."
+      kind: access
+      source_urls: &notus
+        - https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-30-Malicious-desktop-store-apps.txt
+    - id: board
+      title: Remote board and joinNote
+      description: "Notus AI fetches a JSON board from roboard[.]net and runs joinNote with cscript.exe."
+      kind: execution
+      source_urls: *notus
+    - id: hooks
+      title: Remote hooks and screenshots
+      description: "The app retrieves /api/hooks, runs scripts from %TEMP%\\notus-hooks\\, and captures screenshots."
+      kind: execution
+      source_urls: *notus
+    - id: persist
+      title: Hidden autostart
+      description: "Notus AI enables hidden login autostart with --autostart."
+      kind: impact
+      source_urls: *notus
+  edges:
+    - source: store
+      target: board
+    - source: board
+      target: hooks
+    - source: hooks
+      target: persist
+tags:
+  - phishing-social-eng
+  - ai-supply-chain
+  - malware-tooling-dev
+linked_tools: []

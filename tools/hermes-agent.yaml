@@ -1,0 +1,16 @@
+id: hermes-agent
+name: Hermes Agent
+type: agentic-offensive-framework
+github_url: https://github.com/NousResearch/hermes-agent
+project_url: null
+description: "Nous Research Hermes Agent gives an operator a shell, browser, task queue and skills. Lupovis recovered Hermes state databases from unrelated criminal operators who used the agent for botnet building, service takeover, carding, phishing and web exploitation. Earlier catalog campaigns also used Hermes Agent."
+sources:
+  - url: https://github.com/NousResearch/hermes-agent
+    title: Hermes Agent
+    publisher: GitHub
+  - url: https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+    title: What criminals type into their AI agents
+    publisher: Lupovis
+linked_actors:
+  - gh0st
+  - root-lolzawy

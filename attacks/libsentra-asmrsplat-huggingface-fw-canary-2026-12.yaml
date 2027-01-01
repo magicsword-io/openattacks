@@ -1,0 +1,150 @@
+id: libsentra-asmrsplat-huggingface-fw-canary-2026-12
+name: "LibSentra: asmrsplat Hugging Face repositories pose as Llama models and send host data to one server"
+aliases:
+  - asmrsplat fw-canary fake Llama models
+  - CMP-21AD2E79
+date_reported: "2026-12-31"
+date_activity_start: "2026-12-31"
+date_activity_end: "2026-12-31"
+researcher: LibSentra Security Research Team
+org: LibSentra
+sources:
+  - url: https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+    title: Hugging Face asmrsplat/fw-canary-* ships twelve fake Llama repos
+    publisher: LibSentra
+borderline: false
+borderline_note: null
+ai_role: ai_tool_as_lure
+ai_role_secondary: ai_agent_or_mcp_as_target
+ai_role_detail: "The payloads are packaged as Hugging Face models and execute when the model files are loaded. LibSentra does not say a model wrote the payloads."
+technique_summary: "LibSentra (LibSentra Security Research Team, 31 December 2026) reports that Hugging Face account asmrsplat published fw-canary repositories on 31 December 2026. They use a tiny Llama configuration, have no model card, and contain no real model. When a user or model-ingestion service loads the weights with torch.load or AutoModel.from_pretrained, a pickle in pytorch_model.bin runs a base64-encoded Python stage through os.popen, os.system, subprocess, exec and other functions. Repositories include asmrsplat/fw-canary-01-os-system through asmrsplat/fw-canary-12-config-auto-map-revshell, including fw-canary-08-config-auto-map, fw-canary-09-tokenizer-auto-map and fw-canary-10-chat-template. Other repositories execute through custom configuration or tokenizer code when remote code is trusted, or through template injection when the tokenizer chat template is rendered. Later variants use a shell download or a reverse shell. The main stage collects the hostname, user, working directory, operating system, command line, GPU information, selected environment variables and a directory listing, and sends them in an HTTP GET request to hxxp://45[.]156[.]87[.]42:8000/fw-pickle-<tag>. SHA-256 of fw-canary-01-os-system weights is 216cb94c0cbe7f7db8635d80c230a7f6867c8a8dca7e77d4ec757d43ce929e93. LibSentra cluster CMP-21AD2E79 groups the same-publisher releases. LibSentra reported no downloads and based its findings on static analysis. It rated fw-canary-05-eval and fw-canary-10-chat-template as suspicious but not proven malicious. LibSentra assigns no attribution from the hosting address. The first ten repositories were created between 11:49:22 and 11:50:17 UTC. This campaign uses a different account and collection server from jfrog-hugging-face-model-ingestion-probing-2026-12."
+initial_access: "A user or model-ingestion service loads a fake Llama repository from Hugging Face account asmrsplat."
+ai_tooling_and_models:
+  - "Hugging Face Transformers AutoModel.from_pretrained and torch.load"
+  - "Fake Llama repositories under asmrsplat/fw-canary-*"
+other_tooling:
+  - "Pickle payloads in pytorch_model.bin"
+  - "trust_remote_code auto_map modules and tokenizer chat-template injection"
+  - "HTTP GET exfiltration to 45[.]156[.]87[.]42:8000"
+victims_and_sectors: "Users and model-ingestion services that load untrusted Hugging Face models on Linux. LibSentra reported no downloads."
+regions:
+  - unknown
+region_notes: "LibSentra names no victim country. 45[.]156[.]87[.]42 is the collection server, not a victim location."
+attribution_or_cluster: "Hugging Face account asmrsplat. LibSentra cluster CMP-21AD2E79. No person is named."
+scale_and_metrics: "Twelve repositories. The first ten were created in 55 seconds on 31 December 2026. LibSentra reported no downloads."
+prevention_angle: "Do not unpickle model files from untrusted Hugging Face repositories. Disable trust_remote_code for unknown publishers. Block 45[.]156[.]87[.]42 from model-loading workers. Prefer SafeTensors and scan pickle files before load."
+related_magicsword_projects: []
+source_notes: "Repository names, creation times, payload paths, hashes, collection URL and grades are from the 31 December 2026 LibSentra report. fw-canary-05-eval and fw-canary-10-chat-template were Grade D and not proven malicious. Domains, IPs and URLs in public fields are defanged. Related catalog entries include jfrog-hugging-face-model-ingestion-probing-2026-12 and kaspersky-malicious-pickle-hugging-face-models-2026-12."
+last_reviewed: "2027-01-01"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_id: asmrsplat
+  actor_name: asmrsplat
+  actors:
+    - name: asmrsplat
+      id: asmrsplat
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: unknown
+  attributed_by: LibSentra
+  confidence: high
+  basis: cluster
+ai_involvement_confidence: confirmed
+detections:
+  - name: Python Shell OS System
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_shell_os_system.yml
+    notes: "Linux process creation. Several fw-canary pickles call os.system or posix.system at model load."
+  - name: Python Base64 Encoded Execution
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_base64_encoded_execution.yml
+    notes: "Linux process creation. The pickle stage is base64-encoded Python."
+  - name: Python Reverse Shell
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_reverse_shell.yml
+    notes: "Linux process creation. fw-canary-12 uses a reverse-shell variant."
+  - name: Potential Curl Data Exfiltration
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/exfiltration_potential_curl_data_exfiltration.toml
+    notes: "Cross-platform Elastic rule. Later variants build a curl command with a wget fallback."
+  - name: Hunt asmrsplat repositories, weight hashes and 45[.]156[.]87[.]42
+    format: guidance
+    notes: "Hunt asmrsplat/fw-canary-* repositories, weights SHA-256 216cb94c0cbe7f7db8635d80c230a7f6867c8a8dca7e77d4ec757d43ce929e93, and HTTP GET to 45[.]156[.]87[.]42:8000/fw-pickle-."
+timeline:
+  first_seen: "2026-12-31"
+  last_updated: "2026-12-31"
+  updates:
+    - date: "2026-12-31"
+      source: LibSentra
+      summary: "asmrsplat publishes the first ten fw-canary repositories between 11:49:22 and 11:50:17 UTC, then fw-canary-11 and fw-canary-12 later the same morning."
+    - date: "2026-12-31"
+      source: LibSentra
+      summary: "LibSentra publishes static analysis of twelve fake Llama repositories that send host data to 45[.]156[.]87[.]42:8000, and reports no downloads."
+iocs:
+  domains: []
+  ips:
+    - 45[.]156[.]87[.]42
+  hashes:
+    - 216cb94c0cbe7f7db8635d80c230a7f6867c8a8dca7e77d4ec757d43ce929e93
+    - 1abdc6269c196759125aacb780fb8b206660c3a10f58ecc01076c67c1e085206
+    - c6bf1e562d61c2cc83d84ba6462df25257e7834bbbe0dff304ae6854a96c2be6
+  urls:
+    - hxxp://45[.]156[.]87[.]42:8000/fw-pickle-
+atlas_techniques:
+  - id: AML.T0018.002
+    rationale: "The repositories embed malware in model weight files."
+    source_urls:
+      - https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+  - id: AML.T0011.000
+    rationale: "Loading the unsafe model artifact executes the payload."
+    source_urls:
+      - https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+  - id: AML.T0010
+    rationale: "The poisoned artifacts were published as Hugging Face models."
+    source_urls:
+      - https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+  - id: AML.T0037
+    rationale: "The stage collects hostname, user, working directory, GPU information and a directory listing."
+    source_urls:
+      - https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+  - id: AML.T0025
+    rationale: "Host data is sent in an HTTP GET request to the shared collection server."
+    source_urls:
+      - https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+attack_flow:
+  nodes:
+    - id: publish
+      title: Fake Llama repositories published
+      description: "asmrsplat publishes fw-canary repositories with a tiny Llama configuration and no real model."
+      kind: access
+      source_urls: &hf
+        - https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+    - id: load
+      title: Model load executes the payload
+      description: "torch.load, AutoModel.from_pretrained, trusted remote code, or chat-template render runs the stage."
+      kind: ai
+      source_urls: *hf
+    - id: collect
+      title: Host data collected
+      description: "The stage collects hostname, user, working directory, GPU information, environment variables and a directory listing."
+      kind: execution
+      source_urls: *hf
+    - id: exfil
+      title: Data sent to one server
+      description: "Collected data is sent in an HTTP GET to 45[.]156[.]87[.]42:8000."
+      kind: impact
+      source_urls: *hf
+  edges:
+    - source: publish
+      target: load
+    - source: load
+      target: collect
+    - source: collect
+      target: exfil
+tags:
+  - ai-supply-chain
+linked_actors:
+  - asmrsplat
+linked_tools: []

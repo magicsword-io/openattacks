@@ -1,0 +1,189 @@
+id: lupovis-hermes-criminal-operators-2026-12
+name: "Lupovis: unrelated criminal operators run Hermes agents for botnets, mining, carding and fraud"
+aliases:
+  - Lupovis Hermes criminal operator prompt histories
+  - What criminals type into their AI agents
+date_reported: "2026-12-29"
+date_activity_start: "2026-07"
+date_activity_end: "2026-12"
+researcher: Xavier Bellekens
+org: Lupovis
+sources:
+  - url: https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+    title: What criminals type into their AI agents
+    publisher: Lupovis
+  - url: https://github.com/NousResearch/hermes-agent
+    title: Hermes Agent
+    publisher: GitHub
+  - url: https://github.com/SnailSploit/Claude-Red
+    title: Claude-Red
+    publisher: GitHub
+  - url: https://github.com/elder-plinius/G0DM0D3
+    title: G0DM0D3
+    publisher: GitHub
+borderline: false
+borderline_note: null
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "Lupovis recovered Hermes state databases with recorded prompts, agent replies and model switches. Hermes gave each operator a shell, browser, task queue and skills. When models refused, operators claimed authorization, switched models, or asked for a no-refusal model."
+technique_summary: "Lupovis (Xavier Bellekens, 29 December 2026) obtained Hermes state databases (~/.hermes/state.db and state.db-wal) from unrelated criminal operators. Hermes gave each operator a shell, browser, task queue and skills. The IoT botnet builder, host root@lolzawy, worked from 179.43.191[.]213, scanned for NAS devices, camera recorders and routers, exploited them, and installed the gotoschool payload from 209.99.190[.]80 and 209.99.188[.]124. That operator used Claude Sonnet 4.6 and Claude Haiku 4.5. The takeover crew named Gh0st, Spanish-speaking, worked from 213.136.79[.]115, took over exposed Docker, Redis and Elasticsearch services on Linux hosts, installed SSH backdoors and planted xmrig miners, using aliased models through a reseller proxy. The SSH key comment was gh0st@universal-persist. The Indonesian-speaking carder worked from 177.52.161[.]113, controlled the agent through Telegram to build card-checking bots, farm accounts and attack RDP and VPS hosts, and used uncensored DeepSeek and Qwen models. The English-speaking phishing and fraud mill worked from 198.44.116[.]184, built a desktop app that sends fake payment-receipt emails through legitimate file-transfer services, farmed accounts, and filed bug-bounty reports using stolen session cookies. That operator installed the G0DM0D3 and Claude-Red skills. The Chinese-speaking web-exploitation operator worked from 122.10.20[.]5, exploited ThinkCMF sites through file upload and phar:// deserialization to drop web shells, and presented the targets to the agent as client audits. Lupovis treats these operators as unrelated. Existing catalog entry hermes-operators-campaigns-2026 covers different operators from earlier campaigns."
+initial_access: "Each operator ran Hermes Agent on infrastructure they controlled. Victim access included exploited IoT devices, exposed Docker, Redis and Elasticsearch services, RDP and VPS hosts, and ThinkCMF web applications."
+ai_tooling_and_models:
+  - "Hermes Agent (https://github.com/NousResearch/hermes-agent)"
+  - "Claude Sonnet 4.6 and Claude Haiku 4.5"
+  - "Uncensored DeepSeek and Qwen models, GLM, MiniMax, and reseller-proxied aliases"
+  - "G0DM0D3 (https://github.com/elder-plinius/G0DM0D3) and Claude-Red (https://github.com/SnailSploit/Claude-Red) skills"
+frameworks:
+  - hermes-agent
+other_tooling:
+  - "gotoschool payload and a self-written Go C2"
+  - "xmrig miners and SSH backdoors"
+  - "Telegram bot control of the Hermes agent"
+  - "ThinkCMF file upload and phar:// deserialization web shells"
+victims_and_sectors: "IoT NAS, camera and router owners; operators of exposed Docker, Redis and Elasticsearch services; carding and payment-fraud targets; ThinkCMF site owners. Lupovis does not name victim organizations."
+regions:
+  - Multiple regions
+region_notes: "Lupovis names no victim country. Operator addresses are attacker infrastructure, not victim locations."
+attribution_or_cluster: "Unrelated operators: root@lolzawy, Gh0st, an unnamed Indonesian-speaking carder, an unnamed English-speaking phishing operator, and an unnamed Chinese-speaking web-exploitation operator. Lupovis treats them as unrelated."
+scale_and_metrics: "Five recovered Hermes operator sets. The IoT operator claimed 3,895 confirmed Vacron NVR botnet connections. Lupovis does not publish a combined victim count."
+prevention_angle: "Patch IoT and ThinkCMF flaws, close exposed Docker, Redis and Elasticsearch services, and rotate SSH keys. Hunt xmrig, unauthorized authorized_keys changes, and ThinkCMF web shells. Review Hermes state databases on seized operator hosts. Do not install untrusted agent skills such as G0DM0D3 or Claude-Red into a production agent."
+related_magicsword_projects:
+  - LOLSkills
+source_notes: "Operator descriptions, prompts, models, addresses and skill names are from the 29 December 2026 Lupovis report. Lupovis names Claude-Red and G0DM0D3 without linking repositories; the GitHub URLs are the public projects with those names. Lupovis does not give a Hermes repository; the catalog links Hermes Agent to https://github.com/NousResearch/hermes-agent. Domains, IPs and URLs in public fields are defanged."
+last_reviewed: "2027-01-01"
+confidence: high
+category: adversary-use-of-ai
+attribution:
+  actor_name: Unrelated Hermes criminal operators
+  actors:
+    - name: root@lolzawy
+      id: root-lolzawy
+    - name: Gh0st
+      id: gh0st
+      aliases:
+        - gh0st@universal-persist
+    - name: Unnamed Indonesian-speaking carder
+    - name: Unnamed English-speaking phishing operator
+    - name: Unnamed Chinese-speaking web-exploitation operator
+  country: null
+  nation: Unattributed
+  nation_hint: "Mixed: Gh0st Spanish-speaking; carder Indonesian-speaking; web-exploitation operator Chinese-speaking; root@lolzawy and the phishing operator unattributed"
+  motivation: financially-motivated
+  attributed_by: Lupovis
+  confidence: medium
+  basis: named-actor
+ai_involvement_confidence: confirmed
+detections:
+  - name: Linux Python Reverse Shell
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_reverse_shell.yml
+    notes: "Linux process creation. Useful on victim hosts after IoT or service takeover if a Python reverse shell is used. The operators' Hermes hosts are attacker infrastructure."
+  - name: Suspicious Web Server Child Process - Linux
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml
+    notes: "Linux process creation. Rule id 818f7b24-0fba-4c49-a073-8b755573b9c7. A web server or PHP process starts a shell or a listed reconnaissance command. The ThinkCMF operator dropped web shells through file upload and phar:// deserialization. The rule matches the spawned shell, not the ThinkCMF file names. Docker, Redis and Elasticsearch takeover is covered only if those services spawn a listed child."
+  - name: Linux Service File Created in Systemd Directory
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_service_file_created_in_systemd_directory.yml
+    notes: "Linux systemd unit creation. Relevant to persistence on compromised Linux services."
+  - name: Linux Auditd Systemd Service Creation
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/auditd/path/lnx_auditd_systemd_service_creation.yml
+    notes: "Linux auditd path events for systemd service files."
+  - name: Hunt Hermes operator hosts, gotoschool, xmrig and ThinkCMF shells
+    format: guidance
+    notes: "No public Sigma, Splunk or Elastic rule checked for this entry names Hermes state.db, gotoschool, gh0st@universal-persist, G0DM0D3 or Claude-Red. Hunt 179.43.191[.]213, 209.99.190[.]80, 209.99.188[.]124, 213.136.79[.]115, 177.52.161[.]113, 198.44.116[.]184 and 122.10.20[.]5, plus unauthorized SSH keys and xmrig."
+timeline:
+  first_seen: "2026-07"
+  last_updated: "2026-12-29"
+  updates:
+    - date: "2026-07-23"
+      source: Lupovis
+      summary: "Gh0st repeats the same Hermes prompt while the agent works a takeover target."
+    - date: "2026-11"
+      source: Lupovis
+      summary: "The Indonesian-speaking carder begins driving Hermes through Telegram from mid-November."
+    - date: "2026-12-29"
+      source: Lupovis
+      summary: "Lupovis publishes recovered Hermes prompt histories for five unrelated criminal operators."
+iocs:
+  domains: []
+  ips:
+    - 179.43.191[.]213
+    - 209.99.190[.]80
+    - 209.99.188[.]124
+    - 213.136.79[.]115
+    - 177.52.161[.]113
+    - 198.44.116[.]184
+    - 122.10.20[.]5
+  hashes: []
+  urls: []
+atlas_techniques:
+  - id: AML.T0016.001
+    rationale: "Operators obtained Hermes Agent as the working platform. AI Agent Tools is not in this ATLAS snapshot."
+    source_urls:
+      - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+      - https://github.com/NousResearch/hermes-agent
+  - id: AML.T0103
+    rationale: "Each operator deployed Hermes Agent with a shell, browser, task queue and skills."
+    source_urls:
+      - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+  - id: AML.T0006
+    rationale: "The IoT operator scanned for NAS devices, camera recorders and routers. Autonomous Reconnaissance is not in this ATLAS snapshot."
+    source_urls:
+      - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+  - id: AML.T0049
+    rationale: "Operators exploited public IoT devices, exposed data stores and ThinkCMF sites."
+    source_urls:
+      - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+  - id: AML.T0054
+    rationale: "When models refused, operators claimed authorization, switched models, or asked for a no-refusal model."
+    source_urls:
+      - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+  - id: AML.T0102
+    rationale: "Hermes generated scan, exploit, miner and web-shell commands from operator prompts."
+    source_urls:
+      - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+  - id: AML.T0052
+    rationale: "The phishing operator built a desktop app that sends fake payment-receipt emails."
+    source_urls:
+      - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+attack_flow:
+  nodes:
+    - id: recover
+      title: Hermes state databases recovered
+      description: "Lupovis obtained ~/.hermes/state.db and state.db-wal from unrelated criminal operators."
+      kind: ai
+      source_urls: &hermes
+        - https://www.lupovis.io/blog/what-criminals-type-into-their-ai-agents
+    - id: jailbreak
+      title: Refusals bypassed
+      description: "Operators claimed authorization, switched models, or asked for a no-refusal model."
+      kind: ai
+      source_urls: *hermes
+    - id: operate
+      title: Five unrelated operations
+      description: "Operators used Hermes for IoT botnets, service takeover and mining, carding, phishing fraud, and ThinkCMF web shells."
+      kind: execution
+      source_urls: *hermes
+    - id: impact
+      title: Botnets, miners, carding and fraud
+      description: "Recorded goals include gotoschool botnets, xmrig miners, card checkers, fake receipts and web shells."
+      kind: impact
+      source_urls: *hermes
+  edges:
+    - source: recover
+      target: jailbreak
+    - source: jailbreak
+      target: operate
+    - source: operate
+      target: impact
+tags:
+  - agentic-operations
+  - phishing-social-eng
+  - vuln-discovery-exploit
+  - malware-tooling-dev
+linked_actors:
+  - root-lolzawy
+  - gh0st
+linked_tools:
+  - hermes-agent

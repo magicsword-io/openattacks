@@ -1,0 +1,6 @@
+{
+  "title": "Notus AI store app runs remote scripts",
+  "summary": "Unit 42 reports Notus AI, a desktop store app with an AI coding-agent lure that runs remote joinNote scripts.",
+  "environments": ["windows"],
+  "evidence": "campaign"
+}

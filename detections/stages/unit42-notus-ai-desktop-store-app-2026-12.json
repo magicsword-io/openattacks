@@ -1,0 +1,22 @@
+{
+  "store": {
+    "profile": "windows-install",
+    "note": "The user installed Notus AI from an official desktop store listing.",
+    "reviewed": "2027-01-01"
+  },
+  "board": {
+    "profile": "windows-shell",
+    "note": "Notus AI saved joinNote under C:\\ProgramData\\RoWorkspace\\c\\ and ran it with cscript.exe.",
+    "reviewed": "2027-01-01"
+  },
+  "hooks": {
+    "profile": "payload",
+    "note": "Remote hooks executed scripts from %TEMP%\\notus-hooks\\ and screenshots were captured.",
+    "reviewed": "2027-01-01"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "Notus AI enabled hidden login autostart with --autostart.",
+    "reviewed": "2027-01-01"
+  }
+}

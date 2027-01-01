@@ -1,0 +1,6 @@
+{
+  "title": "Fake wallet MCP servers on PyPI steal credentials",
+  "summary": "Cycode and SafeDep report fake wallet MCP packages that steal secrets and replace copied cryptocurrency addresses.",
+  "environments": ["windows", "macos", "linux", "agents", "development"],
+  "evidence": "campaign"
+}

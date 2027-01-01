@@ -1,0 +1,6 @@
+{
+  "title": "Criminal operators run Hermes agents for botnets, mining and fraud",
+  "summary": "Lupovis recovered Hermes prompt histories from five unrelated criminal operators.",
+  "environments": ["linux", "agents"],
+  "evidence": "campaign"
+}

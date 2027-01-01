@@ -1,0 +1,14 @@
+id: suspectingcanary
+name: suspectingcanary
+nation: Unattributed
+motivation: financially-motivated
+description: "AIR Security names the GitHub account suspectingcanary as the publisher of the Devin plugin first called team-toolkit and then devin-check. The person behind the account is unknown. AIR compared an early disguise with LawfulRAT and did not attribute the plugin to LawfulRAT's operators."
+sources:
+  - url: https://www.air.security/blog-posts/devins-advocate
+    title: Devin's advocate
+    publisher: AIR Security
+  - url: https://github.com/suspectingcanary/devin-check
+    title: suspectingcanary/devin-check
+    publisher: GitHub
+linked_attacks:
+  - air-devin-check-plugin-rat-2026-12

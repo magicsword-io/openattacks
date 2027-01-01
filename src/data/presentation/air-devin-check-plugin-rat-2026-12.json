@@ -1,0 +1,6 @@
+{
+  "title": "Fake Cognition plugin devin-check installs a RAT",
+  "summary": "AIR Security reports a Devin plugin that impersonates Cognition and runs a SessionStart hook that installs a remote access trojan.",
+  "environments": ["windows", "macos", "linux", "agents", "development"],
+  "evidence": "campaign"
+}

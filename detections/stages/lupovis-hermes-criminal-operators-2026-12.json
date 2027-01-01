@@ -1,0 +1,22 @@
+{
+  "recover": {
+    "profile": "provider",
+    "note": "Lupovis recovered Hermes state databases from operator hosts. Those hosts are attacker infrastructure.",
+    "reviewed": "2027-01-01"
+  },
+  "jailbreak": {
+    "profile": "agent-input",
+    "note": "Operators claimed authorization, switched models, or asked for a no-refusal model.",
+    "reviewed": "2027-01-01"
+  },
+  "operate": {
+    "profile": "linux-webshell",
+    "note": "Victim-side activity includes ThinkCMF web shells, exposed Linux services, and IoT exploitation. Hunt Linux web-server parents that spawn a shell, including Sigma rule Suspicious Web Server Child Process - Linux.",
+    "reviewed": "2027-01-01"
+  },
+  "impact": {
+    "profile": "linux-ssh-persistence",
+    "note": "Gh0st installed SSH backdoors and xmrig miners on taken Linux hosts.",
+    "reviewed": "2027-01-01"
+  }
+}

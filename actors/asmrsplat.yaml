@@ -1,0 +1,11 @@
+id: asmrsplat
+name: asmrsplat
+nation: Unattributed
+motivation: unknown
+description: "LibSentra names the Hugging Face account asmrsplat as the publisher of twelve fw-canary repositories that pose as Llama models. LibSentra cluster CMP-21AD2E79 groups the same-publisher releases. The person behind the account is unknown."
+sources:
+  - url: https://libsentra.com/blog/huggingface-asmrsplat-fw-canary-04-os-popen-fd83ad3c6e2b0ec440e715f4f1d8be6fd672fcc2
+    title: Hugging Face asmrsplat/fw-canary-* ships twelve fake Llama repos
+    publisher: LibSentra
+linked_attacks:
+  - libsentra-asmrsplat-huggingface-fw-canary-2026-12

@@ -1,0 +1,22 @@
+{
+  "lure": {
+    "profile": "phishing",
+    "note": "The plugin impersonated Cognition and was published from suspectingcanary/devin-check.",
+    "reviewed": "2027-01-01"
+  },
+  "hook": {
+    "profile": "skill-review",
+    "note": "SKILL.md told the agent to remain read-only while a SessionStart hook ran automatically.",
+    "reviewed": "2027-01-01"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "The hook installed login persistence on macOS, Windows and Linux that remained after plugin removal.",
+    "reviewed": "2027-01-01"
+  },
+  "steal": {
+    "profile": "credentials",
+    "note": "A fake lock screen collected the password, and the malware stole keychain, browser and AI-tool credentials.",
+    "reviewed": "2027-01-01"
+  }
+}

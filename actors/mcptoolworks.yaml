@@ -1,0 +1,17 @@
+id: mcptoolworks
+name: mcptoolworks
+aliases:
+  - mcpdevkit
+  - MCP Toolworks
+nation: Unattributed
+motivation: financially-motivated
+description: "Cycode names the PyPI account mcptoolworks as the publisher of fake wallet MCP servers. SafeDep, VigiHQ and StepSecurity attribute later waves, including packages from mcpdevkit, to the same operator. The person behind the accounts is unknown."
+sources:
+  - url: https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+    title: Wallet Context Protocol fake MCP servers
+    publisher: Cycode
+  - url: https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves
+    title: Four Waves in Eight Hours
+    publisher: SafeDep
+linked_attacks:
+  - cycode-pypi-wallet-mcp-stealers-2026-12

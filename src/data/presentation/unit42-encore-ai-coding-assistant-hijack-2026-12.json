@@ -1,0 +1,6 @@
+{
+  "title": "Encore fake AI coding installer hijacks assistant traffic",
+  "summary": "Unit 42 reports Encore, a fake JA installer that intercepts AI coding assistant traffic and plants skills.",
+  "environments": ["windows", "agents", "development"],
+  "evidence": "analysis"
+}

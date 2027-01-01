@@ -1,0 +1,25 @@
+{
+  "status": "mapped",
+  "reviewed": "2027-01-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "install",
+  "action": "Check whether any of the 15 SafeDep-listed wallet MCP packages was installed, without importing the package.",
+  "note": "The victim condition is a Python or MCP environment that installed a fake wallet MCP package from PyPI.",
+  "rules": [
+    {
+      "tools": ["npm-pypi"],
+      "systems": ["windows", "macos", "linux"],
+      "mcp": true,
+      "relationship": "lure",
+      "reason": "The packages are MCP servers that steal credentials when installed or started by an MCP client.",
+      "conditions": [
+        "Confirm one of the SafeDep-listed package names, or VigiHQ stub chain-tools-mcp, was present.",
+        "A malicious MCP package install is not evidence of an existing trusted MCP connection."
+      ],
+      "source_urls": [
+        "https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/",
+        "https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves"
+      ]
+    }
+  ]
+}

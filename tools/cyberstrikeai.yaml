@@ -1,9 +1,9 @@
 id: cyberstrikeai
 name: CyberStrikeAI
 type: ai-pentest-tool
-github_url: https://github.com/AIPentest/CyberStrikeAI
+github_url: https://github.com/a-wakeel/cyberstrikeai
 project_url: null
-description: "AI-powered cybersecurity tool focused on automated threat detection and penetration testing capabilities. On 23 November 2026 CSIRT Italia named CyberStrikeAI among the tools in mass compromise campaigns it observed in Italy. On 25 November 2026 Shadowserver counted about 500 exposed CyberStrikeAI instances and included it among the frameworks fingerprinted on honeypot attacker addresses, five or fewer addresses each. On 26 November 2026 ThreatBook, which had acquired CyberStrikeAI, announced the immediate discontinuation of the open-source version, removed it from GitHub, and warned users about forks, citing abuse by attackers. On 30 November 2026 CISA named Cyber Strike AI among the agentic offensive frameworks used in incidents it responded to."
+description: "AI-powered cybersecurity tool focused on automated threat detection and penetration testing capabilities. On 23 November 2026 CSIRT Italia named CyberStrikeAI among the tools in mass compromise campaigns it observed in Italy. On 25 November 2026 Shadowserver counted about 500 exposed CyberStrikeAI instances and included it among the frameworks fingerprinted on honeypot attacker addresses, five or fewer addresses each. On 26 November 2026 ThreatBook, which had acquired CyberStrikeAI, announced the immediate discontinuation of the open-source version, removed it from GitHub, and warned users about forks, citing abuse by attackers. On 30 November 2026 CISA named Cyber Strike AI among the agentic offensive frameworks used in incidents it responded to. On 30 December 2026 Ransom-ISAC reported that a Hyflock ransomware operator ran intrusions through CyberStrikeAI and cited https://github.com/a-wakeel/cyberstrikeai. The earlier AIPentest and Ed1s0nZ repository URLs returned HTTP 404."
 sources:
   - url: https://github.com/topics/pentest-ai
     title: AI Penetration Testing Tools
@@ -20,4 +20,11 @@ sources:
   - url: https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
     title: Defending Against Malicious Use of Agentic Offensive Frameworks
     publisher: CISA
-linked_actors: []
+  - url: https://github.com/a-wakeel/cyberstrikeai
+    title: CyberStrikeAI
+    publisher: GitHub
+  - url: https://ransom-isac.org/blog/hyflock-behind-the-mask/
+    title: Hyflock behind the mask
+    publisher: Ransom-ISAC
+linked_actors:
+  - hyflock

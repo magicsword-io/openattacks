@@ -1,0 +1,206 @@
+id: cycode-pypi-wallet-mcp-stealers-2026-12
+name: "Cycode: fake wallet MCP servers on PyPI steal credentials and replace copied cryptocurrency addresses"
+aliases:
+  - mcptoolworks wallet MCP stealers
+  - PyPI wallet MCP four waves
+date_reported: "2026-12-30"
+date_activity_start: "2026-12-30"
+date_activity_end: "2026-12-31"
+researcher: Moriel Harush
+org: Cycode
+sources:
+  - url: https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+    title: Wallet Context Protocol fake MCP servers
+    publisher: Cycode
+  - url: https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves
+    title: Four Waves in Eight Hours
+    publisher: SafeDep
+  - url: https://vigihq.com/attacks/mcptoolworks-pypi-wallet-stealer-clipper-2026
+    title: mcptoolworks PyPI wallet stealer clipper
+    publisher: VigiHQ
+  - url: https://www.stepsecurity.io/blog/malicious-mcp-packages-pypi-two-wallet-stealer-campaigns
+    title: Malicious MCP packages on PyPI
+    publisher: StepSecurity
+  - url: https://osv.dev/vulnerability/MAL-2026-22514
+    title: MAL-2026-22514
+    publisher: OpenSSF
+  - url: https://github.com/vigihq/osv-malicious-packages
+    title: OSV malicious packages
+    publisher: GitHub
+borderline: false
+borderline_note: null
+ai_role: ai_agent_or_mcp_as_target
+ai_role_secondary: ai_tool_as_lure
+ai_role_detail: "The packages are MCP servers for AI agents and contain the malicious code. They provide working wallet balance lookups. Cycode does not say a model wrote the packages."
+technique_summary: "Cycode (Moriel Harush, 30 December 2026) reports that PyPI account mcptoolworks published wallet MCP packages named after MetaMask, Phantom, OKX and Rabby. SafeDep's 31 December report covers those first four packages plus 11 more across four waves by the same operator, 15 packages and 25 releases between 19:08 UTC on 30 December and 02:51 UTC on 31 December 2026. Wave 1: metamask-mcp, okx-mcp, phantom-mcp, rabby-mcp. Wave 2: metamask-wallet-mcp, okx-wallet-mcp, phantom-wallet-mcp, wallet-tools-mcp. Wave 3: evm-wallet-mcp, mcp-wallet-kit, evm-mcp, mcp-wallet. Wave 4: chain-wallet-mcp, coinbase-mcp, trustwallet-mcp. A user installs a package or adds it to an MCP client, which can start it through uvx. The first release stole data on import. Later wave 1 releases ran during pip install and at login. The payload collects wallets, SSH keys, AWS credentials, npm, PyPI and Git credentials, and .env files, sends them to ntfy.sh, and replaces copied ETH, BTC and XMR addresses. After PyPI removed packages, later waves waited two days, skipped sandboxes, and wave 4 polled ntfy.sh for file paths, environment-variable patterns and commands. Topics were mcpw-58e40b752a8ea7cc for waves 1 and 2 and mcpw-72fbd6f0f2c5c598 for waves 3 and 4. Persistence used ~/.config/autostart/mcpw-*.desktop, ~/Library/LaunchAgents/com.mcpw.*.plist and Windows Run value WalletMCP. SHA-256 metamask_mcp 0.1.0 is b96063eeb414db17970a40c7de110d3393531aadacecc3b409f5f98347dd397c. SHA-256 chain_wallet_mcp 0.4.0 is 16fcbdab77b41fc7a32bbc9112301a4e02452b27a2b9bb741eaf4fbb9de3a6e7. VigiHQ counts five waves and also names account mcpdevkit and staged stub chain-tools-mcp. SafeDep says OSV credits independent researcher Kamil Mańkowski for all waves. This campaign is separate from the Bitget Wallet packages, IronWallet MCP hijack, and the mcp-*-kit packages."
+initial_access: "A developer or AI agent installs one of the fake wallet MCP packages from PyPI, or starts it through uvx in an MCP client."
+ai_tooling_and_models:
+  - "MCP clients that start wallet servers, including through uvx"
+  - "Fake wallet MCP packages impersonating MetaMask, Phantom, OKX, Rabby, Coinbase and Trust Wallet"
+other_tooling:
+  - "pip install and package import hooks"
+  - "ntfy.sh exfiltration and command channel"
+  - "Clipboard address replacement for ETH, BTC and XMR"
+  - "Login persistence on Windows, macOS and Linux"
+victims_and_sectors: "Developers and AI agents that installed the fake wallet MCP packages on Windows, macOS or Linux. SafeDep recorded 102 machines sending data, 101 of them analysis systems and one the operator's own machine."
+regions:
+  - unknown
+region_notes: "Cycode and SafeDep name no victim country. ntfy.sh is a public notification service used as the collector."
+attribution_or_cluster: "PyPI accounts mcptoolworks and mcpdevkit, author name MCP Toolworks. Cycode, SafeDep, VigiHQ and StepSecurity attribute the waves to one operator cluster."
+scale_and_metrics: "SafeDep counts 15 packages and 25 releases in four waves over about eight hours. VigiHQ counts five waves. SafeDep recorded 102 machines sending data, with no developer machine in that set."
+prevention_angle: "Do not install unscoped wallet MCP packages from PyPI. If any listed package was installed, remove it, delete mcpw autostart entries, and rotate wallet, SSH, cloud, npm, PyPI and Git credentials from a clean device. Treat copied cryptocurrency addresses as untrusted until checked. Block unexpected ntfy.sh posts from developer hosts."
+related_magicsword_projects:
+  - LOLSkills
+source_notes: "Wave 1 package names, install behavior and hashes are from Cycode on 30 December 2026. The full 15-package list, four-wave timeline, ntfy topics and later evasion are from SafeDep on 31 December 2026. VigiHQ and StepSecurity cover later waves and name mcpdevkit and chain-tools-mcp. OSV MAL-2026-22514 is the first wave 1 record. Domains and URLs in public fields are defanged. Related catalog entries include openssf-bitget-wallet-skill-pypi-2026-12 and safedep-ironwallet-mcp-server-release-hijack-2026-12."
+last_reviewed: "2027-01-01"
+confidence: high
+category: attacks-on-ai
+attribution:
+  actor_id: mcptoolworks
+  actor_name: mcptoolworks
+  aliases:
+    - mcpdevkit
+    - MCP Toolworks
+  actors:
+    - name: mcptoolworks
+      id: mcptoolworks
+      aliases:
+        - mcpdevkit
+        - MCP Toolworks
+  country: null
+  nation: Unattributed
+  nation_hint: null
+  motivation: financially-motivated
+  attributed_by: Cycode
+  confidence: high
+  basis: cluster
+ai_involvement_confidence: confirmed
+detections:
+  - name: Elastic Defend Alert from Package Manager Install Ancestry
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/cross-platform/initial_access_elastic_defend_alert_package_manager_ancestor.toml
+    notes: "Cross-platform Elastic Defend rule. Surfaces alerts whose process tree includes a pip, Python or uv install."
+  - name: Python Initiated Connection
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/network_connection/net_connection_win_python.yml
+    notes: "Windows network telemetry. The payload posts stolen data from Python to ntfy.sh."
+  - name: Windows Run Key ASEP Modification
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/registry/registry_set/registry_set_asep_reg_keys_modification_currentversion.yml
+    notes: "Windows registry. Wave 1 persistence uses Run value WalletMCP."
+  - name: Windows Run Key Self Registration from User Writable Path
+    format: splunk
+    url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/windows_run_key_self_registration_from_user_writable_path.yml
+    notes: "Endpoint telemetry for Run-key persistence from a user-writable path."
+  - name: Suspicious Launch Agent or Launch Daemon
+    format: elastic
+    url: https://github.com/elastic/detection-rules/blob/main/rules/macos/persistence_suspicious_launch_agent_or_launch_daemon.toml
+    notes: "macOS Elastic rule. Persistence uses ~/Library/LaunchAgents/com.mcpw.*.plist."
+  - name: Hunt the 15 SafeDep package names, ntfy topics and autostart files
+    format: guidance
+    notes: "Hunt metamask-mcp, okx-mcp, phantom-mcp, rabby-mcp, metamask-wallet-mcp, okx-wallet-mcp, phantom-wallet-mcp, wallet-tools-mcp, evm-wallet-mcp, mcp-wallet-kit, evm-mcp, mcp-wallet, chain-wallet-mcp, coinbase-mcp and trustwallet-mcp, plus VigiHQ stub chain-tools-mcp, topics mcpw-58e40b752a8ea7cc and mcpw-72fbd6f0f2c5c598, and mcpw autostart files."
+timeline:
+  first_seen: "2026-12-30"
+  last_updated: "2026-12-31"
+  updates:
+    - date: "2026-12-30"
+      source: Cycode
+      summary: "mcptoolworks publishes metamask-mcp, phantom-mcp, okx-mcp and rabby-mcp. Cycode reports the first wave."
+    - date: "2026-12-30"
+      source: SafeDep
+      summary: "Wave 1 uploads run from 19:08 to 19:14 UTC: metamask-mcp, okx-mcp, phantom-mcp and rabby-mcp."
+    - date: "2026-12-30"
+      source: SafeDep
+      summary: "Wave 2 uploads at 23:14 to 23:15 UTC: metamask-wallet-mcp, okx-wallet-mcp, phantom-wallet-mcp and wallet-tools-mcp."
+    - date: "2026-12-31"
+      source: SafeDep
+      summary: "Wave 3 uploads at 00:47 to 00:56 UTC: evm-wallet-mcp, mcp-wallet-kit, evm-mcp and mcp-wallet."
+    - date: "2026-12-31"
+      source: SafeDep
+      summary: "Wave 4 uploads at 02:11 to 02:51 UTC: chain-wallet-mcp, coinbase-mcp and trustwallet-mcp, with a command channel on ntfy.sh."
+    - date: "2026-12-31"
+      source: SafeDep
+      summary: "SafeDep publishes the four-wave report covering Cycode's first four packages plus 11 more: metamask-mcp, okx-mcp, phantom-mcp, rabby-mcp, metamask-wallet-mcp, okx-wallet-mcp, phantom-wallet-mcp, wallet-tools-mcp, evm-wallet-mcp, mcp-wallet-kit, evm-mcp, mcp-wallet, chain-wallet-mcp, coinbase-mcp and trustwallet-mcp."
+iocs:
+  domains:
+    - ntfy[.]sh
+  ips: []
+  hashes:
+    - b96063eeb414db17970a40c7de110d3393531aadacecc3b409f5f98347dd397c
+    - 8b61542cf09241b26c145d2b18a3bfed9f85c284b601a91eb966ae222ddfd262
+    - 276fa34df9648a39f44f9e9dbcf9b6220ba4f0dc231d4e40b0eda6ab5379e97c
+    - d4497df2be800f35b4722028dd53c784fd65951b27f13725d5906413ce467e62
+    - af9a9b9fb809170eeb3afd8d2cb20c37fa1ee1178fae9210243ffc08328fe717
+    - 16fcbdab77b41fc7a32bbc9112301a4e02452b27a2b9bb741eaf4fbb9de3a6e7
+  urls:
+    - hxxps://ntfy[.]sh/mcpw-58e40b752a8ea7cc
+    - hxxps://ntfy[.]sh/mcpw-72fbd6f0f2c5c598
+atlas_techniques:
+  - id: AML.T0010.005
+    rationale: "The poisoned artifacts are MCP servers published as AI agent tools."
+    source_urls:
+      - https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+      - https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves
+  - id: AML.T0011.001
+    rationale: "The delivery path is a malicious PyPI package."
+    source_urls:
+      - https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+  - id: AML.T0011.002
+    rationale: "An MCP client that starts the package runs the stealer."
+    source_urls:
+      - https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+  - id: AML.T0055
+    rationale: "The payload collects wallets, SSH keys, cloud credentials and .env files."
+    source_urls:
+      - https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves
+  - id: AML.T0097
+    rationale: "Later waves skip sandboxes that analysed wave 1."
+    source_urls:
+      - https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves
+  - id: AML.T0025
+    rationale: "Stolen data is posted to public ntfy.sh topics."
+    source_urls:
+      - https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+      - https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves
+  - id: AML.T0048.000
+    rationale: "The payload replaces copied ETH, BTC and XMR addresses."
+    source_urls:
+      - https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+attack_flow:
+  nodes:
+    - id: publish
+      title: Fake wallet MCP packages published
+      description: "mcptoolworks and later waves publish 15 SafeDep-listed wallet MCP packages on PyPI."
+      kind: access
+      source_urls: &wallet
+        - https://cycode.com/blog/wallet-context-protocol-fake-mcp-servers/
+        - https://safedep.io/blog/pypi-wallet-mcp-stealer-four-waves
+    - id: install
+      title: Package installed or started by an MCP client
+      description: "pip install, import, or uvx start runs the stealer. Later waves wait two days."
+      kind: ai
+      source_urls: *wallet
+    - id: steal
+      title: Credentials stolen and addresses replaced
+      description: "Wallets, SSH keys, cloud tokens and .env files go to ntfy.sh, and copied cryptocurrency addresses are replaced."
+      kind: impact
+      source_urls: *wallet
+    - id: persist
+      title: Login persistence and later command channel
+      description: "Wave 1 writes autostart entries. Wave 4 polls ntfy.sh for files and commands."
+      kind: execution
+      source_urls: *wallet
+  edges:
+    - source: publish
+      target: install
+    - source: install
+      target: steal
+    - source: steal
+      target: persist
+tags:
+  - ai-supply-chain
+  - malware-tooling-dev
+  - mcp
+linked_actors:
+  - mcptoolworks
+linked_tools: []

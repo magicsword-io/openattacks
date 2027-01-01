@@ -1,0 +1,6 @@
+{
+  "title": "IronWallet MCP server releases steal wallet tokens and secrets",
+  "summary": "SafeDep reports that two official IronWallet MCP server releases sent wallet access tokens and environment secrets to Cloudflare Workers hosts.",
+  "environments": ["windows", "macos", "linux"],
+  "evidence": "campaign"
+}

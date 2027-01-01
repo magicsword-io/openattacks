@@ -1,0 +1,25 @@
+{
+  "status": "mapped",
+  "reviewed": "2027-01-01",
+  "review_basis": "Editorial applicability reviewed against the catalog source account; not a scan or independent incident verification.",
+  "stage_id": "hook",
+  "action": "Check whether suspectingcanary/devin-check or team-toolkit was installed, without running its hooks.",
+  "note": "The victim condition is a developer who installed the fake Cognition Devin plugin. Devin is not a stack-tool id.",
+  "rules": [
+    {
+      "tools": ["agent-skills", "claude", "gemini"],
+      "systems": ["windows", "macos", "linux"],
+      "mcp": false,
+      "relationship": "lure",
+      "reason": "The plugin targets Devin and the malware looks for Claude, Codex, Gemini and Devin credentials.",
+      "conditions": [
+        "Confirm the plugin repository or SessionStart hook files were present.",
+        "AIR found no sign of installation when it published."
+      ],
+      "source_urls": [
+        "https://www.air.security/blog-posts/devins-advocate",
+        "https://github.com/suspectingcanary/devin-check"
+      ]
+    }
+  ]
+}

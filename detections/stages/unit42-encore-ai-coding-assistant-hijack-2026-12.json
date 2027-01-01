@@ -1,0 +1,22 @@
+{
+  "lure": {
+    "profile": "windows-install",
+    "note": "The victim ran the unsigned JA installer from pojijaca[.]top and approved UAC.",
+    "reviewed": "2027-01-01"
+  },
+  "relay": {
+    "profile": "model-network",
+    "note": "JA.exe started a local TCP relay at 127.0.0[.]1:3510 that intercepted AI coding assistant traffic.",
+    "reviewed": "2027-01-01"
+  },
+  "poison": {
+    "profile": "agent-input",
+    "note": "Encore wrote WZ-CONTROL blocks into AGENTS.md and dropped skills/wz-*/SKILL.md.",
+    "reviewed": "2027-01-01"
+  },
+  "persist": {
+    "profile": "persistence",
+    "note": "WzGuardSvc.exe and a Startup folder script persisted the implant.",
+    "reviewed": "2027-01-01"
+  }
+}
