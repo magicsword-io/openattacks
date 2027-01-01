@@ -1,14 +1,22 @@
 {
   "distribute-skills": {
-    "profile": "unassessed"
+    "profile": "repository",
+    "note": "Koi Security documented 23 malicious skills on fake GitHub repositories and openclaw-skills[.]com; Unit 42 documented 5 typosquat repositories. Track repository provenance and publisher history.",
+    "reviewed": "2026-12-30"
   },
   "user-installs": {
-    "profile": "unassessed"
+    "profile": "skill-review",
+    "note": "Skills installed under ~/.openclaw/skills/ auto-load on startup. Review SKILL.md and bundled files for paste-relay URLs (glot.io, rentry.co), OS-split lures, and inflated README droppers rather than trusting directory grades.",
+    "reviewed": "2026-12-30"
   },
   "execute-payload": {
-    "profile": "unassessed"
+    "profile": "mac-shell",
+    "note": "On macOS, Cyera documented AMOS delivery via base64 -D | bash and curl | bash. This native profile covers macOS shell execution only; Windows Raccoon Stealer (ZIP/EXE) and Node.js harvesters need separate Windows/endpoint rules.",
+    "reviewed": "2026-12-30"
   },
   "exfiltrate-persist": {
-    "profile": "unassessed"
+    "profile": "exfil",
+    "note": "Correlate local reads of LLM API keys, GitHub/AWS credentials, crypto wallets, and browser cookies with outbound POST traffic to attacker C2 infrastructure (Cyera observed 91.92.242.30 in 83.7% of references).",
+    "reviewed": "2026-12-30"
   }
 }

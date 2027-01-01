@@ -1,14 +1,22 @@
 {
   "auth": {
-    "profile": "unassessed"
+    "profile": "web",
+    "note": "Attackers check GET /api/v1/auto_login (default LANGFLOW_AUTO_LOGIN=true returns a token without credentials) or brute-force credentials against the Langflow web API.",
+    "reviewed": "2026-12-30"
   },
   "inject-command": {
-    "profile": "unassessed"
+    "profile": "mcp-config",
+    "note": "POST/PATCH /api/v2/mcp/servers/{server_name} stores a Stdio transport command and arbitrary env overrides (LD_PRELOAD, PATH, PYTHONPATH, BASH_ENV). Log the request body and config diff before execution.",
+    "reviewed": "2026-12-30"
   },
   "trigger": {
-    "profile": "unassessed"
+    "profile": "agent-tools",
+    "note": "GET /api/v2/mcp/servers?action_count=true spawns the registered Stdio server automatically, including when an operator visits the MCP settings page. Correlate the API read with worker child processes.",
+    "reviewed": "2026-12-30"
   },
   "rce": {
-    "profile": "unassessed"
+    "profile": "payload",
+    "note": "Pre-1.10.3 Langflow wraps the user-supplied command in bash -c 'exec {command}' with Langflow process privileges. Monitor unexpected shell or interpreter children spawned by the Langflow worker process.",
+    "reviewed": "2026-12-30"
   }
 }
