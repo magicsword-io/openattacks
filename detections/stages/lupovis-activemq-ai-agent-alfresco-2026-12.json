@@ -6,7 +6,7 @@
   },
   "jolokia": {
     "profile": "web",
-    "note": "ActiveMQ admin:admin login and CVE-2026-34197 through Jolokia opened a reverse shell.",
+    "note": "ActiveMQ admin:admin login and CVE-2026-34197 through Jolokia opened a reverse shell. Hunt Linux web-server or Java parents that spawn a shell, including Sigma rule Suspicious Web Server Child Process - Linux.",
     "reviewed": "2027-01-01"
   },
   "postgres": {

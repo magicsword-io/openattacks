@@ -77,6 +77,10 @@ detections:
     format: sigma
     url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_reverse_shell.yml
     notes: "Linux process creation. Useful on victim hosts after IoT or service takeover if a Python reverse shell is used. The operators' Hermes hosts are attacker infrastructure."
+  - name: Suspicious Web Server Child Process - Linux
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml
+    notes: "Linux process creation. Rule id 818f7b24-0fba-4c49-a073-8b755573b9c7. A web server or PHP process starts a shell or a listed reconnaissance command. The ThinkCMF operator dropped web shells through file upload and phar:// deserialization. The rule matches the spawned shell, not the ThinkCMF file names. Docker, Redis and Elasticsearch takeover is covered only if those services spawn a listed child."
   - name: Linux Service File Created in Systemd Directory
     format: splunk
     url: https://github.com/splunk/security_content/blob/develop/detections/endpoint/linux_service_file_created_in_systemd_directory.yml

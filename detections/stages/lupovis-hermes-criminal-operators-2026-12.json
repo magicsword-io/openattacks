@@ -11,7 +11,7 @@
   },
   "operate": {
     "profile": "linux-webshell",
-    "note": "Victim-side activity includes ThinkCMF web shells, exposed Linux services, and IoT exploitation.",
+    "note": "Victim-side activity includes ThinkCMF web shells, exposed Linux services, and IoT exploitation. Hunt Linux web-server parents that spawn a shell, including Sigma rule Suspicious Web Server Child Process - Linux.",
     "reviewed": "2027-01-01"
   },
   "impact": {

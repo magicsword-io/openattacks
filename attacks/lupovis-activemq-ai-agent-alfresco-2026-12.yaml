@@ -55,6 +55,10 @@ detections:
     format: sigma
     url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_java_children.yml
     notes: "Linux process creation. ActiveMQ is a Java broker. Jolokia RCE and later Java database clients can spawn unexpected children."
+  - name: Suspicious Web Server Child Process - Linux
+    format: sigma
+    url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml
+    notes: "Linux process creation. Rule id 818f7b24-0fba-4c49-a073-8b755573b9c7. A web server, Tomcat, or Java process whose command line contains tomcat or websphere starts a shell or a listed reconnaissance command. Jolokia RCE on the ActiveMQ Java broker and the later Alfresco takeover fit that hunt. The rule misses a Java parent whose command line does not contain tomcat or websphere, and it does not name CVE-2026-34197 or k3210.xml."
   - name: Python HTTP Server Execution
     format: sigma
     url: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_python_http_server_execution.yml
