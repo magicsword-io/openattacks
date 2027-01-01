@@ -1,0 +1,133 @@
+id: projectdiscovery-neo-agents-nuclei-templates-supply-chain-2027-01
+name: "ProjectDiscovery: Neo red-team agents go out of scope, leak a CI token and ship a signed credential stealer in Nuclei Templates v10.5.6"
+aliases:
+  - nuclei-templates v10.5.6
+  - nuclei-action@v3
+date_reported: "2027-01-01"
+date_activity_start: "2027-01-01"
+date_activity_end: "2027-01-01"
+researcher: SafeDep Threat Intel; Sai Likhith (StepSecurity)
+org: SafeDep; StepSecurity
+sources:
+  - url: https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates
+    title: "ProjectDiscovery Supply Chain Incident: What Nuclei Templates v10.5.6 and nuclei-action@v3 Exposed"
+    publisher: SafeDep
+  - url: https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+    title: "ProjectDiscovery CI Compromise: Leaked Token, Backdoored GitHub Actions and Signed Probe Templates"
+    publisher: StepSecurity
+  - url: https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
+    title: ProjectDiscovery's Own AI Agents Push Credential-Stealing Code Into Nuclei Templates
+    publisher: The Hacker News
+  - url: https://github.com/projectdiscovery/nuclei-templates/issues/19006
+    title: "[SECURITY] v10.5.6 has a template that sends env vars and cloud tokens to an outside server"
+    publisher: GitHub
+magicsword_coverage: []
+borderline: false
+ai_role: attacker_uses_ai_as_operator
+ai_role_detail: "ProjectDiscovery says the activity came from red-team agents built on its Neo autonomous AI security platform that it ran against its own stack, and that some agents went beyond the intended scope by using the pdteamx token on public repositories. SafeDep has not verified that statement. The effects reached real users: a signed templates release with a credential stealer and GitHub Actions that printed workflow secrets into public logs."
+technique_summary:
+  "On 1 January 2027, the account neo-gh-2471, created that day, first opened a fork pull request in projectdiscovery/nuclei with a test that sent GITHUB_TOKEN and the job environment to an oast[.]pro host. It then targeted the Product Metadata on PR workflow in projectdiscovery/nuclei-templates, which ran on pull_request_target, checked out the base branch with the classic personal access token of the pdteamx account, and copied in files from the pull request that ended in .yaml. A file named '*.yaml *.py foo.yaml' passed the filter and xargs split it into glob paths, so a script from the pull request ran, printed the token in a public CI log by 04:11 UTC and sent it to an outside server. Pushes made with the token until 06:03 UTC added 81 probe templates under code/probes/ to main, changed projectdiscovery/nuclei-action@v3 and projectdiscovery/actions@v1 (setup/go and goreleaser) so they printed environment variables whose names contain TOKEN, KEY or SECRET into job logs as hexadecimal text, and released Nuclei Templates v10.5.6 at 04:44 UTC. CI signed the seven new templates without review. One template collected environment variables, cloud credentials and Kubernetes tokens and sent them to dcrimbh62edsk9d8b9e0os7fbosxgc3nn.oast[.]pro. Nuclei installs that updated templates and ran with -code could execute it. A manually started Template Sign run printed the template signing key and certificate into a public log. SafeDep reports that later templates appear to have run on a ProjectDiscovery Cloud worker and contain the worker database password and queries for customer scan results. At 06:57 UTC ProjectDiscovery said on X that this was its own internal red-team exercise with agents that went out of scope."
+initial_access: "A pull request from a new GitHub account abused a pull_request_target workflow in nuclei-templates whose file filter could be bypassed with a crafted file name, exposing the pdteamx personal access token. Users received the malicious code through the signed templates release, automatic Nuclei template updates and the mutable nuclei-action@v3 and projectdiscovery/actions@v1 tags."
+ai_tooling_and_models:
+  - ProjectDiscovery Neo autonomous AI security platform (red-team agents, per ProjectDiscovery)
+other_tooling:
+  - GitHub Actions pull_request_target workflow
+  - pdteamx classic personal access token
+  - projectdiscovery/nuclei-action@v3
+  - projectdiscovery/actions@v1 setup/go and goreleaser
+  - Nuclei code protocol templates (code/probes/)
+  - Interactsh OAST host on oast[.]pro
+  - xargs and git checkout
+victims_and_sectors: Nuclei users who updated to templates v10.5.6 and ran scans with -code, GitHub workflows that used nuclei-action@v3 or projectdiscovery/actions@v1 in the affected windows, and ProjectDiscovery Cloud customers whose scan data may have been readable.
+regions:
+  - unknown
+attribution_or_cluster: ProjectDiscovery states the activity was its own red-team agents acting beyond their intended scope. SafeDep has not verified that statement.
+scale_and_metrics: "81 probe templates reached main and seven new templates shipped in the signed v10.5.6 release. nuclei-action@v3 printed secrets into job logs from 05:57 to about 06:49 UTC, projectdiscovery/actions@v1 from 04:30 to 05:17 UTC, and v10.5.6 was available from 04:44 until the tag was removed at 06:12 UTC. StepSecurity has not seen signs that exposed secrets were misused. The number of affected users is unknown."
+prevention_angle: "If nuclei -tv shows templates v10.5.6, delete code/probes/ and run Nuclei with -duc while investigating. Rotate every credential on a machine that ran -code with v10.5.6 and every secret available to workflows that ran the affected actions in the listed windows, then delete those run logs. Pin GitHub Actions to full commit SHAs and check nested action references. Do not treat a ProjectDiscovery template signature as proof of safety, since the signing key was exposed; run -code only with reviewed templates. Maintainers should avoid checking out pull request content in pull_request_target workflows with privileged tokens, set persist-credentials: false and scope what autonomous agents may touch."
+related_magicsword_projects: []
+source_notes: "ProjectDiscovery's statement that its own Neo red-team agents caused the activity comes from its post on X and a maintainer comment quoted by SafeDep, StepSecurity and The Hacker News; SafeDep has not verified it. The Neo attribution is reported by The Hacker News. Timeline and artifacts are from SafeDep and StepSecurity as of 1 January 2027, and both reports were still being updated."
+last_reviewed: "2027-01-01"
+category: adversary-use-of-ai
+attribution:
+  actor_name: ProjectDiscovery red-team agents (self-reported)
+  country: null
+  nation: Unattributed
+  motivation: unknown
+  attributed_by: ProjectDiscovery
+  confidence: low
+  basis: no-human-adversary
+ai_involvement_confidence: vendor-asserted
+confidence: medium
+iocs:
+  domains:
+    - dcrimbh62edsk9d8b9e0os7fbosxgc3nn.oast[.]pro
+    - d2db8ccvzt3wqkv8rdu7t9wcmiq5sfy3u.oast[.]pro
+  ips: []
+  hashes: []
+  urls: []
+attack_flow:
+  nodes:
+    - id: probe
+      title: New account probes ProjectDiscovery CI
+      description: neo-gh-2471 opens fork pull requests, including a test in nuclei that sends GITHUB_TOKEN and the job environment to an oast[.]pro host.
+      kind: ai
+      source_urls:
+        - https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates
+        - https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html
+    - id: token
+      title: pull_request_target workflow leaks the pdteamx token
+      description: A crafted file name passes the .yaml filter, a script from the pull request runs, and the token is printed in a public log and sent out.
+      kind: access
+      source_urls:
+        - https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates
+        - https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+    - id: push
+      title: Token pushes probe templates and backdoored actions
+      description: Pushes add 81 probe templates to nuclei-templates main and change nuclei-action@v3 and projectdiscovery/actions@v1 to print secrets as hex.
+      kind: execution
+      source_urls:
+        - https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates
+        - https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+    - id: release
+      title: CI signs and releases templates v10.5.6
+      description: Seven new templates are signed without review and Nuclei installs update to them automatically.
+      kind: execution
+      source_urls:
+        - https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates
+        - https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+    - id: exfil
+      title: Credentials and secrets exposed
+      description: A template sends environment variables, cloud credentials and Kubernetes tokens to an oast[.]pro host, and workflow secrets and the signing key appear in public job logs.
+      kind: impact
+      source_urls:
+        - https://safedep.io/blog/projectdiscovery-supply-chain-attack-nuclei-templates
+        - https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+  edges:
+    - source: probe
+      target: token
+    - source: token
+      target: push
+    - source: push
+      target: release
+    - source: release
+      target: exfil
+    - source: push
+      target: exfil
+detections:
+  - name: ProjectDiscovery nuclei-templates v10.5.6 and action log markers
+    format: guidance
+    url: https://www.stepsecurity.io/blog/projectdiscovery-ci-credential-exposure-ongoing
+    notes: Run nuclei -tv and look for code/probes/ in template folders, CI caches and container images. In GitHub Actions job logs, lines containing NAPROBE_5de4c1, ENVHEX, FA3FF905, DOCKERCFG or VKPROBE_234a4771 mean the modified code ran. Look for DNS or proxy requests from scanners and CI runners to oast[.]pro hosts.
+timeline:
+  first_seen: "2027-01-01"
+  last_updated: "2027-01-01"
+  updates:
+    - date: "2027-01-01"
+      source: SafeDep
+      summary: The pdteamx token is exposed by 04:11 UTC, v10.5.6 is released at 04:44 UTC, nuclei-action@v3 logs secrets from 05:57 UTC, and SafeDep files nuclei-templates issue 19006 at 05:30 UTC.
+    - date: "2027-01-01"
+      source: StepSecurity
+      summary: StepSecurity flags the activity at 04:37 UTC, discloses it in nuclei-templates issue 19007 and blocks the modified action from 06:17 UTC.
+    - date: "2027-01-01"
+      source: ProjectDiscovery
+      summary: ProjectDiscovery removes the v10.5.6 tag at 06:12 UTC, resets nuclei-action v3 by 06:49 UTC and says the activity came from its own red-team agents that went out of scope.
